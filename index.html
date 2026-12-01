@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Pinguinavidad! 🐧❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Lienzo animado: copos de nieve, destellos dorados y corazones -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       PANTALLA 1: BIENVENIDA CON SOBRE ILUSTRADO A PANTALLA COMPLETA
+       ========================================================= -->
+  <main id="welcome-screen" class="presentation-stage">
+    <div class="welcome-envelope-wrap" id="envelope-scene">
+      <div class="illustrated-envelope-card">
+        <img
+          src="img/sobre-ilustrado.jpg"
+          alt="Sobre navideño ¡Feliz Pinguinavidad! con los dos pingüinitos abrazados"
+          class="illustrated-envelope-img"
+        />
+        <!-- Área interactiva sobre el sello de lacre rojo de la ilustración -->
+        <button
+          id="wax-seal-btn"
+          class="seal-hotspot"
+          type="button"
+          aria-label="Tocar el sello de lacre para abrir el calendario"
+        >
+          <span class="seal-pulse-ring"></span>
+        </button>
+      </div>
+
+      <button id="enter-btn" class="open-pill-btn" type="button">
+        Toca para abrir 🐧✨
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PANTALLA 2: CALENDARIO DE ADVIENTO (24 PUERTAS DE HIELO)
+       ========================================================= -->
+  <section id="calendar-screen" class="calendar-screen hidden" aria-hidden="true">
+    <!-- Encabezado limpio y compacto SOLO para móvil/tablet -->
+    <header class="mobile-clean-header">
+      <h1 class="mobile-main-title">¡Feliz Pinguinavidad! 🐧</h1>
+      <p class="mobile-sub-title">Toca la puertita de hoy para descubrir tu sorpresa</p>
+    </header>
+
+    <div class="scene-wrapper">
+      <!-- Espacio izquierdo reservado para el sobre ilustrado del fondo en escritorio -->
+      <div class="left-spacer" aria-hidden="true"></div>
+
+      <!-- Lado derecho (en PC) / Centro (en móvil): contadores + 24 puertas -->
+      <div class="calendar-area">
+        <div class="stats-bar">
+          <div class="stat-pill">
+            <span>⏳</span>
+            <span id="countdown-text">Faltan -- días</span>
+          </div>
+          <div class="stat-pill">
+            <span>🧊</span>
+            <span id="progress-text">0 / 24 abiertas</span>
+          </div>
+          <div id="test-banner" class="stat-pill test-pill hidden">
+            🪄 Modo prueba
+          </div>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid" role="list"></div>
+
+        <!-- Tramo extra del 25 al 31 (oculto hasta abrir sorpresa del Día 24) -->
+        <div id="extra-days-section" class="extra-days-section hidden">
+          <div class="extra-days-banner">
+            <span>✨ Cierre de Año · 25 al 31 de diciembre ✨</span>
+          </div>
+          <div id="extra-calendar-grid" class="calendar-grid extra-grid" role="list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODAL DE SORPRESA DEL DÍA
+       ========================================================= -->
+  <div id="day-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar ventana">✕</button>
+
+      <div class="modal-day-badge" id="modal-day-badge">Día 1 de Diciembre</div>
+      <h3 class="modal-title" id="modal-title">Título</h3>
+
+      <div class="golden-divider" aria-hidden="true">
+        <span></span><i>❄️</i><span></span>
+      </div>
+
+      <div id="modal-image-wrap" class="modal-image-wrap hidden">
+        <img id="modal-image" src="" alt="Recuerdo especial" />
+      </div>
+
+      <p id="modal-message" class="modal-message"></p>
+
+      <div id="modal-link-wrap" class="modal-link-wrap hidden">
+        <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
+          Abrir sorpresa ✨
+        </a>
+      </div>
+
+      <!-- Sorpresa especial exclusiva del Día 24 -->
+      <div id="day24-surprise-box" class="day24-surprise-box hidden">
+        <p class="surprise-note">
+          ¿Creíste que la magia terminaba en Nochebuena? Todavía quedan 7 días más para cerrar el año juntos 🥂🐧
+        </p>
+        <button id="reveal-extra-btn" class="reveal-extra-btn" type="button">
+          ✨ ¡Sorpresa! Ver días 25 al 31 (Cierre de año)
+        </button>
+      </div>
+
+      <button id="kiss-btn" class="modal-kiss-btn" type="button">
+        Mandar un pinguibesito 🐧💋
+      </button>
+
+      <button id="modal-back-btn" class="modal-back-btn" type="button">
+        Volver al calendario
+      </button>
+    </div>
+  </div>
+
+  <!-- Pingüinito de Slytherin con varita mágica y globito de texto -->
+  <div id="slytherin-helper" class="slytherin-helper hidden" aria-hidden="true">
+    <div id="slytherin-bubble" class="slytherin-bubble">¡Alohomora para mi amor! ✨</div>
+    <div class="slytherin-actor">
+      <img src="img/pinguina-slytherin.png" alt="Pingüinito de Slytherin" class="slytherin-img" />
+      <div class="magic-wand" aria-hidden="true">
+        <span class="wand-stick"></span>
+        <span class="wand-tip"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Capa para explosión de partículas, polvo mágico y pinguibesitos -->
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <!-- Música de fondo por día -->
+  <audio id="bg-music" preload="none" loop></audio>
+
+  <div id="music-widget" class="music-widget hidden" aria-live="polite">
+    <span id="music-label" class="music-label">🎵 Honeybee</span>
+    <button
+      id="music-toggle"
+      class="music-toggle-btn"
+      type="button"
+      aria-label="Pausar o reproducir música"
+      title="Pausar o reproducir música"
+    >
+      <span id="music-icon">🔊</span>
+    </button>
+  </div>
+
+  <script src="js/snow.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
