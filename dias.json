@@ -10,12 +10,31 @@
   },
   {
     "dia": 2,
-    "titulo": "",
+    "titulo": "Para mi pinguicolochita, el amor de mi vida.",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/dia2-agosto.jpg",
     "link": "",
     "especial": false,
-    "etiqueta": ""
+    "etiqueta": "",
+    "paginas": [
+      {
+        "imagen": "img/dia2-agosto.jpg",
+        "texto": "Mi amor, es increíble cómo han pasado ya casi 3 meses desde que me diste el honor de ser mi novia, y créeme, mi amor, que por ti haría lo que fuera. Nos conocimos de la manera más rara y hermosa posible, pero créeme, mi amor, cuando te digo que lo mejor de mi año fue conocerte; desde agosto me sentí el hombre más afortunado del mundo."
+      },
+      {
+        "imagen": "img/dia2-bolos.jpg",
+        "texto": "Me encantas, mi amor. Recuerdo nuestra primera cita: tú estabas hermosa con esa sonrisa que ilumina mi día, esos ojitos que me encantan y esos colochitos que me vuelven loco. Recuerdo que no sabía ni manejar y aun así confiaste en mí; sabes, en la cita al hablar contigo, vernos a los ojos y esa cita en los bolos me hizo ver, mi amor, que contigo ya había encontrado lo que tanto buscaba..."
+      },
+      {
+        "imagen": "img/dia2-manos.jpg",
+        "texto": "...y me lo confirmaste en la segunda cita cuando al tomar tu mano sentí una paz y me sentí completamente enamorado de ti desde ese día."
+      },
+      {
+        "imagen": "img/dia2-spiderman.jpg",
+        "texto": "Aún recuerdo que antes de que fuéramos novios tú hiciste un video por mi cumpleaños, y de verdad me sentí tan querido y supe que quería que te quedaras conmigo para siempre, mi amor. Tú me haces soñar con una familia a tu lado, mi vida, y créeme cuando te digo que quiero que seas la mami de nuestros pinguibabys. ❤️",
+        "firma": "Te pinguiamo, mi amor. ❤️"
+      }
+    ]
   },
   {
     "dia": 3,

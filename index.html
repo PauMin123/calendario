@@ -111,6 +111,37 @@
 
       <p id="modal-message" class="modal-message"></p>
 
+      <!-- Carrusel interactivo para cartas de varias páginas (como el Día 2) -->
+      <div id="letter-carousel" class="letter-carousel hidden">
+        <div id="carousel-stage" class="carousel-stage">
+          <div id="carousel-page" class="carousel-page">
+            <div class="carousel-photo-frame">
+              <img id="carousel-img" src="" alt="Recuerdo de la carta" />
+            </div>
+
+            <div class="reading-parchment">
+              <p id="carousel-text" class="reading-text"></p>
+              <p id="carousel-signature" class="reading-signature hidden"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button id="prev-page-btn" class="carousel-nav-btn" type="button">
+            ← Anterior
+          </button>
+
+          <div class="carousel-progress">
+            <span id="carousel-counter" class="carousel-counter">1 / 4</span>
+            <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Páginas de la carta"></div>
+          </div>
+
+          <button id="next-page-btn" class="carousel-nav-btn" type="button">
+            Siguiente →
+          </button>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨

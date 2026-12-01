@@ -34,6 +34,20 @@
   const modalLinkWrap = document.getElementById('modal-link-wrap');
   const modalLink = document.getElementById('modal-link');
 
+  const letterCarousel = document.getElementById('letter-carousel');
+  const carouselStage = document.getElementById('carousel-stage');
+  const carouselPage = document.getElementById('carousel-page');
+  const carouselImg = document.getElementById('carousel-img');
+  const carouselText = document.getElementById('carousel-text');
+  const carouselSignature = document.getElementById('carousel-signature');
+  const prevPageBtn = document.getElementById('prev-page-btn');
+  const nextPageBtn = document.getElementById('next-page-btn');
+  const carouselCounter = document.getElementById('carousel-counter');
+  const carouselDots = document.getElementById('carousel-dots');
+
+  let activePages = null;
+  let activePageIdx = 0;
+
   const fxLayer = document.getElementById('fx-layer');
   const slytherinHelper = document.getElementById('slytherin-helper');
   const slytherinBubble = document.getElementById('slytherin-bubble');
@@ -54,6 +68,7 @@
   // Estructura lista para agregar una canción distinta a cada puerta
   const cancionesPorDia = {
     1: { titulo: 'Honeybee', src: 'musica/honeybee.mp3' },
+    2: { titulo: 'Lover', src: 'musica/Lover.mp3' },
   };
 
   const TARGET_VOLUME = 0.3;
@@ -193,6 +208,45 @@
         setTimeout(() => el.remove(), 4600);
       }, i * 55);
     }
+  }
+
+  function spawnSideEdgeKisses(cardEl) {
+    if (!fxLayer || !cardEl) return;
+    const rect = cardEl.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const glyphs = ['🐧', '💋', '❤️', '💋'];
+
+    glyphs.forEach((glyph, i) => {
+      setTimeout(() => {
+        const el = document.createElement('span');
+        el.className = 'edge-kiss-float';
+        el.textContent = glyph;
+
+        const isLeft = i % 2 === 0;
+        const startX = isLeft
+          ? Math.max(10, rect.left - 4)
+          : Math.min(window.innerWidth - 10, rect.right + 4);
+        const startY = rect.bottom - 26 - Math.random() * 24;
+
+        // Salen suavemente hacia afuera para no tapar nunca foto ni texto
+        const dir = isLeft ? -1 : 1;
+        const sway1 = dir * (10 + Math.random() * 10);
+        const sway2 = dir * (14 + Math.random() * 12);
+        const riseY = -(70 + Math.random() * 40);
+
+        el.style.left = `${startX.toFixed(1)}px`;
+        el.style.top = `${startY.toFixed(1)}px`;
+        el.style.setProperty('--sway1', `${sway1.toFixed(1)}px`);
+        el.style.setProperty('--sway2', `${sway2.toFixed(1)}px`);
+        el.style.setProperty('--riseY', `${riseY.toFixed(1)}px`);
+        el.style.setProperty('--rot1', `${Math.round(dir * 8)}deg`);
+        el.style.setProperty('--rot2', `${Math.round(-dir * 6)}deg`);
+
+        fxLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1550);
+      }, i * 120);
+    });
   }
 
   function spawnMagicDust(startX, startY, targetX, targetY, isGoldDominant) {
@@ -683,29 +737,106 @@
   }
 
   /* =========================================================
-     MODAL DE CARTA Y BOTÓN PINGUIBESITO
+     MODAL DE CARTA, CARRUSEL DE PÁGINAS Y BOTÓN PINGUIBESITO
      ========================================================= */
+  function renderCarouselPage(index, withFade = true) {
+    if (!activePages || !activePages.length) return;
+    activePageIdx = Math.max(0, Math.min(activePages.length - 1, index));
+    const page = activePages[activePageIdx];
+
+    if (carouselPage) {
+      carouselPage.classList.remove('is-fading');
+      if (withFade) {
+        void carouselPage.offsetWidth;
+        carouselPage.classList.add('is-fading');
+      }
+    }
+
+    if (carouselImg) {
+      const updateOrientationClass = () => {
+        const isPortrait = carouselImg.naturalHeight > carouselImg.naturalWidth;
+        carouselImg.classList.toggle('is-portrait', isPortrait);
+      };
+      carouselImg.classList.remove('is-portrait');
+      carouselImg.onload = updateOrientationClass;
+      carouselImg.src = page.imagen || '';
+      carouselImg.alt = `Página ${activePageIdx + 1} de ${activePages.length}`;
+      if (carouselImg.complete && carouselImg.naturalWidth > 0) {
+        updateOrientationClass();
+      }
+    }
+
+    if (carouselText) {
+      carouselText.textContent = page.texto || '';
+    }
+
+    if (carouselSignature) {
+      carouselSignature.classList.remove('is-glowing');
+      if (page.firma) {
+        carouselSignature.textContent = page.firma;
+        carouselSignature.classList.remove('hidden');
+        void carouselSignature.offsetWidth;
+        carouselSignature.classList.add('is-glowing');
+      } else {
+        carouselSignature.textContent = '';
+        carouselSignature.classList.add('hidden');
+      }
+    }
+
+    if (carouselCounter) {
+      carouselCounter.textContent = `${activePageIdx + 1} / ${activePages.length}`;
+    }
+
+    if (prevPageBtn) prevPageBtn.disabled = activePageIdx === 0;
+    if (nextPageBtn) nextPageBtn.disabled = activePageIdx === activePages.length - 1;
+
+    if (carouselDots) {
+      carouselDots.innerHTML = '';
+      activePages.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `carousel-dot${idx === activePageIdx ? ' is-active' : ''}`;
+        dot.setAttribute('aria-label', `Ir a página ${idx + 1}`);
+        dot.addEventListener('click', () => renderCarouselPage(idx, true));
+        carouselDots.appendChild(dot);
+      });
+    }
+  }
+
   function openDayModal(item) {
     const hasTitle = item.titulo && item.titulo.trim() !== '';
     const hasMessage = item.mensaje && item.mensaje.trim() !== '';
     const hasImage = item.imagen && item.imagen.trim() !== '';
     const hasLink = item.link && item.link.trim() !== '';
+    const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     modalDayBadge.textContent = item.etiqueta
       ? `Día ${item.dia} · ${item.dia} de diciembre · ${item.etiqueta}`
       : `Día ${item.dia} · ${item.dia} de diciembre`;
 
     modalTitle.textContent = hasTitle ? item.titulo : `Sorpresa del Día ${item.dia}`;
-    modalMessage.textContent = hasMessage
-      ? item.mensaje
-      : 'Esta puertita de hielo está lista para tu mensaje, foto o sorpresa especial de Pinguinavidad. ✨';
 
-    if (hasImage) {
-      modalImage.src = item.imagen;
-      modalImageWrap.classList.remove('hidden');
-    } else {
-      modalImage.src = '';
+    if (hasPages && letterCarousel) {
+      activePages = item.paginas;
       modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      letterCarousel.classList.remove('hidden');
+      renderCarouselPage(0, false);
+    } else {
+      activePages = null;
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalMessage.classList.remove('hidden');
+      modalMessage.textContent = hasMessage
+        ? item.mensaje
+        : 'Esta puertita de hielo está lista para tu mensaje, foto o sorpresa especial de Pinguinavidad. ✨';
+
+      if (hasImage) {
+        modalImage.src = item.imagen;
+        modalImageWrap.classList.remove('hidden');
+      } else {
+        modalImage.src = '';
+        modalImageWrap.classList.add('hidden');
+      }
     }
 
     if (hasLink) {
@@ -720,7 +851,19 @@
       day24SurpriseBox.classList.toggle('hidden', item.dia !== 24);
     }
 
+    const modalCardEl = dayModal.querySelector('.modal-card');
+    if (modalCardEl) {
+      modalCardEl.scrollTop = 0;
+      modalCardEl.classList.remove('is-unfolding');
+      void modalCardEl.offsetWidth;
+      modalCardEl.classList.add('is-unfolding');
+    }
+
     dayModal.classList.remove('hidden');
+
+    if (item.dia === 2 && modalCardEl) {
+      requestAnimationFrame(() => spawnSideEdgeKisses(modalCardEl));
+    }
   }
 
   function closeModal() {
@@ -793,6 +936,40 @@
     });
   }
 
+  if (prevPageBtn) {
+    prevPageBtn.addEventListener('click', () => {
+      if (activePageIdx > 0) renderCarouselPage(activePageIdx - 1, true);
+    });
+  }
+
+  if (nextPageBtn) {
+    nextPageBtn.addEventListener('click', () => {
+      if (activePages && activePageIdx < activePages.length - 1) {
+        renderCarouselPage(activePageIdx + 1, true);
+      }
+    });
+  }
+
+  if (carouselStage) {
+    let swipeStartX = 0;
+    carouselStage.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    carouselStage.addEventListener('touchend', (e) => {
+      if (!activePages || !e.changedTouches || !e.changedTouches.length) return;
+      const diffX = e.changedTouches[0].clientX - swipeStartX;
+      if (Math.abs(diffX) < 40) return;
+      if (diffX < 0 && activePageIdx < activePages.length - 1) {
+        renderCarouselPage(activePageIdx + 1, true);
+      } else if (diffX > 0 && activePageIdx > 0) {
+        renderCarouselPage(activePageIdx - 1, true);
+      }
+    }, { passive: true });
+  }
+
   modalClose.addEventListener('click', closeModal);
   if (modalBackBtn) modalBackBtn.addEventListener('click', closeModal);
   dayModal.addEventListener('click', (e) => {
@@ -826,6 +1003,40 @@
             link: '',
             especial: false,
             etiqueta: '',
+          };
+        }
+        if (dia === 2) {
+          return {
+            dia: 2,
+            titulo: 'Para mi pinguicolochita, el amor de mi vida.',
+            mensaje: '',
+            imagen: 'img/dia2-agosto.jpg',
+            link: '',
+            especial: false,
+            etiqueta: '',
+            paginas: [
+              {
+                imagen: 'img/dia2-agosto.jpg',
+                texto:
+                  'Mi amor, es increíble cómo han pasado ya casi 3 meses desde que me diste el honor de ser mi novia, y créeme, mi amor, que por ti haría lo que fuera. Nos conocimos de la manera más rara y hermosa posible, pero créeme, mi amor, cuando te digo que lo mejor de mi año fue conocerte; desde agosto me sentí el hombre más afortunado del mundo.',
+              },
+              {
+                imagen: 'img/dia2-bolos.jpg',
+                texto:
+                  'Me encantas, mi amor. Recuerdo nuestra primera cita: tú estabas hermosa con esa sonrisa que ilumina mi día, esos ojitos que me encantan y esos colochitos que me vuelven loco. Recuerdo que no sabía ni manejar y aun así confiaste en mí; sabes, en la cita al hablar contigo, vernos a los ojos y esa cita en los bolos me hizo ver, mi amor, que contigo ya había encontrado lo que tanto buscaba...',
+              },
+              {
+                imagen: 'img/dia2-manos.jpg',
+                texto:
+                  '...y me lo confirmaste en la segunda cita cuando al tomar tu mano sentí una paz y me sentí completamente enamorado de ti desde ese día.',
+              },
+              {
+                imagen: 'img/dia2-spiderman.jpg',
+                texto:
+                  'Aún recuerdo que antes de que fuéramos novios tú hiciste un video por mi cumpleaños, y de verdad me sentí tan querido y supe que quería que te quedaras conmigo para siempre, mi amor. Tú me haces soñar con una familia a tu lado, mi vida, y créeme cuando te digo que quiero que seas la mami de nuestros pinguibabys. ❤️',
+                firma: 'Te pinguiamo, mi amor. ❤️',
+              },
+            ],
           };
         }
         return {
