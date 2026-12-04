@@ -18,6 +18,7 @@
 
   --font-magic: 'Cinzel', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-journal: 'Lora', Georgia, serif;
   --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
 }
 
@@ -565,6 +566,28 @@ body {
   white-space: nowrap;
 }
 
+/* Contador regresivo en vivo sobre la puerta dorada del Día 4 */
+.day4-door-timer {
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid rgba(198, 150, 56, 0.7);
+  color: #4f2a0d;
+  font-size: clamp(0.55rem, 1.2vw, 0.66rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px rgba(10, 20, 45, 0.3);
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.day4-door-timer.is-arrived {
+  color: #7d1522;
+  background: rgba(255, 244, 204, 0.96);
+}
+
 /* Candado en la puerta (bloqueada o lista para Alohomora) */
 .door-lock-icon {
   position: absolute;
@@ -1013,15 +1036,36 @@ body {
   box-shadow: 0 8px 20px rgba(18, 34, 64, 0.12);
 }
 
+.carousel-photo-viewport {
+  position: relative;
+  width: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #f4efe6;
+}
+
 .carousel-photo-frame img {
   display: block;
   width: 100%;
   height: 200px;
   max-height: 200px;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 20%;
   border-radius: 9px;
   background: #f4efe6;
+}
+
+.carousel-photo-frame img.is-photo-fading {
+  animation: photoSoftFade 0.28s ease-out;
+}
+
+@keyframes photoSoftFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (min-width: 768px) {
@@ -1037,22 +1081,101 @@ body {
   background: #f4efe6;
 }
 
+.photo-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 164, 59, 0.55);
+  background: rgba(251, 249, 245, 0.88);
+  color: var(--crimson-dark);
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(18, 28, 52, 0.18);
+  transition: background 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+  z-index: 2;
+}
+
+.photo-nav-prev {
+  left: 7px;
+}
+
+.photo-nav-next {
+  right: 7px;
+}
+
+.photo-nav-btn:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.photo-nav-btn:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.photo-nav-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+.photo-strip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px 2px;
+}
+
+.photo-counter {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b5a50;
+}
+
+.photo-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.photo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(198, 150, 56, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.photo-dot.is-active {
+  background: var(--crimson);
+  transform: scale(1.28);
+}
+
 /* Contenedor tipo carta/pergamino suave anti-fatiga visual */
 .reading-parchment {
   width: 100%;
   background: #fbf9f5;
   border: 1px solid rgba(217, 164, 59, 0.32);
   border-radius: 14px;
-  padding: 12px 14px 13px;
+  padding: 13px 15px 14px;
   box-shadow: inset 0 0 14px rgba(235, 220, 190, 0.25);
   text-align: left;
 }
 
 .reading-text {
   font-family: var(--font-serif);
-  font-size: clamp(1.04rem, 3.5vw, 1.14rem);
-  font-weight: 500;
-  line-height: 1.62;
+  font-size: clamp(1.06rem, 3.5vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.75;
   color: #2d2a2e;
 }
 
@@ -1153,6 +1276,929 @@ body {
 .carousel-dot.is-active {
   background: var(--crimson);
   transform: scale(1.3);
+}
+
+/* =========================================================
+   DÍA 3 — MURO COLLAGE / SCRAPBOOK DE 11 RECUERDOS
+   ========================================================= */
+body.modal-scrapbook-open .music-widget {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.modal-card.theme-scrapbook {
+  background: #f8f4ec;
+  border: 1.5px solid rgba(154, 132, 108, 0.36);
+  box-shadow: 0 24px 54px rgba(12, 22, 44, 0.4);
+  padding: 20px 15px 18px;
+}
+
+.modal-card.theme-scrapbook.is-unfolding {
+  animation:
+    modalCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    scrapbookSoftHalo 0.7s ease-out;
+}
+
+@keyframes scrapbookSoftHalo {
+  0% {
+    box-shadow:
+      0 24px 54px rgba(12, 22, 44, 0.4),
+      0 0 22px rgba(226, 200, 158, 0.52);
+  }
+  100% {
+    box-shadow:
+      0 24px 54px rgba(12, 22, 44, 0.4),
+      0 0 0 rgba(226, 200, 158, 0);
+  }
+}
+
+.modal-card.theme-scrapbook .modal-close {
+  border-color: rgba(154, 128, 96, 0.34);
+  color: #4f3f31;
+  background: #fffdf9;
+}
+
+.modal-card.theme-scrapbook .modal-day-badge {
+  color: #6b5642;
+  background: rgba(164, 138, 106, 0.13);
+  border-color: rgba(164, 138, 106, 0.3);
+  letter-spacing: 0.06em;
+}
+
+.modal-card.theme-scrapbook .modal-title {
+  font-family: var(--font-journal);
+  font-size: clamp(1.16rem, 3.8vw, 1.32rem);
+  font-weight: 600;
+  color: #242226;
+  margin: 6px 0 8px;
+}
+
+.modal-card.theme-scrapbook .golden-divider {
+  display: none;
+}
+
+.scrapbook-gallery {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scrapbook-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(164, 138, 106, 0.1);
+  border: 1px solid rgba(164, 138, 106, 0.22);
+}
+
+.scrapbook-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #6b5642;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.scrapbook-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 128, 96, 0.32);
+  background: #fffdf9;
+  color: #4f3f31;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.scrapbook-audio-btn:hover {
+  background: #ffffff;
+}
+
+.scrapbook-audio-btn.is-paused {
+  opacity: 0.65;
+}
+
+/* Muro collage asimétrico de 11 fotos */
+.scrapbook-wall {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: photoSoftFade 0.28s ease-out;
+}
+
+.scrapbook-wall-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6b5642;
+  text-align: center;
+}
+
+.scrapbook-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px 8px;
+  padding: 4px 2px 6px;
+}
+
+.scrapbook-tile {
+  position: relative;
+  grid-column: span 3;
+  height: 112px;
+  padding: 5px 5px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--tile-border, rgba(164, 138, 106, 0.34));
+  background: var(--tile-bg, #fffdf9);
+  box-shadow: 0 6px 14px rgba(45, 42, 46, 0.1);
+  cursor: pointer;
+  overflow: hidden;
+  transform: rotate(var(--tile-rot, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.scrapbook-tile:nth-child(1),
+.scrapbook-tile:nth-child(2) {
+  grid-column: span 3;
+  height: 122px;
+}
+
+.scrapbook-tile:nth-child(3),
+.scrapbook-tile:nth-child(4),
+.scrapbook-tile:nth-child(5) {
+  grid-column: span 2;
+  height: 108px;
+}
+
+.scrapbook-tile:nth-child(6) {
+  grid-column: span 4;
+  height: 112px;
+}
+
+.scrapbook-tile:nth-child(7) {
+  grid-column: span 2;
+  height: 112px;
+}
+
+.scrapbook-tile:nth-child(8),
+.scrapbook-tile:nth-child(9) {
+  grid-column: span 3;
+  height: 114px;
+}
+
+.scrapbook-tile:nth-child(10) {
+  grid-column: span 2;
+  height: 114px;
+}
+
+.scrapbook-tile:nth-child(11) {
+  grid-column: span 4;
+  height: 114px;
+}
+
+.scrapbook-tile:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 0 10px 20px rgba(45, 42, 46, 0.16);
+  z-index: 2;
+}
+
+.scrapbook-tile.is-unwrapping {
+  transform: rotate(0deg) scale(1.04);
+  opacity: 0.45;
+}
+
+/* Cajita / sobre de regalo cerrado con estampado Slytherin y Barça */
+.scrapbook-tile:not(.is-seen) {
+  padding: 0;
+  background-color: #f1f7f4;
+  background-size: 44px 44px;
+  background-repeat: repeat;
+}
+
+.scrapbook-tile.is-wrap-slytherin:not(.is-seen) {
+  --wrap-accent: #2b6650;
+  --wrap-soft: #74a892;
+  --wrap-text: #1f332b;
+  background-color: #f1f7f4;
+  border-color: rgba(43, 102, 80, 0.36);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg opacity='0.24'%3E%3Cellipse cx='22' cy='24' rx='10' ry='9.5' fill='%23394554'/%3E%3Cpath d='M15 25c0-4 2.2-6 4.2-6 1.2 0 2 .8 2.8 1.8.8-1 1.6-1.8 2.8-1.8 2 0 4.2 2 4.2 6 0 4.2-3 6.8-7 6.8s-7-2.6-7-6.8z' fill='%23fffdf9'/%3E%3Ccircle cx='19' cy='23.6' r='1' fill='%232b2e34'/%3E%3Ccircle cx='25' cy='23.6' r='1' fill='%232b2e34'/%3E%3Cellipse cx='17.2' cy='25.8' rx='1.5' ry='0.9' fill='%23f49fb1'/%3E%3Cellipse cx='26.8' cy='25.8' rx='1.5' ry='0.9' fill='%23f49fb1'/%3E%3Cpath d='M20.2 25.4c0-.5.8-.9 1.8-.9s1.8.4 1.8.9-.9 1.4-1.8 1.4-1.8-.9-1.8-1.4z' fill='%23f29b3f'/%3E%3Cpath d='M13.5 17.5c1.2-4.8 4.6-7 8.5-7s7.3 2.2 8.5 7z' fill='%232b6650'/%3E%3Crect x='13' y='16' width='18' height='2.8' rx='1.4' fill='%2374a892'/%3E%3Ccircle cx='22' cy='9.2' r='2.1' fill='%2374a892'/%3E%3Cpath d='M13.5 31.2h17v3h-17z' fill='%232b6650'/%3E%3Cpath d='M17 31.2h4v3h-4z' fill='%2374a892'/%3E%3Ccircle cx='6' cy='8' r='1.3' fill='%2374a892'/%3E%3Ccircle cx='38' cy='38' r='1.3' fill='%232b6650'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.scrapbook-tile.is-wrap-barca:not(.is-seen) {
+  --wrap-accent: #26466d;
+  --wrap-soft: #9e2a3b;
+  --wrap-gold: #c8963e;
+  --wrap-text: #222d3d;
+  background-color: #f2f5f9;
+  border-color: rgba(38, 70, 109, 0.36);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg opacity='0.24'%3E%3Cellipse cx='22' cy='24' rx='10' ry='9.5' fill='%23394554'/%3E%3Cpath d='M15 25c0-4 2.2-6 4.2-6 1.2 0 2 .8 2.8 1.8.8-1 1.6-1.8 2.8-1.8 2 0 4.2 2 4.2 6 0 4.2-3 6.8-7 6.8s-7-2.6-7-6.8z' fill='%23fffdf9'/%3E%3Ccircle cx='19' cy='23.6' r='1' fill='%232b2e34'/%3E%3Ccircle cx='25' cy='23.6' r='1' fill='%232b2e34'/%3E%3Cellipse cx='17.2' cy='25.8' rx='1.5' ry='0.9' fill='%23f49fb1'/%3E%3Cellipse cx='26.8' cy='25.8' rx='1.5' ry='0.9' fill='%23f49fb1'/%3E%3Cpath d='M20.2 25.4c0-.5.8-.9 1.8-.9s1.8.4 1.8.9-.9 1.4-1.8 1.4-1.8-.9-1.8-1.4z' fill='%23f29b3f'/%3E%3Cpath d='M13.5 17.5c1.2-4.8 4.6-7 8.5-7s7.3 2.2 8.5 7z' fill='%2326466d'/%3E%3Crect x='13' y='16' width='18' height='2.8' rx='1.4' fill='%239e2a3b'/%3E%3Ccircle cx='22' cy='9.2' r='2.1' fill='%23c8963e'/%3E%3Cpath d='M13.5 31.2h17v3h-17z' fill='%2326466d'/%3E%3Cpath d='M17 31.2h4v3h-4z' fill='%239e2a3b'/%3E%3Cpath d='M25 31.2h3v3h-3z' fill='%239e2a3b'/%3E%3Ccircle cx='6' cy='8' r='1.3' fill='%23c8963e'/%3E%3Ccircle cx='38' cy='38' r='1.3' fill='%239e2a3b'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.gift-box-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+}
+
+.gift-ribbon-h,
+.gift-ribbon-v {
+  position: absolute;
+  pointer-events: none;
+  background: var(--wrap-accent, #2b6650);
+  opacity: 0.14;
+}
+
+.scrapbook-tile.is-wrap-barca .gift-ribbon-h {
+  background: var(--wrap-soft, #9e2a3b);
+  opacity: 0.15;
+}
+
+.gift-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+}
+
+.gift-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+}
+
+.gift-penguin {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 4px rgba(45, 42, 46, 0.12));
+}
+
+.gift-penguin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gift-num {
+  position: relative;
+  z-index: 1;
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.96);
+  border: 1.5px solid var(--wrap-accent, #2b6650);
+  font-family: var(--font-serif);
+  font-size: 0.79rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--wrap-accent, #2b6650);
+  box-shadow: 0 2px 6px rgba(45, 42, 46, 0.08);
+}
+
+.scrapbook-tile.is-wrap-barca .gift-num {
+  border-color: #9e2a3b;
+  color: #26466d;
+}
+
+.gift-hint {
+  position: relative;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.92);
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: 0.01em;
+  color: var(--wrap-text, #1f332b);
+}
+
+.scrapbook-tile.is-seen {
+  background: #fffdf9;
+  border-color: var(--tile-accent, rgba(140, 50, 75, 0.45));
+}
+
+.scrapbook-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--tile-pos, center 25%);
+  border-radius: 4px;
+  background: #f3ede2;
+}
+
+.scrapbook-tile-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 5px;
+  font-size: 0.59rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--tile-accent, #8c324b);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* Escena animada de apertura temática (Slytherin y FC Barcelona) */
+.gift-unwrap-stage {
+  width: 100%;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px;
+}
+
+.gift-unwrap-card {
+  width: 100%;
+  padding: 22px 16px 20px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(43, 102, 80, 0.34);
+  background: linear-gradient(155deg, #f8fcf9 0%, #eef6f2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(45, 42, 46, 0.08);
+  animation: giftStageFadeIn 0.22s ease;
+}
+
+.gift-unwrap-card.is-theme-slytherin {
+  border-color: rgba(43, 102, 80, 0.38);
+  background: linear-gradient(155deg, #f8fcf9 0%, #eef6f2 100%);
+}
+
+.gift-unwrap-card.is-theme-barcelona {
+  border-color: rgba(38, 70, 109, 0.36);
+  background: linear-gradient(155deg, #f8fafe 0%, #f2f5f9 100%);
+}
+
+.gift-unwrap-card.is-theme-golden {
+  border-color: rgba(212, 162, 76, 0.56);
+  background: linear-gradient(155deg, #fffdf9 0%, #fbf5e6 100%);
+  box-shadow:
+    0 10px 26px rgba(212, 162, 76, 0.22),
+    inset 0 0 18px rgba(243, 210, 133, 0.36);
+}
+
+.gift-unwrap-card.is-theme-golden .gift-unwrap-scene {
+  filter: drop-shadow(0 4px 10px rgba(212, 162, 76, 0.22));
+}
+
+@keyframes giftStageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gift-unwrap-scene {
+  width: 196px;
+  height: 132px;
+}
+
+.gift-unwrap-scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.gift-unwrap-card.is-playing .unwrap-penguin-actor {
+  transform-origin: 64px 108px;
+  animation: penguinUnwrapHop 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gift-unwrap-card.is-playing .unwrap-flipper-left {
+  transform-origin: 41px 74px;
+  animation: flipperLiftLeft 0.72s ease-out forwards;
+}
+
+.gift-unwrap-card.is-playing .unwrap-flipper-right {
+  transform-origin: 86px 73px;
+  animation: flipperLiftRight 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gift-unwrap-card.is-playing .unwrap-scarf-tail {
+  transform-origin: 43px 79px;
+  animation: scarfTailWave 0.72s ease-in-out forwards;
+}
+
+.gift-unwrap-card.is-playing .unwrap-box-lid {
+  transform-origin: 106px 62px;
+  animation: giftLidOpen 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gift-unwrap-card.is-playing .unwrap-box-glow {
+  transform-origin: 136px 72px;
+  animation: giftGlowRise 0.72s ease-out forwards;
+}
+
+.gift-unwrap-card.is-playing .unwrap-sparkle {
+  opacity: 0;
+  transform-origin: center;
+  animation: giftSparklePop 0.65s 0.16s ease-out forwards;
+}
+
+.gift-unwrap-card.is-playing .unwrap-sparkle.sp-2 {
+  animation-delay: 0.24s;
+}
+
+.gift-unwrap-card.is-playing .unwrap-sparkle.sp-3 {
+  animation-delay: 0.28s;
+}
+
+@keyframes penguinUnwrapHop {
+  0% {
+    transform: translateY(4px) rotate(0deg);
+  }
+  42% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(1deg);
+  }
+}
+
+@keyframes flipperLiftLeft {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+  100% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes flipperLiftRight {
+  0% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  45% {
+    transform: rotate(-18deg) translateY(-5px);
+  }
+  100% {
+    transform: rotate(-10deg) translateY(-3px);
+  }
+}
+
+@keyframes scarfTailWave {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes giftLidOpen {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-6px) rotate(-6deg);
+  }
+  100% {
+    transform: translateY(-20px) rotate(-18deg);
+  }
+}
+
+@keyframes giftGlowRise {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  65% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}
+
+@keyframes giftSparklePop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.45);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+
+.gift-unwrap-caption {
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.gift-unwrap-card.is-theme-slytherin .gift-unwrap-caption {
+  background: #2b6650;
+  color: #eef6f2;
+  border: 1px solid rgba(43, 102, 80, 0.25);
+}
+
+.gift-unwrap-card.is-theme-barcelona .gift-unwrap-caption {
+  background: #26466d;
+  color: #fffdf9;
+  border: 1px solid rgba(158, 42, 59, 0.35);
+}
+
+.gift-unwrap-card.is-theme-golden .gift-unwrap-caption {
+  background: linear-gradient(135deg, #d4a24c 0%, #c8963e 100%);
+  color: #fffdf9;
+  border: 1px solid rgba(243, 210, 133, 0.8);
+  box-shadow: 0 3px 10px rgba(200, 150, 62, 0.22);
+}
+
+/* Visor ampliado + ficha de nota */
+.scrapbook-viewer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: viewerUnwrapIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes viewerUnwrapIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scrapbook-photo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 235px;
+  padding: 6px;
+  background-color: #f3ede2;
+  border: 1px solid rgba(164, 138, 106, 0.26);
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+@media (min-width: 768px) {
+  .scrapbook-photo-stage {
+    height: 255px;
+  }
+}
+
+.scrapbook-photo-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.scrapbook-photo-stage.is-switching img {
+  animation: photoSoftFade 0.28s ease-out;
+}
+
+.scrapbook-note-card {
+  width: 100%;
+  padding: 13px 15px 14px;
+  border-radius: 12px;
+  background-color: var(--note-bg, #fdf5f6);
+  border: 1px solid var(--note-border, rgba(140, 50, 75, 0.18));
+  border-left: 4px solid var(--note-accent, #8c324b);
+  text-align: left;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.scrapbook-note-card.is-updating {
+  animation: noteSoftShift 0.3s ease-out;
+}
+
+@keyframes noteSoftShift {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scrapbook-note-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.scrapbook-note-label {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--note-accent, #8c324b);
+}
+
+.scrapbook-note-label.is-single-line {
+  font-size: clamp(0.75rem, 2.75vw, 0.9rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.scrapbook-note-counter {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--note-accent, #8c324b);
+  opacity: 0.85;
+}
+
+.scrapbook-note-text {
+  font-family: var(--font-journal);
+  font-size: clamp(0.92rem, 3.2vw, 1rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--note-text, #362429);
+}
+
+.scrapbook-viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.scrapbook-viewer-controls.is-single-action {
+  justify-content: center;
+}
+
+.scrapbook-nav-btn,
+.scrapbook-wall-btn {
+  padding: 8px 11px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.scrapbook-nav-btn {
+  border: 1px solid var(--note-border, rgba(154, 128, 96, 0.34));
+  background: #fffdf9;
+  color: var(--note-accent, #4f3f31);
+}
+
+.scrapbook-nav-btn:hover:not(:disabled) {
+  background: #f2eadc;
+}
+
+.scrapbook-nav-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.scrapbook-wall-btn {
+  border: 1px solid rgba(91, 73, 56, 0.32);
+  background: #5b4938;
+  color: #fffdf9;
+}
+
+.scrapbook-wall-btn:hover {
+  background: #48392b;
+}
+
+/* 12.º Regalo Dorado (se desbloquea al completar los 11 regalos) */
+.golden-gift-slot {
+  width: 100%;
+  margin-top: 4px;
+  animation: goldenGiftReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes goldenGiftReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.golden-gift-card {
+  position: relative;
+  width: 100%;
+  padding: 13px 14px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(200, 150, 62, 0.65);
+  background-color: #fbf5e6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg opacity='0.22'%3E%3Cellipse cx='22' cy='24' rx='10' ry='9.5' fill='%2346392a'/%3E%3Cpath d='M15 25c0-4 2.2-6 4.2-6 1.2 0 2 .8 2.8 1.8.8-1 1.6-1.8 2.8-1.8 2 0 4.2 2 4.2 6 0 4.2-3 6.8-7 6.8s-7-2.6-7-6.8z' fill='%23fffdf9'/%3E%3Ccircle cx='19' cy='23.6' r='1' fill='%232e2518'/%3E%3Ccircle cx='25' cy='23.6' r='1' fill='%232e2518'/%3E%3Cellipse cx='17.2' cy='25.8' rx='1.5' ry='0.9' fill='%23f49fb1'/%3E%3Cellipse cx='26.8' cy='25.8' rx='1.5' ry='0.9' fill='%23f49fb1'/%3E%3Cpath d='M20.2 25.4c0-.5.8-.9 1.8-.9s1.8.4 1.8.9-.9 1.4-1.8 1.4-1.8-.9-1.8-1.4z' fill='%23e89c38'/%3E%3Cpath d='M22 14.5l-3.4-2.2 1.2 3.4h4.4l1.2-3.4z' fill='%23c8963e'/%3E%3Ccircle cx='7' cy='8' r='1.4' fill='%23c8963e'/%3E%3Ccircle cx='37' cy='38' r='1.4' fill='%23c8963e'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  box-shadow:
+    0 8px 22px rgba(176, 128, 42, 0.2),
+    inset 0 0 14px rgba(255, 240, 196, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease;
+}
+
+.golden-gift-card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 11px 26px rgba(176, 128, 42, 0.28),
+    inset 0 0 18px rgba(255, 240, 196, 0.72);
+}
+
+.golden-gift-card.is-unwrapping {
+  opacity: 0.45;
+  transform: scale(1.02);
+}
+
+.golden-ribbon-h,
+.golden-ribbon-v {
+  position: absolute;
+  pointer-events: none;
+  background: #c8963e;
+  opacity: 0.16;
+}
+
+.golden-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 11px;
+  transform: translateY(-50%);
+}
+
+.golden-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 11px;
+  transform: translateX(-50%);
+}
+
+.golden-gift-badge {
+  position: relative;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1px solid rgba(200, 150, 62, 0.55);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8f6216;
+}
+
+.golden-gift-penguin {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 40px;
+  filter: drop-shadow(0 3px 6px rgba(140, 96, 22, 0.2));
+}
+
+.golden-gift-penguin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.golden-gift-cta {
+  position: relative;
+  z-index: 1;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.96);
+  border: 1.5px solid #c8963e;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2e2518;
+}
+
+.golden-gift-emblem {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #fffdf9 0%, #fbf5e6 100%);
+  border: 1px solid rgba(200, 150, 62, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.golden-emblem-penguin {
+  width: 40px;
+  height: 38px;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(212, 162, 76, 0.28));
+}
+
+.golden-emblem-penguin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.golden-emblem-badge {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #94681d;
+}
+
+.golden-emblem-timer {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #5c4620;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-card.theme-scrapbook .modal-kiss-btn {
+  margin-top: 8px;
+  background: linear-gradient(135deg, #6e5844, #4f3f31);
+  border: 1px solid rgba(255, 253, 249, 0.75);
+  box-shadow: 0 6px 14px rgba(79, 63, 49, 0.22);
+}
+
+.modal-card.theme-scrapbook .modal-back-btn {
+  border-color: rgba(154, 128, 96, 0.36);
+  background: rgba(164, 138, 106, 0.12);
+  color: #4f3f31;
+}
+
+.modal-card.theme-scrapbook .modal-back-btn:hover {
+  background: rgba(164, 138, 106, 0.2);
 }
 
 .modal-link-wrap { margin-top: 18px; }
@@ -1466,6 +2512,23 @@ body {
 .slytherin-helper.is-locked-msg .wand-tip {
   opacity: 0.25;
   animation: none;
+}
+
+.slytherin-helper.is-day4-clue .slytherin-bubble {
+  border-color: rgba(217, 164, 59, 0.78);
+  color: #4f3509;
+  font-variant-numeric: tabular-nums;
+}
+
+.slytherin-helper.is-day4-clue .slytherin-bubble::after {
+  border-right-color: rgba(217, 164, 59, 0.78);
+  border-bottom-color: rgba(217, 164, 59, 0.78);
+}
+
+.slytherin-helper.is-day4-clue .wand-tip {
+  opacity: 0.9;
+  background: radial-gradient(circle, #ffffff 20%, #ffd700 70%, rgba(255, 215, 0, 0) 100%);
+  box-shadow: 0 0 12px #ffd700;
 }
 
 .slytherin-bubble::after {

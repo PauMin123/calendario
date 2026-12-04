@@ -38,12 +38,132 @@
   },
   {
     "dia": 3,
-    "titulo": "",
+    "tema": "scrapbook",
+    "titulo": "Detrás de cada foto contigo",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/dia3-consentir-1.jpg",
     "link": "",
     "especial": false,
-    "etiqueta": ""
+    "etiqueta": "",
+    "tarjetas": [
+      {
+        "tematica": "slytherin",
+        "imagen": "img/dia3-consentir-1.jpg",
+        "foco": "center 45%",
+        "tilt": "-2deg",
+        "bg": "#fdf5f6",
+        "acento": "#8c324b",
+        "texto": "#362429",
+        "nota": "Porque no tiene que ser un día especial para consentirte mi amor, si tu eres lo mas especial que tengo en mi vida y siempre quiero que te sientas amada ❤️"
+      },
+      {
+        "tematica": "barcelona",
+        "imagen": "img/dia3-consentir-2.jpg",
+        "foco": "center 20%",
+        "tilt": "2deg",
+        "bg": "#fdf4f6",
+        "acento": "#942d4c",
+        "texto": "#362429",
+        "nota": "Amo darte flores y consentirte mi amor porque en estos casi 3 meses que llevamos juntos tu me has echo sentir tan amado y yo quiero que tu todos los días de nuestra relacion te sientas amada, valorada y cuidada mi amor ❤️"
+      },
+      {
+        "tematica": "slytherin",
+        "imagen": "img/dia3-regalo-pinguino.jpg",
+        "foco": "center 35%",
+        "tilt": "-1.9deg",
+        "bg": "#f3f8f5",
+        "acento": "#2b6650",
+        "texto": "#22302a",
+        "nota": "Este regalo es especial porque me lo hiciste con tus manitas y creeme mi amor que lo guardo con mucho cariño y de verdad lo ame, tu me haces sentir tan amado mi amor, te amo 😘❤️"
+      },
+      {
+        "tematica": "barcelona",
+        "imagen": "img/dia3-regalo-hotwheels.jpg",
+        "foco": "center 55%",
+        "tilt": "1.6deg",
+        "bg": "#f2f7f4",
+        "acento": "#2e6e55",
+        "texto": "#22302a",
+        "nota": "Jamas me habian dado HotWheels y tu fuiste la primera en hacerlo y me encanta saber que lo hiciste tan especial que mi carro favorito es el que tiene nuestra foto y de verdad mi amor sé que eres la indicada ❤️"
+      },
+      {
+        "tematica": "slytherin",
+        "imagen": "img/dia3-regalo-barca.jpg",
+        "foco": "center 45%",
+        "tilt": "-1.5deg",
+        "bg": "#f3f8f6",
+        "acento": "#265c49",
+        "texto": "#22302a",
+        "nota": "Mi amor me sorprende de verdad cuanto me conoces y la atencion que le prestas a las cosas que me gustan de verdad mi vida me haces sentir tan amado y cuidado, no quiero que esto nunca termine. Te pinguiamo ❤️"
+      },
+      {
+        "tematica": "barcelona",
+        "imagen": "img/dia3-carretera-2meses-1.jpg",
+        "foco": "center 65%",
+        "tilt": "-1.8deg",
+        "bg": "#f2f5f9",
+        "acento": "#294e7a",
+        "texto": "#232c38",
+        "nota": "Este día fue muy especial mi amor porque tu me inspiraste a hacer mi primer viaje solo, para verte creeme mi amor que todo vale la pena cuando veo tu sonrisa tan linda y tus ojos iluminarse al verme ❤️🥺"
+      },
+      {
+        "tematica": "slytherin",
+        "imagen": "img/dia3-carretera-2meses-2.jpg",
+        "foco": "center 25%",
+        "tilt": "2deg",
+        "bg": "#f1f5fa",
+        "acento": "#305b87",
+        "texto": "#232c38",
+        "nota": "Tu me inspiras a ser un mejor hombre mi amor, me ayudas a enfrentar mis miedos y a valorar el tiempo que estamos juntos, haría lo que fuera porque te quedes a mi lado para siempre mi amor 🥺❤️"
+      },
+      {
+        "tematica": "barcelona",
+        "imagen": "img/dia3-xela-finales.jpg",
+        "foco": "center 25%",
+        "tilt": "-2deg",
+        "bg": "#f7f3f9",
+        "acento": "#664070",
+        "texto": "#2f2633",
+        "nota": "A pesar de estar estresado, agobiado y frustrado por el viaje que no pude hacer tu llegaste ese día mi amor y me arreglaste la semana entera, amo los momentos a tu lado mi amor y quiero que estes a mi lado por siempre porque tu eres el amor de mi vida ❤️"
+      },
+      {
+        "tematica": "slytherin",
+        "imagen": "img/dia3-antigua-1.jpg",
+        "foco": "center 25%",
+        "tilt": "1.9deg",
+        "bg": "#fdf8ee",
+        "acento": "#996315",
+        "texto": "#332b1e",
+        "nota": "Mi parte favorita del viaje fue cuando nos levantamos a mitad de la noche mi amor a cocinar panqueques de oreo, fue la mejor cita que hemos echo mi amor y de verdad que me encantó verte cocinar me hizo pensar en cuando estemos casados mi amor y hagamos panqueques para nuestros pinguibabys ❤️🥺"
+      },
+      {
+        "tematica": "barcelona",
+        "imagen": "img/dia3-antigua-oreo.jpg",
+        "foco": "center 45%",
+        "tilt": "-2deg",
+        "bg": "#fcf6ea",
+        "acento": "#8a5710",
+        "texto": "#332b1e",
+        "nota": "Fueron los mejores panqueques que he comido y me encanta que tu estuvieras ahi para cocinar conmigo y probaramos nuestros panqueques juntitos a las 3 de la mañana para despues dormir abrazaditos y sentir el calor de tu cuerpo en el mio me hizo sentir tanta paz y quiero que todas las noches durmamos asi mi amor ❤️"
+      },
+      {
+        "tematica": "slytherin",
+        "imagen": "img/dia3-antigua-arco.jpg",
+        "foco": "center 60%",
+        "tilt": "1.7deg",
+        "bg": "#fdf7eb",
+        "acento": "#9e6718",
+        "texto": "#332b1e",
+        "nota": "Esta foto me encanta porque eramos tu y yo tomando un recuerdo que en un futuro les mostraremos a nuestros pinguibabys que a pesar de la distancia y tantos obstaculos que tuvimos seguimos juntos y que de ese amor tan lindo nacieron ellos"
+      }
+    ],
+    "regaloDorado": {
+      "distintivo": "Regalo Dorado · Rumbo al 4 de diciembre (3 meses)",
+      "bg": "#fbf5e6",
+      "acento": "#c8963e",
+      "texto": "#2e2518",
+      "nota": "Descubriste el regalo dorado mi amor, ahora solo mirame con esos ojitos lindos y que pasa si brindamos otra vez porque despues de tanto te encontré y tal parece que yo me acostumbre a ti en un solo día y no hay ninguna estupida cancion que pueda expresar cuanto te amo y como ahora que te encontre no quiero ver a nadie mas porque crei que el amor era blanco y negro pero es dorado como la luz de día."
+    }
   },
   {
     "dia": 4,

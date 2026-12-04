@@ -4,12 +4,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¡Feliz Pinguinavidad! 🐧❤️</title>
+  <title>Pinguinavidad ❤️</title>
+  <meta name="application-name" content="Pinguinavidad ❤️" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pinguinavidad ❤️" />
+  <meta name="theme-color" content="#131b42" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -26,18 +37,11 @@
   <main id="welcome-screen" class="presentation-stage">
     <div class="welcome-envelope-wrap" id="envelope-scene">
       <div class="illustrated-envelope-card">
-        <img
-          src="img/sobre-ilustrado.jpg"
-          alt="Sobre navideño ¡Feliz Pinguinavidad! con los dos pingüinitos abrazados"
-          class="illustrated-envelope-img"
-        />
+        <img src="img/sobre-ilustrado.jpg" alt="Sobre navideño ¡Feliz Pinguinavidad! con los dos pingüinitos abrazados"
+          class="illustrated-envelope-img" />
         <!-- Área interactiva sobre el sello de lacre rojo de la ilustración -->
-        <button
-          id="wax-seal-btn"
-          class="seal-hotspot"
-          type="button"
-          aria-label="Tocar el sello de lacre para abrir el calendario"
-        >
+        <button id="wax-seal-btn" class="seal-hotspot" type="button"
+          aria-label="Tocar el sello de lacre para abrir el calendario">
           <span class="seal-pulse-ring"></span>
         </button>
       </div>
@@ -111,12 +115,22 @@
 
       <p id="modal-message" class="modal-message"></p>
 
-      <!-- Carrusel interactivo para cartas de varias páginas (como el Día 2) -->
+      <!-- Carrusel interactivo para cartas de varias páginas (con soporte multipunto/foto) -->
       <div id="letter-carousel" class="letter-carousel hidden">
         <div id="carousel-stage" class="carousel-stage">
           <div id="carousel-page" class="carousel-page">
-            <div class="carousel-photo-frame">
-              <img id="carousel-img" src="" alt="Recuerdo de la carta" />
+            <div id="carousel-photo-frame" class="carousel-photo-frame">
+              <div class="carousel-photo-viewport">
+                <img id="carousel-img" src="" alt="Recuerdo de la carta" />
+                <button id="prev-photo-btn" class="photo-nav-btn photo-nav-prev hidden" type="button"
+                  aria-label="Foto anterior">‹</button>
+                <button id="next-photo-btn" class="photo-nav-btn photo-nav-next hidden" type="button"
+                  aria-label="Foto siguiente">›</button>
+              </div>
+              <div id="photo-strip-controls" class="photo-strip-controls hidden">
+                <span id="photo-counter" class="photo-counter">Foto 1 / 1</span>
+                <div id="photo-dots" class="photo-dots" role="tablist" aria-label="Fotos de esta página"></div>
+              </div>
             </div>
 
             <div class="reading-parchment">
@@ -139,6 +153,57 @@
           <button id="next-page-btn" class="carousel-nav-btn" type="button">
             Siguiente →
           </button>
+        </div>
+      </div>
+
+      <!-- Muro collage / scrapbook interactivo de 11 regalos (Día 3) -->
+      <div id="scrapbook-gallery" class="scrapbook-gallery hidden">
+        <div class="scrapbook-topbar">
+          <span class="scrapbook-tag">COLLAGE · 11 REGALOS</span>
+          <button id="scrapbook-audio-btn" class="scrapbook-audio-btn" type="button"
+            aria-label="Pausar o reproducir Sweet Nothing">
+            <span id="scrapbook-audio-icon">♪</span>
+            <span id="scrapbook-audio-label">Sweet Nothing</span>
+          </button>
+        </div>
+
+        <div id="scrapbook-wall" class="scrapbook-wall">
+          <p id="scrapbook-wall-status" class="scrapbook-wall-status">Toca tu pingüi-regalo para abrirlo 🐧🎁 · 0 / 11 abiertos</p>
+          <div id="scrapbook-grid" class="scrapbook-grid" role="list" aria-label="Collage de 11 pingüi-regalos"></div>
+          <div id="golden-gift-slot" class="golden-gift-slot hidden"></div>
+        </div>
+
+        <div id="gift-unwrap-stage" class="gift-unwrap-stage hidden" aria-live="polite">
+          <div id="gift-unwrap-card" class="gift-unwrap-card">
+            <div id="gift-unwrap-scene" class="gift-unwrap-scene"></div>
+            <p id="gift-unwrap-caption" class="gift-unwrap-caption">Abriendo regalo…</p>
+          </div>
+        </div>
+
+        <div id="scrapbook-viewer" class="scrapbook-viewer hidden">
+          <div id="golden-gift-emblem" class="golden-gift-emblem hidden">
+            <span id="golden-emblem-penguin" class="golden-emblem-penguin" aria-hidden="true"></span>
+            <span class="golden-emblem-badge">✨ Regalo Dorado · Rumbo al 4 de diciembre (3 meses)</span>
+            <span id="golden-emblem-timer" class="golden-emblem-timer"></span>
+          </div>
+
+          <div id="scrapbook-photo-stage" class="scrapbook-photo-stage">
+            <img id="scrapbook-main-img" src="" alt="Recuerdo especial" />
+          </div>
+
+          <article id="scrapbook-note-card" class="scrapbook-note-card">
+            <div class="scrapbook-note-header">
+              <span id="scrapbook-note-label" class="scrapbook-note-label">Recuerdo 1 de 11</span>
+              <span id="scrapbook-note-counter" class="scrapbook-note-counter">1 / 11</span>
+            </div>
+            <p id="scrapbook-note-text" class="scrapbook-note-text"></p>
+          </article>
+
+          <div class="scrapbook-viewer-controls">
+            <button id="scrapbook-prev-btn" class="scrapbook-nav-btn" type="button">← Anterior</button>
+            <button id="scrapbook-back-btn" class="scrapbook-wall-btn" type="button">Volver al collage</button>
+            <button id="scrapbook-next-btn" class="scrapbook-nav-btn" type="button">Siguiente →</button>
+          </div>
         </div>
       </div>
 
@@ -188,13 +253,8 @@
 
   <div id="music-widget" class="music-widget hidden" aria-live="polite">
     <span id="music-label" class="music-label">🎵 Honeybee</span>
-    <button
-      id="music-toggle"
-      class="music-toggle-btn"
-      type="button"
-      aria-label="Pausar o reproducir música"
-      title="Pausar o reproducir música"
-    >
+    <button id="music-toggle" class="music-toggle-btn" type="button" aria-label="Pausar o reproducir música"
+      title="Pausar o reproducir música">
       <span id="music-icon">🔊</span>
     </button>
   </div>
