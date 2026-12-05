@@ -6,6 +6,10 @@
   const STORAGE_EXTRA_KEY = 'pinguinavidad_extra_25_31_v1';
   const STORAGE_DAY3_SEEN_KEY = 'pinguinavidad_dia3_vistos_v1';
   const STORAGE_DAY3_GOLD_KEY = 'pinguinavidad_dia3_dorado_v1';
+  const STORAGE_DAY4_FAV_KEY = 'pinguinavidad_dia4_favoritas_v1';
+  const STORAGE_DAY4_TICKET_KEY = 'pinguinavidad_dia4_boleto_ojitos_v1';
+  const STORAGE_DAY4_TICKET_SAVED_KEY = 'pinguinavidad_dia4_recuerdo_ojitos_v1';
+  const DAY4_TICKET_CODE = 'PINGU-0412-OJITOS';
 
   const params = new URLSearchParams(window.location.search);
   const isTestMode = params.get('test') === '1';
@@ -71,6 +75,66 @@
   const scrapbookBackBtn = document.getElementById('scrapbook-back-btn');
   const scrapbookNextBtn = document.getElementById('scrapbook-next-btn');
   const scrapbookViewerControls = scrapbookBackBtn ? scrapbookBackBtn.parentElement : null;
+  const day4GoldenView = document.getElementById('day4-golden-view');
+  const day4AudioBtn = document.getElementById('day4-audio-btn');
+  const day4AudioIcon = document.getElementById('day4-audio-icon');
+  const day4AudioLabel = document.getElementById('day4-audio-label');
+  const day4SealedPanel = document.getElementById('day4-sealed-panel');
+  const day4SealedCard = document.getElementById('day4-sealed-card');
+  const day4KingPenguin = document.getElementById('day4-king-penguin');
+  const day4LetterPanel = document.getElementById('day4-letter-panel');
+  const day4MonthTabs = document.getElementById('day4-month-tabs');
+  const day4LetterCard = document.getElementById('day4-letter-card');
+  const day4CardKicker = document.getElementById('day4-card-kicker');
+  const day4LetterBody = document.getElementById('day4-letter-body');
+  const day4LetterMedia = document.getElementById('day4-letter-media');
+  const day4PadlockSlot = document.getElementById('day4-padlock-slot');
+  const day4PagePenguinBtn = document.getElementById('day4-page-penguin-btn');
+  const day4PagePenguinSvg = document.getElementById('day4-page-penguin-svg');
+  const day4LetterFooter = document.getElementById('day4-letter-footer');
+  const day4LetterSignature = document.getElementById('day4-letter-signature');
+  const day4PrevCardBtn = document.getElementById('day4-prev-card-btn');
+  const day4CardDots = document.getElementById('day4-card-dots');
+  const day4NextCardBtn = document.getElementById('day4-next-card-btn');
+  const day4VinylTrigger = document.getElementById('day4-vinyl-trigger');
+  const day4VinylPanel = document.getElementById('day4-vinyl-panel');
+  const day4Turntable = document.getElementById('day4-turntable');
+  const day4VinylDisc = document.getElementById('day4-vinyl-disc');
+  const day4VinylLabelNum = document.getElementById('day4-vinyl-label-num');
+  const day4VinylLabelTitle = document.getElementById('day4-vinyl-label-title');
+  const day4VinylArm = document.getElementById('day4-vinyl-arm');
+  const day4VinylLed = document.getElementById('day4-vinyl-led');
+  const day4LedText = document.getElementById('day4-led-text');
+  const day4VinylDancersBtn = document.getElementById('day4-vinyl-dancers-btn');
+  const day4CoupleSvg = document.getElementById('day4-couple-svg');
+  const day4DanceSnowLayer = document.getElementById('day4-dance-snow');
+  const day4DanceHeartsLayer = document.getElementById('day4-dance-hearts');
+  const day4VinylPhraseText = document.getElementById('day4-vinyl-phrase-text');
+  const day4VinylTrackNum = document.getElementById('day4-vinyl-track-num');
+  const day4VinylSpecialBadge = document.getElementById('day4-vinyl-special-badge');
+  const day4VinylEq = document.getElementById('day4-vinyl-eq');
+  const day4VinylNowTitle = document.getElementById('day4-vinyl-now-title');
+  const day4VinylNowArtist = document.getElementById('day4-vinyl-now-artist');
+  const day4VinylNowQuote = document.getElementById('day4-vinyl-now-quote');
+  const day4VinylStatus = document.getElementById('day4-vinyl-status');
+  const day4VinylTimeCur = document.getElementById('day4-vinyl-time-cur');
+  const day4VinylSeek = document.getElementById('day4-vinyl-seek');
+  const day4VinylTimeDur = document.getElementById('day4-vinyl-time-dur');
+  const day4VinylRepeatBtn = document.getElementById('day4-vinyl-repeat-btn');
+  const day4VinylPrevBtn = document.getElementById('day4-vinyl-prev-btn');
+  const day4VinylPlayBtn = document.getElementById('day4-vinyl-play-btn');
+  const day4VinylNextBtn = document.getElementById('day4-vinyl-next-btn');
+  const day4VinylShuffleBtn = document.getElementById('day4-vinyl-shuffle-btn');
+  const day4VinylVolume = document.getElementById('day4-vinyl-volume');
+  const day4GoldenTicket = document.getElementById('day4-golden-ticket');
+  const day4TicketSavedBadge = document.getElementById('day4-ticket-saved-badge');
+  const day4TicketCopyBtn = document.getElementById('day4-ticket-copy-btn');
+  const day4TicketSaveBtn = document.getElementById('day4-ticket-save-btn');
+  const day4ShelfTabs = document.getElementById('day4-shelf-tabs');
+  const day4FavCount = document.getElementById('day4-fav-count');
+  const day4FavWaBtn = document.getElementById('day4-fav-wa-btn');
+  const day4VinylList = document.getElementById('day4-vinyl-list');
+  const day4BackLetterBtn = document.getElementById('day4-back-letter-btn');
   const goldenGiftSlot = document.getElementById('golden-gift-slot');
   const goldenGiftEmblem = document.getElementById('golden-gift-emblem');
   const goldenEmblemPenguin = document.getElementById('golden-emblem-penguin');
@@ -94,11 +158,15 @@
   let activeScrapItems = null;
   let activeScrapIdx = 0;
   let activeModalDay = null;
+  let activeDay4Cards = [];
+  let activeDay4CardIdx = 0;
+  let pausedByDay4Video = false;
   let activeGoldenGift = null;
   let viewingGoldenGift = false;
   let goldenEmblemTimerId = null;
   let giftUnwrapTimerId = null;
   let giftUnwrapBellTimerId = null;
+  let day4OpenTimerId = null;
   let day4DoorTimerId = null;
   let day4BubbleTimerId = null;
   let day4ClueIdx = -1;
@@ -108,6 +176,8 @@
     'Hola mi amor 🐧💋 Acabo de abrir tu detalle del Día 3 y te mando un pinguibesito bien apretado ✨';
   const DAY3_GOLDEN_KISS_MSG =
     'Mi amor 🐧💋✨ Acabo de descubrir el regalo dorado del Día 3 y ya me muero de ganas de que llegue nuestro 4 de diciembre juntos 💛';
+  const DAY4_KISS_MSG =
+    'Mi amor 🐧💋💛 ¡Felices 3 meses mi vida! Acabo de leer tu carta dorada del 4 de diciembre y te pinguiamo con todo mi corazón ✨';
 
   const fxLayer = document.getElementById('fx-layer');
   const slytherinHelper = document.getElementById('slytherin-helper');
@@ -131,6 +201,7 @@
     1: { titulo: 'Honeybee', src: 'musica/honeybee.mp3' },
     2: { titulo: 'Lover', src: 'musica/Lover.mp3' },
     3: { titulo: 'Sweet Nothing', src: 'musica/Sweet_Nothing.mp3' },
+    4: { titulo: 'My One and Only Love', src: 'musica/My%20one%20and%20only%20love.mp3', startAt: 0 },
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -140,7 +211,206 @@
     startAt: 0,
   };
 
+  const DAY4_VINYL_TRACKS = [
+    {
+      num: '01',
+      titulo: 'Ojitos Lindos',
+      artista: 'Bad Bunny',
+      quote: '“No hay otros ojitos lindos que quisiera ver el resto de mi vida que no sean los tuyos”',
+      src: 'musica/Ojitos_Lindos.mp3',
+      startAt: 0,
+    },
+    {
+      num: '02',
+      titulo: '23',
+      artista: 'Morat',
+      quote: '“Porque este día quiero brindar porque después de tanto te encontré y no me importa si la vida es corta yo te tengo a ti ❤️”',
+      src: 'musica/23.mp3',
+      startAt: 0,
+    },
+    {
+      num: '03',
+      titulo: 'My one and only love',
+      artista: 'Mon Laferte',
+      quote: '“Mi único amor verdadero y la compañía que quiero tener toda mi vida ❤️”',
+      src: 'musica/My%20one%20and%20only%20love.mp3',
+      startAt: 0,
+    },
+    {
+      num: '04',
+      titulo: 'Honeybee',
+      artista: 'Olivia Rodrigo',
+      quote: '“Mi amor como amo la forma en que me miras incluso cuando estoy callado te amo mi vida lo prometo ❤️”',
+      src: 'musica/Olivia%20Rodrigo%20-%20honeybee.mp3',
+      startAt: 0,
+    },
+    {
+      num: '05',
+      titulo: 'Me mata',
+      artista: 'Morat',
+      quote: '“Me mata tu mirada y el acento de tu voz mi amor ❤️”',
+      src: 'musica/Me%20Mata.mp3',
+      startAt: 0,
+    },
+    {
+      num: '06',
+      titulo: 'Cleveland',
+      artista: 'Taylor Swift',
+      quote: '“Dicen que hay que buscar a la persona que te ame tal y como eres y tengo una maravillosa noticia que hacer encontré a la mía ❤️😍”',
+      src: 'musica/Cleveland.mp3',
+      startAt: 0,
+    },
+    {
+      num: '07',
+      titulo: 'Enséñame a bailar',
+      artista: 'Bad Bunny',
+      quote: '“Quiero que me enseñes a bailar para que seas mi baile inolvidable ❤️”',
+      src: 'musica/Ense%C3%B1ame%20a%20bailar.mp3',
+      startAt: 0,
+    },
+    {
+      num: '08',
+      titulo: 'U + Me',
+      artista: 'Olivia Rodrigo',
+      quote: '“Se que todo el mundo cambia pero espero que nosotros no, tu y yo sumamos un corazon para siempre 🐧+🐧=❤️”',
+      src: 'musica/Olivia%20Rodrigo%20-%20u%20%2B%20me.mp3',
+      startAt: 0,
+    },
+    {
+      num: '09',
+      titulo: 'A dónde vamos',
+      artista: 'Morat',
+      quote: '“que siendo un extraño te dije te amo y te estado buscando por mas de mil años y hoy somos la prueba de que dos extraños con algo de suerte por mas de mil años se siguen diciendo a donde vamos ❤️”',
+      src: 'musica/A%20D%C3%B3nde%20Vamos.mp3',
+      startAt: 0,
+    },
+    {
+      num: '10',
+      titulo: 'Sweet Nothing',
+      artista: 'Taylor Swift',
+      quote: '“Cuando estas a mi lado siento que no necesito nada mas que tenerte a mi lado y se siente tan dulce cuando me dices que me amas ❤️”',
+      src: 'musica/Taylor%20Swift%20-%20Sweet%20Nothing.mp3',
+      startAt: 0,
+    },
+    {
+      num: '11',
+      titulo: 'Die For You',
+      artista: 'The Weeknd',
+      quote: '“La distancia y el tiempo entre nosotros nunca me harían cambiar de idea porque mi amor yo moriría por ti ❤️”',
+      src: 'musica/Die%20For%20You.mp3',
+      startAt: 0,
+    },
+    {
+      num: '12',
+      titulo: 'Te quiero tanto',
+      artista: 'Kevin Kaarl',
+      quote: '“Cuando te vi a los ojos bien amor sentí cariño fiel y creeme que esperaría por ti porque te he visto en vestido blanco y te quiero tanto ❤️”',
+      src: 'musica/Te%20quiero%20tanto.mp3',
+      startAt: 0,
+    },
+    {
+      num: '13',
+      titulo: 'En un solo día',
+      artista: 'Morat',
+      quote: '“en un solo día me acostumbre a ti y te ando extrañando como si hace años te conocía ❤️”',
+      src: 'musica/En%20un%20solo%20dia.mp3',
+      startAt: 0,
+    },
+    {
+      num: '14',
+      titulo: 'Stupid Song',
+      artista: 'Olivia Rodrigo',
+      quote: '“Tu eres una estrella en la oscuridad y te deseo mas de lo que cualquier estúpida canción puede decir, dile a tus amigos que soy tuyo y tu eres mia con la mano en el corazon lo juro ❤️”',
+      src: 'musica/stupid%20song.mp3',
+      startAt: 0,
+    },
+    {
+      num: '15',
+      titulo: 'Feels Like',
+      artista: 'Gracie Abrams',
+      quote: '“te extraño en las noches pero se que estaremos bien porque te conocí en el momento correcto asi es como se siente ❤️”',
+      src: 'musica/Gracie%20Abrams%20-%20Feels%20Like.mp3',
+      startAt: 0,
+    },
+    {
+      num: '16',
+      titulo: 'Chocolate',
+      artista: 'Jesse & Joy',
+      quote: '“Tu endulzas mi vida, le das un buen sabor a cada situación siempre y contigo sale el sol, se me derrite el corazon tan solo con una mirada porque nuestro amor sabe a chocolate ❤️”',
+      src: 'musica/Chocolate.mp3',
+      startAt: 0,
+    },
+    {
+      num: '17',
+      titulo: 'Suerte',
+      artista: 'Paty Cantú',
+      quote: '“Dije por un rato voy a estar soltero y apareciste tu para cambiar mi suerte, ya me esta encantando conocerte dime todo de ti nada me aburre yo soy adicto a tu amor ❤️”',
+      src: 'musica/Suerte.mp3',
+      startAt: 0,
+    },
+    {
+      num: '18',
+      titulo: 'Daylight',
+      artista: 'Taylor Swift',
+      quote: '“Puedo ver todo entrelazado entre tu y yo, una vez pensé que el amor era blanco y negro, pero contigo es dorado como luz de día ❤️”',
+      src: 'musica/Daylight.mp3',
+      startAt: 0,
+    },
+    {
+      num: '19',
+      titulo: 'Drop Dead',
+      artista: 'Olivia Rodrigo',
+      quote: '“Pareces un ángel en los muros de Versalles y si me besas podría morir ❤️”',
+      src: 'musica/Drop%20Dead.mp3',
+      startAt: 0,
+    },
+    {
+      num: '20',
+      titulo: 'Lover',
+      artista: 'Taylor Swift',
+      quote: '“Este es nuestro lugar nosotros hacemos las reglas, te conozco desde hace 20 segundos o desde hace 20 años, puedo ir a donde sea que tu vayas y podemos estar siempre tan cerca por siempre y para siempre por tu eres mi amada ❤️”',
+      src: 'musica/Taylor%20Swift%20-%20Lover.mp3',
+      startAt: 0,
+    },
+  ];
+
+  const DAY4_DANCING_PHRASES = [
+    'Te pinguiamo ❤️',
+    'Eres el amor de mi vida ❤️',
+    'Contigo bailaría todos los días de mi vida ❤️',
+    'Tú eres la indicada para mí ❤️',
+    'Te amo con todo mi pinguicorazoncito ❤️',
+    'Quiero envejecer contigo ❤️',
+    'Te amo más de lo que cualquier estúpida canción podría decir ❤️',
+    'La distancia solo me hace querer estar contigo por siempre ❤️',
+    'Tú eres mi tesoro y cada día te adoro más ❤️',
+    'Me enamoro cada día más de ti ❤️',
+    'Sé que este amor es verdadero porque a tu lado todo es hermoso ❤️',
+    'Solo bésame y bailemos juntos toda la vida ❤️',
+    'Quiero ser tu baile inolvidable ❤️',
+  ];
+
   const TARGET_VOLUME = 0.3;
+  let userVolume = TARGET_VOLUME;
+  let activeVinylIdx = 0;
+  let activeVinylShelfFilter = 'all';
+  let activeVinylPhraseIdx = 0;
+  let isVinylRepeatOne = false;
+  let day4Favorites = loadDay4Favorites();
+  let day4TicketUnlocked = loadDay4TicketUnlocked();
+  let day4TicketSaved = loadDay4TicketSaved();
+  let day4CopyTimerId = null;
+  let day4PhraseTimerId = null;
+  let day4DanceHeartsTimerId = null;
+  let day4DanceSnowTimerId = null;
+  let danceAnalyserCtx = null;
+  let danceMediaSource = null;
+  let danceAnalyser = null;
+  let danceFreqData = null;
+  let danceBeatRafId = null;
+  let danceSmoothedBeat = 0;
+  let isVinylPanelOpen = false;
+  let isSeekingVinyl = false;
   let currentSong = null;
   let fadeFrameId = null;
   let sfxCtx = null;
@@ -391,7 +661,7 @@
     function step(now) {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / durationMs);
-      bgMusic.volume = Number((TARGET_VOLUME * progress).toFixed(3));
+      bgMusic.volume = Number((userVolume * progress).toFixed(3));
       if (progress < 1 && !bgMusic.paused) {
         fadeFrameId = requestAnimationFrame(step);
       } else {
@@ -400,6 +670,520 @@
     }
 
     fadeFrameId = requestAnimationFrame(step);
+  }
+
+  function formatTrackTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+    const whole = Math.floor(seconds);
+    const mins = Math.floor(whole / 60);
+    const secs = String(whole % 60).padStart(2, '0');
+    return `${mins}:${secs}`;
+  }
+
+  function syncVinylProgress() {
+    if (!bgMusic || !day4VinylSeek) return;
+    const dur = Number.isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : 0;
+    const cur = Number.isFinite(bgMusic.currentTime) ? bgMusic.currentTime : 0;
+    if (day4VinylTimeCur) day4VinylTimeCur.textContent = formatTrackTime(cur);
+    if (day4VinylTimeDur) day4VinylTimeDur.textContent = formatTrackTime(dur);
+    if (!isSeekingVinyl) {
+      day4VinylSeek.value = dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0;
+    }
+  }
+
+  function setVinylStatus(messageText = '') {
+    if (!day4VinylStatus) return;
+    if (messageText) {
+      day4VinylStatus.textContent = messageText;
+      day4VinylStatus.classList.remove('hidden');
+    } else {
+      day4VinylStatus.textContent = '';
+      day4VinylStatus.classList.add('hidden');
+    }
+  }
+
+  function buildDancingCoupleSVG() {
+    return `
+      <svg viewBox="0 0 220 144" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="dpFeatherGrad" cx="44%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#606f85"/>
+            <stop offset="52%" stop-color="#445266"/>
+            <stop offset="100%" stop-color="#2b3442"/>
+          </radialGradient>
+          <radialGradient id="dpBellyGrad" cx="50%" cy="38%" r="66%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="72%" stop-color="#fbf8f3"/>
+            <stop offset="100%" stop-color="#dfe6f0"/>
+          </radialGradient>
+          <radialGradient id="dpFaceGrad" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="78%" stop-color="#fcf9f4"/>
+            <stop offset="100%" stop-color="#eae3db"/>
+          </radialGradient>
+          <radialGradient id="dpCheekBlush" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f688a2" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#f698ae" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#f698ae" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="dpBeakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffc870"/>
+            <stop offset="55%" stop-color="#f49736"/>
+            <stop offset="100%" stop-color="#d87018"/>
+          </linearGradient>
+          <linearGradient id="dpBlaugranaBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2b64ad"/>
+            <stop offset="100%" stop-color="#173c72"/>
+          </linearGradient>
+          <linearGradient id="dpBlaugranaRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ce3145"/>
+            <stop offset="100%" stop-color="#961c2d"/>
+          </linearGradient>
+          <linearGradient id="dpSlytherinGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2a845d"/>
+            <stop offset="100%" stop-color="#154d35"/>
+          </linearGradient>
+          <linearGradient id="dpSlytherinShield" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#217852"/>
+            <stop offset="100%" stop-color="#0f3e29"/>
+          </linearGradient>
+          <linearGradient id="dpSilverRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f2f7f4"/>
+            <stop offset="50%" stop-color="#b8cbc0"/>
+            <stop offset="100%" stop-color="#87a193"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sombra invernal suave bajo las patitas -->
+        <ellipse cx="72" cy="133.5" rx="35" ry="6" fill="rgba(136, 160, 194, 0.25)"/>
+        <ellipse cx="148" cy="133.5" rx="35" ry="6" fill="rgba(136, 160, 194, 0.25)"/>
+
+        <!-- ================= PINGÜINO IZQUIERDO (CHIBI · BARÇA) ================= -->
+        <g class="dp-penguin dp-p1">
+          <!-- Patitas gorditas naranjas con dedos redondeados -->
+          <g class="dp-foot dp-p1-foot-l">
+            <path d="M47 125.5c0-3.2 3.8-5.4 8.6-5.2 4.8.2 8.4 2.6 8.2 5.4-.2 2.8-3.6 4.4-8.4 4.2-4.8-.2-8.4-1.8-8.4-4.4z" fill="url(#dpBeakGrad)" stroke="#bf6613" stroke-width="0.95"/>
+            <path d="M51 129.2c.3-1.4.8-2.4 1.3-3M56.2 129.5c.2-1.4.4-2.4.6-3.1" stroke="#bf6613" stroke-width="0.95" stroke-linecap="round"/>
+          </g>
+          <g class="dp-foot dp-p1-foot-r">
+            <path d="M71.5 126.2c0-2.8 4-5 8.8-5s8.5 2.1 8.5 5c0 2.7-3.8 4.4-8.6 4.4-4.9 0-8.7-1.6-8.7-4.4z" fill="url(#dpBeakGrad)" stroke="#bf6613" stroke-width="0.95"/>
+            <path d="M77.5 130c.2-1.4.4-2.4.6-3.1M82.8 129.8c-.2-1.4-.4-2.4-.7-3" stroke="#bf6613" stroke-width="0.95" stroke-linecap="round"/>
+          </g>
+
+          <!-- Extremo suelto de bufanda azulgrana con caída curva y flecos ordenados -->
+          <g class="dp-scarf-tail dp-p1-scarf-tail">
+            <path d="M48 74.5c-13.5 3.8-24.5 10.5-30.5 18.8 3.2 3.2 7.2 5.6 11.4 7.2 5.6-7.4 14-12.8 23.2-16.4z" fill="url(#dpBlaugranaBlue)" stroke="#232d3b" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M35.5 79.4l7.2 5.2-5 5-7.2-5.1z" fill="url(#dpBlaugranaRed)"/>
+            <path d="M24 88l7.3 5.3-4.3 4.5-7.3-5.2z" fill="url(#dpBlaugranaRed)"/>
+            <path d="M18.6 93.8l-3.4 3.8M21.2 95.6l-3.4 4M23.8 97.3l-3.3 4.1M26.5 98.8l-3.2 4.1M29.1 100.1l-3 4" stroke="#8f1e2e" stroke-width="1.35" stroke-linecap="round"/>
+          </g>
+
+          <!-- Silueta continua chibi: mechón integrado + cabecita grande redondeada + cuerpo + colita -->
+          <path d="M68.2 24.4c-1.1-3.4-4-3.1-4.2 0-1.6-2.1-4.1-.7-3.2 1.8-9.8 3.5-16.8 12.2-17.2 22.8-.2 6.8 2.4 13 6.7 17.5-4.7 6-7.5 13.8-7.5 22.5 0 7.2 1.6 13.8 4.4 19-3.6.3-6.7-.9-8.5-2.8-1 3.7 1.2 7.4 5.8 8.3.9.2 1.9.2 2.9.1 5.6 8.3 14.5 13.4 24.8 13.4 16.5 0 29.8-14.2 29.8-37.5 0-8.8-2.8-16.8-7.4-22.8 4.3-4.6 6.8-10.8 6.6-17.6-.4-14.2-12.5-25.2-28.4-25.2-1.6 0-3.1.2-4.6.5z" fill="url(#dpFeatherGrad)" stroke="#2c3543" stroke-width="1.3" stroke-linejoin="round"/>
+          <!-- Brillo suave de plumaje superior -->
+          <path d="M55 32c5.5-3.4 12.4-4.6 19.5-3.5" stroke="rgba(255,255,255,0.16)" stroke-width="2.4" stroke-linecap="round"/>
+
+          <!-- Pancita blanca con sombra suave -->
+          <path d="M51 91.5c0-13.2 6.8-20.5 13.2-20.5 3.6 0 6.1 2.2 7.8 4.8 1.7-2.6 4.2-4.8 7.8-4.8 6.4 0 13.2 7.3 13.2 20.5 0 15.2-9.2 26.8-21 26.8s-21-11.6-21-26.8z" fill="url(#dpBellyGrad)"/>
+
+          <!-- Rostro blanco en forma de corazón suave integrado al plumaje -->
+          <path d="M49.5 52.8c0-11 7.2-17.6 13.6-17.6 3.7 0 6.5 2.2 8.9 5.2 2.4-3 5.2-5.2 8.9-5.2 6.4 0 13.6 6.6 13.6 17.6 0 12.2-9.6 19.8-22.5 19.8s-22.5-7.6-22.5-19.8z" fill="url(#dpFaceGrad)"/>
+
+          <!-- Expresión suave: ojitos curvos alegres + mejillas difuminadas + piquito redondeado con brillo -->
+          <path d="M59.4 51.2c2-3.1 5.6-3.1 7.6 0" stroke="#28303b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M78.6 51.2c2-3.1 5.6-3.1 7.6 0" stroke="#28303b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M60.2 46.5c1.5-.8 3.2-.8 4.5-.2M81 46.3c1.3-.6 3-.6 4.5.2" stroke="#28303b" stroke-width="1.25" stroke-linecap="round"/>
+          <circle cx="56.8" cy="56.5" r="5.6" fill="url(#dpCheekBlush)"/>
+          <circle cx="88.8" cy="56.5" r="5.6" fill="url(#dpCheekBlush)"/>
+          <!-- Piquito con sombra inferior, brillo y sonrisa feliz -->
+          <ellipse cx="72.8" cy="60.4" rx="4.8" ry="1.8" fill="rgba(165, 92, 24, 0.24)"/>
+          <path d="M67.6 55.2c0-1.6 2.3-2.9 5.2-2.9s5.2 1.3 5.2 2.9c0 1.7-2.4 3.2-5.2 3.2s-5.2-1.5-5.2-3.2z" fill="url(#dpBeakGrad)" stroke="#c26914" stroke-width="0.9"/>
+          <path d="M69.2 57.1c.9 2 2.2 3 3.6 3s2.7-1 3.6-3z" fill="#c94b58"/>
+          <ellipse cx="71.4" cy="53.9" rx="1.7" ry="0.65" fill="#fff7e2" opacity="0.88"/>
+
+          <!-- Sombra de bufanda en el cuello -->
+          <path d="M48.5 74.5c7.5 4.2 15.5 5.8 24.5 5.8s17-1.6 24.5-5.8l-1 8.8c-7 3.4-15 5-23.5 5s-16.5-1.6-23.5-5z" fill="rgba(26, 33, 44, 0.16)"/>
+
+          <!-- Bufanda curva blaugrana alrededor del cuello -->
+          <path d="M46.5 70.6c7.6 4.4 16.4 6.2 25.5 6.2s17.9-1.8 25.5-6.2c2.1 2.9 1.7 7.3-.6 9.8-7.4 3.6-15.8 5.2-24.9 5.2s-17.5-1.6-24.9-5.2c-2.3-2.5-2.7-6.9-.6-9.8z" fill="url(#dpBlaugranaBlue)" stroke="#222b38" stroke-width="1.15"/>
+          <path d="M52.5 73.2l5.8 1.4-1.3 8.8-5.8-1.4zM68.8 76.2h6.4v9.1h-6.4zM85.7 74.6l5.8-1.4 1.3 8.8-5.8 1.4z" fill="url(#dpBlaugranaRed)"/>
+          <path d="M50 72.5c7 3.6 14.5 5 22 5s15-1.4 22-5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+
+          <!-- Aleta exterior izquierda suave y redondeada -->
+          <g class="dp-wing dp-p1-wing-l">
+            <path d="M44 79.8c-7 5-8.5 13.8-3.8 18.2 4.2 3.8 10.6-1.2 11.2-9.5z" fill="url(#dpFeatherGrad)" stroke="#2b3442" stroke-width="1.15"/>
+          </g>
+
+          <!-- Caída curva frontal de bufanda con escudo estilizado del Barça -->
+          <g class="dp-scarf-front dp-p1-scarf-front">
+            <path d="M59 80c6.6 1 13.2 1 19.8 0 1.4 13.5 1.1 26.2-.5 38.2-6.2.8-12.6.8-18.8 0-1.6-12-1.9-24.7-.5-38.2z" fill="url(#dpBlaugranaRed)" stroke="#232c3a" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M58.8 83.2h20.2v5.4H58.8zM58.4 93.8h21v5.8h-21zM58.7 106.2h20.4v6.2H58.7z" fill="url(#dpBlaugranaBlue)"/>
+            <!-- Flecos finos y ordenados -->
+            <path d="M60.8 118.4v4.8M63.4 118.6v5.1M66 118.8v5.2M68.6 118.8v5.2M71.2 118.8v5.2M73.8 118.6v5.1M76.4 118.4v4.8" stroke="#183b70" stroke-width="1.35" stroke-linecap="round"/>
+            <!-- Escudo estilizado del Barça bien proporcionado -->
+            <g transform="translate(68.8 102.5) scale(1.06)">
+              <path d="M-7.8-8.6h15.6v5.8c0 5.3-3.2 8.7-7.8 10.8-4.6-2.1-7.8-5.5-7.8-10.8z" fill="#f3c548" stroke="#5e3e0c" stroke-width="0.95" stroke-linejoin="round"/>
+              <rect x="-6.6" y="-7.4" width="6.5" height="5" fill="#fffdf8"/>
+              <path d="M-3.35-7.4v5M-6.6-4.9h6.5" stroke="#c81e30" stroke-width="1.5"/>
+              <rect x="0.1" y="-7.4" width="6.5" height="5" fill="#f7d044"/>
+              <path d="M1.4-7.4v5M3.35-7.4v5M5.3-7.4v5" stroke="#c81e30" stroke-width="1"/>
+              <rect x="-6.6" y="-2.2" width="13.2" height="2.4" fill="#f5cb50"/>
+              <text x="0" y="-0.2" text-anchor="middle" font-size="2.2" font-weight="900" fill="#2d1d06" font-family="sans-serif">FCB</text>
+              <path d="M-6.5.4H6.5c-.4 3.2-2.9 5.4-6.5 6.9-3.6-1.5-6.1-3.7-6.5-6.9z" fill="#1a4e99"/>
+              <path d="M-3.5.4v5.1M0 .4v6.7M3.5.4v5.1" stroke="#b62134" stroke-width="1.75"/>
+              <circle cx="0" cy="3.6" r="1.85" fill="#f5ca50" stroke="#5e3e0c" stroke-width="0.45"/>
+            </g>
+          </g>
+
+          <!-- Aleta derecha redondeada alcanzando el abrazo central -->
+          <g class="dp-wing dp-p1-wing-r">
+            <path d="M90.5 83.2c11 0 18.8 2.4 22.8 6.4 2.8 2.8.8 7.5-5.6 7.4-6.5-.1-13-2.6-17.6-6.8z" fill="url(#dpFeatherGrad)" stroke="#2b3442" stroke-width="1.15" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- ================= PINGÜINA DERECHA (CHIBI · SLYTHERIN) ================= -->
+        <g class="dp-penguin dp-p2">
+          <!-- Patitas gorditas naranjas con dedos redondeados -->
+          <g class="dp-foot dp-p2-foot-l">
+            <path d="M131.2 126.2c0-2.9 3.7-5 8.5-5 4.8 0 8.8 2.2 8.8 5 0 2.8-3.8 4.4-8.7 4.4-4.8 0-8.6-1.7-8.6-4.4z" fill="url(#dpBeakGrad)" stroke="#bf6613" stroke-width="0.95"/>
+            <path d="M137.2 129.8c.3-.6.5-1.6.7-3M142.5 130c-.2-1.4-.4-2.4-.6-3.1" stroke="#bf6613" stroke-width="0.95" stroke-linecap="round"/>
+          </g>
+          <g class="dp-foot dp-p2-foot-r">
+            <path d="M156.2 125.7c-.2-2.8 3.4-5.2 8.2-5.4 4.8-.2 8.6 2 8.6 5.2 0 2.6-3.6 4.2-8.4 4.4-4.8.2-8.2-1.4-8.4-4.2z" fill="url(#dpBeakGrad)" stroke="#bf6613" stroke-width="0.95"/>
+            <path d="M163.2 129.5c-.2-.7-.4-1.7-.6-3.1M167.7 129.2c.5-.6 1-1.6 1.3-3" stroke="#bf6613" stroke-width="0.95" stroke-linecap="round"/>
+          </g>
+
+          <!-- Extremo suelto de bufanda Slytherin con caída curva y flecos ordenados -->
+          <g class="dp-scarf-tail dp-p2-scarf-tail">
+            <path d="M172 74.5c13.5 3.8 24.5 10.5 30.5 18.8-3.2 3.2-7.2 5.6-11.4 7.2-5.6-7.4-14-12.8-23.2-16.4z" fill="url(#dpSlytherinGreen)" stroke="#1b3528" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M184.5 79.4l-7.2 5.2 5 5 7.2-5.1z" fill="#eef6f1"/>
+            <path d="M196 88l-7.3 5.3 4.3 4.5 7.3-5.2z" fill="#eef6f1"/>
+            <path d="M201.4 93.8l3.4 3.8M198.8 95.6l3.4 4M196.2 97.3l3.3 4.1M193.5 98.8l3.2 4.1M190.9 100.1l3 4" stroke="#154d35" stroke-width="1.35" stroke-linecap="round"/>
+          </g>
+
+          <!-- Silueta continua chibi derecha: cabecita grande redondeada + cuerpo + colita -->
+          <path d="M148 24c-15.9 0-28 11-28.4 25.2-.2 6.8 2.3 13 6.6 17.6-4.6 6-7.4 14-7.4 22.8 0 23.3 13.3 37.5 29.8 37.5 10.3 0 19.2-5.1 24.8-13.4 1 .1 2 .1 2.9-.1 4.6-.9 6.8-4.6 5.8-8.3-1.8 1.9-4.9 3.1-8.5 2.8 2.8-5.2 4.4-11.8 4.4-19 0-8.7-2.8-16.5-7.5-22.5 4.3-4.5 6.9-10.7 6.7-17.5-.4-14.2-12.9-25.1-29.2-25.1z" fill="url(#dpFeatherGrad)" stroke="#2c3543" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M135 30c6.2-2.2 13.2-2.8 19.8-1.4" stroke="rgba(255,255,255,0.16)" stroke-width="2.4" stroke-linecap="round"/>
+
+          <!-- Pancita blanca con volumen suave -->
+          <path d="M127 91.5c0-13.2 6.8-20.5 13.2-20.5 3.6 0 6.1 2.2 7.8 4.8 1.7-2.6 4.2-4.8 7.8-4.8 6.4 0 13.2 7.3 13.2 20.5 0 15.2-9.2 26.8-21 26.8s-21-11.6-21-26.8z" fill="url(#dpBellyGrad)"/>
+
+          <!-- Rostro blanco en forma de corazón suave integrado al plumaje -->
+          <path d="M125.5 52.8c0-11 7.2-17.6 13.6-17.6 3.7 0 6.5 2.2 8.9 5.2 2.4-3 5.2-5.2 8.9-5.2 6.4 0 13.6 6.6 13.6 17.6 0 12.2-9.6 19.8-22.5 19.8s-22.5-7.6-22.5-19.8z" fill="url(#dpFaceGrad)"/>
+
+          <!-- Moño verde bien asentado sobre su cabeza con sombrita de contacto -->
+          <ellipse cx="157.5" cy="31.5" rx="9" ry="2.6" fill="rgba(20, 28, 36, 0.28)"/>
+          <g class="dp-bow dp-p2-bow">
+            <path d="M158 28.4c-5.8-6-12.8-4.4-11.2 1.8 1 4 6.8 3.2 11.2.4 4.4 2.8 10.2 3.6 11.2-.4 1.6-6.2-5.4-7.8-11.2-1.8z" fill="url(#dpSlytherinGreen)" stroke="#123d2a" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M150.2 27.4c2 0 3.6 1 5 2M165.8 27.4c-2 0-3.6 1-5 2" stroke="#76b898" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="158" cy="29.5" r="2.7" fill="#3a966b" stroke="#123d2a" stroke-width="0.95"/>
+          </g>
+
+          <!-- Expresión dulce con pestañitas + mejillas difuminadas + piquito con brillo -->
+          <path d="M133.2 51.2c2-3.1 5.6-3.1 7.6 0" stroke="#28303b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M152.4 51.2c2-3.1 5.6-3.1 7.6 0" stroke="#28303b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M131.5 48.7l2 1.4M132.7 46.5l1.6 1.6M161.7 48.7l-2 1.4M160.5 46.5l-1.6 1.6" stroke="#28303b" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="130.8" cy="56.5" r="5.6" fill="url(#dpCheekBlush)"/>
+          <circle cx="162.8" cy="56.5" r="5.6" fill="url(#dpCheekBlush)"/>
+          <ellipse cx="146.8" cy="59.6" rx="4.5" ry="1.6" fill="rgba(165, 92, 24, 0.24)"/>
+          <path d="M141.8 55.4c0-1.6 2.2-2.8 5-2.8s5 1.2 5 2.8c0 1.8-2.3 3.9-5 3.9s-5-2.1-5-3.9z" fill="url(#dpBeakGrad)" stroke="#c26914" stroke-width="0.9"/>
+          <ellipse cx="145.6" cy="54.1" rx="1.6" ry="0.6" fill="#fff7e2" opacity="0.88"/>
+
+          <!-- Sombra de bufanda en el cuello -->
+          <path d="M122.5 74.5c7.5 4.2 15.5 5.8 24.5 5.8s17-1.6 24.5-5.8l-1 8.8c-7 3.4-15 5-23.5 5s-16.5-1.6-23.5-5z" fill="rgba(26, 33, 44, 0.16)"/>
+
+          <!-- Bufanda curva Slytherin alrededor del cuello -->
+          <path d="M122.5 70.6c7.6 4.4 16.4 6.2 25.5 6.2s17.9-1.8 25.5-6.2c2.1 2.9 1.7 7.3-.6 9.8-7.4 3.6-15.8 5.2-24.9 5.2s-17.5-1.6-24.9-5.2c-2.3-2.5-2.7-6.9-.6-9.8z" fill="url(#dpSlytherinGreen)" stroke="#183527" stroke-width="1.15"/>
+          <path d="M128.5 73.2l5.8 1.4-1.3 8.8-5.8-1.4zM144.8 76.2h6.4v9.1h-6.4zM161.7 74.6l5.8-1.4 1.3 8.8-5.8 1.4z" fill="#eef6f1"/>
+          <path d="M126 72.5c7 3.6 14.5 5 22 5s15-1.4 22-5" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+
+          <!-- Aleta exterior derecha suave y redondeada -->
+          <g class="dp-wing dp-p2-wing-r">
+            <path d="M176 79.8c7 5 8.5 13.8 3.8 18.2-4.2 3.8-10.6-1.2-11.2-9.5z" fill="url(#dpFeatherGrad)" stroke="#2b3442" stroke-width="1.15"/>
+          </g>
+
+          <!-- Caída curva frontal de bufanda con escudo detallado de Slytherin -->
+          <g class="dp-scarf-front dp-p2-scarf-front">
+            <path d="M141.2 80c6.6 1 13.2 1 19.8 0 1.4 13.5 1.1 26.2-.5 38.2-6.2.8-12.6.8-18.8 0-1.6-12-1.9-24.7-.5-38.2z" fill="url(#dpSlytherinGreen)" stroke="#183527" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M141 83.2h20.2v5.4H141zM140.6 93.8h21v5.8h-21zM140.9 106.2h20.4v6.2h-20.4z" fill="#eef6f1"/>
+            <!-- Flecos finos y ordenados -->
+            <path d="M143.2 118.4v4.8M145.8 118.6v5.1M148.4 118.8v5.2M151 118.8v5.2M153.6 118.8v5.2M156.2 118.6v5.1M158.8 118.4v4.8" stroke="#154d35" stroke-width="1.35" stroke-linecap="round"/>
+            <!-- Escudo detallado de Slytherin: marco plateado + fondo esmeralda + serpiente enroscada completa -->
+            <g transform="translate(151.1 102.5) scale(1.06)">
+              <path d="M-7.6-8.6h15.2v5.8c0 5.3-3.1 8.7-7.6 10.8-4.5-2.1-7.6-5.5-7.6-10.8z" fill="url(#dpSilverRim)" stroke="#1b3a2b" stroke-width="0.8" stroke-linejoin="round"/>
+              <path d="M-6.2-7.3h12.4v4.6c0 4.2-2.4 7-6.2 8.7-3.8-1.7-6.2-4.5-6.2-8.7z" fill="url(#dpSlytherinShield)" stroke="#88a395" stroke-width="0.45"/>
+              <!-- Serpiente plateada/blanca enroscada con cabeza, cuello y cola -->
+              <path d="M-2.2 4.6c2.6.5 4.8-.6 4.7-2.2-.1-1.5-2.3-1.8-4.2-2.3-1.9-.5-2.4-1.6-1.6-2.8.8-1.1 2.7-1.5 4.4-.9" fill="none" stroke="#eef5f1" stroke-width="1.65" stroke-linecap="round"/>
+              <path d="M-2 4.4c1.2-.8 2.4-1.7 2.4-2.5 0-1.1-2.5-1.3-3-2.5" fill="none" stroke="#b9cec2" stroke-width="0.7" stroke-linecap="round"/>
+              <!-- Cabeza de serpiente -->
+              <path d="M.4-4.2c1.1-.6 2.5-.3 3.1.5.4.5-.1 1.3-1.1 1.4-1 .1-1.8-.4-2-1.9z" fill="#f7fbf9" stroke="#9eb5a8" stroke-width="0.35"/>
+              <circle cx="2.1" cy="-3.5" r="0.38" fill="#103824"/>
+              <path d="M3.5-3.4l.9-.2M3.5-3.4l.8.3" stroke="#d5dde0" stroke-width="0.35" stroke-linecap="round"/>
+              <!-- Listón inferior -->
+              <rect x="-4.8" y="4.8" width="9.6" height="1.9" rx="0.8" fill="#d9e4de" stroke="#244a38" stroke-width="0.3"/>
+            </g>
+          </g>
+
+          <!-- Aleta izquierda redondeada alcanzando el abrazo central -->
+          <g class="dp-wing dp-p2-wing-l">
+            <path d="M129.5 83.2c-11 0-18.8 2.4-22.8 6.4-2.8 2.8-.8 7.5 5.6 7.4 6.5-.1 13-2.6 17.6-6.8z" fill="url(#dpFeatherGrad)" stroke="#2b3442" stroke-width="1.15" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+    `;
+  }
+
+  function ensureVinylAudioAnalyser() {
+    if (!bgMusic || danceAnalyser || window.location.protocol === 'file:') return Boolean(danceAnalyser);
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return false;
+      danceAnalyserCtx = new AudioCtx();
+      danceMediaSource = danceAnalyserCtx.createMediaElementSource(bgMusic);
+      danceAnalyser = danceAnalyserCtx.createAnalyser();
+      danceAnalyser.fftSize = 64;
+      danceAnalyser.smoothingTimeConstant = 0.78;
+      danceMediaSource.connect(danceAnalyser);
+      danceAnalyser.connect(danceAnalyserCtx.destination);
+      danceFreqData = new Uint8Array(danceAnalyser.frequencyBinCount);
+      return true;
+    } catch {
+      danceAnalyser = null;
+      return false;
+    }
+  }
+
+  function stopVinylBeatLoop() {
+    if (danceBeatRafId !== null) {
+      cancelAnimationFrame(danceBeatRafId);
+      danceBeatRafId = null;
+    }
+    danceSmoothedBeat = 0;
+    if (day4VinylDancersBtn) {
+      day4VinylDancersBtn.style.setProperty('--beat-lift', '0px');
+      day4VinylDancersBtn.style.setProperty('--beat-scale', '1');
+    }
+    if (day4VinylEq) {
+      day4VinylEq.querySelectorAll('.day4-eq-bar').forEach((bar) => {
+        bar.style.height = '';
+      });
+    }
+  }
+
+  function resumeDanceAudioContext() {
+    if (danceAnalyserCtx && danceAnalyserCtx.state === 'suspended') {
+      danceAnalyserCtx.resume().catch(() => {});
+    }
+  }
+
+  function syncVinylBeatAnalyser(isPlaying) {
+    if (!isVinylPanelOpen || !isPlaying) {
+      stopVinylBeatLoop();
+      return;
+    }
+
+    const hasAnalyser = ensureVinylAudioAnalyser();
+    resumeDanceAudioContext();
+
+    if (!hasAnalyser || !danceAnalyser || !danceFreqData) {
+      return;
+    }
+
+    if (danceBeatRafId !== null) return;
+
+    function tickBeat() {
+      if (!isVinylPanelOpen || !bgMusic || bgMusic.paused || bgMusic.muted) {
+        stopVinylBeatLoop();
+        return;
+      }
+      danceAnalyser.getByteFrequencyData(danceFreqData);
+      let sum = 0;
+      const bins = Math.min(7, danceFreqData.length);
+      for (let i = 0; i < bins; i++) {
+        sum += danceFreqData[i];
+      }
+      const rawEnergy = bins > 0 ? sum / (bins * 255) : 0;
+      danceSmoothedBeat = danceSmoothedBeat * 0.72 + rawEnergy * 0.28;
+
+      if (day4VinylDancersBtn) {
+        const liftPx = -(danceSmoothedBeat * 4.5);
+        const scaleVal = 1 + danceSmoothedBeat * 0.04;
+        day4VinylDancersBtn.style.setProperty('--beat-lift', `${liftPx.toFixed(2)}px`);
+        day4VinylDancersBtn.style.setProperty('--beat-scale', scaleVal.toFixed(3));
+      }
+      if (day4VinylEq && danceFreqData.length >= 5) {
+        const eqBars = day4VinylEq.querySelectorAll('.day4-eq-bar');
+        eqBars.forEach((bar, i) => {
+          const val = (danceFreqData[i] || 0) / 255;
+          const h = 3 + Math.round(val * 9);
+          bar.style.height = `${h}px`;
+        });
+      }
+      danceBeatRafId = requestAnimationFrame(tickBeat);
+    }
+
+    danceBeatRafId = requestAnimationFrame(tickBeat);
+  }
+
+  function clearDay4PhraseTimer() {
+    if (day4PhraseTimerId) {
+      clearInterval(day4PhraseTimerId);
+      day4PhraseTimerId = null;
+    }
+  }
+
+  function clearDay4DanceHeartsTimer() {
+    if (day4DanceHeartsTimerId) {
+      clearInterval(day4DanceHeartsTimerId);
+      day4DanceHeartsTimerId = null;
+    }
+  }
+
+  function clearDay4DanceSnowTimer() {
+    if (day4DanceSnowTimerId) {
+      clearInterval(day4DanceSnowTimerId);
+      day4DanceSnowTimerId = null;
+    }
+  }
+
+  function emitDanceHeart() {
+    if (!day4DanceHeartsLayer || !isVinylPanelOpen) return;
+    const heart = document.createElement('span');
+    heart.className = 'day4-dance-heart';
+    heart.textContent = '❤️';
+    heart.style.left = `${22 + Math.round(Math.random() * 56)}%`;
+    heart.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 28)}px`);
+    day4DanceHeartsLayer.appendChild(heart);
+    setTimeout(() => heart.remove(), 1600);
+  }
+
+  function emitDanceSnowFlake() {
+    if (!day4DanceSnowLayer || !isVinylPanelOpen) return;
+    const flake = document.createElement('span');
+    flake.className = 'day4-dance-flake';
+    const size = 3 + Math.random() * 3.5;
+    flake.style.width = `${size.toFixed(1)}px`;
+    flake.style.height = `${size.toFixed(1)}px`;
+    flake.style.left = `${4 + Math.round(Math.random() * 92)}%`;
+    flake.style.setProperty('--snow-drift', `${Math.round((Math.random() - 0.5) * 20)}px`);
+    flake.style.setProperty('--snow-dur', `${(1.9 + Math.random() * 1.1).toFixed(2)}s`);
+    day4DanceSnowLayer.appendChild(flake);
+    setTimeout(() => flake.remove(), 3100);
+  }
+
+  function syncDay4DanceHearts(isPlaying) {
+    if (isVinylPanelOpen && isPlaying) {
+      if (!day4DanceHeartsTimerId) {
+        emitDanceHeart();
+        day4DanceHeartsTimerId = setInterval(emitDanceHeart, 1150);
+      }
+    } else {
+      clearDay4DanceHeartsTimer();
+    }
+  }
+
+  function syncDay4DanceSnow(isPlaying) {
+    if (isVinylPanelOpen && isPlaying) {
+      if (!day4DanceSnowTimerId) {
+        emitDanceSnowFlake();
+        day4DanceSnowTimerId = setInterval(emitDanceSnowFlake, 360);
+      }
+    } else {
+      clearDay4DanceSnowTimer();
+    }
+  }
+
+  function renderVinylPhrase(idx, animate = true) {
+    activeVinylPhraseIdx = (idx + DAY4_DANCING_PHRASES.length) % DAY4_DANCING_PHRASES.length;
+    if (!day4VinylPhraseText) return;
+    day4VinylPhraseText.textContent = DAY4_DANCING_PHRASES[activeVinylPhraseIdx];
+    day4VinylPhraseText.classList.remove('is-updating');
+    if (animate) {
+      void day4VinylPhraseText.offsetWidth;
+      day4VinylPhraseText.classList.add('is-updating');
+    }
+  }
+
+  function syncDay4PhraseRotation(isPlaying) {
+    if (isVinylPanelOpen && isPlaying) {
+      if (!day4PhraseTimerId) {
+        day4PhraseTimerId = setInterval(() => {
+          renderVinylPhrase(activeVinylPhraseIdx + 1, true);
+        }, 4200);
+      }
+    } else {
+      clearDay4PhraseTimer();
+    }
+  }
+
+  function syncDay4VinylUI(isPlaying) {
+    if (currentSong) {
+      const matchedIdx = DAY4_VINYL_TRACKS.findIndex((t) => t.src === currentSong.src);
+      if (matchedIdx !== -1) {
+        activeVinylIdx = matchedIdx;
+      }
+    }
+    const track = DAY4_VINYL_TRACKS[activeVinylIdx] || DAY4_VINYL_TRACKS[0];
+    if (day4VinylDisc) day4VinylDisc.classList.toggle('is-spinning', Boolean(isPlaying));
+    if (day4VinylArm) day4VinylArm.classList.toggle('is-playing', Boolean(isPlaying));
+    if (day4VinylLed) day4VinylLed.classList.toggle('is-on', Boolean(isPlaying));
+    if (day4LedText) day4LedText.textContent = isPlaying ? 'SONANDO' : 'PAUSA';
+    if (day4VinylEq) day4VinylEq.classList.toggle('is-playing', Boolean(isPlaying));
+    if (day4CoupleSvg && !day4CoupleSvg.innerHTML) {
+      day4CoupleSvg.innerHTML = buildDancingCoupleSVG();
+    }
+    if (day4VinylDancersBtn) {
+      day4VinylDancersBtn.classList.toggle('is-dancing', Boolean(isPlaying));
+    }
+    syncVinylBeatAnalyser(Boolean(isPlaying));
+    syncDay4DanceHearts(Boolean(isPlaying));
+    syncDay4DanceSnow(Boolean(isPlaying));
+    syncDay4PhraseRotation(Boolean(isPlaying));
+    if (day4VinylLabelNum) day4VinylLabelNum.textContent = track.num;
+    if (day4VinylLabelTitle) day4VinylLabelTitle.textContent = track.titulo;
+    if (day4VinylTrackNum) day4VinylTrackNum.textContent = `${track.num} / 20`;
+    if (day4VinylSpecialBadge) {
+      day4VinylSpecialBadge.classList.toggle('hidden', activeVinylIdx !== 0);
+    }
+    if (day4VinylNowTitle) day4VinylNowTitle.textContent = track.titulo;
+    if (day4VinylNowArtist) day4VinylNowArtist.textContent = track.artista;
+    if (day4VinylNowQuote) day4VinylNowQuote.textContent = track.quote;
+    if (day4VinylPlayBtn) {
+      day4VinylPlayBtn.textContent = isPlaying ? '❚❚ Pausar' : '▶ Reproducir';
+    }
+    if (day4VinylRepeatBtn) {
+      day4VinylRepeatBtn.classList.toggle('is-active', isVinylRepeatOne);
+      day4VinylRepeatBtn.setAttribute('aria-pressed', isVinylRepeatOne ? 'true' : 'false');
+    }
+    if (day4VinylVolume) {
+      day4VinylVolume.value = String(userVolume);
+    }
+    syncDay4GoldenTicketUI();
+    syncDay4FavoritesMetaUI();
+    if (day4VinylList) {
+      day4VinylList.querySelectorAll('.day4-vinyl-track').forEach((card) => {
+        const idx = Number(card.dataset.trackIdx);
+        const active = idx === activeVinylIdx;
+        const playing = active && Boolean(isPlaying);
+        card.classList.toggle('is-active', active);
+        card.classList.toggle('is-playing', playing);
+        const pill = card.querySelector('.day4-vinyl-playing-pill');
+        if (pill) {
+          pill.hidden = !active;
+          pill.textContent = playing ? '♪ Sonando' : '❚❚ Elegido';
+        }
+        const orn = card.querySelector('.day4-vinyl-track-ornament');
+        if (orn) {
+          orn.textContent = playing
+            ? '♪ ❤️ ✦'
+            : idx % 3 === 0
+              ? '❤️ ✦'
+              : idx % 3 === 1
+                ? '❄️ ❤️'
+                : '✦ ❄️';
+        }
+      });
+    }
   }
 
   function updateMusicUI(isPlaying) {
@@ -414,11 +1198,18 @@
       scrapbookAudioIcon.textContent = isPlaying ? '♪' : '❚❚';
       scrapbookAudioLabel.textContent = isPlaying ? currentSong.titulo : `${currentSong.titulo} (pausa)`;
     }
+    if (day4AudioBtn && day4AudioIcon && day4AudioLabel && currentSong) {
+      day4AudioBtn.classList.toggle('is-paused', !isPlaying);
+      day4AudioIcon.textContent = isPlaying ? '♪' : '❚❚';
+      day4AudioLabel.textContent = isPlaying ? currentSong.titulo : `${currentSong.titulo} (pausa)`;
+    }
+    syncDay4VinylUI(isPlaying);
   }
 
   function toggleBackgroundMusic() {
     if (!currentSong || !bgMusic) return;
     if (bgMusic.paused || bgMusic.muted) {
+      resumeDanceAudioContext();
       bgMusic.muted = false;
       const playPromise = bgMusic.play();
       if (playPromise && typeof playPromise.then === 'function') {
@@ -464,13 +1255,15 @@
     }
   }
 
-  function playSongForDay(dayNumber) {
-    const song = getSongForDay(dayNumber);
+  function playSongConfig(song, fadeDurationMs = 1600) {
     if (!song || !bgMusic) return;
+
+    resumeDanceAudioContext();
 
     const isSameSong = currentSong && currentSong.src === song.src;
     currentSong = song;
-    bgMusic.loop = true;
+    bgMusic.loop = isVinylPanelOpen ? isVinylRepeatOne : true;
+    setVinylStatus('');
 
     if (isSameSong && !bgMusic.paused) {
       updateMusicUI(true);
@@ -478,7 +1271,10 @@
     }
 
     if (!isSameSong) {
+      cancelFade();
+      bgMusic.pause();
       bgMusic.src = song.src;
+      syncVinylProgress();
     }
 
     bgMusic.muted = false;
@@ -503,7 +1299,7 @@
       playPromise
         .then(() => {
           if (!isSameSong) seekStart();
-          fadeInAudio(1600);
+          fadeInAudio(fadeDurationMs);
           updateMusicUI(true);
         })
         .catch(() => {
@@ -511,9 +1307,14 @@
         });
     } else {
       if (!isSameSong) seekStart();
-      fadeInAudio(1600);
+      fadeInAudio(fadeDurationMs);
       updateMusicUI(true);
     }
+  }
+
+  function playSongForDay(dayNumber) {
+    const song = getSongForDay(dayNumber);
+    playSongConfig(song, 1600);
   }
 
   function activateGoldenGiftAudio() {
@@ -606,6 +1407,64 @@
     } catch {
       // Ignorar si localStorage no está disponible
     }
+  }
+
+  function loadDay4Favorites() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY4_FAV_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveDay4Favorites() {
+    try {
+      localStorage.setItem(STORAGE_DAY4_FAV_KEY, JSON.stringify(day4Favorites));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay4TicketUnlocked() {
+    try {
+      return localStorage.getItem(STORAGE_DAY4_TICKET_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function saveDay4TicketUnlocked() {
+    try {
+      localStorage.setItem(STORAGE_DAY4_TICKET_KEY, '1');
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay4TicketSaved() {
+    try {
+      return localStorage.getItem(STORAGE_DAY4_TICKET_SAVED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function saveDay4TicketSaved(isSaved) {
+    try {
+      if (isSaved) {
+        localStorage.setItem(STORAGE_DAY4_TICKET_SAVED_KEY, '1');
+      } else {
+        localStorage.removeItem(STORAGE_DAY4_TICKET_SAVED_KEY);
+      }
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function buildWhatsAppUrl(message) {
+    return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
   }
 
   function getCurrentDecemberDay() {
@@ -939,9 +1798,19 @@
       if (current) slot.classList.add('is-current');
       if (!unlocked) slot.classList.add('is-locked');
 
-      const hasImage = item.imagen && item.imagen.trim() !== '';
-      const interiorHTML = hasImage
-        ? `<img class="ice-interior-img" src="${item.imagen}" alt="Día ${item.dia}" />`
+      const doorImg = item.imagen && item.imagen.trim() !== ''
+        ? item.imagen
+        : item.dia === 4
+        ? 'img/foto10.jpeg'
+        : '';
+      const day4Sparkles = item.dia === 4
+        ? `<span class="day4-interior-sparkle is-tl" aria-hidden="true">✦</span>
+           <span class="day4-interior-sparkle is-tr" aria-hidden="true">✦</span>
+           <span class="day4-interior-sparkle is-bl" aria-hidden="true">✦</span>
+           <span class="day4-interior-sparkle is-br" aria-hidden="true">✦</span>`
+        : '';
+      const interiorHTML = doorImg
+        ? `<img class="ice-interior-img" src="${doorImg}" alt="Día ${item.dia}" />${day4Sparkles}`
         : `<span class="ice-interior-empty">✨</span>`;
 
       const specialLabel = item.etiqueta
@@ -1775,6 +2644,644 @@
     }
   }
 
+  function syncDay4GoldenTicketUI() {
+    if (day4GoldenTicket) {
+      const isSpecialTrack = activeVinylIdx === 0;
+      const shouldShow = isVinylPanelOpen && (isSpecialTrack || day4TicketUnlocked || day4TicketSaved);
+      day4GoldenTicket.classList.toggle('hidden', !shouldShow);
+      day4GoldenTicket.classList.toggle('is-saved', day4TicketSaved);
+    }
+    if (day4TicketSavedBadge) {
+      day4TicketSavedBadge.classList.toggle('hidden', !day4TicketSaved);
+    }
+    if (day4TicketSaveBtn) {
+      day4TicketSaveBtn.classList.toggle('is-saved', day4TicketSaved);
+      day4TicketSaveBtn.setAttribute('aria-pressed', day4TicketSaved ? 'true' : 'false');
+      day4TicketSaveBtn.textContent = day4TicketSaved ? '✓ Recuerdo guardado' : '💖 Guardar recuerdo';
+    }
+  }
+
+  function syncDay4FavoritesMetaUI() {
+    const count = day4Favorites.length;
+    if (day4FavCount) {
+      day4FavCount.textContent = count > 0 ? `❤️ ${count} favorita${count === 1 ? '' : 's'}` : '♡ 0 favoritas';
+    }
+    if (day4FavWaBtn) {
+      day4FavWaBtn.textContent = count > 0 ? `Enviar ${count} favorita${count === 1 ? '' : 's'} 💌` : 'Enviar favoritas 💌';
+    }
+  }
+
+  function toggleDay4Favorite(trackNum, favBtn) {
+    const exists = day4Favorites.includes(trackNum);
+    day4Favorites = exists
+      ? day4Favorites.filter((num) => num !== trackNum)
+      : [...day4Favorites, trackNum];
+    saveDay4Favorites();
+    syncDay4FavoritesMetaUI();
+
+    if (favBtn) {
+      const nowFav = !exists;
+      favBtn.classList.toggle('is-fav', nowFav);
+      favBtn.textContent = nowFav ? '❤️' : '♡';
+      favBtn.setAttribute('aria-pressed', nowFav ? 'true' : 'false');
+      favBtn.setAttribute(
+        'aria-label',
+        nowFav ? `Quitar disco ${trackNum} de favoritas` : `Marcar disco ${trackNum} como favorita`
+      );
+      if (nowFav) {
+        favBtn.classList.remove('is-fav-pop');
+        void favBtn.offsetWidth;
+        favBtn.classList.add('is-fav-pop');
+        const rect = favBtn.getBoundingClientRect();
+        spawnDay4PenguinParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+    }
+  }
+
+  function syncDay4ShelfTabsUI() {
+    if (!day4ShelfTabs) return;
+    day4ShelfTabs.querySelectorAll('.day4-shelf-tab').forEach((tab) => {
+      const isSelected = tab.dataset.shelfFilter === activeVinylShelfFilter;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+  }
+
+  function selectDay4VinylTrack(idx, autoPlay = true) {
+    if (!DAY4_VINYL_TRACKS.length) return;
+    activeVinylIdx = (idx + DAY4_VINYL_TRACKS.length) % DAY4_VINYL_TRACKS.length;
+    const track = DAY4_VINYL_TRACKS[activeVinylIdx];
+    setVinylStatus('');
+
+    if (activeVinylIdx === 0 && !day4TicketUnlocked) {
+      day4TicketUnlocked = true;
+      saveDay4TicketUnlocked();
+    }
+
+    const matchesFilter =
+      activeVinylShelfFilter === 'all' ||
+      (activeVinylShelfFilter === 'a' && activeVinylIdx < 10) ||
+      (activeVinylShelfFilter === 'b' && activeVinylIdx >= 10);
+    if (!matchesFilter) {
+      activeVinylShelfFilter = activeVinylIdx < 10 ? 'a' : 'b';
+      renderDay4VinylList();
+    }
+
+    if (autoPlay) {
+      playSongConfig({ titulo: track.titulo, src: track.src, startAt: track.startAt || 0 }, 900);
+    } else {
+      currentSong = { titulo: track.titulo, src: track.src, startAt: track.startAt || 0 };
+      if (bgMusic && bgMusic.getAttribute('src') !== track.src) {
+        cancelFade();
+        bgMusic.pause();
+        bgMusic.src = track.src;
+      }
+      updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+    }
+
+    syncDay4VinylUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+    if (day4VinylList) {
+      const activeCard = day4VinylList.querySelector(`[data-track-idx="${activeVinylIdx}"]`);
+      if (activeCard && typeof activeCard.scrollIntoView === 'function') {
+        activeCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+  }
+
+  function renderDay4VinylList() {
+    if (!day4VinylList) return;
+    syncDay4ShelfTabsUI();
+    syncDay4FavoritesMetaUI();
+    day4VinylList.innerHTML = '';
+    const isPlaying = Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted);
+
+    DAY4_VINYL_TRACKS.forEach((track, idx) => {
+      if (activeVinylShelfFilter === 'a' && idx >= 10) return;
+      if (activeVinylShelfFilter === 'b' && idx < 10) return;
+
+      const card = document.createElement('div');
+      const isSpecial = idx === 0;
+      const isCurrent = idx === activeVinylIdx;
+      const playing = isCurrent && isPlaying;
+      const isFav = day4Favorites.includes(track.num);
+
+      card.className = 'day4-vinyl-track';
+      if (isSpecial) card.classList.add('is-finale');
+      if (isCurrent) card.classList.add('is-active');
+      if (playing) card.classList.add('is-playing');
+
+      card.dataset.src = track.src;
+      card.dataset.trackIdx = String(idx);
+      card.setAttribute('role', 'listitem');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `Disco ${track.num}: ${track.titulo} - ${track.artista}`);
+
+      const ornament = playing
+        ? '♪ ❤️ ✦'
+        : idx % 3 === 0
+          ? '❤️ ✦'
+          : idx % 3 === 1
+            ? '❄️ ❤️'
+            : '✦ ❄️';
+
+      card.innerHTML = `
+        <span class="day4-vinyl-mini-disc" aria-hidden="true">
+          <span class="day4-vinyl-mini-disc-rotor">
+            <span class="day4-vinyl-mini-label">
+              <span class="day4-vinyl-mini-hole"></span>
+            </span>
+          </span>
+        </span>
+        <span class="day4-vinyl-sleeve">
+          <span class="day4-vinyl-sleeve-top">
+            <span class="day4-vinyl-sleeve-num">Disco ${track.num}</span>
+            ${isSpecial ? '<span class="day4-vinyl-finale-badge">✦ 3 Meses · 04/12/2026</span>' : ''}
+            <span class="day4-vinyl-playing-pill"${isCurrent ? '' : ' hidden'}>${playing ? '♪ Sonando' : '❚❚ Elegido'}</span>
+            <span class="day4-vinyl-track-ornament" aria-hidden="true">${ornament}</span>
+            <button type="button" class="day4-vinyl-fav-btn${isFav ? ' is-fav' : ''}"
+              aria-pressed="${isFav ? 'true' : 'false'}"
+              aria-label="${isFav ? `Quitar disco ${track.num} de favoritas` : `Marcar disco ${track.num} como favorita`}">${isFav ? '❤️' : '♡'}</button>
+          </span>
+          <span class="day4-vinyl-track-info">
+            <span class="day4-vinyl-track-name">${track.titulo}</span>
+            <span class="day4-vinyl-track-sub">${track.artista}</span>
+          </span>
+        </span>
+      `;
+
+      const favBtn = card.querySelector('.day4-vinyl-fav-btn');
+      if (favBtn) {
+        favBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSparkleTap();
+          toggleDay4Favorite(track.num, favBtn);
+        });
+      }
+
+      const playTrackCard = () => {
+        playSparkleTap();
+        if (currentSong && currentSong.src === track.src && bgMusic && !bgMusic.paused && !bgMusic.muted) {
+          return;
+        }
+        selectDay4VinylTrack(idx, true);
+      };
+
+      card.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('.day4-vinyl-fav-btn')) return;
+        playTrackCard();
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playTrackCard();
+        }
+      });
+
+      day4VinylList.appendChild(card);
+    });
+  }
+
+  function buildDay4KingPenguinSVG() {
+    return `
+      <svg viewBox="0 0 112 124" fill="none" aria-hidden="true">
+        <ellipse cx="56" cy="116" rx="34" ry="6" fill="rgba(124, 84, 20, 0.16)"/>
+        <g class="king-penguin-actor">
+          <!-- Patitas -->
+          <ellipse cx="44" cy="111" rx="8" ry="4.2" fill="#f29b3f"/>
+          <ellipse cx="68" cy="111" rx="8" ry="4.2" fill="#f29b3f"/>
+
+          <!-- Cola de la bufanda/cinturón dorado atrás -->
+          <g class="king-scarf-tail">
+            <path d="M31 76c-10 3.5-14 11-11.5 18l8.5-2.2c-1-5.2 1-9.4 7-11.4z" fill="#d4a24c"/>
+            <path d="M22 86.5l7.2-1.8" stroke="#f3d285" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Cuerpo completo redondeado -->
+          <ellipse cx="56" cy="74" rx="30" ry="33" fill="#3a4554"/>
+          <path d="M35.5 77c0-11.5 7-18.5 12.8-18.5 3.4 0 5.8 2.2 7.7 4.8 1.9-2.6 4.3-4.8 7.7-4.8 5.8 0 12.8 7 12.8 18.5 0 12.8-9.2 20.6-20.5 20.6S35.5 89.8 35.5 77z" fill="#fffdf9"/>
+
+          <!-- Carita dulce con ojitos brillantes y mejillas rosadas -->
+          <circle cx="44.8" cy="65.8" r="2.9" fill="#2e2518"/>
+          <circle cx="67.2" cy="65.8" r="2.9" fill="#2e2518"/>
+          <circle cx="43.8" cy="64.6" r="1.05" fill="#ffffff"/>
+          <circle cx="66.2" cy="64.6" r="1.05" fill="#ffffff"/>
+          <ellipse cx="39.5" cy="71.2" rx="4.4" ry="2.5" fill="#f49fb1" fill-opacity="0.82"/>
+          <ellipse cx="72.5" cy="71.2" rx="4.4" ry="2.5" fill="#f49fb1" fill-opacity="0.82"/>
+          <path d="M50.6 70c0-1.5 2.4-2.5 5.4-2.5s5.4 1 5.4 2.5c0 1.7-2.8 4.2-5.4 4.2s-5.4-2.5-5.4-4.2z" fill="#f29b3f"/>
+
+          <!-- Corona real dorada del pingüinito rey -->
+          <path d="M38 45.5l6.8-14.5 11.2 9.5 11.2-9.5 6.8 14.5z" fill="#f3d285" stroke="#b87e24" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="44.8" cy="30" r="2.4" fill="#d4a24c" stroke="#9e6718" stroke-width="0.9"/>
+          <circle cx="56" cy="39.2" r="2.6" fill="#c41e2a" stroke="#fffdf9" stroke-width="1"/>
+          <circle cx="67.2" cy="30" r="2.4" fill="#d4a24c" stroke="#9e6718" stroke-width="0.9"/>
+
+          <!-- Bracito / aleta izquierda animada -->
+          <g class="king-flipper-left">
+            <path d="M29 70c-8 3.4-12 12.2-8.2 17.5 3.4 4.8 10.6 0.2 12.6-7.2z" fill="#3a4554"/>
+          </g>
+
+          <!-- Bracito / aleta derecha alcanzando la solapa del sobre -->
+          <g class="king-flipper-right">
+            <path d="M81 71c10.5-2.6 18.8-8.8 20-14.5 1.1-5-5.6-6.8-13-1.5-4 2.9-7.2 7.2-9 12z" fill="#3a4554"/>
+            <circle cx="97.5" cy="57" r="2.6" fill="#f3d285" stroke="#b87e24" stroke-width="1"/>
+          </g>
+
+          <!-- Cinturón / bufanda dorada real -->
+          <rect x="33" y="81.5" width="46" height="9.2" rx="4.6" fill="#d4a24c" stroke="#b87e24" stroke-width="1"/>
+          <rect x="41" y="81.5" width="7" height="9.2" fill="#f3d285"/>
+          <rect x="64" y="81.5" width="7" height="9.2" fill="#f3d285"/>
+          <rect x="51.5" y="80.8" width="9" height="10.6" rx="2.5" fill="#f3d285" stroke="#9e6718" stroke-width="1.1"/>
+          <circle cx="56" cy="86.1" r="2.1" fill="#c41e2a"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  function showDay4LetterPanel(withUnfold = true) {
+    isVinylPanelOpen = false;
+    stopVinylBeatLoop();
+    clearDay4PhraseTimer();
+    clearDay4DanceHeartsTimer();
+    clearDay4DanceSnowTimer();
+    if (bgMusic) bgMusic.loop = true;
+    const modalCardEl = dayModal ? dayModal.querySelector('.modal-card') : null;
+    if (modalCardEl) modalCardEl.classList.remove('is-vinyl-open');
+
+    if (day4SealedPanel) day4SealedPanel.classList.add('hidden');
+    if (day4VinylPanel) day4VinylPanel.classList.add('hidden');
+    if (day4LetterPanel) {
+      day4LetterPanel.classList.remove('hidden', 'is-unfolding');
+      if (withUnfold) {
+        void day4LetterPanel.offsetWidth;
+        day4LetterPanel.classList.add('is-unfolding');
+      }
+    }
+    if (modalCardEl) modalCardEl.scrollTop = 0;
+  }
+
+  function showDay4SealedPanel() {
+    isVinylPanelOpen = false;
+    stopVinylBeatLoop();
+    clearDay4PhraseTimer();
+    clearDay4DanceHeartsTimer();
+    clearDay4DanceSnowTimer();
+    if (bgMusic) bgMusic.loop = true;
+    clearDay4OpenTimer();
+    if (day4KingPenguin && !day4KingPenguin.innerHTML) {
+      day4KingPenguin.innerHTML = buildDay4KingPenguinSVG();
+    }
+    if (day4LetterPanel) day4LetterPanel.classList.add('hidden');
+    if (day4VinylPanel) day4VinylPanel.classList.add('hidden');
+    if (day4SealedPanel) day4SealedPanel.classList.remove('hidden');
+    const modalCardEl = dayModal ? dayModal.querySelector('.modal-card') : null;
+    if (modalCardEl) {
+      modalCardEl.classList.remove('is-vinyl-open');
+      modalCardEl.scrollTop = 0;
+    }
+  }
+
+  function stopDay4Video(resumeBgMusic = false) {
+    if (!day4LetterMedia) return;
+    const vid = day4LetterMedia.querySelector('video');
+    if (vid && !vid.paused) {
+      vid.pause();
+    }
+    if (resumeBgMusic && pausedByDay4Video) {
+      pausedByDay4Video = false;
+      playSongConfig(currentSong || getSongForDay(4), 900);
+    }
+  }
+
+  function showDay4VinylExperience() {
+    stopDay4Video(true);
+    isVinylPanelOpen = true;
+    if (bgMusic) bgMusic.loop = isVinylRepeatOne;
+    setVinylStatus('');
+    renderDay4VinylList();
+    renderVinylPhrase(activeVinylPhraseIdx, false);
+    if (day4SealedPanel) day4SealedPanel.classList.add('hidden');
+    if (day4LetterPanel) day4LetterPanel.classList.add('hidden');
+    if (day4VinylPanel) day4VinylPanel.classList.remove('hidden');
+    syncDay4VinylUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+    syncVinylProgress();
+    const modalCardEl = dayModal ? dayModal.querySelector('.modal-card') : null;
+    if (modalCardEl) {
+      modalCardEl.classList.add('is-vinyl-open');
+      modalCardEl.scrollTop = 0;
+    }
+  }
+
+  function clearDay4OpenTimer() {
+    if (day4OpenTimerId) {
+      clearTimeout(day4OpenTimerId);
+      day4OpenTimerId = null;
+    }
+    if (day4SealedCard) {
+      day4SealedCard.classList.remove('is-opening');
+    }
+  }
+
+  function spawnDay4GoldenBurst(originX, originY) {
+    if (!fxLayer) return;
+    const total = 21;
+
+    for (let i = 0; i < total; i++) {
+      const el = document.createElement('span');
+      const kind = i % 3;
+      if (kind === 0) {
+        el.className = 'day4-burst-particle is-heart';
+        el.textContent = '❤️';
+      } else if (kind === 1) {
+        el.className = 'day4-burst-particle is-penguin';
+        el.innerHTML = GOLDEN_GIFT_PENGUIN_SVG;
+      } else {
+        el.className = 'day4-burst-particle is-sparkle';
+        el.textContent = '✦';
+      }
+
+      const spreadSide = i % 2 === 0 ? -1 : 1;
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.15;
+      const dist1 = 44 + Math.random() * 52;
+      const dist2 = 128 + Math.random() * 115;
+      const tx1 = Math.cos(angle) * dist1 + spreadSide * 12;
+      const ty1 = Math.sin(angle) * dist1 - 14;
+      const tx2 = Math.cos(angle) * dist2 + spreadSide * (24 + Math.random() * 34);
+      const ty2 = Math.sin(angle) * dist2 - (48 + Math.random() * 68);
+      const rot1 = `${Math.round((Math.random() - 0.5) * 28)}deg`;
+      const rot2 = `${Math.round((Math.random() - 0.5) * 52)}deg`;
+      const dur = `${(1.4 + Math.random() * 0.45).toFixed(2)}s`;
+
+      el.style.left = `${originX}px`;
+      el.style.top = `${originY}px`;
+      el.style.setProperty('--tx1', `${tx1.toFixed(1)}px`);
+      el.style.setProperty('--ty1', `${ty1.toFixed(1)}px`);
+      el.style.setProperty('--tx2', `${tx2.toFixed(1)}px`);
+      el.style.setProperty('--ty2', `${ty2.toFixed(1)}px`);
+      el.style.setProperty('--rot1', rot1);
+      el.style.setProperty('--rot2', rot2);
+      el.style.setProperty('--dur', dur);
+
+      fxLayer.appendChild(el);
+      setTimeout(() => el.remove(), 1950);
+    }
+  }
+
+  function spawnDay4PenguinParticles(originX, originY, customGlyphs = null, count = 9) {
+    if (!fxLayer) return;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      const glyph = customGlyphs
+        ? customGlyphs[i % customGlyphs.length]
+        : i % 2 === 0
+          ? '❤️'
+          : '✦';
+      const isHeart = glyph === '❤️' || glyph === '💖';
+      el.className = `day4-burst-particle ${isHeart ? 'is-heart' : 'is-sparkle'}`;
+      el.textContent = glyph;
+
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+      const dist1 = 22 + Math.random() * 28;
+      const dist2 = 64 + Math.random() * 68;
+      const tx1 = Math.cos(angle) * dist1;
+      const ty1 = Math.sin(angle) * dist1 - 8;
+      const tx2 = Math.cos(angle) * dist2;
+      const ty2 = Math.sin(angle) * dist2 - 28;
+
+      el.style.left = `${originX}px`;
+      el.style.top = `${originY}px`;
+      el.style.setProperty('--tx1', `${tx1.toFixed(1)}px`);
+      el.style.setProperty('--ty1', `${ty1.toFixed(1)}px`);
+      el.style.setProperty('--tx2', `${tx2.toFixed(1)}px`);
+      el.style.setProperty('--ty2', `${ty2.toFixed(1)}px`);
+      el.style.setProperty('--rot1', `${Math.round((Math.random() - 0.5) * 26)}deg`);
+      el.style.setProperty('--rot2', `${Math.round((Math.random() - 0.5) * 52)}deg`);
+      el.style.setProperty('--dur', `${(1.05 + Math.random() * 0.35).toFixed(2)}s`);
+
+      fxLayer.appendChild(el);
+      setTimeout(() => el.remove(), 1450);
+    }
+  }
+
+  function triggerDay4PenguinReaction(btn) {
+    if (!btn) return;
+    playSparkleTap();
+    btn.classList.remove('is-cheering');
+    void btn.offsetWidth;
+    btn.classList.add('is-cheering');
+    const rect = btn.getBoundingClientRect();
+    spawnDay4PenguinParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  function buildGoldenPadlockHTML(title, value, isFuture = false) {
+    const innerGlyph = isFuture
+      ? '<path d="M12 14.5l1 2.1 2.1 1-2.1 1-1 2.1-1-2.1-2.1-1 2.1-1z" fill="#fffdf8"/>'
+      : '<circle cx="12" cy="17.2" r="1.7" fill="#fffdf8"/><path d="M12 18.2v2.2" stroke="#fffdf8" stroke-width="1.4" stroke-linecap="round"/>';
+    return `
+      <div class="day4-padlock-badge">
+        <svg class="day4-padlock-icon" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+          <path d="M7.2 11.5V8.2a4.8 4.8 0 0 1 9.6 0v3.3" stroke="#9e6b16" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="4" y="11.2" width="16" height="12.5" rx="3.4" fill="url(#padlock-gold)" stroke="#8f6216" stroke-width="1.3"/>
+          ${innerGlyph}
+          <defs>
+            <linearGradient id="padlock-gold" x1="4" y1="11" x2="20" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f3d285"/>
+              <stop offset="1" stop-color="#d4a24c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="day4-padlock-text">
+          <span class="day4-padlock-title">${title}</span>
+          <span class="day4-padlock-value">${value}</span>
+        </span>
+      </div>
+    `;
+  }
+
+  function populateDay4FrameCorners() {
+    if (!day4GoldenView) return;
+    const cornerPairs = [
+      { sel: '.day4-corner-tl', html: `${GOLDEN_GIFT_PENGUIN_SVG}<span class="day4-corner-heart">❤️</span>` },
+      { sel: '.day4-corner-tr', html: `<span class="day4-corner-heart">❤️</span>${GOLDEN_GIFT_PENGUIN_SVG}` },
+      { sel: '.day4-corner-bl', html: `<span class="day4-corner-heart">❤️</span>${GOLDEN_GIFT_PENGUIN_SVG}` },
+      { sel: '.day4-corner-br', html: `${GOLDEN_GIFT_PENGUIN_SVG}<span class="day4-corner-heart">❤️</span>` },
+    ];
+    cornerPairs.forEach(({ sel, html }) => {
+      const node = day4GoldenView.querySelector(sel);
+      if (node && !node.innerHTML) {
+        node.innerHTML = html;
+      }
+    });
+    if (day4PagePenguinSvg && !day4PagePenguinSvg.innerHTML) {
+      day4PagePenguinSvg.innerHTML = GOLDEN_GIFT_PENGUIN_SVG;
+    }
+  }
+
+  function buildDay4MonthCards(paragraphs) {
+    if (!Array.isArray(paragraphs) || !paragraphs.length) return [];
+    if (paragraphs.length >= 5) {
+      return [
+        {
+          kicker: 'MES 1 DE 3 · ✦',
+          greeting: paragraphs[0],
+          body: paragraphs[1],
+          media: { type: 'video', src: 'musica/amor.mp4' },
+          padlock: null,
+          signature: '',
+        },
+        {
+          kicker: 'MES 2 DE 3 · ✦',
+          greeting: '',
+          body: paragraphs[2],
+          media: { type: 'image', src: 'img/foto10.jpeg', alt: 'Recuerdo especial del Mes 2' },
+          padlock: { title: 'Aniversario', value: '04-09-2026', isFuture: false },
+          signature: '',
+        },
+        {
+          kicker: 'MES 3 · FUTURO · ✦',
+          greeting: '',
+          body: paragraphs[3],
+          media: { type: 'image', src: 'img/foto16.jpg', alt: 'Nuestro futuro juntos' },
+          padlock: { title: 'Nuestro futuro', value: 'Para siempre ✨', isFuture: true },
+          signature: paragraphs[4],
+        },
+      ];
+    }
+    return [{ kicker: '3 MESES · ✦', greeting: paragraphs[0] || '', body: paragraphs.slice(1).join('\n\n'), media: null, padlock: null, signature: '' }];
+  }
+
+  function renderDay4Card(index, withAnimation = true) {
+    if (!activeDay4Cards.length) return;
+    stopDay4Video(true);
+    activeDay4CardIdx = Math.max(0, Math.min(activeDay4Cards.length - 1, index));
+    const card = activeDay4Cards[activeDay4CardIdx];
+
+    if (day4CardKicker) {
+      day4CardKicker.textContent = card.kicker;
+    }
+
+    if (day4LetterCard) {
+      day4LetterCard.classList.remove('is-card-switching');
+      if (withAnimation) {
+        void day4LetterCard.offsetWidth;
+        day4LetterCard.classList.add('is-card-switching');
+      }
+    }
+
+    if (day4LetterBody) {
+      day4LetterBody.innerHTML = '';
+      if (card.greeting) {
+        const greetEl = document.createElement('p');
+        greetEl.className = 'day4-letter-greeting';
+        greetEl.textContent = card.greeting;
+        day4LetterBody.appendChild(greetEl);
+      }
+      if (card.body) {
+        const p = document.createElement('p');
+        p.className = 'day4-letter-paragraph';
+        p.textContent = card.body;
+        day4LetterBody.appendChild(p);
+      }
+    }
+
+    if (day4LetterMedia) {
+      day4LetterMedia.innerHTML = '';
+      if (card.media && card.media.type === 'video') {
+        const wrap = document.createElement('div');
+        wrap.className = 'day4-media-frame is-video';
+        const video = document.createElement('video');
+        video.src = card.media.src;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.setAttribute('aria-label', 'Video especial del primer mes');
+        video.addEventListener('play', () => {
+          if (!video.muted && bgMusic && !bgMusic.paused) {
+            pausedByDay4Video = true;
+            cancelFade();
+            bgMusic.pause();
+            updateMusicUI(false);
+          }
+        });
+        video.addEventListener('ended', () => {
+          if (pausedByDay4Video) {
+            pausedByDay4Video = false;
+            playSongConfig(currentSong || getSongForDay(4), 900);
+          }
+        });
+        wrap.appendChild(video);
+        day4LetterMedia.appendChild(wrap);
+        day4LetterMedia.classList.remove('hidden');
+      } else if (card.media && card.media.type === 'image') {
+        const wrap = document.createElement('div');
+        wrap.className = 'day4-media-frame is-photo';
+        const img = document.createElement('img');
+        img.src = card.media.src;
+        img.alt = card.media.alt || 'Recuerdo especial';
+        img.loading = 'lazy';
+        wrap.appendChild(img);
+        day4LetterMedia.appendChild(wrap);
+        day4LetterMedia.classList.remove('hidden');
+      } else {
+        day4LetterMedia.classList.add('hidden');
+      }
+    }
+
+    if (day4PadlockSlot) {
+      if (card.padlock) {
+        day4PadlockSlot.innerHTML = buildGoldenPadlockHTML(
+          card.padlock.title,
+          card.padlock.value,
+          card.padlock.isFuture
+        );
+        day4PadlockSlot.classList.remove('hidden');
+      } else {
+        day4PadlockSlot.innerHTML = '';
+        day4PadlockSlot.classList.add('hidden');
+      }
+    }
+
+    if (day4LetterFooter) {
+      const hasFooter = Boolean(card.signature);
+      day4LetterFooter.classList.toggle('hidden', !hasFooter);
+      if (day4LetterSignature && hasFooter) {
+        day4LetterSignature.textContent = card.signature;
+      }
+    }
+
+    if (day4MonthTabs) {
+      day4MonthTabs.querySelectorAll('.day4-month-tab').forEach((tab) => {
+        const idx = Number(tab.dataset.monthIdx);
+        const active = idx === activeDay4CardIdx;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    if (day4CardDots) {
+      day4CardDots.querySelectorAll('.day4-card-dot').forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === activeDay4CardIdx);
+      });
+    }
+
+    if (day4PrevCardBtn) {
+      day4PrevCardBtn.disabled = activeDay4CardIdx === 0;
+    }
+    if (day4NextCardBtn) {
+      day4NextCardBtn.disabled = activeDay4CardIdx === activeDay4Cards.length - 1;
+    }
+  }
+
+  function renderDay4GoldenView(item) {
+    populateDay4FrameCorners();
+    activeDay4Cards = buildDay4MonthCards(item.parrafos);
+    activeDay4CardIdx = 0;
+    renderDay4Card(0, false);
+    showDay4SealedPanel();
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -1782,6 +3289,9 @@
     const hasImage = item.imagen && item.imagen.trim() !== '';
     const hasLink = item.link && item.link.trim() !== '';
     const hasScrapbook = Array.isArray(item.tarjetas) && item.tarjetas.length > 0;
+    const hasDay4Golden =
+      item.tema === 'golden-letter' ||
+      (item.dia === 4 && Array.isArray(item.parrafos) && item.parrafos.length > 0);
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -1789,6 +3299,7 @@
     const modalCardEl = dayModal.querySelector('.modal-card');
     if (modalCardEl) {
       modalCardEl.classList.toggle('theme-scrapbook', hasScrapbook);
+      modalCardEl.classList.toggle('theme-day4-golden', hasDay4Golden);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -1799,7 +3310,19 @@
 
     modalTitle.textContent = hasTitle ? item.titulo : `Sorpresa del Día ${item.dia}`;
 
-    if (hasScrapbook && scrapbookGallery) {
+    if (hasDay4Golden && day4GoldenView) {
+      stopGoldenEmblemTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day4GoldenView.classList.remove('hidden');
+      renderDay4GoldenView(item);
+    } else if (hasScrapbook && scrapbookGallery) {
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activeScrapItems = item.tarjetas;
       activeGoldenGift = item.regaloDorado || null;
       activePages = null;
@@ -1811,6 +3334,7 @@
       updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
     } else if (hasPages && letterCarousel) {
       stopGoldenEmblemTimer();
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activePages = item.paginas;
       activeScrapItems = null;
       activeGoldenGift = null;
@@ -1821,6 +3345,7 @@
       renderCarouselPage(0, false);
     } else {
       stopGoldenEmblemTimer();
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activePages = null;
       activeScrapItems = null;
       activeGoldenGift = null;
@@ -1869,15 +3394,25 @@
   function closeModal() {
     dayModal.classList.add('hidden');
     clearGiftUnwrapAnimation();
+    clearDay4OpenTimer();
+    stopDay4Video(false);
+    pausedByDay4Video = false;
+    isVinylPanelOpen = false;
+    stopVinylBeatLoop();
+    clearDay4PhraseTimer();
+    clearDay4DanceHeartsTimer();
+    clearDay4DanceSnowTimer();
+    if (bgMusic) bgMusic.loop = true;
     stopGoldenEmblemTimer();
     activeModalDay = null;
     viewingGoldenGift = false;
     activeScrapItems = null;
     activeGoldenGift = null;
+    if (day4GoldenView) day4GoldenView.classList.add('hidden');
     document.body.classList.remove('modal-scrapbook-open');
     const modalCardEl = dayModal.querySelector('.modal-card');
     if (modalCardEl) {
-      modalCardEl.classList.remove('theme-scrapbook');
+      modalCardEl.classList.remove('theme-scrapbook', 'theme-day4-golden', 'is-vinyl-open');
     }
   }
 
@@ -1905,10 +3440,14 @@
       playMagicBell();
       spawnKissShower();
 
-      if (activeModalDay === 3) {
-        const isGoldenUnlocked = viewingGoldenGift || loadDay3GoldenOpened();
-        const waMsg = isGoldenUnlocked ? DAY3_GOLDEN_KISS_MSG : DAY3_COLLAGE_KISS_MSG;
-        const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(waMsg)}`;
+      if (activeModalDay === 3 || activeModalDay === 4) {
+        const waMsg =
+          activeModalDay === 4
+            ? DAY4_KISS_MSG
+            : viewingGoldenGift || loadDay3GoldenOpened()
+            ? DAY3_GOLDEN_KISS_MSG
+            : DAY3_COLLAGE_KISS_MSG;
+        const waUrl = buildWhatsAppUrl(waMsg);
         window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
     });
@@ -1937,6 +3476,385 @@
 
   if (scrapbookAudioBtn && bgMusic) {
     scrapbookAudioBtn.addEventListener('click', toggleBackgroundMusic);
+  }
+
+  if (day4AudioBtn && bgMusic) {
+    day4AudioBtn.addEventListener('click', toggleBackgroundMusic);
+  }
+
+  if (day4SealedCard) {
+    day4SealedCard.addEventListener('click', () => {
+      if (day4OpenTimerId) return;
+      playSparkleTap();
+      playMagicBell();
+      playSongForDay(4);
+      day4SealedCard.classList.add('is-opening');
+
+      const rect = day4SealedCard.getBoundingClientRect();
+      spawnDay4GoldenBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+      day4OpenTimerId = setTimeout(() => {
+        day4OpenTimerId = null;
+        day4SealedCard.classList.remove('is-opening');
+        renderDay4Card(0, false);
+        showDay4LetterPanel(true);
+      }, 820);
+    });
+  }
+
+  if (day4PagePenguinBtn) {
+    day4PagePenguinBtn.addEventListener('click', () => {
+      triggerDay4PenguinReaction(day4PagePenguinBtn);
+    });
+  }
+
+  if (day4LetterCard) {
+    day4LetterCard.querySelectorAll('.day4-corner-btn').forEach((cornerBtn) => {
+      cornerBtn.addEventListener('click', () => {
+        triggerDay4PenguinReaction(cornerBtn);
+      });
+    });
+  }
+
+  if (day4MonthTabs) {
+    day4MonthTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('.day4-month-tab');
+      if (!tab) return;
+      const idx = Number(tab.dataset.monthIdx);
+      if (Number.isInteger(idx) && idx !== activeDay4CardIdx) {
+        playSparkleTap();
+        renderDay4Card(idx, true);
+      }
+    });
+  }
+
+  if (day4PrevCardBtn) {
+    day4PrevCardBtn.addEventListener('click', () => {
+      if (activeDay4CardIdx > 0) {
+        playSparkleTap();
+        renderDay4Card(activeDay4CardIdx - 1, true);
+      }
+    });
+  }
+
+  if (day4NextCardBtn) {
+    day4NextCardBtn.addEventListener('click', () => {
+      if (activeDay4CardIdx < activeDay4Cards.length - 1) {
+        playSparkleTap();
+        renderDay4Card(activeDay4CardIdx + 1, true);
+      }
+    });
+  }
+
+  if (day4LetterCard) {
+    let day4SwipeStartX = 0;
+    day4LetterCard.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) {
+        day4SwipeStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    day4LetterCard.addEventListener('touchend', (e) => {
+      if (!activeDay4Cards.length || !e.changedTouches || !e.changedTouches.length) return;
+      if (e.target && e.target.closest('button, video')) return;
+      const diffX = e.changedTouches[0].clientX - day4SwipeStartX;
+      if (Math.abs(diffX) < 42) return;
+      if (diffX < 0 && activeDay4CardIdx < activeDay4Cards.length - 1) {
+        playSparkleTap();
+        renderDay4Card(activeDay4CardIdx + 1, true);
+      } else if (diffX > 0 && activeDay4CardIdx > 0) {
+        playSparkleTap();
+        renderDay4Card(activeDay4CardIdx - 1, true);
+      }
+    }, { passive: true });
+  }
+
+  if (day4VinylTrigger) {
+    day4VinylTrigger.addEventListener('click', () => {
+      playMagicBell();
+      showDay4VinylExperience();
+    });
+  }
+
+  if (day4ShelfTabs) {
+    day4ShelfTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('.day4-shelf-tab');
+      if (!tab) return;
+      const nextFilter = tab.dataset.shelfFilter;
+      if (!nextFilter || nextFilter === activeVinylShelfFilter) return;
+      playSparkleTap();
+      activeVinylShelfFilter = nextFilter;
+      renderDay4VinylList();
+    });
+  }
+
+  if (day4BackLetterBtn) {
+    day4BackLetterBtn.addEventListener('click', () => {
+      playSparkleTap();
+      showDay4LetterPanel(false);
+    });
+  }
+
+  function handleVinylDancerTap(btn) {
+    if (!btn) return;
+    playSparkleTap();
+    btn.classList.remove('is-tapped');
+    void btn.offsetWidth;
+    btn.classList.add('is-tapped');
+    const rect = btn.getBoundingClientRect();
+    spawnDay4PenguinParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    renderVinylPhrase(activeVinylPhraseIdx + 1, true);
+    if (isVinylPanelOpen && bgMusic && !bgMusic.paused && !bgMusic.muted) {
+      clearDay4PhraseTimer();
+      syncDay4PhraseRotation(true);
+    }
+  }
+
+  function handleTurntableTap() {
+    if (!day4Turntable) return;
+    playSparkleTap();
+    day4Turntable.classList.remove('is-vinyl-tapped');
+    void day4Turntable.offsetWidth;
+    day4Turntable.classList.add('is-vinyl-tapped');
+    const rect = day4Turntable.getBoundingClientRect();
+    spawnDay4PenguinParticles(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+      ['✨', '✦', '♪', '♫', '❤️', '💖'],
+      15
+    );
+    renderVinylPhrase(activeVinylPhraseIdx + 1, true);
+    if (isVinylPanelOpen && bgMusic && !bgMusic.paused && !bgMusic.muted) {
+      clearDay4PhraseTimer();
+      syncDay4PhraseRotation(true);
+    }
+  }
+
+  if (day4Turntable) {
+    day4Turntable.addEventListener('click', handleTurntableTap);
+    day4Turntable.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleTurntableTap();
+      }
+    });
+  }
+
+  if (day4VinylDancersBtn) {
+    day4VinylDancersBtn.addEventListener('click', () => handleVinylDancerTap(day4VinylDancersBtn));
+  }
+
+  if (day4VinylRepeatBtn) {
+    day4VinylRepeatBtn.addEventListener('click', () => {
+      playSparkleTap();
+      isVinylRepeatOne = !isVinylRepeatOne;
+      if (bgMusic && isVinylPanelOpen) {
+        bgMusic.loop = isVinylRepeatOne;
+      }
+      syncDay4VinylUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+    });
+  }
+
+  if (day4VinylShuffleBtn) {
+    day4VinylShuffleBtn.addEventListener('click', () => {
+      if (DAY4_VINYL_TRACKS.length < 2) return;
+      playMagicBell();
+      let nextIdx = activeVinylIdx;
+      while (nextIdx === activeVinylIdx) {
+        nextIdx = Math.floor(Math.random() * DAY4_VINYL_TRACKS.length);
+      }
+      selectDay4VinylTrack(nextIdx, true);
+    });
+  }
+
+  if (day4FavWaBtn) {
+    day4FavWaBtn.addEventListener('click', () => {
+      const favTracks = DAY4_VINYL_TRACKS.filter((track) => day4Favorites.includes(track.num));
+      if (!favTracks.length) {
+        playLockedTap();
+        setVinylStatus('Toca el ♡ en tus discos favoritos para enviármelos por WhatsApp ❤️');
+        return;
+      }
+      playMagicBell();
+      spawnKissShower();
+      const lines = favTracks.map((t) => `• ${t.num}. ${t.titulo} - ${t.artista}`).join('\n');
+      const waMsg = `🐧❤️ ¡Feliz 3 meses mi amor! Estas son mis canciones favoritas de nuestros 20 vinilos:\n${lines}\n\nTe pinguiamo mucho ✨`;
+      window.open(buildWhatsAppUrl(waMsg), '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  function copyTextFallback(text) {
+    try {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function showTicketCopyConfirmation() {
+    if (!day4TicketCopyBtn) return;
+    if (day4CopyTimerId) clearTimeout(day4CopyTimerId);
+    day4TicketCopyBtn.classList.add('is-copied');
+    day4TicketCopyBtn.textContent = '✓ ¡Código copiado!';
+    const rect = day4TicketCopyBtn.getBoundingClientRect();
+    spawnDay4PenguinParticles(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+      ['✨', '✦', '💛', '🎫'],
+      10
+    );
+    day4CopyTimerId = setTimeout(() => {
+      day4CopyTimerId = null;
+      if (day4TicketCopyBtn) {
+        day4TicketCopyBtn.classList.remove('is-copied');
+        day4TicketCopyBtn.textContent = '📋 Copiar código de boleto';
+      }
+    }, 2400);
+  }
+
+  if (day4TicketCopyBtn) {
+    day4TicketCopyBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playSparkleTap();
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard
+          .writeText(DAY4_TICKET_CODE)
+          .then(() => showTicketCopyConfirmation())
+          .catch(() => {
+            if (copyTextFallback(DAY4_TICKET_CODE)) {
+              showTicketCopyConfirmation();
+            }
+          });
+      } else if (copyTextFallback(DAY4_TICKET_CODE)) {
+        showTicketCopyConfirmation();
+      }
+    });
+  }
+
+  if (day4TicketSaveBtn) {
+    day4TicketSaveBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      day4TicketSaved = !day4TicketSaved;
+      saveDay4TicketSaved(day4TicketSaved);
+      syncDay4GoldenTicketUI();
+      if (day4TicketSaved) {
+        playMagicBell();
+        const rect = day4TicketSaveBtn.getBoundingClientRect();
+        spawnDay4PenguinParticles(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          ['❤️', '💖', '✨', '✦', '🎫'],
+          14
+        );
+      } else {
+        playSparkleTap();
+      }
+    });
+  }
+
+  if (day4GoldenTicket) {
+    day4GoldenTicket.addEventListener('click', (e) => {
+      if (e.target && e.target.closest('button')) return;
+      playMagicBell();
+      const rect = day4GoldenTicket.getBoundingClientRect();
+      spawnDay4PenguinParticles(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+        ['✨', '✦', '❤️', '🎫', '💛'],
+        14
+      );
+    });
+  }
+
+  if (day4VinylPlayBtn && bgMusic) {
+    day4VinylPlayBtn.addEventListener('click', () => {
+      const track = DAY4_VINYL_TRACKS[activeVinylIdx];
+      if (!currentSong || (track && currentSong.src !== track.src)) {
+        selectDay4VinylTrack(activeVinylIdx, true);
+      } else {
+        toggleBackgroundMusic();
+      }
+    });
+  }
+
+  if (day4VinylPrevBtn) {
+    day4VinylPrevBtn.addEventListener('click', () => {
+      playSparkleTap();
+      selectDay4VinylTrack(activeVinylIdx - 1, true);
+    });
+  }
+
+  if (day4VinylNextBtn) {
+    day4VinylNextBtn.addEventListener('click', () => {
+      playSparkleTap();
+      selectDay4VinylTrack(activeVinylIdx + 1, true);
+    });
+  }
+
+  if (day4VinylSeek && bgMusic) {
+    day4VinylSeek.addEventListener('input', () => {
+      isSeekingVinyl = true;
+      const dur = Number.isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : 0;
+      if (dur > 0 && day4VinylTimeCur) {
+        day4VinylTimeCur.textContent = formatTrackTime((Number(day4VinylSeek.value) / 100) * dur);
+      }
+    });
+    day4VinylSeek.addEventListener('change', () => {
+      const dur = Number.isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : 0;
+      if (dur > 0) {
+        bgMusic.currentTime = (Number(day4VinylSeek.value) / 100) * dur;
+      }
+      isSeekingVinyl = false;
+      syncVinylProgress();
+    });
+  }
+
+  if (day4VinylVolume && bgMusic) {
+    day4VinylVolume.addEventListener('input', () => {
+      userVolume = Math.max(0, Math.min(1, Number(day4VinylVolume.value)));
+      cancelFade();
+      bgMusic.muted = userVolume === 0;
+      bgMusic.volume = userVolume;
+    });
+  }
+
+  if (bgMusic) {
+    bgMusic.addEventListener('timeupdate', syncVinylProgress);
+    bgMusic.addEventListener('loadedmetadata', syncVinylProgress);
+    bgMusic.addEventListener('ended', () => {
+      if (isVinylPanelOpen) {
+        if (activeVinylIdx === 0 && !day4TicketUnlocked) {
+          day4TicketUnlocked = true;
+          saveDay4TicketUnlocked();
+          syncDay4GoldenTicketUI();
+        }
+        if (isVinylRepeatOne) {
+          selectDay4VinylTrack(activeVinylIdx, true);
+        } else {
+          selectDay4VinylTrack(activeVinylIdx + 1, true);
+        }
+      }
+    });
+    bgMusic.addEventListener('error', () => {
+      if (isVinylPanelOpen) {
+        cancelFade();
+        updateMusicUI(false);
+        syncVinylProgress();
+        const track = DAY4_VINYL_TRACKS[activeVinylIdx];
+        if (track) {
+          setVinylStatus(`Agrega "${track.titulo}" en musica/ para escucharla 🎵`);
+        }
+      }
+    });
   }
 
   if (scrapbookBackBtn) {
@@ -2265,6 +4183,25 @@
               texto: '#2e2518',
               nota: 'Descubriste el regalo dorado mi amor, ahora solo mirame con esos ojitos lindos y que pasa si brindamos otra vez porque despues de tanto te encontré y tal parece que yo me acostumbre a ti en un solo día y no hay ninguna estupida cancion que pueda expresar cuanto te amo y como ahora que te encontre no quiero ver a nadie mas porque crei que el amor era blanco y negro pero es dorado como la luz de día.',
             },
+          };
+        }
+        if (dia === 4) {
+          return {
+            dia: 4,
+            tema: 'golden-letter',
+            titulo: 'Nuestros 3 meses juntos',
+            mensaje: '',
+            imagen: 'img/foto10.jpeg',
+            link: '',
+            especial: true,
+            etiqueta: '3 meses',
+            parrafos: [
+              'Mi amor, felices 3 meses mi vida ❤️',
+              'El dorado en esta puerta no es casualidad, porque una canción dice que el amor es dorado como la luz del día… y la verdad, mi amor, yo creí que era blanco y negro, pero me di cuenta de que contigo a mi lado es dorado como luz de día. Hoy brindo por nosotros, porque en estos 3 meses hemos demostrado el amor que nos tenemos. Sé que no es fácil no vernos todos los días, pero créeme cuando te digo que mi corazón siempre te escoge todo el tiempo.',
+              'Cuando te veo y no digo nada, mi amor, estoy diciendo te amo. No hay otros ojitos lindos que quisiera ver el resto de mi vida que no sean los tuyos, porque me mata tu mirada y el acento de tu voz es mi sonido favorito. No me pienso ir nunca de tu vida, porque créeme, amorcito, que yo moriría por ti. No hay ninguna estúpida canción que pueda explicar lo que siento cuando estoy cerca de ti; siento que tú apareciste para cambiar mi suerte, me está encantando conocerte mi vida y siento que tú y yo somos un para siempre. Quiero que me enseñes a bailar para que seas mi baile inolvidable. ❤️',
+              'Te amo con todo mi corazón, mi amor, y sé que tú eres la persona indicada para mí, porque cuando te veo siento que no necesito nada más dulce que tenerte a mi lado y quiero hacerte feliz por el resto de mi vida. Tu presencia en mi vida me hace sentir como en varias canciones de amor, mi vida.',
+              'Te pinguiamooo mi amor 🐧❤️',
+            ],
           };
         }
         return {

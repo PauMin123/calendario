@@ -167,12 +167,20 @@
   },
   {
     "dia": 4,
-    "titulo": "",
+    "tema": "golden-letter",
+    "titulo": "Nuestros 3 meses juntos",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/foto10.jpeg",
     "link": "",
     "especial": true,
-    "etiqueta": "3 meses"
+    "etiqueta": "3 meses",
+    "parrafos": [
+      "Mi amor, felices 3 meses mi vida ❤️",
+      "El dorado en esta puerta no es casualidad, porque una canción dice que el amor es dorado como la luz del día… y la verdad, mi amor, yo creí que era blanco y negro, pero me di cuenta de que contigo a mi lado es dorado como luz de día. Hoy brindo por nosotros, porque en estos 3 meses hemos demostrado el amor que nos tenemos. Sé que no es fácil no vernos todos los días, pero créeme cuando te digo que mi corazón siempre te escoge todo el tiempo.",
+      "Cuando te veo y no digo nada, mi amor, estoy diciendo te amo. No hay otros ojitos lindos que quisiera ver el resto de mi vida que no sean los tuyos, porque me mata tu mirada y el acento de tu voz es mi sonido favorito. No me pienso ir nunca de tu vida, porque créeme, amorcito, que yo moriría por ti. No hay ninguna estúpida canción que pueda explicar lo que siento cuando estoy cerca de ti; siento que tú apareciste para cambiar mi suerte, me está encantando conocerte mi vida y siento que tú y yo somos un para siempre. Quiero que me enseñes a bailar para que seas mi baile inolvidable. ❤️",
+      "Te amo con todo mi corazón, mi amor, y sé que tú eres la persona indicada para mí, porque cuando te veo siento que no necesito nada más dulce que tenerte a mi lado y quiero hacerte feliz por el resto de mi vida. Tu presencia en mi vida me hace sentir como en varias canciones de amor, mi vida.",
+      "Te pinguiamooo mi amor 🐧❤️"
+    ]
   },
   {
     "dia": 5,

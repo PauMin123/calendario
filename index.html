@@ -207,6 +207,238 @@
         </div>
       </div>
 
+      <!-- Puerta dorada del Día 4 (4 de diciembre · 3 meses) + secreto de vinilo -->
+      <div id="day4-golden-view" class="day4-golden-view hidden">
+        <div class="day4-topbar">
+          <span class="day4-tag">PUERTA DORADA · 3 MESES</span>
+          <button id="day4-audio-btn" class="scrapbook-audio-btn day4-audio-btn" type="button"
+            aria-label="Pausar o reproducir música">
+            <span id="day4-audio-icon">♪</span>
+            <span id="day4-audio-label">Ojitos Lindos</span>
+          </button>
+        </div>
+
+        <div id="day4-sealed-panel" class="day4-sealed-panel">
+          <button id="day4-sealed-card" class="day4-sealed-card" type="button"
+            aria-label="Tocar el sobre dorado o al pingüinito rey dorado para abrir tu carta de 3 meses">
+            <span class="day4-sealed-badge">✨ Puerta Dorada · 3 Meses ✨</span>
+
+            <div class="day4-envelope-stage" aria-hidden="true">
+              <div id="day4-king-penguin" class="day4-king-penguin"></div>
+
+              <div class="day4-envelope-3d">
+                <div class="day4-envelope-shadow"></div>
+                <div class="day4-envelope-back"></div>
+                <div class="day4-envelope-slip">
+                  <span class="day4-slip-line is-title"></span>
+                  <span class="day4-slip-line"></span>
+                  <span class="day4-slip-line is-short"></span>
+                </div>
+                <div class="day4-envelope-pocket"></div>
+                <div class="day4-envelope-flap">
+                  <span class="day4-envelope-wax">❤️</span>
+                </div>
+              </div>
+            </div>
+
+            <span class="day4-sealed-cta">Toca el sobre o al pingüinito dorado para abrir ✨</span>
+          </button>
+        </div>
+
+        <div id="day4-letter-panel" class="day4-letter-panel hidden">
+          <div id="day4-month-tabs" class="day4-month-tabs" role="tablist" aria-label="Tarjetas de los 3 meses">
+            <button type="button" class="day4-month-tab is-active" data-month-idx="0" role="tab" aria-selected="true">Mes 1</button>
+            <button type="button" class="day4-month-tab" data-month-idx="1" role="tab" aria-selected="false">Mes 2</button>
+            <button type="button" class="day4-month-tab" data-month-idx="2" role="tab" aria-selected="false">Mes 3</button>
+          </div>
+
+          <article id="day4-letter-card" class="day4-letter-card">
+            <button class="day4-corner day4-corner-tl day4-corner-btn" type="button" aria-label="Pingüinito dorado"></button>
+            <button class="day4-corner day4-corner-tr day4-corner-btn" type="button" aria-label="Pingüinito dorado"></button>
+            <button class="day4-corner day4-corner-bl day4-corner-btn" type="button" aria-label="Pingüinito dorado"></button>
+            <button id="day4-vinyl-trigger" class="day4-corner day4-corner-br day4-vinyl-trigger" type="button"
+              aria-label="Adorno de carta"></button>
+
+            <div class="day4-letter-ornament" aria-hidden="true">
+              <span class="day4-ornament-line"></span>
+              <span id="day4-card-kicker" class="day4-card-kicker">MES 1 DE 3 · ✦</span>
+              <span class="day4-ornament-line"></span>
+            </div>
+
+            <div id="day4-letter-body" class="day4-letter-body"></div>
+
+            <div id="day4-letter-media" class="day4-letter-media hidden"></div>
+
+            <div id="day4-letter-extras" class="day4-letter-extras">
+              <div id="day4-padlock-slot" class="day4-padlock-slot hidden"></div>
+              <button id="day4-page-penguin-btn" class="day4-page-penguin-btn" type="button"
+                aria-label="Pingüinito dorado de la página">
+                <span id="day4-page-penguin-svg" class="day4-page-penguin-svg" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div id="day4-letter-footer" class="day4-letter-footer hidden">
+              <p id="day4-letter-signature" class="day4-letter-signature"></p>
+            </div>
+          </article>
+
+          <div class="day4-card-controls">
+            <button id="day4-prev-card-btn" class="day4-card-nav-btn" type="button">← Anterior</button>
+            <div id="day4-card-dots" class="day4-card-dots" aria-hidden="true">
+              <span class="day4-card-dot is-active"></span>
+              <span class="day4-card-dot"></span>
+              <span class="day4-card-dot"></span>
+            </div>
+            <button id="day4-next-card-btn" class="day4-card-nav-btn" type="button">Siguiente →</button>
+          </div>
+        </div>
+
+        <div id="day4-vinyl-panel" class="day4-vinyl-panel hidden">
+          <div class="day4-vinyl-ambient" aria-hidden="true">
+            <span class="dv-flake f1">❄️</span>
+            <span class="dv-flake f2">✦</span>
+            <span class="dv-flake f3">❄️</span>
+            <span class="dv-flake f4">✦</span>
+            <span class="dv-flake f5">❄️</span>
+            <span class="dv-flake f6">✦</span>
+          </div>
+
+          <div class="day4-vinyl-stage">
+            <p class="day4-vinyl-kicker">20 VINILOS DE ANIVERSARIO · 3 MESES ❄️❤️</p>
+
+            <div class="day4-turntable-wrap">
+              <div id="day4-turntable" class="day4-turntable" role="button" tabindex="0"
+                title="Toca el vinilo para lanzar destellos y cambiar frase"
+                aria-label="Tocar el vinilo para lanzar destellos y cambiar frase">
+                <div class="day4-turntable-platter" aria-hidden="true"></div>
+                <div id="day4-vinyl-disc" class="day4-vinyl-disc" aria-hidden="true">
+                  <div class="day4-vinyl-sheen"></div>
+                  <div class="day4-vinyl-grooves"></div>
+                  <div class="day4-vinyl-label">
+                    <span id="day4-vinyl-label-num" class="day4-vinyl-label-num">01</span>
+                    <span id="day4-vinyl-label-title">Ojitos Lindos</span>
+                  </div>
+                  <div class="day4-vinyl-spindle"></div>
+                </div>
+                <div id="day4-vinyl-arm" class="day4-vinyl-arm" aria-hidden="true"></div>
+                <div id="day4-vinyl-led" class="day4-turntable-led" aria-hidden="true">
+                  <span class="day4-led-dot"></span>
+                  <span id="day4-led-text" class="day4-led-text">PAUSA</span>
+                </div>
+              </div>
+
+              <div class="day4-vinyl-companions">
+                <div id="day4-vinyl-phrase-bubble" class="day4-vinyl-phrase-bubble" aria-live="polite">
+                  <p id="day4-vinyl-phrase-text" class="day4-vinyl-phrase-text">Te pinguiamo ❤️</p>
+                </div>
+                <button id="day4-vinyl-dancers-btn" class="day4-vinyl-dancers-btn" type="button"
+                  aria-label="Pingüinitos con bufandas bailando agarrados de las aletas">
+                  <span id="day4-dance-snow" class="day4-dance-snow" aria-hidden="true"></span>
+                  <span id="day4-couple-svg" class="day4-couple-svg" aria-hidden="true"></span>
+                  <span id="day4-dance-hearts" class="day4-dance-hearts" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="day4-vinyl-now">
+              <div class="day4-vinyl-meta-row">
+                <span id="day4-vinyl-track-num" class="day4-vinyl-track-num">01 / 20</span>
+                <span id="day4-vinyl-special-badge" class="day4-vinyl-special-badge">✦ 3 Meses · 04/12/2026 · La más especial</span>
+                <span id="day4-vinyl-eq" class="day4-vinyl-eq" aria-hidden="true">
+                  <span class="day4-eq-bar"></span>
+                  <span class="day4-eq-bar"></span>
+                  <span class="day4-eq-bar"></span>
+                  <span class="day4-eq-bar"></span>
+                  <span class="day4-eq-bar"></span>
+                </span>
+                <span class="day4-vinyl-meta-accents" aria-hidden="true">❄️ ❤️ ✨</span>
+              </div>
+              <h4 id="day4-vinyl-now-title" class="day4-vinyl-now-title">Ojitos Lindos</h4>
+              <p id="day4-vinyl-now-artist" class="day4-vinyl-now-artist">Bad Bunny</p>
+              <p id="day4-vinyl-now-quote" class="day4-vinyl-now-quote"></p>
+              <p id="day4-vinyl-status" class="day4-vinyl-status hidden"></p>
+            </div>
+
+            <div class="day4-vinyl-progress-row">
+              <span id="day4-vinyl-time-cur" class="day4-vinyl-time">0:00</span>
+              <input id="day4-vinyl-seek" class="day4-vinyl-seek" type="range" min="0" max="100" value="0"
+                aria-label="Progreso de la canción" />
+              <span id="day4-vinyl-time-dur" class="day4-vinyl-time">0:00</span>
+            </div>
+
+            <div class="day4-vinyl-controls-row">
+              <div class="day4-vinyl-transport">
+                <button id="day4-vinyl-repeat-btn" class="day4-vinyl-mode-btn" type="button"
+                  aria-pressed="false" title="Repetir canción" aria-label="Repetir canción">🔁 Repetir</button>
+                <button id="day4-vinyl-prev-btn" class="day4-vinyl-step-btn" type="button"
+                  aria-label="Canción anterior">⏮</button>
+                <button id="day4-vinyl-play-btn" class="day4-vinyl-play-btn" type="button">
+                  ❚❚ Pausar
+                </button>
+                <button id="day4-vinyl-next-btn" class="day4-vinyl-step-btn" type="button"
+                  aria-label="Siguiente canción">⏭</button>
+                <button id="day4-vinyl-shuffle-btn" class="day4-vinyl-mode-btn" type="button"
+                  title="Canción sorpresa" aria-label="Canción sorpresa">✨ Sorpresa</button>
+              </div>
+              <label class="day4-vinyl-vol-wrap">
+                <span aria-hidden="true">🔊</span>
+                <input id="day4-vinyl-volume" class="day4-vinyl-volume" type="range" min="0" max="1" step="0.05"
+                  value="0.3" aria-label="Volumen del tocadiscos" />
+              </label>
+            </div>
+          </div>
+
+          <div id="day4-golden-ticket" class="day4-golden-ticket hidden"
+            aria-label="Boleto Dorado de 3 Meses · 04/12/2026 · Ojitos Lindos">
+            <div class="day4-ticket-notch day4-ticket-notch-l" aria-hidden="true"></div>
+            <div class="day4-ticket-notch day4-ticket-notch-r" aria-hidden="true"></div>
+            <div class="day4-ticket-body">
+              <div class="day4-ticket-top">
+                <span class="day4-ticket-kicker">✦ 3 MESES · LA CANCIÓN MÁS ESPECIAL · DISCO #01</span>
+                <span class="day4-ticket-serial">04/12/2026</span>
+              </div>
+              <h4 class="day4-ticket-title">Boleto Dorado · Ojitos Lindos</h4>
+              <p class="day4-ticket-sub">“No hay otros ojitos lindos que quisiera ver el resto de mi vida que no sean los tuyos”</p>
+              <div class="day4-ticket-folio-row">
+                <span id="day4-ticket-code" class="day4-ticket-code">Folio: PINGU-0412-OJITOS</span>
+                <span id="day4-ticket-saved-badge" class="day4-ticket-saved-badge hidden">★ Recuerdo guardado</span>
+              </div>
+              <div class="day4-ticket-actions">
+                <button id="day4-ticket-copy-btn" class="day4-ticket-action-btn" type="button">
+                  📋 Copiar código de boleto
+                </button>
+                <button id="day4-ticket-save-btn" class="day4-ticket-action-btn is-save" type="button" aria-pressed="false">
+                  💖 Guardar recuerdo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="day4-vinyl-shelf-card">
+            <div class="day4-vinyl-shelf-header">
+              <span>Estante Dorado · 20 Discos</span>
+              <span aria-hidden="true">❄️ ❤️ ✦</span>
+            </div>
+            <div id="day4-shelf-tabs" class="day4-shelf-tabs" role="tablist" aria-label="Filtrar discos del álbum doble">
+              <button class="day4-shelf-tab is-active" type="button" role="tab" aria-selected="true" data-shelf-filter="all">Todos (20)</button>
+              <button class="day4-shelf-tab" type="button" role="tab" aria-selected="false" data-shelf-filter="a">Lado A · 01–10</button>
+              <button class="day4-shelf-tab" type="button" role="tab" aria-selected="false" data-shelf-filter="b">Lado B · 11–20</button>
+            </div>
+            <div class="day4-fav-share-row">
+              <span id="day4-fav-count" class="day4-fav-count">♡ 0 favoritas</span>
+              <button id="day4-fav-wa-btn" class="day4-fav-wa-btn" type="button">
+                Enviar mis favoritas 💌
+              </button>
+            </div>
+            <div id="day4-vinyl-list" class="day4-vinyl-list" role="list" aria-label="Estante de 20 discos de vinilo"></div>
+          </div>
+
+          <button id="day4-back-letter-btn" class="day4-back-letter-btn" type="button">
+            ← Volver a la carta dorada
+          </button>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
