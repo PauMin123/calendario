@@ -184,21 +184,23 @@
   },
   {
     "dia": 5,
-    "titulo": "",
+    "tema": "wrapped",
+    "titulo": "Nuestro Pingüi-Wrapped",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/pinguinos.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Wrapped"
   },
   {
     "dia": 6,
-    "titulo": "",
+    "tema": "wishlist",
+    "titulo": "Mi Wish List de Navidad",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/pinguinos.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Wish List"
   },
   {
     "dia": 7,

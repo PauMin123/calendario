@@ -1,6 +1,6 @@
 /* =========================================================
-   LÓGICA DEL CALENDARIO DE PINGUINAVIDAD (MAGIA COMPLETA)
-   ========================================================= */
+  LÓGICA DEL CALENDARIO DE PINGUINAVIDAD (MAGIA COMPLETA)
+  ========================================================= */
 (() => {
   const STORAGE_KEY = 'pinguinavidad_abiertos_v1';
   const STORAGE_EXTRA_KEY = 'pinguinavidad_extra_25_31_v1';
@@ -10,6 +10,11 @@
   const STORAGE_DAY4_TICKET_KEY = 'pinguinavidad_dia4_boleto_ojitos_v1';
   const STORAGE_DAY4_TICKET_SAVED_KEY = 'pinguinavidad_dia4_recuerdo_ojitos_v1';
   const DAY4_TICKET_CODE = 'PINGU-0412-OJITOS';
+  const STORAGE_DAY5_VINYLS_KEY = 'pinguinavidad_dia5_vinilos_v1';
+  const STORAGE_DAY5_PLANS_KEY = 'pinguinavidad_dia5_planes_v1';
+  const STORAGE_DAY5_WISHES_KEY = 'pinguinavidad_dia5_deseos_v1';
+  const STORAGE_KISS_COUNT_KEY = 'pinguinavidad_pinguibesitos_v1';
+  const STORAGE_DAY6_WISHLIST_KEY = 'pinguinavidad_dia6_wishlist_v1';
 
   const params = new URLSearchParams(window.location.search);
   const isTestMode = params.get('test') === '1';
@@ -135,6 +140,41 @@
   const day4FavWaBtn = document.getElementById('day4-fav-wa-btn');
   const day4VinylList = document.getElementById('day4-vinyl-list');
   const day4BackLetterBtn = document.getElementById('day4-back-letter-btn');
+  const day5WrappedView = document.getElementById('day5-wrapped-view');
+  const day5AudioBtn = document.getElementById('day5-audio-btn');
+  const day5AudioIcon = document.getElementById('day5-audio-icon');
+  const day5AudioLabel = document.getElementById('day5-audio-label');
+  const day5ProgressBar = document.getElementById('day5-progress-bar');
+  const day5SlidesStage = document.getElementById('day5-slides-stage');
+  const day5PenguinHeroBtn = document.getElementById('day5-penguin-hero-btn');
+  const day5PenguinGreeting = document.getElementById('day5-penguin-greeting');
+  const day5KissStatCard = document.getElementById('day5-kiss-stat-card');
+  const day5KissStatNum = document.getElementById('day5-kiss-stat-num');
+  const day5VinylsCount = document.getElementById('day5-vinyls-count');
+  const day5VinylGrid = document.getElementById('day5-vinyl-grid');
+  const day5VinylStatus = document.getElementById('day5-vinyl-status');
+  const day5PlansCount = document.getElementById('day5-plans-count');
+  const day5JumpingPenguin = document.getElementById('day5-jumping-penguin');
+  const day5PlansGrid = document.getElementById('day5-plans-grid');
+  const day5WishForm = document.getElementById('day5-wish-form');
+  const day5WishInput = document.getElementById('day5-wish-input');
+  const day5WaBtn = document.getElementById('day5-wa-btn');
+  const day5PrevBtn = document.getElementById('day5-prev-btn');
+  const day5SlideIndicator = document.getElementById('day5-slide-indicator');
+  const day5NextBtn = document.getElementById('day5-next-btn');
+  const day6WishlistView = document.getElementById('day6-wishlist-view');
+  const day6SantaPenguin = document.getElementById('day6-santa-penguin');
+  const day6PenguinNote = document.getElementById('day6-penguin-note');
+  const day6WishForm = document.getElementById('day6-wish-form');
+  const day6CatPills = document.getElementById('day6-cat-pills');
+  const day6InspirationChips = document.getElementById('day6-inspiration-chips');
+  const day6WishName = document.getElementById('day6-wish-name');
+  const day6IllusionPills = document.getElementById('day6-illusion-pills');
+  const day6WishDetails = document.getElementById('day6-wish-details');
+  const day6WishlistCount = document.getElementById('day6-wishlist-count');
+  const day6EmptyState = document.getElementById('day6-empty-state');
+  const day6WishlistGrid = document.getElementById('day6-wishlist-grid');
+  const day6WaBtn = document.getElementById('day6-wa-btn');
   const goldenGiftSlot = document.getElementById('golden-gift-slot');
   const goldenGiftEmblem = document.getElementById('golden-gift-emblem');
   const goldenEmblemPenguin = document.getElementById('golden-emblem-penguin');
@@ -202,6 +242,7 @@
     2: { titulo: 'Lover', src: 'musica/Lover.mp3' },
     3: { titulo: 'Sweet Nothing', src: 'musica/Sweet_Nothing.mp3' },
     4: { titulo: 'My One and Only Love', src: 'musica/My%20one%20and%20only%20love.mp3', startAt: 0 },
+    5: { titulo: '23 - Morat', src: 'musica/23.mp3', startAt: 0 },
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -390,6 +431,39 @@
     'Quiero ser tu baile inolvidable ❤️',
   ];
 
+  // =========================================================
+  // PUERTA 5 · ARREGLO EDITABLE DE LOS 10 VINILOS (21 AL 30)
+  // Edita aquí el título o asigna la ruta en audioSrc (ej. "musica/MonaLisa.mp3")
+  // =========================================================
+  const DAY5_WRAPPED_VINYLS = [
+    { num: 21, titulo: 'Mona Lisa', audioSrc: 'musica/Mona%20Lisa.mp3' },
+    { num: 22, titulo: 'Gone gone gone', audioSrc: 'musica/Gone%20gone%20gone.mp3' },
+    { num: 23, titulo: 'Love me like you do', audioSrc: 'musica/Love%20me%20like%20you%20do.mp3' },
+    { num: 24, titulo: 'Agosto', audioSrc: 'musica/Agosto.mp3' },
+    { num: 25, titulo: 'Blank Space', audioSrc: 'musica/Blank%20Space.mp3' },
+    { num: 26, titulo: 'Si supieras', audioSrc: 'musica/Si%20supieras.mp3' },
+    { num: 27, titulo: 'Delicate', audioSrc: 'musica/Delicate.mp3' },
+    { num: 28, titulo: 'Ours', audioSrc: 'musica/Ours.mp3' },
+    { num: 29, titulo: 'Endgame', audioSrc: 'musica/Endgame.mp3' },
+    { num: 30, titulo: "They don't know about us", audioSrc: 'musica/They%20dont%20know%20about%20us.mp3' },
+  ];
+
+  const DAY5_DEFAULT_PLANS = [
+    { id: 'plan-peliculas', titulo: 'Noche de películas', icono: '🎬' },
+    { id: 'plan-mirador', titulo: 'Mirador al atardecer', icono: '🌅' },
+    { id: 'plan-avengers', titulo: 'Avengers: Doomsday', icono: '🦸‍♂️' },
+    { id: 'plan-espontanea', titulo: 'Cita espontánea', icono: '✨' },
+    { id: 'plan-romantica', titulo: 'Cita romántica', icono: '🕯️' },
+    { id: 'plan-playa', titulo: 'Viaje a la playa', icono: '🏖️' },
+  ];
+
+  const DAY5_PENGUIN_GREETINGS = [
+    '¡Hola, mi pinguicolochita! 👋💛',
+    '¡Listo nuestro Pingüi-Wrapped! 🐧✨',
+    '¡Te pinguiamo con todo mi corazón! 💋',
+    '¡Desliza para descubrir cada sorpresa! 📀',
+  ];
+
   const TARGET_VOLUME = 0.3;
   let userVolume = TARGET_VOLUME;
   let activeVinylIdx = 0;
@@ -399,6 +473,18 @@
   let day4Favorites = loadDay4Favorites();
   let day4TicketUnlocked = loadDay4TicketUnlocked();
   let day4TicketSaved = loadDay4TicketSaved();
+  let day5SlideIdx = 0;
+  let day5RevealedVinyls = loadDay5RevealedVinyls();
+  let day5MarkedPlans = loadDay5MarkedPlans();
+  let day5CustomWishes = loadDay5CustomWishes();
+  let pinguibesitosCount = loadPinguibesitosCount();
+  let day5PlayingVinylNum = null;
+  let day5FirstTapAudioBound = false;
+  let day5JumpTimerId = null;
+  let day5GreetingIdx = 0;
+  let day6WishlistItems = loadDay6Wishlist();
+  let day6SelectedCategory = 'Para lucir';
+  let day6SelectedIllusion = 'Súper deseo ✨';
   let day4CopyTimerId = null;
   let day4PhraseTimerId = null;
   let day4DanceHeartsTimerId = null;
@@ -972,7 +1058,7 @@
 
   function resumeDanceAudioContext() {
     if (danceAnalyserCtx && danceAnalyserCtx.state === 'suspended') {
-      danceAnalyserCtx.resume().catch(() => {});
+      danceAnalyserCtx.resume().catch(() => { });
     }
   }
 
@@ -1203,6 +1289,13 @@
       day4AudioIcon.textContent = isPlaying ? '♪' : '❚❚';
       day4AudioLabel.textContent = isPlaying ? currentSong.titulo : `${currentSong.titulo} (pausa)`;
     }
+    if (day5AudioBtn && day5AudioIcon && day5AudioLabel && activeModalDay === 5) {
+      const labelTitle = (currentSong && currentSong.titulo) || '23 - Morat';
+      day5AudioBtn.classList.toggle('is-paused', !isPlaying);
+      day5AudioIcon.textContent = isPlaying ? '♪' : '❚❚';
+      day5AudioLabel.textContent = isPlaying ? labelTitle : `${labelTitle} (pausa)`;
+      syncDay5VinylPlayingState();
+    }
     syncDay4VinylUI(isPlaying);
   }
 
@@ -1250,7 +1343,7 @@
           bgMusic.pause();
           bgMusic.currentTime = 0;
           bgMusic.muted = false;
-        }).catch(() => {});
+        }).catch(() => { });
       }
     }
   }
@@ -1458,6 +1551,96 @@
       } else {
         localStorage.removeItem(STORAGE_DAY4_TICKET_SAVED_KEY);
       }
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay5RevealedVinyls() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY5_VINYLS_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveDay5RevealedVinyls() {
+    try {
+      localStorage.setItem(STORAGE_DAY5_VINYLS_KEY, JSON.stringify(day5RevealedVinyls));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay5MarkedPlans() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY5_PLANS_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveDay5MarkedPlans() {
+    try {
+      localStorage.setItem(STORAGE_DAY5_PLANS_KEY, JSON.stringify(day5MarkedPlans));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay5CustomWishes() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY5_WISHES_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveDay5CustomWishes() {
+    try {
+      localStorage.setItem(STORAGE_DAY5_WISHES_KEY, JSON.stringify(day5CustomWishes));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadPinguibesitosCount() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KISS_COUNT_KEY);
+      const parsed = Number.parseInt(raw || '0', 10);
+      return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function savePinguibesitosCount() {
+    try {
+      localStorage.setItem(STORAGE_KISS_COUNT_KEY, String(pinguibesitosCount));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay6Wishlist() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY6_WISHLIST_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveDay6Wishlist() {
+    try {
+      localStorage.setItem(STORAGE_DAY6_WISHLIST_KEY, JSON.stringify(day6WishlistItems));
     } catch {
       // Ignorar si localStorage no está disponible
     }
@@ -1801,8 +1984,8 @@
       const doorImg = item.imagen && item.imagen.trim() !== ''
         ? item.imagen
         : item.dia === 4
-        ? 'img/foto10.jpeg'
-        : '';
+          ? 'img/foto10.jpeg'
+          : '';
       const day4Sparkles = item.dia === 4
         ? `<span class="day4-interior-sparkle is-tl" aria-hidden="true">✦</span>
            <span class="day4-interior-sparkle is-tr" aria-hidden="true">✦</span>
@@ -1825,8 +2008,8 @@
       const frostEngrave = item.dia === 4
         ? DAY4_HEART_ENGRAVE
         : item.dia === 31
-        ? DAY31_STAR_ENGRAVE
-        : FROST_ENGRAVES[idx % FROST_ENGRAVES.length];
+          ? DAY31_STAR_ENGRAVE
+          : FROST_ENGRAVES[idx % FROST_ENGRAVES.length];
 
       slot.innerHTML = `
         <div class="ice-interior">
@@ -2316,8 +2499,8 @@
         activeTheme === 'golden'
           ? 'Abriendo Regalo Dorado #12 ✨'
           : activeTheme === 'barcelona'
-          ? `Abriendo regalo #${idx + 1} · FC Barcelona`
-          : `Abriendo regalo #${idx + 1} · Slytherin`;
+            ? `Abriendo regalo #${idx + 1} · FC Barcelona`
+            : `Abriendo regalo #${idx + 1} · Slytherin`;
     }
 
     giftUnwrapTimerId = setTimeout(() => {
@@ -3282,6 +3465,454 @@
     updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
   }
 
+  /* =========================================================
+     PUERTA 5 · NUESTRO PINGÜI-WRAPPED (4 SLIDES)
+     ========================================================= */
+  function syncPinguibesitosUI() {
+    if (day5KissStatNum) {
+      day5KissStatNum.textContent = String(pinguibesitosCount);
+    }
+    if (kissBtn) {
+      kissBtn.textContent =
+        pinguibesitosCount > 0
+          ? `Mandar un pinguibesito 🐧💋 (${pinguibesitosCount})`
+          : 'Mandar un pinguibesito 🐧💋';
+    }
+  }
+
+  function incrementPinguibesitos(triggerEl = null) {
+    pinguibesitosCount += 1;
+    savePinguibesitosCount();
+    syncPinguibesitosUI();
+    if (triggerEl) {
+      triggerEl.classList.remove('is-bumping');
+      void triggerEl.offsetWidth;
+      triggerEl.classList.add('is-bumping');
+    }
+  }
+
+  function getDay5AllPlans() {
+    return [...DAY5_DEFAULT_PLANS, ...day5CustomWishes];
+  }
+
+  function syncDay5VinylPlayingState() {
+    if (!day5VinylGrid) return;
+    day5VinylGrid.querySelectorAll('.day5-vinyl-card').forEach((card) => {
+      const num = Number(card.dataset.vinylNum);
+      const isPlayingThis =
+        day5PlayingVinylNum === num &&
+        Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted);
+      card.classList.toggle('is-playing', isPlayingThis);
+    });
+  }
+
+  function setDay5VinylCardMarkup(cardBtn, vinyl, revealed) {
+    if (revealed) {
+      cardBtn.innerHTML = `
+        <div class="day5-vinyl-d4-top">
+          <span class="day5-vinyl-num-tag">#${vinyl.num}</span>
+          <span class="day5-vinyl-d4-rotor" aria-hidden="true">
+            <span class="day5-vinyl-d4-sheen"></span>
+            <span class="day5-vinyl-d4-label">
+              <span class="day5-vinyl-d4-hole"></span>
+            </span>
+          </span>
+        </div>
+        <h5 class="day5-vinyl-song-title"></h5>
+      `;
+      cardBtn.querySelector('.day5-vinyl-song-title').textContent = vinyl.titulo;
+      cardBtn.setAttribute('aria-label', `Vinilo ${vinyl.num}: ${vinyl.titulo}`);
+    } else {
+      cardBtn.innerHTML = `
+        <span class="day5-vinyl-seal">
+          <span>#${vinyl.num}</span>
+          <span class="day5-vinyl-seal-sub">VINILO</span>
+        </span>
+        <span class="day5-vinyl-front-hint">Toca para revelar</span>
+      `;
+      cardBtn.setAttribute(
+        'aria-label',
+        `Vinilo ${vinyl.num} cubierto con sello dorado, toca para revelar`
+      );
+    }
+  }
+
+  function renderDay5VinylsGrid() {
+    if (!day5VinylGrid) return;
+    day5VinylGrid.innerHTML = '';
+
+    DAY5_WRAPPED_VINYLS.forEach((vinyl) => {
+      const revealed = day5RevealedVinyls.includes(vinyl.num);
+      const isPlayingThis =
+        day5PlayingVinylNum === vinyl.num &&
+        Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted);
+      const cardBtn = document.createElement('button');
+      cardBtn.type = 'button';
+      cardBtn.className = `day5-vinyl-card${revealed ? ' is-revealed' : ''}${isPlayingThis ? ' is-playing' : ''}`;
+      cardBtn.setAttribute('role', 'listitem');
+      cardBtn.dataset.vinylNum = String(vinyl.num);
+
+      setDay5VinylCardMarkup(cardBtn, vinyl, revealed);
+
+      cardBtn.addEventListener('click', () => {
+        const isAlreadyRevealed = day5RevealedVinyls.includes(vinyl.num);
+        playSparkleTap();
+
+        if (!isAlreadyRevealed) {
+          day5RevealedVinyls.push(vinyl.num);
+          saveDay5RevealedVinyls();
+          cardBtn.classList.add('is-revealed');
+          setDay5VinylCardMarkup(cardBtn, vinyl, true);
+          const rect = cardBtn.getBoundingClientRect();
+          spawnBurstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          syncDay5VinylsCount();
+        } else {
+          cardBtn.classList.remove('is-pulsing');
+          void cardBtn.offsetWidth;
+          cardBtn.classList.add('is-pulsing');
+        }
+
+        if (vinyl.audioSrc && vinyl.audioSrc.trim() !== '') {
+          if (day5VinylStatus) {
+            day5VinylStatus.textContent = '';
+            day5VinylStatus.classList.add('hidden');
+          }
+          day5PlayingVinylNum = vinyl.num;
+          playSongConfig({ titulo: vinyl.titulo, src: vinyl.audioSrc.trim(), startAt: 0 }, 900);
+          syncDay5VinylPlayingState();
+        }
+      });
+
+      day5VinylGrid.appendChild(cardBtn);
+    });
+
+    syncDay5VinylsCount();
+  }
+
+  function syncDay5VinylsCount() {
+    if (!day5VinylsCount) return;
+    const count = day5RevealedVinyls.filter((num) =>
+      DAY5_WRAPPED_VINYLS.some((item) => item.num === num)
+    ).length;
+    day5VinylsCount.textContent = `${count} / ${DAY5_WRAPPED_VINYLS.length} revelados`;
+  }
+
+  function animateJumpingPenguinToCard(cardEl) {
+    if (!day5JumpingPenguin || !day5PlansGrid || !cardEl) return;
+    const stageRect = day5PlansGrid.getBoundingClientRect();
+    const cardRect = cardEl.getBoundingClientRect();
+    const targetX = Math.max(4, cardRect.left - stageRect.left + cardRect.width - 42);
+    const targetY = Math.max(-10, cardRect.top - stageRect.top - 10);
+
+    day5JumpingPenguin.style.setProperty('--jp-x', `${Math.round(targetX)}px`);
+    day5JumpingPenguin.style.setProperty('--jp-y', `${Math.round(targetY)}px`);
+    day5JumpingPenguin.classList.remove('hidden', 'is-jumping');
+    void day5JumpingPenguin.offsetWidth;
+    day5JumpingPenguin.classList.add('is-jumping');
+
+    if (day5JumpTimerId) clearTimeout(day5JumpTimerId);
+    day5JumpTimerId = setTimeout(() => {
+      day5JumpingPenguin.classList.add('hidden');
+      day5JumpingPenguin.classList.remove('is-jumping');
+      day5JumpTimerId = null;
+    }, 640);
+  }
+
+  function syncDay5PlansCount() {
+    if (!day5PlansCount) return;
+    const validIds = new Set(getDay5AllPlans().map((p) => p.id));
+    const count = day5MarkedPlans.filter((id) => validIds.has(id)).length;
+    day5PlansCount.textContent =
+      count === 1 ? '1 favorito elegido' : `${count} favoritos elegidos`;
+  }
+
+  function renderDay5PlansGrid() {
+    if (!day5PlansGrid) return;
+    day5PlansGrid.innerHTML = '';
+    const allPlans = getDay5AllPlans();
+
+    allPlans.forEach((plan) => {
+      const isFav = day5MarkedPlans.includes(plan.id);
+      const isCustom = Boolean(plan.custom);
+
+      const cardEl = document.createElement('div');
+      cardEl.className = `day5-plan-card${isFav ? ' is-favorite' : ''}`;
+      cardEl.setAttribute('role', 'listitem');
+      cardEl.setAttribute('tabindex', '0');
+      cardEl.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+
+      const badgeHTML = isFav
+        ? '<span class="day5-fav-badge">★ Favorito</span>'
+        : '';
+
+      cardEl.innerHTML = `
+        <div class="day5-plan-top">
+          <span class="day5-plan-icon" aria-hidden="true">${plan.icono || '🌟'}</span>
+          ${badgeHTML}
+        </div>
+        <p class="day5-plan-title"></p>
+      `;
+
+      cardEl.querySelector('.day5-plan-title').textContent = plan.titulo;
+
+      if (isCustom) {
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'day5-plan-remove';
+        removeBtn.setAttribute('aria-label', `Quitar deseo ${plan.titulo}`);
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          day5CustomWishes = day5CustomWishes.filter((w) => w.id !== plan.id);
+          day5MarkedPlans = day5MarkedPlans.filter((id) => id !== plan.id);
+          saveDay5CustomWishes();
+          saveDay5MarkedPlans();
+          renderDay5PlansGrid();
+        });
+        cardEl.appendChild(removeBtn);
+      }
+
+      const togglePlan = () => {
+        const idx = day5MarkedPlans.indexOf(plan.id);
+        const nowFav = idx === -1;
+        if (nowFav) {
+          day5MarkedPlans.push(plan.id);
+          playMagicBell();
+        } else {
+          day5MarkedPlans.splice(idx, 1);
+          playSparkleTap();
+        }
+        saveDay5MarkedPlans();
+        renderDay5PlansGrid();
+
+        if (nowFav) {
+          const updatedCard = day5PlansGrid.querySelector(`[data-plan-id="${plan.id}"]`);
+          if (updatedCard) {
+            animateJumpingPenguinToCard(updatedCard);
+            const rect = updatedCard.getBoundingClientRect();
+            spawnBurstParticles(rect.left + rect.width * 0.78, rect.top + 14);
+          }
+        }
+      };
+
+      cardEl.dataset.planId = plan.id;
+      cardEl.addEventListener('click', togglePlan);
+      cardEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          togglePlan();
+        }
+      });
+
+      day5PlansGrid.appendChild(cardEl);
+    });
+
+    syncDay5PlansCount();
+  }
+
+  function setDay5Slide(targetIdx) {
+    if (!day5WrappedView) return;
+    const totalSlides = 4;
+    day5SlideIdx = Math.max(0, Math.min(totalSlides - 1, targetIdx));
+
+    const slides = day5WrappedView.querySelectorAll('.day5-slide');
+    slides.forEach((slideEl, idx) => {
+      const isActive = idx === day5SlideIdx;
+      slideEl.classList.toggle('is-active', isActive);
+      slideEl.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+    });
+
+    if (day5ProgressBar) {
+      day5ProgressBar.querySelectorAll('.day5-progress-seg').forEach((seg, idx) => {
+        seg.classList.toggle('is-active', idx === day5SlideIdx);
+        seg.classList.toggle('is-complete', idx < day5SlideIdx);
+        seg.setAttribute('aria-selected', idx === day5SlideIdx ? 'true' : 'false');
+      });
+    }
+
+    if (day5PrevBtn) day5PrevBtn.disabled = day5SlideIdx === 0;
+    if (day5NextBtn) day5NextBtn.disabled = day5SlideIdx === totalSlides - 1;
+    if (day5SlideIndicator) {
+      day5SlideIndicator.textContent = `${day5SlideIdx + 1} / ${totalSlides}`;
+    }
+
+    const modalCardEl = dayModal ? dayModal.querySelector('.modal-card') : null;
+    if (modalCardEl) modalCardEl.scrollTop = 0;
+  }
+
+  function handleDay5FirstInteractionAudio(e) {
+    if (activeModalDay !== 5 || !bgMusic) {
+      unbindDay5FirstInteractionAudio();
+      return;
+    }
+    if (e && e.target && e.target.closest && e.target.closest('#day5-audio-btn')) {
+      unbindDay5FirstInteractionAudio();
+      return;
+    }
+    if (bgMusic.paused || bgMusic.muted) {
+      playSongForDay(5);
+    }
+    unbindDay5FirstInteractionAudio();
+  }
+
+  function bindDay5FirstInteractionAudio() {
+    if (day5FirstTapAudioBound) return;
+    day5FirstTapAudioBound = true;
+    document.addEventListener('pointerdown', handleDay5FirstInteractionAudio, { capture: true, once: true });
+    document.addEventListener('keydown', handleDay5FirstInteractionAudio, { capture: true, once: true });
+  }
+
+  function unbindDay5FirstInteractionAudio() {
+    if (!day5FirstTapAudioBound) return;
+    day5FirstTapAudioBound = false;
+    document.removeEventListener('pointerdown', handleDay5FirstInteractionAudio, { capture: true });
+    document.removeEventListener('keydown', handleDay5FirstInteractionAudio, { capture: true });
+  }
+
+  function openDay5WrappedView() {
+    day5SlideIdx = 0;
+    day5PlayingVinylNum = null;
+    setDay5Slide(0);
+    syncPinguibesitosUI();
+    renderDay5VinylsGrid();
+    renderDay5PlansGrid();
+    playSongForDay(5);
+    if (!bgMusic || bgMusic.paused || bgMusic.muted) {
+      bindDay5FirstInteractionAudio();
+    }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
+  /* =========================================================
+     PUERTA 6 · MI WISH LIST DE NAVIDAD
+     ========================================================= */
+  const DAY6_INSPIRATIONS = {
+    'Para lucir': ['Suéter calentito', 'Aretes dorados', 'Pijama navideña', 'Bufanda suave'],
+    Hobbies: ['Libro nuevo', 'Set de acuarelas', 'Audífonos', 'Libreta bonita'],
+    Antojos: ['Chocolates artesanales', 'Matcha o café', 'Postre favorito', 'Gomitas'],
+    'Planes juntos': ['Noche de películas', 'Cena romántica', 'Picnic al atardecer', 'Escapada de finde'],
+  };
+
+  const DAY6_CAT_REACTIONS = {
+    'Para lucir': '¡Algo hermoso para que brilles aún más! ✨👗',
+    Hobbies: '¡Me encanta apoyar lo que disfrutas hacer! 🎨📚',
+    Antojos: '¡Mmm, qué rico! Anota tu antojo favorito 🍫☕',
+    'Planes juntos': '¡Los mejores regalos son momentos juntos! 🐧💛',
+  };
+
+  function setDay6PenguinNote(message) {
+    if (!day6PenguinNote) return;
+    day6PenguinNote.textContent = message;
+    day6PenguinNote.classList.remove('is-reacting');
+    void day6PenguinNote.offsetWidth;
+    day6PenguinNote.classList.add('is-reacting');
+  }
+
+  function renderDay6InspirationChips() {
+    if (!day6InspirationChips) return;
+    day6InspirationChips.innerHTML = '';
+    const ideas = DAY6_INSPIRATIONS[day6SelectedCategory] || [];
+    ideas.forEach((idea) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'day6-chip-btn';
+      chip.textContent = `+ ${idea}`;
+      chip.addEventListener('click', () => {
+        playSparkleTap();
+        if (day6WishName) {
+          day6WishName.value = idea;
+          day6WishName.focus();
+        }
+      });
+      day6InspirationChips.appendChild(chip);
+    });
+  }
+
+  function celebrateDay6SantaPenguin() {
+    if (!day6SantaPenguin) return;
+    day6SantaPenguin.classList.remove('is-celebrating');
+    void day6SantaPenguin.offsetWidth;
+    day6SantaPenguin.classList.add('is-celebrating');
+    const rect = day6SantaPenguin.getBoundingClientRect();
+    spawnBurstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  function renderDay6Wishlist() {
+    if (!day6WishlistGrid) return;
+    day6WishlistGrid.innerHTML = '';
+
+    const count = day6WishlistItems.length;
+    if (day6WishlistCount) {
+      day6WishlistCount.textContent = count === 1 ? '1 deseo' : `${count} deseos`;
+    }
+    if (day6EmptyState) {
+      day6EmptyState.classList.toggle('hidden', count > 0);
+    }
+
+    day6WishlistItems.forEach((wish) => {
+      const card = document.createElement('article');
+      card.className = `day6-wish-card${wish.isTopFav ? ' is-top-fav' : ''}`;
+      card.setAttribute('role', 'listitem');
+
+      card.innerHTML = `
+        <div class="day6-wish-top">
+          <span class="day6-wish-cat"></span>
+          <button type="button" class="day6-wish-del-btn" aria-label="Eliminar deseo">×</button>
+        </div>
+        <h5 class="day6-wish-title"></h5>
+        <p class="day6-wish-illusion"></p>
+        <p class="day6-wish-details"></p>
+        <button type="button" class="day6-fav-btn"></button>
+      `;
+
+      card.querySelector('.day6-wish-cat').textContent = wish.categoria;
+      card.querySelector('.day6-wish-title').textContent = wish.nombre;
+      card.querySelector('.day6-wish-illusion').textContent = wish.ilusion;
+
+      const detailsEl = card.querySelector('.day6-wish-details');
+      if (wish.detalles && wish.detalles.trim() !== '') {
+        detailsEl.textContent = wish.detalles;
+      } else {
+        detailsEl.classList.add('hidden');
+      }
+
+      const favBtn = card.querySelector('.day6-fav-btn');
+      favBtn.textContent = wish.isTopFav ? '👑 Favorito #1' : '☆ Elegir Favorito #1';
+      favBtn.addEventListener('click', () => {
+        const nextState = !wish.isTopFav;
+        day6WishlistItems = day6WishlistItems.map((item) => ({
+          ...item,
+          isTopFav: item.id === wish.id ? nextState : false,
+        }));
+        saveDay6Wishlist();
+        renderDay6Wishlist();
+        if (nextState) {
+          playMagicBell();
+          setDay6PenguinNote(`👑 ¡"${wish.nombre}" es oficialmente tu Favorito #1! ✨`);
+          const rect = card.getBoundingClientRect();
+          spawnBurstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        } else {
+          playSparkleTap();
+        }
+      });
+
+      card.querySelector('.day6-wish-del-btn').addEventListener('click', () => {
+        playSparkleTap();
+        day6WishlistItems = day6WishlistItems.filter((item) => item.id !== wish.id);
+        saveDay6Wishlist();
+        renderDay6Wishlist();
+      });
+
+      day6WishlistGrid.appendChild(card);
+    });
+  }
+
+  function openDay6WishlistView() {
+    renderDay6InspirationChips();
+    renderDay6Wishlist();
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -3292,6 +3923,8 @@
     const hasDay4Golden =
       item.tema === 'golden-letter' ||
       (item.dia === 4 && Array.isArray(item.parrafos) && item.parrafos.length > 0);
+    const hasDay5Wrapped = item.tema === 'wrapped' || item.dia === 5;
+    const hasDay6Wishlist = item.tema === 'wishlist' || item.dia === 6;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -3300,21 +3933,51 @@
     if (modalCardEl) {
       modalCardEl.classList.toggle('theme-scrapbook', hasScrapbook);
       modalCardEl.classList.toggle('theme-day4-golden', hasDay4Golden);
+      modalCardEl.classList.toggle('theme-day5-wrapped', hasDay5Wrapped);
+      modalCardEl.classList.toggle('theme-day6-wishlist', hasDay6Wishlist);
     }
 
     modalDayBadge.textContent = hasScrapbook
       ? `Día ${item.dia} · ${item.dia} de diciembre`
       : item.etiqueta
-      ? `Día ${item.dia} · ${item.dia} de diciembre · ${item.etiqueta}`
-      : `Día ${item.dia} · ${item.dia} de diciembre`;
+        ? `Día ${item.dia} · ${item.dia} de diciembre · ${item.etiqueta}`
+        : `Día ${item.dia} · ${item.dia} de diciembre`;
 
     modalTitle.textContent = hasTitle ? item.titulo : `Sorpresa del Día ${item.dia}`;
 
-    if (hasDay4Golden && day4GoldenView) {
+    if (hasDay6Wishlist && day6WishlistView) {
       stopGoldenEmblemTimer();
       activeScrapItems = null;
       activeGoldenGift = null;
       activePages = null;
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day6WishlistView.classList.remove('hidden');
+      openDay6WishlistView();
+    } else if (hasDay5Wrapped && day5WrappedView) {
+      stopGoldenEmblemTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day5WrappedView.classList.remove('hidden');
+      openDay5WrappedView();
+    } else if (hasDay4Golden && day4GoldenView) {
+      stopGoldenEmblemTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
       if (letterCarousel) letterCarousel.classList.add('hidden');
       modalImageWrap.classList.add('hidden');
@@ -3322,6 +3985,7 @@
       day4GoldenView.classList.remove('hidden');
       renderDay4GoldenView(item);
     } else if (hasScrapbook && scrapbookGallery) {
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activeScrapItems = item.tarjetas;
       activeGoldenGift = item.regaloDorado || null;
@@ -3334,6 +3998,7 @@
       updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
     } else if (hasPages && letterCarousel) {
       stopGoldenEmblemTimer();
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activePages = item.paginas;
       activeScrapItems = null;
@@ -3345,6 +4010,7 @@
       renderCarouselPage(0, false);
     } else {
       stopGoldenEmblemTimer();
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activePages = null;
       activeScrapItems = null;
@@ -3402,6 +4068,16 @@
     clearDay4PhraseTimer();
     clearDay4DanceHeartsTimer();
     clearDay4DanceSnowTimer();
+    unbindDay5FirstInteractionAudio();
+    day5PlayingVinylNum = null;
+    if (day5JumpTimerId) {
+      clearTimeout(day5JumpTimerId);
+      day5JumpTimerId = null;
+    }
+    if (day5JumpingPenguin) {
+      day5JumpingPenguin.classList.add('hidden');
+      day5JumpingPenguin.classList.remove('is-jumping');
+    }
     if (bgMusic) bgMusic.loop = true;
     stopGoldenEmblemTimer();
     activeModalDay = null;
@@ -3409,10 +4085,18 @@
     activeScrapItems = null;
     activeGoldenGift = null;
     if (day4GoldenView) day4GoldenView.classList.add('hidden');
+    if (day5WrappedView) day5WrappedView.classList.add('hidden');
+    if (day6WishlistView) day6WishlistView.classList.add('hidden');
     document.body.classList.remove('modal-scrapbook-open');
     const modalCardEl = dayModal.querySelector('.modal-card');
     if (modalCardEl) {
-      modalCardEl.classList.remove('theme-scrapbook', 'theme-day4-golden', 'is-vinyl-open');
+      modalCardEl.classList.remove(
+        'theme-scrapbook',
+        'theme-day4-golden',
+        'theme-day5-wrapped',
+        'theme-day6-wishlist',
+        'is-vinyl-open'
+      );
     }
   }
 
@@ -3439,14 +4123,15 @@
     kissBtn.addEventListener('click', () => {
       playMagicBell();
       spawnKissShower();
+      incrementPinguibesitos(day5KissStatCard);
 
       if (activeModalDay === 3 || activeModalDay === 4) {
         const waMsg =
           activeModalDay === 4
             ? DAY4_KISS_MSG
             : viewingGoldenGift || loadDay3GoldenOpened()
-            ? DAY3_GOLDEN_KISS_MSG
-            : DAY3_COLLAGE_KISS_MSG;
+              ? DAY3_GOLDEN_KISS_MSG
+              : DAY3_COLLAGE_KISS_MSG;
         const waUrl = buildWhatsAppUrl(waMsg);
         window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
@@ -3480,6 +4165,264 @@
 
   if (day4AudioBtn && bgMusic) {
     day4AudioBtn.addEventListener('click', toggleBackgroundMusic);
+  }
+
+  if (day5AudioBtn && bgMusic) {
+    day5AudioBtn.addEventListener('click', () => {
+      unbindDay5FirstInteractionAudio();
+      if (!currentSong || currentSong.src !== cancionesPorDia[5].src) {
+        day5PlayingVinylNum = null;
+        playSongForDay(5);
+        syncDay5VinylPlayingState();
+      } else {
+        toggleBackgroundMusic();
+      }
+    });
+  }
+
+  if (day5ProgressBar) {
+    day5ProgressBar.addEventListener('click', (e) => {
+      const seg = e.target.closest('.day5-progress-seg');
+      if (!seg) return;
+      const idx = Number(seg.dataset.slideTarget);
+      if (Number.isInteger(idx) && idx !== day5SlideIdx) {
+        playSparkleTap();
+        setDay5Slide(idx);
+      }
+    });
+  }
+
+  if (day5PrevBtn) {
+    day5PrevBtn.addEventListener('click', () => {
+      if (day5SlideIdx > 0) {
+        playSparkleTap();
+        setDay5Slide(day5SlideIdx - 1);
+      }
+    });
+  }
+
+  if (day5NextBtn) {
+    day5NextBtn.addEventListener('click', () => {
+      if (day5SlideIdx < 3) {
+        playSparkleTap();
+        setDay5Slide(day5SlideIdx + 1);
+      }
+    });
+  }
+
+  if (day5SlidesStage) {
+    let day5SwipeStartX = 0;
+    day5SlidesStage.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) {
+        day5SwipeStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    day5SlidesStage.addEventListener('touchend', (e) => {
+      if (activeModalDay !== 5 || !e.changedTouches || !e.changedTouches.length) return;
+      if (e.target && e.target.closest && e.target.closest('input, button, form')) return;
+      const diffX = e.changedTouches[0].clientX - day5SwipeStartX;
+      if (Math.abs(diffX) < 48) return;
+      if (diffX < 0 && day5SlideIdx < 3) {
+        playSparkleTap();
+        setDay5Slide(day5SlideIdx + 1);
+      } else if (diffX > 0 && day5SlideIdx > 0) {
+        playSparkleTap();
+        setDay5Slide(day5SlideIdx - 1);
+      }
+    }, { passive: true });
+  }
+
+  if (day5PenguinHeroBtn) {
+    day5PenguinHeroBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day5GreetingIdx = (day5GreetingIdx + 1) % DAY5_PENGUIN_GREETINGS.length;
+      if (day5PenguinGreeting) {
+        day5PenguinGreeting.textContent = DAY5_PENGUIN_GREETINGS[day5GreetingIdx];
+      }
+      day5PenguinHeroBtn.classList.add('is-excited');
+      setTimeout(() => day5PenguinHeroBtn.classList.remove('is-excited'), 900);
+      const rect = day5PenguinHeroBtn.getBoundingClientRect();
+      spawnBurstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  }
+
+  if (day5KissStatCard) {
+    const triggerStatKiss = () => {
+      playMagicBell();
+      spawnKissShower();
+      incrementPinguibesitos(day5KissStatCard);
+    };
+    day5KissStatCard.addEventListener('click', triggerStatKiss);
+    day5KissStatCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerStatKiss();
+      }
+    });
+  }
+
+  if (day5WishForm && day5WishInput) {
+    day5WishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = day5WishInput.value.trim();
+      if (!text) return;
+
+      const newWish = {
+        id: `wish-${Date.now()}`,
+        titulo: text,
+        icono: '💫',
+        custom: true,
+      };
+      day5CustomWishes.push(newWish);
+      day5MarkedPlans.push(newWish.id);
+      saveDay5CustomWishes();
+      saveDay5MarkedPlans();
+      day5WishInput.value = '';
+
+      playMagicBell();
+      renderDay5PlansGrid();
+
+      const addedCard = day5PlansGrid
+        ? day5PlansGrid.querySelector(`[data-plan-id="${newWish.id}"]`)
+        : null;
+      if (addedCard) {
+        animateJumpingPenguinToCard(addedCard);
+        const rect = addedCard.getBoundingClientRect();
+        spawnBurstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+    });
+  }
+
+  if (day5WaBtn) {
+    day5WaBtn.addEventListener('click', () => {
+      playMagicBell();
+      const allPlans = getDay5AllPlans();
+      const selectedPlans = allPlans.filter((p) => day5MarkedPlans.includes(p.id));
+      const customWishesOnly = day5CustomWishes.filter((w) => !day5MarkedPlans.includes(w.id));
+
+      const lines = [
+        'Hola mi amor 🐧💛 Acabo de ver nuestra Puerta 5 · Pingüi-Wrapped y estas son mis elecciones:',
+        '',
+      ];
+
+      if (selectedPlans.length > 0) {
+        lines.push('✨ Planes favoritos:');
+        selectedPlans.forEach((p) => {
+          lines.push(`• ${p.icono || '🌟'} ${p.titulo}`);
+        });
+      } else {
+        lines.push('✨ Todavía quiero elegir mis planes contigo (¡todos suenan increíbles!)');
+      }
+
+      if (customWishesOnly.length > 0) {
+        lines.push('');
+        lines.push('💫 Deseos que agregué:');
+        customWishesOnly.forEach((w) => {
+          lines.push(`• ${w.titulo}`);
+        });
+      }
+
+      lines.push('');
+      lines.push(`📀 Vinilos revelados: ${day5RevealedVinyls.length} / ${DAY5_WRAPPED_VINYLS.length}`);
+      lines.push(`💋 Pinguibesitos acumulados: ${pinguibesitosCount}`);
+
+      const waUrl = buildWhatsAppUrl(lines.join('\n'));
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  if (day6CatPills) {
+    day6CatPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.day6-pill-btn');
+      if (!btn) return;
+      day6SelectedCategory = btn.dataset.cat || 'Para lucir';
+      day6CatPills.querySelectorAll('.day6-pill-btn').forEach((pill) => {
+        const selected = pill === btn;
+        pill.classList.toggle('is-selected', selected);
+        pill.setAttribute('aria-checked', selected ? 'true' : 'false');
+      });
+      renderDay6InspirationChips();
+      setDay6PenguinNote(DAY6_CAT_REACTIONS[day6SelectedCategory] || '¡Qué buena elección! 🐧✨');
+      playSparkleTap();
+    });
+  }
+
+  if (day6IllusionPills) {
+    day6IllusionPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.day6-pill-btn');
+      if (!btn) return;
+      day6SelectedIllusion = btn.dataset.illusion || 'Súper deseo ✨';
+      day6IllusionPills.querySelectorAll('.day6-pill-btn').forEach((pill) => {
+        const selected = pill === btn;
+        pill.classList.toggle('is-selected', selected);
+        pill.setAttribute('aria-checked', selected ? 'true' : 'false');
+      });
+      playSparkleTap();
+    });
+  }
+
+  if (day6WishForm && day6WishName) {
+    day6WishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = day6WishName.value.trim();
+      if (!nombre) return;
+      const detalles = day6WishDetails ? day6WishDetails.value.trim() : '';
+
+      day6WishlistItems.unshift({
+        id: `d6-${Date.now()}`,
+        categoria: day6SelectedCategory,
+        nombre,
+        ilusion: day6SelectedIllusion,
+        detalles,
+        isTopFav: day6WishlistItems.length === 0,
+      });
+      saveDay6Wishlist();
+      day6WishName.value = '';
+      if (day6WishDetails) day6WishDetails.value = '';
+
+      playMagicBell();
+      celebrateDay6SantaPenguin();
+      setDay6PenguinNote(`¡Anotado! "${nombre}" ya brilla en tu Wish List ✨🐧`);
+      renderDay6Wishlist();
+    });
+  }
+
+  if (day6WaBtn) {
+    day6WaBtn.addEventListener('click', () => {
+      playMagicBell();
+      const lines = [
+        'Hola mi amor 🐧🎄 Aquí tienes mi Wish List de Navidad de la Puerta 6:',
+        '',
+      ];
+
+      if (!day6WishlistItems.length) {
+        lines.push('✨ Todavía estoy armando mi lista, pero mi regalo favorito eres tú ❤️');
+      } else {
+        const topFav = day6WishlistItems.find((w) => w.isTopFav);
+        if (topFav) {
+          lines.push(`⭐ FAVORITO #1: ${topFav.nombre} (${topFav.categoria} · ${topFav.ilusion})`);
+          if (topFav.detalles) lines.push(`   Notas: ${topFav.detalles}`);
+          lines.push('');
+        }
+
+        const categories = ['Para lucir', 'Hobbies', 'Antojos', 'Planes juntos'];
+        categories.forEach((cat) => {
+          const items = day6WishlistItems.filter((w) => w.categoria === cat);
+          if (!items.length) return;
+          lines.push(`📌 ${cat}:`);
+          items.forEach((item) => {
+            const favMark = item.isTopFav ? ' ★' : '';
+            const detailPart = item.detalles ? ` — ${item.detalles}` : '';
+            lines.push(`• ${item.nombre}${favMark} [${item.ilusion}]${detailPart}`);
+          });
+          lines.push('');
+        });
+      }
+
+      const waUrl = buildWhatsAppUrl(lines.join('\n').trim());
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
   }
 
   if (day4SealedCard) {
@@ -3853,6 +4796,14 @@
         if (track) {
           setVinylStatus(`Agrega "${track.titulo}" en musica/ para escucharla 🎵`);
         }
+      } else if (activeModalDay === 5 && day5PlayingVinylNum !== null) {
+        cancelFade();
+        updateMusicUI(false);
+        const vinyl = DAY5_WRAPPED_VINYLS.find((v) => v.num === day5PlayingVinylNum);
+        if (vinyl && day5VinylStatus) {
+          day5VinylStatus.textContent = `Agrega "${vinyl.titulo}.mp3" en musica/ para escucharla 🎵`;
+          day5VinylStatus.classList.remove('hidden');
+        }
       }
     });
   }
@@ -3991,8 +4942,21 @@
     if (e.target === dayModal) closeModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !dayModal.classList.contains('hidden')) {
+    if (dayModal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') {
       closeModal();
+      return;
+    }
+    if (activeModalDay === 5) {
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' && day5SlideIdx < 3) {
+        playSparkleTap();
+        setDay5Slide(day5SlideIdx + 1);
+      } else if (e.key === 'ArrowLeft' && day5SlideIdx > 0) {
+        playSparkleTap();
+        setDay5Slide(day5SlideIdx - 1);
+      }
     }
   });
 
@@ -4204,6 +5168,30 @@
             ],
           };
         }
+        if (dia === 5) {
+          return {
+            dia: 5,
+            tema: 'wrapped',
+            titulo: 'Nuestro Pingüi-Wrapped',
+            mensaje: '',
+            imagen: 'img/pinguinos.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Wrapped',
+          };
+        }
+        if (dia === 6) {
+          return {
+            dia: 6,
+            tema: 'wishlist',
+            titulo: 'Mi Wish List de Navidad',
+            mensaje: '',
+            imagen: 'img/pinguinos.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Wish List',
+          };
+        }
         return {
           dia,
           titulo: '',
@@ -4215,16 +5203,17 @@
             dia === 4
               ? '3 meses'
               : dia === 24
-              ? 'Nochebuena'
-              : dia === 25
-              ? 'Navidad'
-              : dia === 31
-              ? 'Año Nuevo'
-              : '',
+                ? 'Nochebuena'
+                : dia === 25
+                  ? 'Navidad'
+                  : dia === 31
+                    ? 'Año Nuevo'
+                    : '',
         };
       });
     }
 
+    syncPinguibesitosUI();
     renderCalendar();
   }
 

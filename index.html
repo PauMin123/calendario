@@ -439,6 +439,367 @@
         </div>
       </div>
 
+      <!-- Puerta 5: Nuestro Pingüi-Wrapped -->
+      <div id="day5-wrapped-view" class="day5-wrapped-view hidden" aria-label="Puerta 5: Nuestro Pingüi-Wrapped">
+        <div class="day5-topbar">
+          <span class="day5-tag">PUERTA 5 · NUESTRO WRAPPED</span>
+          <button id="day5-audio-btn" class="day5-audio-btn" type="button"
+            aria-label="Reproducir o pausar 23 de Morat">
+            <span id="day5-audio-icon" class="day5-audio-icon">♪</span>
+            <span id="day5-audio-label" class="day5-audio-label">23 - Morat</span>
+          </button>
+        </div>
+
+        <div id="day5-progress-bar" class="day5-progress-bar" role="tablist" aria-label="Progreso de diapositivas">
+          <button type="button" class="day5-progress-seg is-active" data-slide-target="0" role="tab" aria-selected="true"
+            aria-label="Diapositiva 1: Bienvenida">
+            <span class="day5-progress-fill"></span>
+          </button>
+          <button type="button" class="day5-progress-seg" data-slide-target="1" role="tab" aria-selected="false"
+            aria-label="Diapositiva 2: Estadísticas de pareja">
+            <span class="day5-progress-fill"></span>
+          </button>
+          <button type="button" class="day5-progress-seg" data-slide-target="2" role="tab" aria-selected="false"
+            aria-label="Diapositiva 3: Los 10 Vinilos Desbloqueables">
+            <span class="day5-progress-fill"></span>
+          </button>
+          <button type="button" class="day5-progress-seg" data-slide-target="3" role="tab" aria-selected="false"
+            aria-label="Diapositiva 4: Nuestro Mapa de Próximos Meses">
+            <span class="day5-progress-fill"></span>
+          </button>
+        </div>
+
+        <div id="day5-slides-stage" class="day5-slides-stage">
+          <!-- Slide 1: Portada de bienvenida con foto principal y pingüinito SVG animado -->
+          <section class="day5-slide is-active" data-slide="0" aria-hidden="false">
+            <div class="day5-glass-card day5-cover-card">
+              <span class="day5-kicker">✦ EDICIÓN ESPECIAL · NUESTRA HISTORIA ✦</span>
+
+              <div class="day5-cover-hero-stage">
+                <div class="day5-cover-photo-frame">
+                  <img src="image_677577.jpg" alt="Nosotros dos en la portada de Nuestro Pingüi-Wrapped"
+                    class="day5-cover-photo" />
+                  <div class="day5-cover-photo-vignette" aria-hidden="true"></div>
+                  <span class="day5-cover-photo-tag">✦ Nuestro 2026</span>
+                </div>
+
+                <button id="day5-penguin-hero-btn" class="day5-penguin-hero-btn" type="button"
+                  aria-label="Tocar al pingüinito que saluda">
+                  <span class="day5-penguin-aura" aria-hidden="true"></span>
+                  <svg class="day5-waving-penguin" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="d5BodyGrad" cx="42%" cy="28%" r="72%">
+                        <stop offset="0%" stop-color="#6b4e32" />
+                        <stop offset="58%" stop-color="#4A3520" />
+                        <stop offset="100%" stop-color="#2f2012" />
+                      </radialGradient>
+                      <radialGradient id="d5BellyGrad" cx="50%" cy="40%" r="65%">
+                        <stop offset="0%" stop-color="#FFFDF8" />
+                        <stop offset="76%" stop-color="#FDF8EE" />
+                        <stop offset="100%" stop-color="#EFE3CC" />
+                      </radialGradient>
+                      <linearGradient id="d5GoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#E4BF56" />
+                        <stop offset="55%" stop-color="#C59B27" />
+                        <stop offset="100%" stop-color="#9E7818" />
+                      </linearGradient>
+                    </defs>
+
+                    <ellipse cx="90" cy="156" rx="44" ry="9" fill="rgba(74, 53, 32, 0.2)" />
+
+                    <!-- Patitas -->
+                    <ellipse cx="70" cy="148" rx="14" ry="7" fill="url(#d5GoldGrad)" stroke="#4A3520" stroke-width="1.5" />
+                    <ellipse cx="110" cy="148" rx="14" ry="7" fill="url(#d5GoldGrad)" stroke="#4A3520" stroke-width="1.5" />
+
+                    <!-- Aleta derecha saludando -->
+                    <g class="day5-penguin-wing-wave">
+                      <path d="M126 92 C148 72, 160 56, 150 48 C140 42, 126 62, 118 82 Z"
+                        fill="url(#d5BodyGrad)" stroke="#2f2012" stroke-width="1.5" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- Aleta izquierda -->
+                    <path d="M54 90 C36 98, 28 116, 38 122 C48 126, 56 112, 60 98 Z"
+                      fill="url(#d5BodyGrad)" stroke="#2f2012" stroke-width="1.5" stroke-linejoin="round" />
+
+                    <!-- Cuerpo -->
+                    <ellipse cx="90" cy="104" rx="44" ry="47" fill="url(#d5BodyGrad)" />
+                    <ellipse cx="90" cy="110" rx="31" ry="36" fill="url(#d5BellyGrad)" />
+
+                    <!-- Cabeza -->
+                    <circle cx="90" cy="64" r="34" fill="url(#d5BodyGrad)" />
+                    <path d="M62 66 C62 46, 82 44, 90 54 C98 44, 118 46, 118 66 C118 84, 106 94, 90 94 C74 94, 62 84, 62 66 Z"
+                      fill="url(#d5BellyGrad)" />
+
+                    <!-- Bufanda dorada -->
+                    <path d="M58 88 C74 96, 106 96, 122 88 C124 96, 122 102, 116 104 C98 110, 82 110, 64 104 C58 102, 56 96, 58 88 Z"
+                      fill="url(#d5GoldGrad)" stroke="#4A3520" stroke-width="1.4" />
+                    <path d="M100 98 L112 124 L98 127 L91 101 Z"
+                      fill="url(#d5GoldGrad)" stroke="#4A3520" stroke-width="1.3" stroke-linejoin="round" />
+
+                    <!-- Ojitos tiernos y mejillas -->
+                    <circle cx="77" cy="66" r="4.5" fill="#2f2012" />
+                    <circle cx="103" cy="66" r="4.5" fill="#2f2012" />
+                    <circle cx="75.5" cy="64.5" r="1.6" fill="#FDF8EE" />
+                    <circle cx="101.5" cy="64.5" r="1.6" fill="#FDF8EE" />
+                    <ellipse cx="69" cy="74" rx="5.5" ry="3.2" fill="rgba(222, 120, 132, 0.55)" />
+                    <ellipse cx="111" cy="74" rx="5.5" ry="3.2" fill="rgba(222, 120, 132, 0.55)" />
+
+                    <!-- Piquito -->
+                    <path d="M84 72 C87 69, 93 69, 96 72 L90 80 Z"
+                      fill="#E5A238" stroke="#4A3520" stroke-width="1.2" stroke-linejoin="round" />
+
+                    <!-- Corazoncito flotante -->
+                    <path class="day5-penguin-heart" d="M148 34 C148 30, 154 29, 156 33 C158 29, 164 30, 164 34 C164 39, 156 44, 156 44 C156 44, 148 39, 148 34 Z"
+                      fill="#C59B27" />
+                  </svg>
+                </button>
+              </div>
+
+              <p id="day5-penguin-greeting" class="day5-penguin-greeting">¡Hola, mi pinguicolochita! 👋💛</p>
+              <h4 class="day5-slide-title">Nuestro Pingüi-Wrapped</h4>
+              <p class="day5-cover-subtitle">
+                Un resumen editorial de nuestra música, nuestras fotos favoritas y todos los planes que nos esperan juntos.
+              </p>
+              <div class="day5-cover-pills">
+                <span class="day5-mini-pill">📀 10 vinilos secretos</span>
+                <span class="day5-mini-pill">🗺️ Mapa de planes</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Slide 2: 3 tarjetas animadas con estadísticas de pareja y fotos -->
+          <section class="day5-slide" data-slide="1" aria-hidden="true">
+            <div class="day5-slide-header">
+              <span class="day5-kicker">✦ NUESTROS NÚMEROS FAVORITOS ✦</span>
+              <h4 class="day5-slide-title">Estadísticas de Pareja</h4>
+            </div>
+
+            <div class="day5-stats-grid">
+              <article class="day5-glass-card day5-stat-card" style="--stagger: 0;">
+                <div class="day5-stat-media">
+                  <img src="image_6779b2.jpg" alt="Mirándonos con amor en el pasto" class="day5-stat-img is-focus-grass" />
+                  <div class="day5-stat-media-scrim" aria-hidden="true"></div>
+                  <span class="day5-stat-badge">01 · HISTORIA</span>
+                </div>
+                <div class="day5-stat-body">
+                  <div class="day5-stat-value">3+ Meses</div>
+                  <h5 class="day5-stat-label">Escogiéndote cada día</h5>
+                  <p class="day5-stat-desc">Desde agosto iluminando mi vida, con ganas de celebrar mil meses más a tu lado.</p>
+                </div>
+              </article>
+
+              <article class="day5-glass-card day5-stat-card" style="--stagger: 1;">
+                <div class="day5-stat-media">
+                  <img src="image_6779d3.jpg" alt="Sonriendo juntos en el carro" class="day5-stat-img is-focus-smile" />
+                  <div class="day5-stat-media-scrim" aria-hidden="true"></div>
+                  <span class="day5-stat-badge">02 · HUMOR PINGÜI</span>
+                </div>
+                <div class="day5-stat-body">
+                  <div class="day5-stat-value">1,000+</div>
+                  <h5 class="day5-stat-label">“Te pinguiamo” certificados</h5>
+                  <p class="day5-stat-desc">Y todavía se quedan cortos cada vez que veo tus ojitos lindos y tus colochitos.</p>
+                </div>
+              </article>
+
+              <article id="day5-kiss-stat-card" class="day5-glass-card day5-stat-card is-interactive" style="--stagger: 2;"
+                role="button" tabindex="0" aria-label="Sumar un pinguibesito al contador">
+                <div class="day5-stat-media">
+                  <img src="image_6779b9.jpg" alt="Un pinguibesito especial juntos" class="day5-stat-img is-focus-kiss" />
+                  <div class="day5-stat-media-scrim" aria-hidden="true"></div>
+                  <span class="day5-stat-badge">03 · CONTADOR VIVO</span>
+                </div>
+                <div class="day5-stat-body">
+                  <div class="day5-stat-value"><span id="day5-kiss-stat-num">0</span> 💋</div>
+                  <h5 class="day5-stat-label">Pinguibesitos guardados</h5>
+                  <p class="day5-stat-desc">Toca aquí o abajo para enviar un pinguibesito que se queda guardado para siempre.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Slide 3: Los 10 Vinilos Desbloqueables (21 al 30) estilo Día 4 -->
+          <section class="day5-slide" data-slide="2" aria-hidden="true">
+            <div class="day5-slide-header">
+              <span class="day5-kicker">✦ LADO ESPECIAL · DEL 21 AL 30 ✦</span>
+              <h4 class="day5-slide-title">Los 10 Vinilos Desbloqueables</h4>
+              <p class="day5-slide-sub">
+                <span id="day5-vinyls-count" class="day5-count-pill">0 / 10 revelados</span>
+                <span>Toca cada sello dorado para descubrir tu vinilo</span>
+              </p>
+            </div>
+
+            <div id="day5-vinyl-grid" class="day5-vinyl-grid" role="list" aria-label="10 vinilos desbloqueables del 21 al 30"></div>
+            <p id="day5-vinyl-status" class="day4-vinyl-status hidden" aria-live="polite"></p>
+          </section>
+
+          <!-- Slide 4: Nuestro Mapa de Próximos Meses -->
+          <section class="day5-slide" data-slide="3" aria-hidden="true">
+            <div class="day5-slide-header">
+              <span class="day5-kicker">✦ LO QUE VIENE PARA NOSOTROS ✦</span>
+              <h4 class="day5-slide-title">Nuestro Mapa de Próximos Meses</h4>
+              <p class="day5-slide-sub">
+                <span id="day5-plans-count" class="day5-count-pill">0 favoritos elegidos</span>
+                <span>Toca tus planes favoritos o agrega nuevos deseos</span>
+              </p>
+            </div>
+
+            <div class="day5-map-stage">
+              <div id="day5-jumping-penguin" class="day5-jumping-penguin hidden" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <ellipse cx="32" cy="36" rx="18" ry="20" fill="#4A3520" />
+                  <ellipse cx="32" cy="39" rx="12" ry="15" fill="#FDF8EE" />
+                  <circle cx="32" cy="21" r="14" fill="#4A3520" />
+                  <path d="M21 22 C21 14, 29 13, 32 18 C35 13, 43 14, 43 22 C43 29, 38 33, 32 33 C26 33, 21 29, 21 22 Z" fill="#FDF8EE" />
+                  <path d="M20 31 C28 35, 36 35, 44 31 L42 36 C34 39, 30 39, 22 36 Z" fill="#C59B27" />
+                  <circle cx="27" cy="21" r="2.2" fill="#2f2012" />
+                  <circle cx="37" cy="21" r="2.2" fill="#2f2012" />
+                  <path d="M29 24 L35 24 L32 28 Z" fill="#E5A238" />
+                  <ellipse cx="25" cy="54" rx="6" ry="3.2" fill="#C59B27" />
+                  <ellipse cx="39" cy="54" rx="6" ry="3.2" fill="#C59B27" />
+                </svg>
+              </div>
+
+              <div id="day5-plans-grid" class="day5-plans-grid" role="list" aria-label="Mapa de planes próximos meses"></div>
+            </div>
+
+            <form id="day5-wish-form" class="day5-wish-form">
+              <input id="day5-wish-input" class="day5-wish-input" type="text" maxlength="64"
+                placeholder="Agrega otro deseo o cita para nuestra lista..."
+                aria-label="Agregar un nuevo deseo" />
+              <button id="day5-add-wish-btn" class="day5-add-wish-btn" type="submit">
+                + Agregar
+              </button>
+            </form>
+
+            <button id="day5-wa-btn" class="day5-wa-btn" type="button">
+              💌 Enviarte mis elecciones por WhatsApp
+            </button>
+          </section>
+        </div>
+
+        <div class="day5-nav-controls">
+          <button id="day5-prev-btn" class="day5-nav-btn" type="button">← Anterior</button>
+          <span id="day5-slide-indicator" class="day5-slide-indicator">1 / 4</span>
+          <button id="day5-next-btn" class="day5-nav-btn is-primary" type="button">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- Puerta 6: Mi Wish List de Navidad -->
+      <div id="day6-wishlist-view" class="day6-wishlist-view hidden" aria-label="Puerta 6: Mi Wish List de Navidad">
+        <div class="day6-ambient-sparkles" aria-hidden="true">
+          <span class="d6-sparkle s1">✦</span>
+          <span class="d6-sparkle s2">❄️</span>
+          <span class="d6-sparkle s3">✦</span>
+          <span class="d6-sparkle s4">✨</span>
+        </div>
+        <header class="day6-header-card">
+          <div id="day6-santa-penguin" class="day6-santa-penguin" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <ellipse cx="60" cy="108" rx="28" ry="6" fill="rgba(74, 53, 32, 0.16)" />
+              <ellipse cx="47" cy="102" rx="9" ry="4.5" fill="#C59B27" stroke="#4A3520" stroke-width="1.2" />
+              <ellipse cx="73" cy="102" rx="9" ry="4.5" fill="#C59B27" stroke="#4A3520" stroke-width="1.2" />
+              <ellipse cx="60" cy="74" rx="28" ry="30" fill="#4A3520" />
+              <ellipse cx="60" cy="78" rx="19" ry="23" fill="#FDF8EE" />
+              <path d="M33 65 C22 72, 20 84, 27 87 C33 89, 37 80, 39 71 Z" fill="#4A3520" />
+              <path d="M87 65 C98 72, 100 84, 93 87 C87 89, 83 80, 81 71 Z" fill="#4A3520" />
+              <circle cx="60" cy="48" r="22" fill="#4A3520" />
+              <path d="M42 50 C42 36, 55 35, 60 42 C65 35, 78 36, 78 50 C78 62, 70 68, 60 68 C50 68, 42 62, 42 50 Z" fill="#FDF8EE" />
+              <!-- Gorrito navideño discreto -->
+              <path d="M43 33 C47 18, 64 14, 77 28 L75 35 Z" fill="#A9343A" stroke="#4A3520" stroke-width="1.2" stroke-linejoin="round" />
+              <rect x="41" y="31" width="36" height="6.5" rx="3.2" fill="#FDF8EE" stroke="#4A3520" stroke-width="1.1" />
+              <circle cx="78" cy="28" r="4.5" fill="#FDF8EE" stroke="#4A3520" stroke-width="1.1" />
+              <!-- Carita -->
+              <circle cx="52" cy="50" r="2.8" fill="#2f2012" />
+              <circle cx="68" cy="50" r="2.8" fill="#2f2012" />
+              <circle cx="51" cy="49" r="1" fill="#FDF8EE" />
+              <circle cx="67" cy="49" r="1" fill="#FDF8EE" />
+              <ellipse cx="46" cy="55" rx="3.8" ry="2.2" fill="rgba(222, 120, 132, 0.55)" />
+              <ellipse cx="74" cy="55" rx="3.8" ry="2.2" fill="rgba(222, 120, 132, 0.55)" />
+              <path d="M56 54 L64 54 L60 59 Z" fill="#E5A238" stroke="#4A3520" stroke-width="1" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="day6-header-copy">
+            <span class="day6-kicker">✦ PUERTA 6 · NAVIDAD CONTIGO ✦</span>
+            <h4 class="day6-title">Mi Wish List de Navidad</h4>
+            <p id="day6-penguin-note" class="day6-penguin-bubble" aria-live="polite">
+              Anota todo lo que te hace ilusión esta Navidad y elige tu Favorito #1 🐧🎄
+            </p>
+          </div>
+        </header>
+
+        <form id="day6-wish-form" class="day6-form-card">
+          <div class="day6-field-group">
+            <span class="day6-field-label">Categoría</span>
+            <div id="day6-cat-pills" class="day6-pill-group" role="radiogroup" aria-label="Categoría del deseo">
+              <button type="button" class="day6-pill-btn is-selected" data-cat="Para lucir" aria-checked="true">Para lucir</button>
+              <button type="button" class="day6-pill-btn" data-cat="Hobbies" aria-checked="false">Hobbies</button>
+              <button type="button" class="day6-pill-btn" data-cat="Antojos" aria-checked="false">Antojos</button>
+              <button type="button" class="day6-pill-btn" data-cat="Planes juntos" aria-checked="false">Planes juntos</button>
+            </div>
+          </div>
+
+          <div class="day6-field-group">
+            <span class="day6-field-label">Ideas rápidas</span>
+            <div id="day6-inspiration-chips" class="day6-inspiration-chips" aria-label="Sugerencias rápidas según la categoría"></div>
+          </div>
+
+          <div class="day6-field-group">
+            <label for="day6-wish-name" class="day6-field-label">¿Qué te hace ilusión?</label>
+            <input id="day6-wish-name" class="day6-input" type="text" maxlength="72" required
+              placeholder="Ej. Suéter crema, libro nuevo, cena juntos..." />
+          </div>
+
+          <div class="day6-field-group">
+            <span class="day6-field-label">Nivel de ilusión</span>
+            <div id="day6-illusion-pills" class="day6-pill-group" role="radiogroup" aria-label="Nivel de ilusión">
+              <button type="button" class="day6-pill-btn is-selected" data-illusion="Súper deseo ✨" aria-checked="true">Súper deseo ✨</button>
+              <button type="button" class="day6-pill-btn" data-illusion="Me encantaría 💛" aria-checked="false">Me encantaría 💛</button>
+              <button type="button" class="day6-pill-btn" data-illusion="Sorpresa 🎁" aria-checked="false">Sorpresa 🎁</button>
+            </div>
+          </div>
+
+          <div class="day6-field-group">
+            <label for="day6-wish-details" class="day6-field-label">Detalles opcionales</label>
+            <input id="day6-wish-details" class="day6-input" type="text" maxlength="90"
+              placeholder="Color, talla, sabor o una notita..." />
+          </div>
+
+          <button id="day6-add-btn" class="day6-add-btn" type="submit">
+            ✨ Agregar a mi Wish List
+          </button>
+        </form>
+
+        <div class="day6-list-header">
+          <span class="day6-list-title">Tus deseos guardados</span>
+          <span id="day6-wishlist-count" class="day6-count-pill">0 deseos</span>
+        </div>
+
+        <div id="day6-empty-state" class="day6-empty-card">
+          <div class="day6-empty-penguin" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <ellipse cx="32" cy="37" rx="17" ry="19" fill="#4A3520" />
+              <ellipse cx="32" cy="40" rx="11.5" ry="14" fill="#FDF8EE" />
+              <circle cx="32" cy="22" r="13.5" fill="#4A3520" />
+              <path d="M21 23 C21 15, 29 14, 32 19 C35 14, 43 15, 43 23 C43 29, 38 33, 32 33 C26 33, 21 29, 21 23 Z" fill="#FDF8EE" />
+              <path d="M21 31 C28 35, 36 35, 43 31 L41 36 C34 39, 30 39, 23 36 Z" fill="#C59B27" />
+              <circle cx="27" cy="22" r="2" fill="#2f2012" />
+              <circle cx="37" cy="22" r="2" fill="#2f2012" />
+              <path d="M29.5 25 L34.5 25 L32 28.5 Z" fill="#E5A238" />
+            </svg>
+          </div>
+          <div class="day6-empty-copy">
+            <p class="day6-empty-title">Tu cartita navideña está lista ✨</p>
+            <p class="day6-empty-sub">Escribe arriba tu primer deseo para que el pingüinito lo celebre con chispas doradas.</p>
+          </div>
+        </div>
+
+        <div id="day6-wishlist-grid" class="day6-wishlist-grid" role="list" aria-label="Lista de deseos navideños"></div>
+
+        <button id="day6-wa-btn" class="day6-wa-btn" type="button">
+          💌 Enviarte mi Wish List por WhatsApp
+        </button>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
