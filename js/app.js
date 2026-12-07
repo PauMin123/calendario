@@ -15,6 +15,8 @@
   const STORAGE_DAY5_WISHES_KEY = 'pinguinavidad_dia5_deseos_v1';
   const STORAGE_KISS_COUNT_KEY = 'pinguinavidad_pinguibesitos_v1';
   const STORAGE_DAY6_WISHLIST_KEY = 'pinguinavidad_dia6_wishlist_v1';
+  const STORAGE_DAY7_SENSES_KEY = 'pinguinavidad_dia7_sentidos_v1';
+  const STORAGE_DAY7_ANSWER_KEY = 'pinguinavidad_dia7_respuesta_v1';
 
   const params = new URLSearchParams(window.location.search);
   const isTestMode = params.get('test') === '1';
@@ -175,6 +177,14 @@
   const day6EmptyState = document.getElementById('day6-empty-state');
   const day6WishlistGrid = document.getElementById('day6-wishlist-grid');
   const day6WaBtn = document.getElementById('day6-wa-btn');
+  const day7SensesView = document.getElementById('day7-senses-view');
+  const day7SantaPenguin = document.getElementById('day7-santa-penguin');
+  const day7SensesProgress = document.getElementById('day7-senses-progress');
+  const day7SensesGrid = document.getElementById('day7-senses-grid');
+  const day7AnswerForm = document.getElementById('day7-answer-form');
+  const day7AnswerInput = document.getElementById('day7-answer-input');
+  const day7AnswerSavedMsg = document.getElementById('day7-answer-saved-msg');
+  const day7WaBtn = document.getElementById('day7-wa-btn');
   const goldenGiftSlot = document.getElementById('golden-gift-slot');
   const goldenGiftEmblem = document.getElementById('golden-gift-emblem');
   const goldenEmblemPenguin = document.getElementById('golden-emblem-penguin');
@@ -485,6 +495,8 @@
   let day6WishlistItems = loadDay6Wishlist();
   let day6SelectedCategory = 'Para lucir';
   let day6SelectedIllusion = 'Súper deseo ✨';
+  let day7DiscoveredSenses = loadDay7Senses();
+  let day7SavedAnswer = loadDay7Answer();
   let day4CopyTimerId = null;
   let day4PhraseTimerId = null;
   let day4DanceHeartsTimerId = null;
@@ -1641,6 +1653,40 @@
   function saveDay6Wishlist() {
     try {
       localStorage.setItem(STORAGE_DAY6_WISHLIST_KEY, JSON.stringify(day6WishlistItems));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay7Senses() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY7_SENSES_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveDay7Senses() {
+    try {
+      localStorage.setItem(STORAGE_DAY7_SENSES_KEY, JSON.stringify(day7DiscoveredSenses));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadDay7Answer() {
+    try {
+      return localStorage.getItem(STORAGE_DAY7_ANSWER_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function saveDay7Answer(text) {
+    try {
+      localStorage.setItem(STORAGE_DAY7_ANSWER_KEY, text);
     } catch {
       // Ignorar si localStorage no está disponible
     }
@@ -3913,6 +3959,119 @@
     updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
   }
 
+  /* =========================================================
+     PUERTA 7 · LOS 5 SENTIDOS DE NOSOTROS (EDITABLE)
+     ========================================================= */
+  const DAY7_SENSES = [
+    {
+      id: 'vista',
+      nombre: 'Vista',
+      icono: '👀',
+      foto: 'image_734aa0.jpg',
+      mensaje: 'Amo perderme en tus ojitos lindos y en esa sonrisa que me ilumina hasta el día más largo ✨',
+    },
+    {
+      id: 'tacto',
+      nombre: 'Tacto',
+      icono: '🤍',
+      foto: 'image_7364ac.jpg',
+      mensaje: 'Tomarte de la mano, abrazarte fuerte y sentir tu calor cerca de mí es mi lugar seguro en el mundo 🐧',
+    },
+    {
+      id: 'olfato',
+      nombre: 'Olfato',
+      icono: '🌹',
+      foto: 'image_736941.jpg',
+      mensaje: 'Tu aroma mezclado con flores y momentos juntos se queda grabado en mi memoria para siempre 💐',
+    },
+    {
+      id: 'gusto',
+      nombre: 'Gusto',
+      icono: '💋',
+      foto: 'image_736965.jpg',
+      mensaje: 'Desde nuestros panqueques de oreo hasta cada pinguibesito tuyo, contigo todo sabe más dulce ❤️',
+    },
+    {
+      id: 'oido',
+      nombre: 'Oído',
+      icono: '🎶',
+      foto: 'image_736985.jpg',
+      mensaje: 'Tu risa, el acento de tu voz y nuestras canciones favoritas son mi melodía preferida de todo el año 🎵',
+    },
+  ];
+
+  function celebrateDay7SantaPenguin() {
+    if (!day7SantaPenguin) return;
+    day7SantaPenguin.classList.remove('is-celebrating');
+    void day7SantaPenguin.offsetWidth;
+    day7SantaPenguin.classList.add('is-celebrating');
+    const rect = day7SantaPenguin.getBoundingClientRect();
+    spawnBurstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  function syncDay7Progress() {
+    if (!day7SensesProgress) return;
+    const count = day7DiscoveredSenses.length;
+    day7SensesProgress.textContent = `${count} / ${DAY7_SENSES.length} sentidos descubiertos`;
+  }
+
+  function renderDay7SensesGrid() {
+    if (!day7SensesGrid) return;
+    day7SensesGrid.innerHTML = '';
+
+    DAY7_SENSES.forEach((sense) => {
+      const discovered = day7DiscoveredSenses.includes(sense.id);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `day7-sense-card${discovered ? ' is-discovered' : ''}`;
+      card.setAttribute('role', 'listitem');
+      card.setAttribute('aria-expanded', discovered ? 'true' : 'false');
+
+      card.innerHTML = `
+        <div class="day7-sense-media">
+          <img class="day7-sense-img" src="${sense.foto}" alt="${sense.nombre} - Nosotros" loading="lazy" />
+          <div class="day7-sense-scrim" aria-hidden="true"></div>
+          <span class="day7-sense-badge">${sense.icono} ${sense.nombre}</span>
+        </div>
+        <div class="day7-sense-body">
+          ${discovered ? '<p class="day7-sense-msg"></p>' : '<p class="day7-sense-hint">Toca para descubrir ✨</p>'}
+        </div>
+      `;
+
+      if (discovered) {
+        card.querySelector('.day7-sense-msg').textContent = sense.mensaje;
+      }
+
+      card.addEventListener('click', () => {
+        if (!day7DiscoveredSenses.includes(sense.id)) {
+          day7DiscoveredSenses.push(sense.id);
+          saveDay7Senses();
+          playMagicBell();
+          celebrateDay7SantaPenguin();
+          renderDay7SensesGrid();
+        } else {
+          playSparkleTap();
+          celebrateDay7SantaPenguin();
+        }
+      });
+
+      day7SensesGrid.appendChild(card);
+    });
+
+    syncDay7Progress();
+  }
+
+  function openDay7SensesView() {
+    renderDay7SensesGrid();
+    if (day7AnswerInput) {
+      day7AnswerInput.value = day7SavedAnswer;
+    }
+    if (day7AnswerSavedMsg) {
+      day7AnswerSavedMsg.classList.add('hidden');
+    }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -3925,6 +4084,7 @@
       (item.dia === 4 && Array.isArray(item.parrafos) && item.parrafos.length > 0);
     const hasDay5Wrapped = item.tema === 'wrapped' || item.dia === 5;
     const hasDay6Wishlist = item.tema === 'wishlist' || item.dia === 6;
+    const hasDay7Senses = item.tema === 'senses' || item.dia === 7;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -3935,6 +4095,7 @@
       modalCardEl.classList.toggle('theme-day4-golden', hasDay4Golden);
       modalCardEl.classList.toggle('theme-day5-wrapped', hasDay5Wrapped);
       modalCardEl.classList.toggle('theme-day6-wishlist', hasDay6Wishlist);
+      modalCardEl.classList.toggle('theme-day7-senses', hasDay7Senses);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -3945,11 +4106,26 @@
 
     modalTitle.textContent = hasTitle ? item.titulo : `Sorpresa del Día ${item.dia}`;
 
-    if (hasDay6Wishlist && day6WishlistView) {
+    if (hasDay7Senses && day7SensesView) {
       stopGoldenEmblemTimer();
       activeScrapItems = null;
       activeGoldenGift = null;
       activePages = null;
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day7SensesView.classList.remove('hidden');
+      openDay7SensesView();
+    } else if (hasDay6Wishlist && day6WishlistView) {
+      stopGoldenEmblemTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day7SensesView) day7SensesView.classList.add('hidden');
       if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
@@ -3963,6 +4139,7 @@
       activeScrapItems = null;
       activeGoldenGift = null;
       activePages = null;
+      if (day7SensesView) day7SensesView.classList.add('hidden');
       if (day6WishlistView) day6WishlistView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
@@ -4087,6 +4264,7 @@
     if (day4GoldenView) day4GoldenView.classList.add('hidden');
     if (day5WrappedView) day5WrappedView.classList.add('hidden');
     if (day6WishlistView) day6WishlistView.classList.add('hidden');
+    if (day7SensesView) day7SensesView.classList.add('hidden');
     document.body.classList.remove('modal-scrapbook-open');
     const modalCardEl = dayModal.querySelector('.modal-card');
     if (modalCardEl) {
@@ -4095,6 +4273,7 @@
         'theme-day4-golden',
         'theme-day5-wrapped',
         'theme-day6-wishlist',
+        'theme-day7-senses',
         'is-vinyl-open'
       );
     }
@@ -4421,6 +4600,48 @@
       }
 
       const waUrl = buildWhatsAppUrl(lines.join('\n').trim());
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  if (day7AnswerForm && day7AnswerInput) {
+    day7AnswerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      day7SavedAnswer = day7AnswerInput.value.trim();
+      saveDay7Answer(day7SavedAnswer);
+      playMagicBell();
+      celebrateDay7SantaPenguin();
+      if (day7AnswerSavedMsg) {
+        day7AnswerSavedMsg.classList.remove('hidden');
+      }
+    });
+  }
+
+  if (day7WaBtn) {
+    day7WaBtn.addEventListener('click', () => {
+      playMagicBell();
+      const currentAnswer = day7AnswerInput ? day7AnswerInput.value.trim() : day7SavedAnswer;
+      if (currentAnswer !== day7SavedAnswer) {
+        day7SavedAnswer = currentAnswer;
+        saveDay7Answer(day7SavedAnswer);
+      }
+
+      const discoveredNames = DAY7_SENSES
+        .filter((s) => day7DiscoveredSenses.includes(s.id))
+        .map((s) => `${s.icono} ${s.nombre}`);
+
+      const lines = [
+        'Hola mi amor 🐧💛 Acabo de abrir nuestra Puerta 7 · Los 5 Sentidos de Nosotros:',
+        '',
+        `✨ Sentidos descubiertos (${discoveredNames.length}/5): ${discoveredNames.length ? discoveredNames.join(', ') : 'Aún por descubrir'}`,
+      ];
+
+      if (day7SavedAnswer) {
+        lines.push('');
+        lines.push(`💭 Mi respuesta: "${day7SavedAnswer}"`);
+      }
+
+      const waUrl = buildWhatsAppUrl(lines.join('\n'));
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
@@ -5190,6 +5411,18 @@
             link: '',
             especial: true,
             etiqueta: 'Wish List',
+          };
+        }
+        if (dia === 7) {
+          return {
+            dia: 7,
+            tema: 'senses',
+            titulo: 'Los 5 Sentidos de Nosotros',
+            mensaje: '',
+            imagen: 'image_734aa0.jpg',
+            link: '',
+            especial: true,
+            etiqueta: '5 Sentidos',
           };
         }
         return {

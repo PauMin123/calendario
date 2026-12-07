@@ -6911,3 +6911,367 @@ body.modal-scrapbook-open .music-widget {
     padding: 24px 24px 22px;
   }
 }
+
+/* =========================================================
+   DÍA 7 (7 DE DICIEMBRE): PUERTA 7 · LOS 5 SENTIDOS DE NOSOTROS
+   Paleta: Crema #FDF8EE · Café #4A3520 · Dorado #C59B27
+   ========================================================= */
+.modal-card.theme-day7-senses {
+  max-width: 520px;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(197, 155, 39, 0.18), transparent 44%),
+    radial-gradient(circle at 86% 92%, rgba(74, 53, 32, 0.08), transparent 46%),
+    linear-gradient(165deg, rgba(253, 248, 238, 0.97) 0%, rgba(248, 238, 219, 0.95) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(197, 155, 39, 0.56);
+  box-shadow:
+    0 26px 56px rgba(34, 22, 10, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  color: #4A3520;
+  padding: 20px 15px 18px;
+}
+
+.modal-card.theme-day7-senses .modal-close {
+  border-color: rgba(197, 155, 39, 0.5);
+  background: rgba(253, 248, 238, 0.92);
+  color: #4A3520;
+}
+
+.modal-card.theme-day7-senses .modal-day-badge {
+  color: #4A3520;
+  background: rgba(197, 155, 39, 0.18);
+  border-color: rgba(197, 155, 39, 0.5);
+}
+
+.modal-card.theme-day7-senses .modal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.34rem, 4.4vw, 1.6rem);
+  font-weight: 700;
+  color: #4A3520;
+  margin: 6px 0 8px;
+}
+
+.modal-card.theme-day7-senses .golden-divider {
+  display: none;
+}
+
+.day7-senses-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+  color: #4A3520;
+}
+
+.day7-header-card {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(253, 248, 238, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.25px solid rgba(197, 155, 39, 0.45);
+  box-shadow:
+    0 10px 24px rgba(74, 53, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.day7-santa-penguin {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 10px rgba(74, 53, 32, 0.18));
+  animation: day5PenguinFloat 3.2s ease-in-out infinite;
+}
+
+.day7-santa-penguin.is-celebrating {
+  animation: day6PenguinCelebrate 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.day7-header-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.day7-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #C59B27;
+  text-transform: uppercase;
+}
+
+.day7-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #4A3520;
+  line-height: 1.15;
+}
+
+.day7-subtitle {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.38;
+  color: rgba(74, 53, 32, 0.84);
+}
+
+.day7-progress-pill {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(197, 155, 39, 0.18);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  color: #4A3520;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.day7-senses-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.day7-sense-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 17px;
+  background: rgba(255, 253, 248, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.25px solid rgba(197, 155, 39, 0.44);
+  box-shadow:
+    0 10px 22px rgba(74, 53, 32, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.day7-sense-card:last-child {
+  grid-column: 1 / -1;
+}
+
+.day7-sense-card:hover {
+  transform: translateY(-2px);
+  border-color: #C59B27;
+  box-shadow: 0 14px 28px rgba(197, 155, 39, 0.2);
+}
+
+.day7-sense-card.is-discovered {
+  border-color: #C59B27;
+  background: linear-gradient(160deg, #FFFDF8 0%, #F8EBD0 100%);
+  box-shadow:
+    0 12px 26px rgba(197, 155, 39, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.day7-sense-media {
+  position: relative;
+  width: 100%;
+  height: 132px;
+  overflow: hidden;
+  border-bottom: 1.25px solid rgba(197, 155, 39, 0.42);
+  background: #4A3520;
+}
+
+.day7-sense-card:last-child .day7-sense-media {
+  height: 150px;
+}
+
+.day7-sense-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.day7-sense-card:hover .day7-sense-img {
+  transform: scale(1.04);
+}
+
+.day7-sense-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(42, 28, 14, 0.16) 0%, rgba(42, 28, 14, 0) 45%, rgba(74, 53, 32, 0.48) 100%);
+  pointer-events: none;
+}
+
+.day7-sense-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(74, 53, 32, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 201, 109, 0.65);
+  color: #FDF8EE;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.day7-sense-body {
+  padding: 10px 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.day7-sense-hint {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(74, 53, 32, 0.75);
+}
+
+.day7-sense-msg {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.79rem;
+  line-height: 1.42;
+  color: #4A3520;
+  animation: day5SlideIn 0.35s ease;
+}
+
+.day7-answer-card {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.25px solid rgba(197, 155, 39, 0.45);
+  box-shadow:
+    0 10px 24px rgba(74, 53, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.day7-answer-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #4A3520;
+}
+
+.day7-answer-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1.25px solid rgba(197, 155, 39, 0.45);
+  background: rgba(253, 248, 238, 0.92);
+  color: #4A3520;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  resize: vertical;
+  outline: none;
+}
+
+.day7-answer-input:focus {
+  border-color: #C59B27;
+  box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.16);
+}
+
+.day7-answer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.day7-answer-saved-msg {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #8E6914;
+}
+
+.day7-save-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #C59B27;
+  background: linear-gradient(135deg, #5c4228 0%, #4A3520 100%);
+  color: #FDF8EE;
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.day7-save-btn:hover {
+  transform: translateY(-1px);
+}
+
+.day7-wa-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 248, 238, 0.75);
+  background: linear-gradient(135deg, #D2A634 0%, #C59B27 55%, #A67E16 100%);
+  color: #FDF8EE;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(197, 155, 39, 0.34);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.day7-wa-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(197, 155, 39, 0.42);
+}
+
+.modal-card.theme-day7-senses .modal-kiss-btn {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #5c4228 0%, #4A3520 100%);
+  border: 1px solid rgba(197, 155, 39, 0.78);
+  color: #FDF8EE;
+  box-shadow: 0 8px 18px rgba(74, 53, 32, 0.24);
+}
+
+.modal-card.theme-day7-senses .modal-back-btn {
+  margin-top: 6px;
+  border-color: rgba(197, 155, 39, 0.5);
+  background: rgba(253, 248, 238, 0.82);
+  color: #4A3520;
+}
+
+@media (min-width: 768px) {
+  .modal-card.theme-day7-senses {
+    max-width: 580px;
+    padding: 24px 24px 22px;
+  }
+}

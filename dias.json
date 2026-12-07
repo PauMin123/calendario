@@ -204,12 +204,13 @@
   },
   {
     "dia": 7,
-    "titulo": "",
+    "tema": "senses",
+    "titulo": "Los 5 Sentidos de Nosotros",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "image_734aa0.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "5 Sentidos"
   },
   {
     "dia": 8,
