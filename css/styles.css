@@ -317,30 +317,32 @@ body {
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px 16px;
 }
 
 @media (min-width: 580px) {
   .calendar-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 14px 20px;
   }
 }
 
 @media (min-width: 960px) {
   .calendar-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 14px 12px;
+    gap: 18px 24px;
   }
 }
 
 /* =========================================================
-   PUERTAS DE HIELO + APERTURA ADAPTADA (GIRO EN MÓVIL / VENTANA EN PC)
+   PUERTAS DE HIELO 3D ABATIBLES (BISAGRA IZQUIERDA REAL)
    ========================================================= */
 .ice-slot {
   position: relative;
   aspect-ratio: 3 / 4;
-  perspective: 1000px;
+  perspective: 950px;
+  overflow: visible;
+  border-radius: 14px;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -359,7 +361,7 @@ body {
   transform: translateY(-4px);
 }
 
-.ice-slot:not(.is-locked):not(.is-opened):hover .ice-door {
+.ice-slot:not(.is-locked):not(.is-opened):hover .ice-door-front {
   filter: drop-shadow(0 0 10px rgba(185, 232, 255, 0.85));
 }
 
@@ -390,6 +392,8 @@ body {
   align-items: center;
   justify-content: center;
   opacity: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transition: opacity 0.45s ease;
 }
 
@@ -483,27 +487,42 @@ body {
   opacity: 0.85;
 }
 
-/* La puerta usando puerta-hielo.png + capa Liquid Glass translúcida */
+/* Hoja 3D real de la puerta (bisagra izquierda, sin filter aquí para preservar 3D en Chrome) */
 .ice-door {
   position: absolute;
   inset: 0;
-  transform-origin: left center;
+  transform-origin: 4% center;
   transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.ice-door-front,
+.ice-door-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background-image: url('../img/puerta-hielo.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+/* Cara frontal: número, candado y capa Liquid Glass */
+.ice-door-front {
+  transform: rotateY(0deg);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 20% 12% 10%;
   filter: drop-shadow(0 6px 12px rgba(10, 22, 50, 0.4));
+  transition: filter 0.25s ease;
 }
 
 /* Vidrio líquido esmerilado dentro del marco de hielo rectangular */
-.ice-door::before {
+.ice-door-front::before {
   content: '';
   position: absolute;
   inset: 22% 16% 11% 16%;
@@ -521,6 +540,29 @@ body {
     inset 0 -1px 3px rgba(140, 200, 245, 0.35);
   pointer-events: none;
   z-index: 0;
+}
+
+/* Cara trasera limpia (hielo escarchado sin números al revés cuando la puerta queda abierta) */
+.ice-door-back {
+  transform: rotateY(180deg);
+  filter: drop-shadow(-4px 6px 12px rgba(8, 18, 42, 0.45));
+}
+
+.ice-door-back::before {
+  content: '';
+  position: absolute;
+  inset: 22% 16% 11% 16%;
+  border-radius: 8px;
+  background: linear-gradient(
+    145deg,
+    rgba(225, 244, 255, 0.46) 0%,
+    rgba(145, 204, 248, 0.34) 52%,
+    rgba(105, 170, 228, 0.28) 100%
+  );
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(32, 86, 148, 0.35);
+  pointer-events: none;
 }
 
 /* Grabado sutil tallado en la escarcha (detrás de los números) */
@@ -547,38 +589,15 @@ body {
   filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.35));
 }
 
-/* Escritorio: abre como ventanita hacia la izquierda */
-@media (min-width: 768px) {
-  .ice-slot.is-opened .ice-door {
-    transform: rotateY(-115deg);
-  }
+/* Estado abierto: la puerta queda abierta sobre su bisagra izquierda mostrando su cara interna limpia */
+.ice-slot.is-opened .ice-door {
+  transform: rotateY(-102deg);
+  pointer-events: none;
 }
 
-/* Móvil (< 768px): voltea sobre su propio eje tipo carta para no salirse por la izquierda */
 @media (max-width: 767px) {
-  .ice-interior {
-    inset: 4%;
-    border-radius: 14px;
-    transform: rotateY(-180deg);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .ice-door {
-    transform-origin: center center;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
-  }
-
   .ice-slot.is-opened .ice-door {
-    transform: rotateY(180deg);
-    pointer-events: none;
-  }
-
-  .ice-slot.is-opened .ice-interior {
-    transform: rotateY(0deg);
+    transform: rotateY(-100deg);
   }
 }
 
@@ -699,8 +718,10 @@ body {
   z-index: 6;
 }
 
-.ice-slot.is-day4 .ice-door,
-.ice-slot.is-day31 .ice-door {
+.ice-slot.is-day4 .ice-door-front,
+.ice-slot.is-day4 .ice-door-back,
+.ice-slot.is-day31 .ice-door-front,
+.ice-slot.is-day31 .ice-door-back {
   background-image: url('../img/puerta-dorada.png');
   animation: day4DropGlow 2.4s ease-in-out infinite;
 }
@@ -714,21 +735,23 @@ body {
     0 4px 12px rgba(8, 18, 42, 0.8);
 }
 
-.ice-slot.is-day4 .ice-door::before,
-.ice-slot.is-day31 .ice-door::before {
+.ice-slot.is-day4 .ice-door-front::before,
+.ice-slot.is-day4 .ice-door-back::before,
+.ice-slot.is-day31 .ice-door-front::before,
+.ice-slot.is-day31 .ice-door-back::before {
   background: linear-gradient(
     135deg,
-    rgba(255, 245, 205, 0.24) 0%,
-    rgba(255, 215, 115, 0.14) 50%,
-    rgba(255, 250, 225, 0.08) 100%
+    rgba(255, 245, 205, 0.32) 0%,
+    rgba(255, 215, 115, 0.22) 50%,
+    rgba(255, 250, 225, 0.14) 100%
   );
   box-shadow:
     inset 0 1px 2px rgba(255, 250, 220, 0.65),
     inset 0 -1px 3px rgba(235, 185, 75, 0.4);
 }
 
-.ice-slot.is-day4 .ice-door::after,
-.ice-slot.is-day31 .ice-door::after {
+.ice-slot.is-day4 .ice-door-front::after,
+.ice-slot.is-day31 .ice-door-front::after {
   content: '';
   position: absolute;
   inset: 22% 16% 11% 16%;
@@ -819,7 +842,7 @@ body {
   animation: todayHeartbeat 2.2s ease-in-out infinite;
 }
 
-.ice-slot.is-current .ice-door {
+.ice-slot.is-current .ice-door-front {
   animation: goldenDoorGlow 2.2s ease-in-out infinite;
 }
 
@@ -886,7 +909,8 @@ body {
   }
 }
 
-.ice-slot.is-day24 .ice-door {
+.ice-slot.is-day24 .ice-door-front,
+.ice-slot.is-day24 .ice-door-back {
   filter: drop-shadow(0 0 6px rgba(235, 64, 82, 0.55))
           drop-shadow(0 0 12px rgba(255, 215, 120, 0.45));
 }
@@ -6534,20 +6558,401 @@ body.modal-scrapbook-open .music-widget {
   background: rgba(197, 155, 39, 0.22);
 }
 
-.day6-form-card {
+/* Minirreproductor y selector de las 30 canciones (Puerta 6) */
+.day6-music-bar {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  padding: 14px;
+  padding: 12px 13px;
   border-radius: 18px;
-  background: rgba(255, 253, 248, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.25px solid rgba(197, 155, 39, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(253, 248, 238, 0.88) 0%,
+    rgba(247, 236, 208, 0.78) 100%
+  );
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1.3px solid rgba(197, 155, 39, 0.48);
   box-shadow:
-    0 12px 26px rgba(74, 53, 32, 0.08),
+    0 12px 26px rgba(74, 53, 32, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
   display: flex;
   flex-direction: column;
+  gap: 9px;
+}
+
+.day6-music-top {
+  display: flex;
+  align-items: center;
   gap: 10px;
+}
+
+.day6-music-disc {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle,
+      rgba(243, 210, 133, 0.16) 0px,
+      rgba(243, 210, 133, 0.16) 1px,
+      transparent 2px,
+      transparent 4px
+    ),
+    radial-gradient(circle, #4A3520 0%, #23180e 100%);
+  border: 1.6px solid #C59B27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(74, 53, 32, 0.22);
+  animation: vinylSlowSpin 5s linear infinite;
+  animation-play-state: paused;
+}
+
+.day6-music-bar.is-playing .day6-music-disc {
+  animation-play-state: running;
+}
+
+.day6-music-disc-center {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3d78a 0%, #C59B27 100%);
+  border: 1px solid #FDF8EE;
+}
+
+.day6-music-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.day6-music-kicker {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #9e7715;
+}
+
+.day6-now-song {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4A3520;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day6-music-controls {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.day6-music-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 155, 39, 0.52);
+  background: rgba(253, 248, 238, 0.94);
+  color: #4A3520;
+  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.day6-music-btn:hover {
+  transform: scale(1.06);
+  background: #fff8e6;
+}
+
+.day6-music-btn.is-primary {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #d7af3d 0%, #C59B27 100%);
+  border-color: rgba(255, 250, 236, 0.92);
+  color: #FDF8EE;
+  box-shadow: 0 4px 10px rgba(197, 155, 39, 0.3);
+}
+
+.day6-song-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.day6-song-select-label {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #4A3520;
+}
+
+.day6-song-select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  flex: 1;
+  padding: 7px 30px 7px 12px;
+  border-radius: 999px;
+  border: 1.2px solid rgba(197, 155, 39, 0.56);
+  background:
+    rgba(255, 253, 248, 0.96)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234A3520' d='M2.2 4.2L6 8l3.8-3.8-.9-.9L6 6.2 3.1 3.3z'/%3E%3C/svg%3E")
+    no-repeat right 11px center;
+  color: #4A3520;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.day6-top-fav-status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(197, 155, 39, 0.18);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #4A3520;
+}
+
+.day6-song-select:focus {
+  border-color: #C59B27;
+  box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.2);
+}
+
+/* Diseño de Carta para Santa interactiva */
+.day6-santa-letter {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 16px 14px 15px;
+  border-radius: 22px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 253, 248, 0.92) 0%,
+    rgba(253, 248, 238, 0.86) 58%,
+    rgba(246, 234, 206, 0.84) 100%
+  );
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1.6px solid rgba(197, 155, 39, 0.58);
+  box-shadow:
+    0 18px 38px rgba(74, 53, 32, 0.13),
+    inset 0 0 0 5px rgba(253, 248, 238, 0.75),
+    inset 0 0 0 6px rgba(197, 155, 39, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day6-letter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 10px;
+  border-bottom: 1px dashed rgba(197, 155, 39, 0.45);
+  text-align: left;
+}
+
+.day6-letter-heading {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.day6-santa-baby {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 5px 10px rgba(74, 53, 32, 0.16));
+  animation: day5PenguinFloat 3.4s ease-in-out infinite;
+}
+
+.day6-santa-baby svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.day6-export-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day6-download-png-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1.4px solid rgba(253, 248, 238, 0.92);
+  background: linear-gradient(135deg, #d8af3e 0%, #C59B27 100%);
+  color: #FDF8EE;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(197, 155, 39, 0.28);
+  transition: transform 0.16s ease, filter 0.2s ease;
+}
+
+.day6-download-png-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.day6-png-preview-wrap {
+  width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1.4px solid rgba(197, 155, 39, 0.52);
+  box-shadow: 0 10px 24px rgba(74, 53, 32, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.day6-png-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.day6-png-preview-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #4A3520;
+}
+
+.day6-png-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 53, 32, 0.22);
+  background: #FDF8EE;
+  color: #4A3520;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.day6-png-preview-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(197, 155, 39, 0.36);
+  box-shadow: 0 6px 16px rgba(74, 53, 32, 0.12);
+}
+
+.day6-png-status {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7c5610;
+}
+
+.day6-letter-date {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9e7715;
+}
+
+.day6-letter-salutation {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+  color: #4A3520;
+}
+
+.day6-gold-seal {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5da88 0%, #C59B27 65%, #997412 100%);
+  border: 2px dashed rgba(253, 248, 238, 0.85);
+  box-shadow:
+    0 5px 14px rgba(153, 116, 18, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+  color: #FDF8EE;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transform: rotate(8deg);
+}
+
+.day6-gold-seal span {
+  font-size: 0.82rem;
+}
+
+.day6-gold-seal small {
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.day6-letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0 -2px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9e7715;
+}
+
+.day6-letter-divider::before,
+.day6-letter-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 155, 39, 0.5), transparent);
+}
+
+.day6-form-card {
+  width: 100%;
+  padding: 4px 2px 6px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
   text-align: left;
 }
 
@@ -6600,7 +7005,7 @@ body.modal-scrapbook-open .music-widget {
 .day6-inspiration-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 8px;
 }
 
 .day6-chip-btn {
@@ -7042,17 +7447,18 @@ body.modal-scrapbook-open .music-widget {
 .day7-senses-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 11px;
 }
 
 .day7-sense-card {
+  grid-column: span 2;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
   padding: 0;
   border-radius: 17px;
-  background: rgba(255, 253, 248, 0.8);
+  background: rgba(255, 253, 248, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1.25px solid rgba(197, 155, 39, 0.44);
@@ -7068,13 +7474,13 @@ body.modal-scrapbook-open .music-widget {
 }
 
 .day7-sense-card:last-child {
-  grid-column: 1 / -1;
+  grid-column: 2 / span 2;
 }
 
 .day7-sense-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: #C59B27;
-  box-shadow: 0 14px 28px rgba(197, 155, 39, 0.2);
+  box-shadow: 0 14px 28px rgba(197, 155, 39, 0.22);
 }
 
 .day7-sense-card.is-discovered {
@@ -7088,14 +7494,10 @@ body.modal-scrapbook-open .music-widget {
 .day7-sense-media {
   position: relative;
   width: 100%;
-  height: 132px;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border-bottom: 1.25px solid rgba(197, 155, 39, 0.42);
   background: #4A3520;
-}
-
-.day7-sense-card:last-child .day7-sense-media {
-  height: 150px;
 }
 
 .day7-sense-img {
@@ -7103,7 +7505,7 @@ body.modal-scrapbook-open .music-widget {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 24%;
+  object-position: center 20%;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -7114,7 +7516,7 @@ body.modal-scrapbook-open .music-widget {
 .day7-sense-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(42, 28, 14, 0.16) 0%, rgba(42, 28, 14, 0) 45%, rgba(74, 53, 32, 0.48) 100%);
+  background: linear-gradient(180deg, rgba(42, 28, 14, 0.16) 0%, rgba(42, 28, 14, 0) 45%, rgba(74, 53, 32, 0.42) 100%);
   pointer-events: none;
 }
 
@@ -7125,10 +7527,10 @@ body.modal-scrapbook-open .music-widget {
   z-index: 2;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(74, 53, 32, 0.78);
+  background: rgba(74, 53, 32, 0.8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(232, 201, 109, 0.65);
+  border: 1px solid rgba(232, 201, 109, 0.68);
   color: #FDF8EE;
   font-family: var(--font-sans);
   font-size: 0.65rem;
@@ -7136,26 +7538,315 @@ body.modal-scrapbook-open .music-widget {
 }
 
 .day7-sense-body {
-  padding: 10px 11px 11px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day7-sense-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(74, 53, 32, 0.08);
+  border: 1px solid rgba(197, 155, 39, 0.34);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #4A3520;
+}
+
+.day7-sense-card.is-discovered .day7-sense-seal {
+  background: linear-gradient(135deg, #d7af3d 0%, #C59B27 100%);
+  border-color: rgba(255, 250, 236, 0.9);
+  color: #FDF8EE;
+}
+
+/* Sorpresa final bloqueada / Tarjeta Especial Dorada (5/5) */
+.day7-finale-locked {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: rgba(253, 248, 238, 0.72);
+  border: 1.25px dashed rgba(197, 155, 39, 0.52);
+  color: #4A3520;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.day7-finale-card {
+  position: relative;
+  width: 100%;
+  padding: 16px 14px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #FFFDF8 0%, #F9ECCB 55%, #F0D48C 100%);
+  border: 2px solid #C59B27;
+  box-shadow:
+    0 18px 36px rgba(197, 155, 39, 0.32),
+    0 0 0 3px rgba(197, 155, 39, 0.2),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.96);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 11px;
+  text-align: center;
 }
 
-.day7-sense-hint {
+.day7-finale-card.is-just-unlocked {
+  animation: day7GoldenUnlock 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes day7GoldenUnlock {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.65);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 0 36px 8px rgba(197, 155, 39, 0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.day7-finale-kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8f6a0e;
+}
+
+.day7-finale-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: #4A3520;
+}
+
+.day7-finale-photo-btn {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border-radius: 16px;
+  border: 2px solid #C59B27;
+  overflow: hidden;
+  background: #4A3520;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(74, 53, 32, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.day7-finale-photo-btn:hover {
+  transform: scale(1.015);
+}
+
+.day7-finale-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.day7-finale-zoom-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(74, 53, 32, 0.8);
+  border: 1px solid rgba(253, 248, 238, 0.72);
+  color: #FDF8EE;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.day7-finale-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 6px 0;
+}
+
+.day7-finale-text {
   margin: 0;
+  font-family: var(--font-journal);
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: #4A3520;
+}
+
+.day7-finale-sign {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #7c5610;
+}
+
+.day7-sense-toast {
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.96), rgba(248, 235, 200, 0.92));
+  border: 1.2px solid rgba(197, 155, 39, 0.58);
+  color: #4A3520;
   font-size: 0.74rem;
   font-weight: 700;
-  color: rgba(74, 53, 32, 0.75);
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(197, 155, 39, 0.18);
+  animation: ticketFeedbackFade 0.28s ease-out;
 }
 
-.day7-sense-msg {
+/* Visor en pantalla completa (Puerta 7) */
+.day7-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.day7-lightbox.hidden {
+  display: none;
+}
+
+.day7-lb-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(35, 22, 11, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.day7-lb-card {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 440px);
+  max-height: 92vh;
+  padding: 14px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #FDF8EE 0%, #F5E8CC 100%);
+  border: 1.6px solid rgba(197, 155, 39, 0.78);
+  box-shadow: 0 26px 60px rgba(12, 7, 3, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.day7-lb-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 155, 39, 0.65);
+  background: rgba(35, 22, 11, 0.78);
+  color: #FDF8EE;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.day7-lb-media {
+  width: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  background: rgba(35, 22, 11, 0.88);
+  border: 1.2px solid rgba(197, 155, 39, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day7-lb-img {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+}
+
+.day7-lb-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+.day7-lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.day7-lb-title {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.79rem;
-  line-height: 1.42;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
   color: #4A3520;
-  animation: day5SlideIn 0.35s ease;
+}
+
+.day7-lb-counter {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(197, 155, 39, 0.2);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #4A3520;
+}
+
+.day7-lb-msg {
+  margin: 0;
+  font-family: var(--font-journal);
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: #4A3520;
+}
+
+.day7-lb-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.day7-lb-nav-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 155, 39, 0.56);
+  background: rgba(255, 253, 248, 0.94);
+  color: #4A3520;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.day7-lb-nav-btn:hover {
+  background: #fff6df;
+  border-color: #C59B27;
 }
 
 .day7-answer-card {
