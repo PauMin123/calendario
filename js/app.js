@@ -445,7 +445,7 @@
     { num: 27, titulo: 'Delicate', audioSrc: 'musica/Delicate.mp3' },
     { num: 28, titulo: 'Ours', audioSrc: 'musica/Ours.mp3' },
     { num: 29, titulo: 'Endgame', audioSrc: 'musica/Endgame.mp3' },
-    { num: 30, titulo: "They don't know about us", audioSrc: 'musica/They%20dont%20know%20about%20us.mp3' },
+    { num: 30, titulo: "They don't know about us", audioSrc: 'musica/They%20don%27t%20know%20about%20us.mp3' },
   ];
 
   const DAY5_DEFAULT_PLANS = [
