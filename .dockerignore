@@ -1,0 +1,20 @@
+# Control de versiones y archivos del editor/SO
+.git
+.gitignore
+.github
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Documentación, logs y temporales innecesarios para el contenedor
+*.md
+*.log
+*.tmp
+*.bak
+*.swp
+node_modules
+
+# Credenciales locales de XAMPP (en Render usar variables de entorno o Secret Files)
+api/pinguiarbol/config.php

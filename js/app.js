@@ -4917,6 +4917,7 @@
   }
 
   const DAY9_ROOM = 'pinguinavidad-9dic';
+  const PINGUIARBOL_API_URL = './api/pinguiarbol';
   const DAY9_XAMPP_FALLBACK_API = 'http://localhost/calendario/api/pinguiarbol';
   let day9ActiveApiBase = '';
   let day9OnlineSync = false;
@@ -4936,17 +4937,17 @@
     const host = window.location.hostname;
     const port = window.location.port;
 
-    // Si corre en file:// o en Live Server / puerto dev distinto a Apache 80/443, probar XAMPP localhost primero
+    // En producción (Render .onrender.com o mismo dominio) usar siempre PINGUIARBOL_API_URL ('./api/pinguiarbol') sin CORS
     if (proto === 'file:') {
-      return [DAY9_XAMPP_FALLBACK_API];
+      return [DAY9_XAMPP_FALLBACK_API, PINGUIARBOL_API_URL];
     }
     if ((host === 'localhost' || host === '127.0.0.1') && port && port !== '80' && port !== '443') {
-      return [DAY9_XAMPP_FALLBACK_API, './api/pinguiarbol'];
+      return [DAY9_XAMPP_FALLBACK_API, PINGUIARBOL_API_URL];
     }
     if (host === 'localhost' || host === '127.0.0.1') {
-      return ['./api/pinguiarbol', DAY9_XAMPP_FALLBACK_API];
+      return [PINGUIARBOL_API_URL, DAY9_XAMPP_FALLBACK_API];
     }
-    return ['./api/pinguiarbol'];
+    return [PINGUIARBOL_API_URL];
   }
 
   function setDay9SyncState(isOnline, detailText = '') {
@@ -10085,7 +10086,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261210j', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261210k', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {

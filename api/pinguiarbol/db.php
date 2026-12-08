@@ -53,14 +53,64 @@ function sanitize_room(?string $sala, string $fallback = 'pinguinavidad-9dic'): 
     return mb_substr($clean, 0, 100);
 }
 
+function resolve_ssl_ca_path(?string $configuredPath = null): string
+{
+    $candidates = [];
+    if (is_string($configuredPath) && trim($configuredPath) !== '') {
+        $candidates[] = trim($configuredPath);
+    }
+
+    // 1. Ruta local principal junto a db.php
+    $candidates[] = __DIR__ . '/ca.pem';
+
+    // 2. Ruta configurada por variable de entorno (Render / Docker)
+    foreach (['AIVEN_MYSQL_SSL_CA', 'PINGUIARBOL_SSL_CA'] as $envKey) {
+        $val = getenv($envKey);
+        if (is_string($val) && trim($val) !== '') {
+            $candidates[] = trim($val);
+        }
+    }
+
+    // 3. Ruta estándar de Secret Files en Render
+    $candidates[] = '/etc/secrets/ca.pem';
+
+    foreach ($candidates as $path) {
+        if (is_file($path) && is_readable($path) && filesize($path) > 0) {
+            return $path;
+        }
+    }
+
+    // 4. Contenido PEM directo desde variable de entorno (Render)
+    foreach (['AIVEN_MYSQL_CA_PEM', 'PINGUIARBOL_SSL_CA_PEM'] as $pemEnvKey) {
+        $pemRaw = getenv($pemEnvKey);
+        if (is_string($pemRaw) && trim($pemRaw) !== '') {
+            $pemText = str_replace(['\\r\\n', '\\n'], "\n", trim($pemRaw));
+            if (strpos($pemText, 'BEGIN CERTIFICATE') !== false) {
+                $tmpPath = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'pinguiarbol-aiven-ca.pem';
+                if (!is_file($tmpPath) || @file_get_contents($tmpPath) !== $pemText) {
+                    @file_put_contents($tmpPath, $pemText . "\n");
+                    @chmod($tmpPath, 0600);
+                }
+                if (is_file($tmpPath) && is_readable($tmpPath)) {
+                    return $tmpPath;
+                }
+            }
+        }
+    }
+
+    return __DIR__ . '/ca.pem';
+}
+
 function get_db_config(): array
 {
     $localConfig = [];
-    $configPath = __DIR__ . '/config.php';
-    if (is_file($configPath) && is_readable($configPath)) {
-        $loaded = require $configPath;
-        if (is_array($loaded)) {
-            $localConfig = $loaded;
+    foreach ([__DIR__ . '/config.php', '/etc/secrets/config.php'] as $configPath) {
+        if (is_file($configPath) && is_readable($configPath)) {
+            $loaded = require $configPath;
+            if (is_array($loaded)) {
+                $localConfig = $loaded;
+                break;
+            }
         }
     }
 
@@ -69,13 +119,15 @@ function get_db_config(): array
         $envPass = getenv('PINGUIARBOL_DB_PASS');
     }
 
+    $sslCa = resolve_ssl_ca_path(isset($localConfig['ssl_ca']) ? (string)$localConfig['ssl_ca'] : null);
+
     return [
-        'host'         => (string)($localConfig['host'] ?? getenv('AIVEN_MYSQL_HOST') ?: 'mysql-1dbb543e-paulominera47-fa63.f.aivencloud.com'),
-        'port'         => (int)($localConfig['port'] ?? getenv('AIVEN_MYSQL_PORT') ?: 19894),
-        'dbname'       => (string)($localConfig['dbname'] ?? getenv('AIVEN_MYSQL_DB') ?: 'defaultdb'),
-        'user'         => (string)($localConfig['user'] ?? getenv('AIVEN_MYSQL_USER') ?: 'avnadmin'),
+        'host'         => (string)($localConfig['host'] ?? (getenv('AIVEN_MYSQL_HOST') ?: 'mysql-1dbb543e-paulominera47-fa63.f.aivencloud.com')),
+        'port'         => (int)($localConfig['port'] ?? (getenv('AIVEN_MYSQL_PORT') ?: 19894)),
+        'dbname'       => (string)($localConfig['dbname'] ?? (getenv('AIVEN_MYSQL_DB') ?: 'defaultdb')),
+        'user'         => (string)($localConfig['user'] ?? (getenv('AIVEN_MYSQL_USER') ?: 'avnadmin')),
         'password'     => (string)($localConfig['password'] ?? ($envPass !== false ? $envPass : '')),
-        'ssl_ca'       => (string)($localConfig['ssl_ca'] ?? (__DIR__ . '/ca.pem')),
+        'ssl_ca'       => $sslCa,
         'default_room' => (string)($localConfig['default_room'] ?? 'pinguinavidad-9dic'),
     ];
 }
@@ -136,7 +188,7 @@ function get_pdo(): PDO
     }
 
     if (!is_file($cfg['ssl_ca']) || !is_readable($cfg['ssl_ca'])) {
-        throw new RuntimeException('El certificado SSL ca.pem no existe o no es legible en api/pinguiarbol/ca.pem.');
+        throw new RuntimeException('El certificado SSL ca.pem no existe o no es legible en api/pinguiarbol/ca.pem, /etc/secrets/ca.pem o AIVEN_MYSQL_CA_PEM.');
     }
 
     $dsn = sprintf(
