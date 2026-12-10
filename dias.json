@@ -214,21 +214,23 @@
   },
   {
     "dia": 8,
-    "titulo": "",
+    "tema": "capsule",
+    "titulo": "Cápsula del Tiempo de Navidad",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/capsula-4.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Cápsula"
   },
   {
     "dia": 9,
-    "titulo": "",
+    "tema": "tree",
+    "titulo": "Pinguicolochita & Pinguibaby",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/capsula-1.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Árbol 🎄"
   },
   {
     "dia": 10,

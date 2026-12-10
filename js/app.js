@@ -17,6 +17,11 @@
   const STORAGE_DAY6_WISHLIST_KEY = 'pinguinavidad_dia6_wishlist_v1';
   const STORAGE_DAY7_SENSES_KEY = 'pinguinavidad_dia7_sentidos_v1';
   const STORAGE_DAY7_ANSWER_KEY = 'pinguinavidad_dia7_respuesta_v1';
+  const STORAGE_DAY8_CAPSULE_KEY = 'pinguinavidad_dia8_capsula_v1';
+  const STORAGE_DAY9_TREE_KEY = 'pinguinavidad_dia9_arbol_v2';
+  const STORAGE_DAY9_LIGHTS_KEY = 'pinguinavidad_dia9_luces_v2';
+  const STORAGE_DAY9_WISH_KEY = 'pinguinavidad_dia9_estrella_v1';
+  const STORAGE_DAY9_MAGIC_SNOW_KEY = 'pinguinavidad_dia9_nieve_magica_v1';
 
   const params = new URLSearchParams(window.location.search);
   const isTestMode = params.get('test') === '1';
@@ -212,6 +217,124 @@
   const day7AnswerInput = document.getElementById('day7-answer-input');
   const day7AnswerSavedMsg = document.getElementById('day7-answer-saved-msg');
   const day7WaBtn = document.getElementById('day7-wa-btn');
+  const day8CapsuleView = document.getElementById('day8-capsule-view');
+  const day8CapsulePenguin = document.getElementById('day8-capsule-penguin');
+  const day8GoldSeal = document.getElementById('day8-gold-seal');
+  const day8SealState = document.getElementById('day8-seal-state');
+  const day8CapsuleForm = document.getElementById('day8-capsule-form');
+  const day8CapsuleInput = document.getElementById('day8-capsule-input');
+  const day8VibeCustomInput = document.getElementById('day8-vibe-custom-input');
+  const day8PlanInput = document.getElementById('day8-plan-input');
+  const day8PhotoFileInput = document.getElementById('day8-photo-file-input');
+  const day8PhotoEditThumb = document.getElementById('day8-photo-edit-thumb');
+  const day8PhotoResetBtn = document.getElementById('day8-photo-reset-btn');
+  const day8CaptionInput = document.getElementById('day8-caption-input');
+  const day8PromiseInput = document.getElementById('day8-promise-input');
+  const day8CharCount = document.getElementById('day8-char-count');
+  const day8CapsuleSaveBtn = document.getElementById('day8-capsule-save-btn');
+  const day8CapsuleCancelBtn = document.getElementById('day8-capsule-cancel-btn');
+  const day8FormHint = document.getElementById('day8-form-hint');
+  const day8CapsuleSavedCard = document.getElementById('day8-capsule-saved-card');
+  const day8CapsuleSavedText = document.getElementById('day8-capsule-saved-text');
+  const day8CapsuleSavedVibe = document.getElementById('day8-capsule-saved-vibe');
+  const day8CapsuleSavedPlan = document.getElementById('day8-capsule-saved-plan');
+  const day8CapsuleTimestamp = document.getElementById('day8-capsule-timestamp');
+  const day8CapsuleEditBtn = document.getElementById('day8-capsule-edit-btn');
+  const day8PolaroidGrid = document.getElementById('day8-polaroid-grid');
+  const day8MiniPolaroidImg = document.getElementById('day8-mini-polaroid-img');
+  const day8MiniPolaroidCap = document.getElementById('day8-mini-polaroid-cap');
+  const day8DownloadPngBtn = document.getElementById('btn-descargar-capsula-day8');
+  const day8PngPreviewWrap = document.getElementById('day8-png-preview-wrap');
+  const day8PngPreviewImg = document.getElementById('preview-capsula-img');
+  const day8PngCloseBtn = document.getElementById('day8-png-close-btn');
+  const day8PngStatus = document.getElementById('day8-png-status');
+  const day8WaReminder = document.getElementById('day8-wa-reminder');
+  const day8WaBtn = document.getElementById('day8-wa-btn');
+  const day8PromptButtons = document.querySelectorAll('#day8-capsule-view .day8-prompt-pill');
+  const day8VibeButtons = document.querySelectorAll('#day8-vibe-group .day8-vibe-pill');
+  const day9TreeView = document.getElementById('day9-tree-view');
+  const day9TreePenguin = document.getElementById('day9-tree-penguin');
+  const day9OrnamentCount = document.getElementById('day9-ornament-count');
+  const day9SyncBadge = document.getElementById('day9-sync-badge');
+  const day9SyncDetail = document.getElementById('day9-sync-detail');
+  const day9SyncBtn = document.getElementById('day9-sync-btn');
+  const day9DownloadBtn = document.getElementById('day9-download-btn');
+  const day9ExportToast = document.getElementById('day9-export-toast');
+  const day9FsBackBtn = document.getElementById('day9-fs-back-btn');
+  const day9ActivityPill = document.getElementById('day9-activity-pill');
+  const day9MagicSnowBtn = document.getElementById('day9-magic-snow-btn');
+  const day9StarBtn = document.getElementById('day9-star-btn');
+  const day9StarModal = document.getElementById('day9-star-modal');
+  const day9StarBackdrop = document.getElementById('day9-star-backdrop');
+  const day9StarCloseBtn = document.getElementById('day9-star-close-btn');
+  const day9StarSavedBox = document.getElementById('day9-star-saved-box');
+  const day9StarSavedText = document.getElementById('day9-star-saved-text');
+  const day9StarSavedAuthor = document.getElementById('day9-star-saved-author');
+  const day9StarSavedOrigin = document.getElementById('day9-star-saved-origin');
+  const day9StarForm = document.getElementById('day9-star-form');
+  const day9StarWishInput = document.getElementById('day9-star-wish-input');
+  const day9StarStatus = document.getElementById('day9-star-status');
+  const day9WishAuthorBtns = document.querySelectorAll('#day9-wish-author-group .day9-tag-pill');
+  const day9GiftCard = document.getElementById('day9-gift-card');
+  const day9GiftCardClose = document.getElementById('day9-gift-card-close');
+  const day9GiftCardBadge = document.getElementById('day9-gift-card-badge');
+  const day9GiftCardOrigin = document.getElementById('day9-gift-card-origin');
+  const day9GiftCardNote = document.getElementById('day9-gift-card-note');
+  const day9GiftCardTime = document.getElementById('day9-gift-card-time');
+  const day9GiftCardAddMore = document.getElementById('day9-gift-card-add-more');
+  const day9GiftCardRemove = document.getElementById('day9-gift-card-remove');
+  const day9DecorDrawer = document.getElementById('day9-decor-drawer');
+  const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
+  const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
+  const day9DockDrawerBtns = document.querySelectorAll('.day9-dock-btn[data-open-drawer]');
+  const day9ClearTreeBtn = document.getElementById('day9-clear-tree-btn');
+  const day9ClearConfirm = document.getElementById('day9-clear-confirm');
+  const day9ClearCancelBtn = document.getElementById('day9-clear-cancel-btn');
+  const day9ClearYesBtn = document.getElementById('day9-clear-yes-btn');
+  const day9LightsToggle = document.getElementById('day9-lights-toggle');
+  const day9GarlandButtons = document.querySelectorAll('#day9-garland-group .day9-tag-pill');
+  const day9TreeStage = document.getElementById('day9-tree-stage');
+  const day9TreeOrnaments = document.getElementById('day9-tree-ornaments');
+  const day9TreeGifts = document.getElementById('day9-tree-gifts');
+  const day9EmptyTreeBar = document.getElementById('day9-empty-tree-bar');
+  const day9SlotHint = document.getElementById('day9-slot-hint');
+  const day9DecorTabs = document.querySelectorAll('.day9-decor-tab');
+  const day9PanelBaubles = document.getElementById('day9-panel-baubles');
+  const day9PanelLights = document.getElementById('day9-panel-lights');
+  const day9PanelGifts = document.getElementById('day9-panel-gifts');
+  const day9Spotlight = document.getElementById('day9-polaroid-spotlight');
+  const day9SpotImg = document.getElementById('day9-spot-img');
+  const day9SpotCaptionShort = document.getElementById('day9-spot-caption-short');
+  const day9SpotTag = document.getElementById('day9-spot-tag');
+  const day9SpotOrigin = document.getElementById('day9-spot-origin');
+  const day9SpotNote = document.getElementById('day9-spot-note');
+  const day9SpotTime = document.getElementById('day9-spot-time');
+  const day9SpotEditBtn = document.getElementById('day9-spot-edit-btn');
+  const day9SpotRemoveBtn = document.getElementById('day9-spot-remove-btn');
+  const day9EditForm = document.getElementById('day9-edit-form');
+  const day9EditAuthor = document.getElementById('day9-edit-author');
+  const day9EditCaption = document.getElementById('day9-edit-caption');
+  const day9EditNote = document.getElementById('day9-edit-note');
+  const day9EditFile = document.getElementById('day9-edit-file');
+  const day9EditCancelBtn = document.getElementById('day9-edit-cancel-btn');
+  const day9RxButtons = document.querySelectorAll('#day9-rx-quick .day9-rx-btn');
+  const day9ReactionForm = document.getElementById('day9-reaction-form');
+  const day9ReactionInput = document.getElementById('day9-reaction-input');
+  const day9ReactionsList = document.getElementById('day9-reactions-list');
+  const day9AddForm = document.getElementById('day9-add-form');
+  const day9FileInput = document.getElementById('day9-file-input');
+  const day9UploadPreviewImg = document.getElementById('day9-upload-preview-img');
+  const day9UploadPlaceholder = document.getElementById('day9-upload-placeholder');
+  const day9FileName = document.getElementById('day9-file-name');
+  const day9CaptionInput = document.getElementById('day9-caption-input');
+  const day9NoteInput = document.getElementById('day9-note-input');
+  const day9TagButtons = document.querySelectorAll('#day9-tag-group .day9-tag-pill');
+  const day9GiftForm = document.getElementById('day9-gift-form');
+  const day9GiftStyleButtons = document.querySelectorAll('#day9-gift-style-group .day9-tag-pill');
+  const day9GiftLabelInput = document.getElementById('day9-gift-label-input');
+  const day9GiftsList = document.getElementById('day9-gifts-list');
+  const day9FormStatus = document.getElementById('day9-form-status');
+  const day9WaBtn = document.getElementById('day9-wa-btn');
   const goldenGiftSlot = document.getElementById('golden-gift-slot');
   const goldenGiftEmblem = document.getElementById('golden-gift-emblem');
   const goldenEmblemPenguin = document.getElementById('golden-emblem-penguin');
@@ -287,6 +410,18 @@
       src: 'musica/Honey.mp3',
       startAt: 0,
     },
+    door8: {
+      titulo: 'Call It What You Want — Taylor Swift',
+      title: 'Call It What You Want — Taylor Swift',
+      src: 'musica/Call%20It%20What%20You%20Want.mp3',
+      startAt: 0,
+    },
+    door9: {
+      titulo: 'Ours — Taylor Swift',
+      title: 'Ours — Taylor Swift',
+      src: 'musica/Ours.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -298,6 +433,8 @@
     5: { titulo: '23 - Morat', src: 'musica/23.mp3', startAt: 0 },
     6: doorTracks.door6,
     7: doorTracks.door7,
+    8: doorTracks.door8,
+    9: doorTracks.door9,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -1427,7 +1564,7 @@
       bgMusic.pause();
       try {
         bgMusic.currentTime = 0;
-      } catch {}
+      } catch { }
       bgMusic.src = song.src;
       bgMusic.load();
       updateMusicUI(false);
@@ -1741,6 +1878,67 @@
       localStorage.setItem(STORAGE_DAY7_ANSWER_KEY, text);
     } catch {
       // Ignorar si localStorage no está disponible
+    }
+  }
+
+  const DAY8_DEFAULT_PROMISE =
+    'Prometo cuidar cada momento contigo y guardar nuestros recuerdos más especiales para abrirlos juntos en Navidad.';
+
+  function loadDay8Capsule() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY8_CAPSULE_KEY);
+      if (!saved) {
+        return {
+          text: '',
+          vibe: '',
+          plan: '',
+          caption: '',
+          promise: DAY8_DEFAULT_PROMISE,
+          customPhotoDataUrl: '',
+          savedAt: '',
+          photoIdx: 0,
+        };
+      }
+      const parsed = JSON.parse(saved);
+      return {
+        text: typeof parsed?.text === 'string' ? parsed.text : '',
+        vibe: typeof parsed?.vibe === 'string' ? parsed.vibe : '',
+        plan: typeof parsed?.plan === 'string' ? parsed.plan : '',
+        caption: typeof parsed?.caption === 'string' ? parsed.caption : '',
+        promise:
+          typeof parsed?.promise === 'string' && parsed.promise.trim()
+            ? parsed.promise
+            : DAY8_DEFAULT_PROMISE,
+        customPhotoDataUrl:
+          typeof parsed?.customPhotoDataUrl === 'string' ? parsed.customPhotoDataUrl : '',
+        savedAt: typeof parsed?.savedAt === 'string' ? parsed.savedAt : '',
+        photoIdx: Number.isInteger(parsed?.photoIdx) ? parsed.photoIdx : 0,
+      };
+    } catch {
+      return {
+        text: '',
+        vibe: '',
+        plan: '',
+        caption: '',
+        promise: DAY8_DEFAULT_PROMISE,
+        customPhotoDataUrl: '',
+        savedAt: '',
+        photoIdx: 0,
+      };
+    }
+  }
+
+  function saveDay8Capsule(capsuleData) {
+    try {
+      localStorage.setItem(STORAGE_DAY8_CAPSULE_KEY, JSON.stringify(capsuleData));
+    } catch {
+      // Si se excede la cuota de localStorage por la foto subida, guardar todos los textos sin romper
+      try {
+        const lightCopy = { ...capsuleData, customPhotoDataUrl: '' };
+        localStorage.setItem(STORAGE_DAY8_CAPSULE_KEY, JSON.stringify(lightCopy));
+      } catch {
+        // Ignorar si localStorage no está disponible
+      }
     }
   }
 
@@ -4312,6 +4510,1696 @@
     updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
   }
 
+  /* =========================================================
+     PUERTA 8 · CÁPSULA DEL TIEMPO DE NAVIDAD (POLAROIDS EDITABLES)
+     ========================================================= */
+  // Puedes cambiar, reordenar o agregar fotos aquí (ej. 'image_9d2be4.jpg', 'image_933304.jpg', 'img/capsula-1.jpg')
+  const day8Polaroids = [
+    {
+      src: 'img/capsula-4.jpg',
+      fallbackSrc: 'image_9d2be4.jpg',
+      caption: 'Nuestro Primer Viaje Juntos ❤️',
+      tilt: '-2.5deg',
+      tapeTilt: '-4deg',
+    },
+    {
+      src: 'img/capsula-3.jpg',
+      fallbackSrc: 'image_933304.jpg',
+      caption: 'Nuestras citas en el cine 🎬❤️',
+      tilt: '2deg',
+      tapeTilt: '3deg',
+    },
+    {
+      src: 'img/capsula-6.jpg',
+      fallbackSrc: 'image_9d2be4.jpg',
+      caption: 'Comer helado juntitos ❤️',
+      tilt: '-1.8deg',
+      tapeTilt: '-2deg',
+    },
+    {
+      src: 'img/capsula-2.jpg',
+      fallbackSrc: 'image_933304.jpg',
+      caption: 'Nuestra segunda cita ❤️',
+      tilt: '2.2deg',
+      tapeTilt: '4deg',
+    },
+    {
+      src: 'img/capsula-5.jpg',
+      fallbackSrc: 'image_9d2be4.jpg',
+      caption: 'Panqueques a las 3 am 🥞',
+      tilt: '-2.2deg',
+      tapeTilt: '-3deg',
+    },
+    {
+      src: 'img/capsula-1.jpg',
+      fallbackSrc: 'image_933304.jpg',
+      caption: 'Tu y yo acostaditos 🐧❤️',
+      tilt: '2deg',
+      tapeTilt: '2.5deg',
+    },
+  ];
+
+  let day8CapsuleData = loadDay8Capsule();
+  let day8SelectedVibe = day8CapsuleData.vibe || '';
+  let day8DraftCustomPhoto = day8CapsuleData.customPhotoDataUrl || '';
+  let day8SelectedPhotoIdx =
+    day8CapsuleData.photoIdx >= 0 && day8CapsuleData.photoIdx < day8Polaroids.length
+      ? day8CapsuleData.photoIdx
+      : 0;
+
+  function compressUploadedPhoto(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('No se pudo leer el archivo seleccionado.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('El archivo no es una imagen válida.'));
+        img.onload = () => {
+          try {
+            const maxDim = 640;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const targetW = Math.max(1, Math.round(img.width * scale));
+            const targetH = Math.max(1, Math.round(img.height * scale));
+            const c = document.createElement('canvas');
+            c.width = targetW;
+            c.height = targetH;
+            const cCtx = c.getContext('2d');
+            if (!cCtx) {
+              reject(new Error('No se pudo comprimir la foto.'));
+              return;
+            }
+            cCtx.drawImage(img, 0, 0, targetW, targetH);
+            resolve(c.toDataURL('image/jpeg', 0.82));
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function syncDay8PhotoEditThumb() {
+    const chosen = day8Polaroids[day8SelectedPhotoIdx] || day8Polaroids[0];
+    const activeSrc = day8DraftCustomPhoto || (chosen ? chosen.src : 'image_9d2be4.jpg');
+    if (day8PhotoEditThumb) {
+      day8PhotoEditThumb.src = activeSrc;
+    }
+    if (day8PhotoResetBtn) {
+      day8PhotoResetBtn.classList.toggle('hidden', !day8DraftCustomPhoto);
+    }
+  }
+
+  function syncDay8MiniPolaroid() {
+    const chosen = day8Polaroids[day8SelectedPhotoIdx] || day8Polaroids[0];
+    const activeSrc = day8CapsuleData.customPhotoDataUrl || (chosen ? chosen.src : 'image_9d2be4.jpg');
+    const activeCap = (day8CapsuleData.caption || '').trim() || (chosen ? chosen.caption : '');
+    if (day8MiniPolaroidImg) {
+      day8MiniPolaroidImg.src = activeSrc;
+      day8MiniPolaroidImg.onerror = () => {
+        day8MiniPolaroidImg.onerror = null;
+        day8MiniPolaroidImg.src = (chosen && chosen.fallbackSrc) || 'image_9d2be4.jpg';
+      };
+    }
+    if (day8MiniPolaroidCap) {
+      day8MiniPolaroidCap.textContent = activeCap;
+    }
+  }
+
+  function renderDay8Polaroids() {
+    if (!day8PolaroidGrid) return;
+    day8PolaroidGrid.innerHTML = '';
+
+    day8Polaroids.forEach((photo, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'day8-polaroid-card';
+      card.setAttribute('role', 'listitem');
+      card.style.setProperty('--polaroid-tilt', photo.tilt || (idx % 2 === 0 ? '-2.5deg' : '2deg'));
+      card.style.setProperty('--tape-tilt', photo.tapeTilt || (idx % 2 === 0 ? '-3deg' : '3deg'));
+      if (idx === day8SelectedPhotoIdx) {
+        card.classList.add('is-selected');
+      }
+
+      card.innerHTML = `
+        <div class="day8-polaroid-photo-wrap">
+          <img class="day8-polaroid-img" src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+          <span class="day8-polaroid-fav-tag">✦ Portada</span>
+        </div>
+        <p class="day8-polaroid-caption">${photo.caption}</p>
+      `;
+
+      const imgEl = card.querySelector('.day8-polaroid-img');
+      if (imgEl && photo.fallbackSrc) {
+        imgEl.addEventListener('error', () => {
+          imgEl.src = photo.fallbackSrc;
+        }, { once: true });
+      }
+
+      card.addEventListener('click', () => {
+        playSparkleTap();
+        day8SelectedPhotoIdx = idx;
+        day8DraftCustomPhoto = '';
+        day8CapsuleData.photoIdx = idx;
+        day8CapsuleData.customPhotoDataUrl = '';
+        day8CapsuleData.caption = photo.caption;
+        saveDay8Capsule(day8CapsuleData);
+        if (day8CaptionInput) {
+          day8CaptionInput.value = photo.caption;
+        }
+        renderDay8Polaroids();
+        syncDay8MiniPolaroid();
+        syncDay8PhotoEditThumb();
+        refreshDay8LivePreviewIfOpen();
+      });
+
+      day8PolaroidGrid.appendChild(card);
+    });
+
+    syncDay8MiniPolaroid();
+  }
+
+  function formatDay8Timestamp(isoStr) {
+    if (!isoStr) return '';
+    try {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '';
+      const formatted = d.toLocaleString('es-GT', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      return `Sellada el ${formatted}`;
+    } catch {
+      return '';
+    }
+  }
+
+  function celebrateDay8Penguin() {
+    if (!day8CapsulePenguin) return;
+    day8CapsulePenguin.classList.remove('is-celebrating');
+    void day8CapsulePenguin.offsetWidth;
+    day8CapsulePenguin.classList.add('is-celebrating');
+  }
+
+  function pulseDay8GoldSeal() {
+    if (!day8GoldSeal) return;
+    day8GoldSeal.classList.remove('is-stamping');
+    void day8GoldSeal.offsetWidth;
+    day8GoldSeal.classList.add('is-stamping');
+  }
+
+  function syncDay8VibePills() {
+    day8VibeButtons.forEach((btn) => {
+      const isSelected = btn.dataset.vibe === day8SelectedVibe;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+  }
+
+  function updateDay8CharCount() {
+    if (!day8CharCount || !day8CapsuleInput) return;
+    const len = day8CapsuleInput.value.length;
+    day8CharCount.textContent = `${len} / 800`;
+  }
+
+  function renderDay8CapsuleState(forceEditing = false, animateSeal = false) {
+    const hasSaved = Boolean(day8CapsuleData.text && day8CapsuleData.text.trim() !== '');
+    const isSealed = hasSaved && !forceEditing;
+
+    if (day8FormHint) {
+      day8FormHint.classList.add('hidden');
+      day8FormHint.textContent = '';
+    }
+
+    if (day8GoldSeal) {
+      day8GoldSeal.classList.toggle('is-sealed', isSealed);
+    }
+    if (day8SealState) {
+      day8SealState.textContent = isSealed ? 'SELLADA ✓' : 'ABIERTA';
+    }
+    if (animateSeal) {
+      pulseDay8GoldSeal();
+    }
+
+    if (isSealed) {
+      if (day8CapsuleForm) day8CapsuleForm.classList.add('hidden');
+      if (day8CapsuleSavedCard) day8CapsuleSavedCard.classList.remove('hidden');
+      if (day8CapsuleSavedText) day8CapsuleSavedText.textContent = day8CapsuleData.text;
+      if (day8CapsuleSavedVibe) {
+        if (day8CapsuleData.vibe) {
+          day8CapsuleSavedVibe.textContent = day8CapsuleData.vibe;
+          day8CapsuleSavedVibe.classList.remove('hidden');
+        } else {
+          day8CapsuleSavedVibe.classList.add('hidden');
+        }
+      }
+      if (day8CapsuleSavedPlan) {
+        if (day8CapsuleData.plan) {
+          day8CapsuleSavedPlan.textContent = `✨ ${day8CapsuleData.plan} ✨`;
+          day8CapsuleSavedPlan.classList.remove('hidden');
+        } else {
+          day8CapsuleSavedPlan.classList.add('hidden');
+        }
+      }
+      if (day8CapsuleTimestamp) {
+        day8CapsuleTimestamp.textContent =
+          formatDay8Timestamp(day8CapsuleData.savedAt) || 'Sellada en nuestra cápsula navideña ✨';
+      }
+      syncDay8MiniPolaroid();
+    } else {
+      if (day8CapsuleSavedCard) day8CapsuleSavedCard.classList.add('hidden');
+      if (day8CapsuleForm) day8CapsuleForm.classList.remove('hidden');
+      day8SelectedVibe = day8CapsuleData.vibe || day8SelectedVibe || '';
+      day8DraftCustomPhoto = day8CapsuleData.customPhotoDataUrl || '';
+      syncDay8VibePills();
+      syncDay8PhotoEditThumb();
+      if (day8VibeCustomInput) {
+        day8VibeCustomInput.value = day8SelectedVibe;
+      }
+      if (day8CapsuleInput) {
+        day8CapsuleInput.value = day8CapsuleData.text || '';
+        updateDay8CharCount();
+      }
+      if (day8PlanInput) {
+        day8PlanInput.value = day8CapsuleData.plan || '';
+      }
+      if (day8CaptionInput) {
+        const chosen = day8Polaroids[day8SelectedPhotoIdx] || day8Polaroids[0];
+        day8CaptionInput.value =
+          (day8CapsuleData.caption || '').trim() || (chosen ? chosen.caption : '');
+      }
+      if (day8PromiseInput) {
+        day8PromiseInput.value =
+          (day8CapsuleData.promise || '').trim() || DAY8_DEFAULT_PROMISE;
+      }
+      if (day8CapsuleCancelBtn) {
+        day8CapsuleCancelBtn.classList.toggle('hidden', !hasSaved);
+      }
+    }
+  }
+
+  async function refreshDay8LivePreviewIfOpen() {
+    if (!day8PngPreviewWrap || day8PngPreviewWrap.classList.contains('hidden')) return;
+    try {
+      let canvas = await renderDay8CapsuleCanvas({ safeMode: false });
+      if (!canvas) return;
+      let exported = null;
+      try {
+        exported = await exportCanvasSafely(canvas);
+      } catch {
+        canvas = await renderDay8CapsuleCanvas({ safeMode: true });
+        if (!canvas) return;
+        exported = await exportCanvasSafely(canvas);
+      }
+      if (day8PngPreviewImg && exported && exported.url) {
+        day8PngPreviewImg.src = exported.url;
+      }
+      if (day8PngStatus) {
+        day8PngStatus.textContent = '✨ Vista previa actualizada con tus últimos cambios 💛';
+      }
+    } catch {}
+  }
+
+  function openDay8CapsuleView() {
+    day8CapsuleData = loadDay8Capsule();
+    day8SelectedVibe = day8CapsuleData.vibe || '';
+    day8SelectedPhotoIdx =
+      day8CapsuleData.photoIdx >= 0 && day8CapsuleData.photoIdx < day8Polaroids.length
+        ? day8CapsuleData.photoIdx
+        : 0;
+    renderDay8Polaroids();
+    renderDay8CapsuleState(false, true);
+    playSongForDay(8);
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
+  /* =========================================================
+     PUERTA 9 · PINGUICOLOCHITA & PINGUIBABY (ÁRBOL VACÍO COLABORATIVO)
+     ========================================================= */
+  // Inicia 100% VACÍO para que Pinguicolochita & Pinguibaby lo decoren juntos desde cero
+  const DAY9_INITIAL_ORNAMENTS = [];
+
+  // Ranuras equilibradas (% sobre el Pingüiárbol 520×600) dentro de los 5 niveles de ramas frondosas
+  const DAY9_TREE_SLOTS = [
+    { key: 'slot-1', x: 50, y: 22.5 },
+    { key: 'slot-2', x: 40, y: 33.5 },
+    { key: 'slot-3', x: 60, y: 33.5 },
+    { key: 'slot-4', x: 33, y: 45.5 },
+    { key: 'slot-5', x: 50, y: 44.5 },
+    { key: 'slot-6', x: 67, y: 45.5 },
+    { key: 'slot-7', x: 27, y: 58 },
+    { key: 'slot-8', x: 42, y: 57 },
+    { key: 'slot-9', x: 58, y: 57 },
+    { key: 'slot-10', x: 73, y: 58 },
+    { key: 'slot-11', x: 31, y: 69.5 },
+    { key: 'slot-12', x: 50, y: 68.5 },
+    { key: 'slot-13', x: 69, y: 69.5 },
+  ];
+
+  function loadDay9LightsConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DAY9_LIGHTS_KEY);
+      if (!raw) return { garland: 'warm', midnight: false };
+      const parsed = JSON.parse(raw);
+      return {
+        garland: ['off', 'warm', 'twinkle'].includes(parsed?.garland) ? parsed.garland : 'warm',
+        midnight: Boolean(parsed?.midnight),
+      };
+    } catch {
+      return { garland: 'warm', midnight: false };
+    }
+  }
+
+  function saveDay9LightsConfig(cfg) {
+    try {
+      localStorage.setItem(STORAGE_DAY9_LIGHTS_KEY, JSON.stringify(cfg));
+    } catch {}
+  }
+
+  function loadDay9StarWish() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DAY9_WISH_KEY);
+      if (!raw) return { text: '', author: 'Pinguicolochita 💛', updatedAt: '', dbId: null };
+      const parsed = JSON.parse(raw);
+      return {
+        text: String(parsed?.text || '').trim(),
+        author: String(parsed?.author || 'Pinguicolochita 💛').trim() || 'Pinguicolochita 💛',
+        updatedAt: parsed?.updatedAt || '',
+        dbId: parsed?.dbId ? Number(parsed.dbId) : null,
+      };
+    } catch {
+      return { text: '', author: 'Pinguicolochita 💛', updatedAt: '', dbId: null };
+    }
+  }
+
+  function saveDay9StarWishLocal(wish) {
+    try {
+      localStorage.setItem(STORAGE_DAY9_WISH_KEY, JSON.stringify(wish));
+    } catch {}
+  }
+
+  function loadDay9MagicSnowState() {
+    try {
+      return localStorage.getItem(STORAGE_DAY9_MAGIC_SNOW_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function saveDay9MagicSnowState(isOn) {
+    try {
+      localStorage.setItem(STORAGE_DAY9_MAGIC_SNOW_KEY, isOn ? '1' : '0');
+    } catch {}
+  }
+
+  const DAY9_ROOM = 'pinguinavidad-9dic';
+  const DAY9_XAMPP_FALLBACK_API = 'http://localhost/calendario/api/pinguiarbol';
+  let day9ActiveApiBase = '';
+  let day9OnlineSync = false;
+  let day9LastSyncReason = '';
+  let day9EditDraftPhoto = '';
+  let day9TargetSlotKey = '';
+  let day9LightsDbId = null;
+  let day9WishDbId = null;
+  let day9StarWish = loadDay9StarWish();
+  let day9WishAuthor = day9StarWish.author || 'Pinguicolochita 💛';
+  let day9SelectedGiftId = null;
+  let day9MagicSnowOn = loadDay9MagicSnowState();
+
+  function getDay9CandidateApiBases() {
+    if (day9ActiveApiBase) return [day9ActiveApiBase];
+    const proto = window.location.protocol;
+    const host = window.location.hostname;
+    const port = window.location.port;
+
+    // Si corre en file:// o en Live Server / puerto dev distinto a Apache 80/443, probar XAMPP localhost primero
+    if (proto === 'file:') {
+      return [DAY9_XAMPP_FALLBACK_API];
+    }
+    if ((host === 'localhost' || host === '127.0.0.1') && port && port !== '80' && port !== '443') {
+      return [DAY9_XAMPP_FALLBACK_API, './api/pinguiarbol'];
+    }
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return ['./api/pinguiarbol', DAY9_XAMPP_FALLBACK_API];
+    }
+    return ['./api/pinguiarbol'];
+  }
+
+  function setDay9SyncState(isOnline, detailText = '') {
+    day9OnlineSync = Boolean(isOnline);
+    day9LastSyncReason = detailText || '';
+    if (day9SyncBadge) {
+      day9SyncBadge.classList.toggle('is-online', day9OnlineSync);
+      day9SyncBadge.textContent = day9OnlineSync
+        ? '🟢 Guardado en MySQL'
+        : '🟡 Respaldo local';
+      day9SyncBadge.title =
+        detailText ||
+        (day9OnlineSync
+          ? 'Conectado en vivo con MySQL Aiven (defaultdb.pinguiarbol_adornos)'
+          : 'Usando localStorage como respaldo');
+    }
+    if (day9SyncDetail) {
+      if (day9OnlineSync || !detailText) {
+        day9SyncDetail.classList.add('hidden');
+        day9SyncDetail.textContent = '';
+      } else {
+        day9SyncDetail.textContent = `⚠️ ${detailText}`;
+        day9SyncDetail.classList.remove('hidden');
+      }
+    }
+  }
+
+  function mapDbRowToDay9Ornament(row) {
+    const slotStr = String(row.posicion_slot || '');
+    const isGift = slotStr.startsWith('gift-');
+    return {
+      id: `db-${row.id}`,
+      dbId: Number(row.id),
+      type: isGift ? 'gift' : 'bauble',
+      giftStyle: isGift ? slotStr.replace('gift-', '') || 'gold' : '',
+      src: row.foto_data || '',
+      fallbackSrc: 'image_9d2be4.jpg',
+      caption: row.pie_foto || '',
+      note: row.nota || row.pie_foto || '',
+      tag: row.autor || 'Nuestro momento ✨',
+      slot: slotStr,
+      esMedianoche: Boolean(Number(row.es_medianoche)),
+      addedAt: row.creado_en || '',
+      isCustom: true,
+      reacciones: Array.isArray(row.reacciones) ? row.reacciones : [],
+    };
+  }
+
+  async function day9ApiFetch(endpoint, options = {}) {
+    if (typeof fetch !== 'function') {
+      setDay9SyncState(false, 'Este navegador no soporta fetch.');
+      return null;
+    }
+
+    const candidates = getDay9CandidateApiBases();
+    let lastError = 'Sin respuesta de api/pinguiarbol (verifica Apache en XAMPP).';
+
+    for (const base of candidates) {
+      try {
+        const res = await fetch(`${base}/${endpoint}`, {
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          cache: 'no-store',
+          ...options,
+        });
+        const rawText = await res.text();
+        if (rawText.trim().startsWith('<?php')) {
+          lastError = `El servidor en ${base} no ejecuta PHP.`;
+          continue;
+        }
+
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          lastError = `Respuesta no-JSON de ${endpoint} (HTTP ${res.status}).`;
+          continue;
+        }
+
+        if (!res.ok || !data || data.ok !== true) {
+          lastError = (data && (data.error || data.detail)) || `HTTP ${res.status} en ${endpoint}`;
+          continue;
+        }
+
+        day9ActiveApiBase = base;
+        setDay9SyncState(true, '');
+        return data;
+      } catch (netErr) {
+        lastError = `Error de red hacia ${base}/${endpoint}: ${netErr?.message || 'servidor apagado'}`;
+      }
+    }
+
+    setDay9SyncState(false, lastError);
+    return null;
+  }
+
+  async function saveDay9LightsToMysql() {
+    const payload = {
+      sala: DAY9_ROOM,
+      autor: 'Sistema',
+      pie_foto: day9LightsCfg.garland || 'off',
+      nota: day9LightsCfg.midnight ? 'midnight-on' : 'midnight-off',
+      foto_data: '',
+      posicion_slot: 'config-lights',
+      es_medianoche: day9LightsCfg.midnight ? 1 : 0,
+    };
+
+    if (day9LightsDbId) {
+      const upd = await day9ApiFetch('actualizar_adorno.php', {
+        method: 'POST',
+        body: JSON.stringify({ id: day9LightsDbId, ...payload }),
+      });
+      if (upd && upd.adorno) return;
+    }
+
+    const created = await day9ApiFetch('guardar_adorno.php', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    if (created && created.adorno && created.adorno.id) {
+      day9LightsDbId = Number(created.adorno.id);
+    }
+  }
+
+  async function saveDay9StarWishToMysql(wishObj) {
+    const payload = {
+      sala: DAY9_ROOM,
+      autor: (wishObj.author || 'Pinguicolochita 💛').slice(0, 80),
+      pie_foto: 'Deseo de la estrella',
+      nota: (wishObj.text || '').slice(0, 280),
+      foto_data: '',
+      posicion_slot: 'config-wish',
+      es_medianoche: day9LightsCfg.midnight ? 1 : 0,
+    };
+
+    if (day9WishDbId) {
+      const upd = await day9ApiFetch('actualizar_adorno.php', {
+        method: 'POST',
+        body: JSON.stringify({ id: day9WishDbId, ...payload }),
+      });
+      if (upd && upd.adorno) {
+        return upd.adorno;
+      }
+    }
+
+    const created = await day9ApiFetch('guardar_adorno.php', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    if (created && created.adorno && created.adorno.id) {
+      day9WishDbId = Number(created.adorno.id);
+      return created.adorno;
+    }
+    return null;
+  }
+
+  async function pushPendingLocalDay9Ornaments() {
+    const unsynced = day9Ornaments.filter((o) => !o.dbId);
+    if (!unsynced.length) return;
+
+    for (const item of unsynced) {
+      const apiRes = await day9ApiFetch('guardar_adorno.php', {
+        method: 'POST',
+        body: JSON.stringify({
+          sala: DAY9_ROOM,
+          autor: item.tag || 'Pinguicolochita 💛',
+          pie_foto: (item.caption || item.note || '').slice(0, 180),
+          nota: item.note || item.caption || '',
+          foto_data: item.type === 'gift' ? '' : (item.src || ''),
+          posicion_slot: item.slot || (item.type === 'gift' ? `gift-${item.giftStyle || 'gold'}` : ''),
+          es_medianoche: item.esMedianoche ? 1 : 0,
+        }),
+      });
+      if (!apiRes) break;
+    }
+  }
+
+  async function syncDay9FromServer(showFeedback = false) {
+    if (showFeedback) {
+      await pushPendingLocalDay9Ornaments();
+    }
+
+    const data = await day9ApiFetch(`get_adornos.php?sala=${encodeURIComponent(DAY9_ROOM)}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+    if (!data || !Array.isArray(data.adornos)) {
+      if (showFeedback && day9FormStatus) {
+        day9FormStatus.textContent = day9LastSyncReason || 'No se pudo conectar con MySQL; respaldo local activo 💛';
+        day9FormStatus.classList.remove('hidden');
+      }
+      return;
+    }
+
+    const applyRows = (rows) => {
+      const lightsRows = rows.filter((r) => String(r.posicion_slot || '') === 'config-lights');
+      if (lightsRows.length) {
+        const lastLights = lightsRows[lightsRows.length - 1];
+        day9LightsDbId = Number(lastLights.id);
+        day9LightsCfg = {
+          garland: ['off', 'warm', 'twinkle'].includes(lastLights.pie_foto) ? lastLights.pie_foto : 'warm',
+          midnight: Boolean(Number(lastLights.es_medianoche)),
+        };
+        saveDay9LightsConfig(day9LightsCfg);
+        syncDay9LightsUI();
+      }
+
+      const wishRows = rows.filter((r) => String(r.posicion_slot || '') === 'config-wish');
+      if (wishRows.length) {
+        const lastWish = wishRows[wishRows.length - 1];
+        day9WishDbId = Number(lastWish.id);
+        day9StarWish = {
+          text: String(lastWish.nota || '').trim(),
+          author: String(lastWish.autor || 'Pinguicolochita 💛').trim() || 'Pinguicolochita 💛',
+          updatedAt: lastWish.actualizado_en || lastWish.creado_en || '',
+          dbId: day9WishDbId,
+        };
+        saveDay9StarWishLocal(day9StarWish);
+        renderDay9StarUI();
+      }
+
+      return rows
+        .filter((r) => {
+          const slot = String(r.posicion_slot || '');
+          return slot !== 'config-lights' && slot !== 'config-wish';
+        })
+        .map(mapDbRowToDay9Ornament);
+    };
+
+    const remoteList = applyRows(data.adornos);
+    if (day9StarWish.text && !day9StarWish.dbId && !day9WishDbId) {
+      const syncedWish = await saveDay9StarWishToMysql(day9StarWish);
+      if (syncedWish && syncedWish.id) {
+        day9StarWish = {
+          ...day9StarWish,
+          dbId: Number(syncedWish.id),
+          updatedAt: syncedWish.actualizado_en || syncedWish.creado_en || day9StarWish.updatedAt,
+        };
+        saveDay9StarWishLocal(day9StarWish);
+        renderDay9StarUI();
+      }
+    }
+    const localUnsynced = day9Ornaments.filter((o) => !o.dbId);
+
+    if (localUnsynced.length > 0 && !showFeedback) {
+      await pushPendingLocalDay9Ornaments();
+      const refreshed = await day9ApiFetch(`get_adornos.php?sala=${encodeURIComponent(DAY9_ROOM)}`, {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+      });
+      if (refreshed && Array.isArray(refreshed.adornos)) {
+        day9Ornaments = applyRows(refreshed.adornos);
+      } else {
+        day9Ornaments = [...remoteList, ...localUnsynced];
+      }
+    } else {
+      day9Ornaments = remoteList;
+    }
+
+    saveDay9Ornaments(day9Ornaments);
+
+    const baubles = day9Ornaments.filter((o) => o.type !== 'gift');
+    if (!baubles.some((o) => o.id === day9SelectedOrnamentId)) {
+      day9SelectedOrnamentId = null;
+    }
+    renderDay9Tree();
+
+    if (showFeedback && day9FormStatus) {
+      day9FormStatus.textContent = `¡Sincronizado con MySQL! (${day9Ornaments.length} ítems en el Pingüiárbol) 🎄🟢`;
+      day9FormStatus.classList.remove('hidden');
+    }
+  }
+
+  function renderDay9Reactions(ornament) {
+    if (!day9ReactionsList) return;
+    day9ReactionsList.innerHTML = '';
+    const list = Array.isArray(ornament?.reacciones) ? ornament.reacciones : [];
+    if (!list.length) return;
+
+    list.forEach((rx) => {
+      const chip = document.createElement('span');
+      chip.className = 'day9-rx-item';
+      const emoji = rx.reaccion || '💛';
+      const comment = rx.comentario ? ` ${rx.comentario}` : '';
+      chip.textContent = `${emoji}${comment}`;
+      day9ReactionsList.appendChild(chip);
+    });
+  }
+
+  function formatDay9Time(isoStr) {
+    if (!isoStr) return '9 de diciembre · Medianoche ✨';
+    try {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '9 de diciembre · Medianoche ✨';
+      return `Colgado el ${d.toLocaleString('es-GT', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      })}`;
+    } catch {
+      return '9 de diciembre · Medianoche ✨';
+    }
+  }
+
+  function loadDay9Ornaments() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DAY9_TREE_KEY);
+      if (!saved) return DAY9_INITIAL_ORNAMENTS.map((o) => ({ ...o }));
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return DAY9_INITIAL_ORNAMENTS.map((o) => ({ ...o }));
+      return parsed;
+    } catch {
+      return DAY9_INITIAL_ORNAMENTS.map((o) => ({ ...o }));
+    }
+  }
+
+  function saveDay9Ornaments(list) {
+    try {
+      localStorage.setItem(STORAGE_DAY9_TREE_KEY, JSON.stringify(list));
+      return { ok: true, quotaExceeded: false };
+    } catch {
+      return { ok: false, quotaExceeded: true };
+    }
+  }
+
+  function compressDay9OrnamentPhoto(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('No se pudo leer el archivo seleccionado.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('El archivo no es una imagen válida.'));
+        img.onload = () => {
+          try {
+            const maxDim = 600;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const targetW = Math.max(1, Math.round(img.width * scale));
+            const targetH = Math.max(1, Math.round(img.height * scale));
+            const c = document.createElement('canvas');
+            c.width = targetW;
+            c.height = targetH;
+            const cCtx = c.getContext('2d');
+            if (!cCtx) {
+              reject(new Error('No se pudo comprimir la foto.'));
+              return;
+            }
+            cCtx.drawImage(img, 0, 0, targetW, targetH);
+            resolve(c.toDataURL('image/jpeg', 0.78));
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  let day9Ornaments = loadDay9Ornaments();
+  let day9SelectedOrnamentId = null;
+  let day9PendingPhotoDataUrl = '';
+  let day9SelectedTag = 'Pinguicolochita 💛';
+  let day9SelectedGiftStyle = 'gold';
+  let day9LightsCfg = loadDay9LightsConfig();
+  let day9MidnightLightsOn = day9LightsCfg.midnight;
+
+  function syncDay9LightsUI() {
+    day9MidnightLightsOn = Boolean(day9LightsCfg.midnight);
+    if (day9TreeStage) {
+      day9TreeStage.classList.toggle('is-midnight-on', day9MidnightLightsOn);
+      day9TreeStage.classList.toggle('is-garland-warm', day9LightsCfg.garland === 'warm');
+      day9TreeStage.classList.toggle('is-garland-twinkle', day9LightsCfg.garland === 'twinkle');
+    }
+    if (day9LightsToggle) {
+      day9LightsToggle.classList.toggle('is-on', day9MidnightLightsOn);
+      day9LightsToggle.setAttribute('aria-pressed', day9MidnightLightsOn ? 'true' : 'false');
+    }
+    day9GarlandButtons.forEach((btn) => {
+      const isAct = btn.dataset.garland === day9LightsCfg.garland;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+  }
+
+  function switchDay9DecorTab(tabName) {
+    day9DecorTabs.forEach((tab) => {
+      const active = tab.dataset.decorTab === tabName;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (day9PanelBaubles) day9PanelBaubles.classList.toggle('hidden', tabName !== 'baubles');
+    if (day9PanelLights) day9PanelLights.classList.toggle('hidden', tabName !== 'lights');
+    if (day9PanelGifts) day9PanelGifts.classList.toggle('hidden', tabName !== 'gifts');
+  }
+
+  function celebrateDay9Penguin() {
+    if (!day9TreePenguin) return;
+    day9TreePenguin.classList.remove('is-celebrating');
+    void day9TreePenguin.offsetWidth;
+    day9TreePenguin.classList.add('is-celebrating');
+  }
+
+  function syncDay9TagPills() {
+    day9TagButtons.forEach((btn) => {
+      const isSelected = btn.dataset.tag === day9SelectedTag;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+  }
+
+  function syncDay9SheetBodyState() {
+    const drawerVisible = Boolean(day9DecorDrawer && !day9DecorDrawer.classList.contains('hidden'));
+    const spotVisible = Boolean(day9Spotlight && !day9Spotlight.classList.contains('hidden'));
+    const giftVisible = Boolean(day9GiftCard && !day9GiftCard.classList.contains('hidden'));
+    const starVisible = Boolean(day9StarModal && !day9StarModal.classList.contains('hidden'));
+    document.body.classList.toggle('day9-sheet-open', drawerVisible || spotVisible || giftVisible || starVisible);
+  }
+
+  function syncDay9MagicSnowUI() {
+    if (day9TreeStage) {
+      day9TreeStage.classList.toggle('is-magic-snow', Boolean(day9MagicSnowOn));
+    }
+    if (day9MagicSnowBtn) {
+      day9MagicSnowBtn.classList.toggle('is-active', Boolean(day9MagicSnowOn));
+      day9MagicSnowBtn.setAttribute('aria-pressed', day9MagicSnowOn ? 'true' : 'false');
+    }
+  }
+
+  function syncDay9WishAuthorPills() {
+    day9WishAuthorBtns.forEach((btn) => {
+      const active = btn.dataset.wishAuthor === day9WishAuthor;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function updateDay9ActivityIndicator() {
+    if (!day9ActivityPill) return;
+    const candidates = [];
+
+    day9Ornaments.forEach((item) => {
+      const ts = item.addedAt ? Date.parse(item.addedAt) : 0;
+      candidates.push({
+        ts: Number.isNaN(ts) ? 0 : ts,
+        who: item.type === 'gift' ? (item.tag || 'Regalo en pareja') : (item.tag || 'Pinguicolochita 💛'),
+        what: item.type === 'gift' ? 'puso un regalo 🎁' : 'colgó una esfera 🔮',
+      });
+    });
+
+    if (day9StarWish && day9StarWish.text) {
+      const ts = day9StarWish.updatedAt ? Date.parse(day9StarWish.updatedAt) : 0;
+      candidates.push({
+        ts: Number.isNaN(ts) ? 0 : ts,
+        who: day9StarWish.author || 'Los dos juntos ✨',
+        what: 'guardó un deseo en la estrella ⭐',
+      });
+    }
+
+    if (!candidates.length) {
+      day9ActivityPill.textContent = '✨ Listo para decorar juntos';
+      day9ActivityPill.title = 'Aún no hay cambios registrados en el Pingüiárbol';
+      return;
+    }
+
+    candidates.sort((a, b) => b.ts - a.ts);
+    const latest = candidates[0];
+    const label = `✨ Último cambio: ${latest.who} · ${latest.what}`;
+    day9ActivityPill.textContent = label;
+    day9ActivityPill.title = label;
+  }
+
+  function renderDay9StarUI() {
+    const hasWish = Boolean(day9StarWish && day9StarWish.text);
+    if (day9StarBtn) {
+      day9StarBtn.classList.toggle('has-wish', hasWish);
+      day9StarBtn.title = hasWish
+        ? `Deseo guardado en la estrella: "${day9StarWish.text.slice(0, 70)}" ✨`
+        : 'Toca la estrella para guardar su deseo navideño juntos ✨';
+    }
+    if (day9StarSavedBox) {
+      day9StarSavedBox.classList.toggle('hidden', !hasWish);
+    }
+    if (hasWish) {
+      if (day9StarSavedText) day9StarSavedText.textContent = `“${day9StarWish.text}”`;
+      if (day9StarSavedAuthor) day9StarSavedAuthor.textContent = `Escrito por ${day9StarWish.author}`;
+      if (day9StarSavedOrigin) {
+        day9StarSavedOrigin.textContent = day9StarWish.dbId ? 'Guardado en MySQL 🟢' : 'Respaldo local 🟡';
+      }
+    }
+    updateDay9ActivityIndicator();
+  }
+
+  function openDay9StarModal() {
+    closeDay9DecorDrawer();
+    closeDay9GiftCard();
+    if (day9Spotlight) day9Spotlight.classList.add('hidden');
+    day9SelectedOrnamentId = null;
+    if (day9StarWish && day9StarWish.author) {
+      day9WishAuthor = day9StarWish.author;
+    }
+    syncDay9WishAuthorPills();
+    renderDay9StarUI();
+    if (day9StarWishInput) {
+      day9StarWishInput.value = day9StarWish?.text || '';
+    }
+    if (day9StarStatus) day9StarStatus.classList.add('hidden');
+    if (day9StarModal) day9StarModal.classList.remove('hidden');
+    syncDay9SheetBodyState();
+  }
+
+  function closeDay9StarModal() {
+    if (day9StarModal) day9StarModal.classList.add('hidden');
+    syncDay9SheetBodyState();
+  }
+
+  function closeDay9GiftCard() {
+    day9SelectedGiftId = null;
+    if (day9GiftCard) day9GiftCard.classList.add('hidden');
+    syncDay9SheetBodyState();
+  }
+
+  function openDay9GiftCard(gift) {
+    if (!gift || !day9GiftCard) return;
+    closeDay9DecorDrawer();
+    if (day9Spotlight) day9Spotlight.classList.add('hidden');
+    day9SelectedOrnamentId = null;
+    day9SelectedGiftId = gift.id;
+
+    const style = gift.giftStyle || 'gold';
+    const styleLabels = {
+      gold: '🎁 Regalo dorado',
+      crimson: '🎀 Regalo carmesí',
+      pine: '🎄 Regalo pino',
+    };
+    if (day9GiftCardBadge) {
+      day9GiftCardBadge.className = `day9-gift-card-badge style-${style}`;
+      day9GiftCardBadge.textContent = styleLabels[style] || '🎁 Regalo navideño';
+    }
+    if (day9GiftCardOrigin) {
+      day9GiftCardOrigin.textContent = gift.dbId ? 'Guardado en MySQL 🟢' : 'Respaldo local 🟡';
+    }
+    if (day9GiftCardNote) {
+      day9GiftCardNote.textContent = gift.note || gift.caption || 'Regalito navideño sorpresa 💛';
+    }
+    if (day9GiftCardTime) {
+      day9GiftCardTime.textContent = formatDay9Time(gift.addedAt);
+    }
+
+    day9GiftCard.classList.remove('hidden');
+    day9GiftCard.scrollTop = 0;
+    syncDay9SheetBodyState();
+  }
+
+  function openDay9DecorDrawer(tabName = 'baubles') {
+    if (day9Spotlight) day9Spotlight.classList.add('hidden');
+    closeDay9GiftCard();
+    day9SelectedOrnamentId = null;
+    switchDay9DecorTab(tabName);
+    if (day9DecorDrawer) {
+      day9DecorDrawer.classList.remove('hidden');
+      day9DecorDrawer.scrollTop = 0;
+    }
+    day9DockDrawerBtns.forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.openDrawer === tabName);
+    });
+    syncDay9SheetBodyState();
+  }
+
+  function closeDay9DecorDrawer() {
+    if (day9DecorDrawer) day9DecorDrawer.classList.add('hidden');
+    day9DockDrawerBtns.forEach((b) => b.classList.remove('is-active'));
+    syncDay9SheetBodyState();
+  }
+
+  function renderDay9Spotlight() {
+    if (!day9Spotlight) return;
+    if (!day9SelectedOrnamentId) {
+      day9Spotlight.classList.add('hidden');
+      syncDay9SheetBodyState();
+      return;
+    }
+    const baubles = day9Ornaments.filter((o) => o.type !== 'gift');
+    const selected = baubles.find((o) => o.id === day9SelectedOrnamentId) || null;
+    if (!selected) {
+      day9Spotlight.classList.add('hidden');
+      syncDay9SheetBodyState();
+      return;
+    }
+
+    closeDay9DecorDrawer();
+    closeDay9GiftCard();
+    day9Spotlight.classList.remove('hidden');
+    day9Spotlight.scrollTop = 0;
+    syncDay9SheetBodyState();
+
+    if (day9SpotImg) {
+      day9SpotImg.src = selected.src || 'image_9d2be4.jpg';
+      day9SpotImg.onerror = () => {
+        day9SpotImg.onerror = null;
+        day9SpotImg.src = selected.fallbackSrc || 'image_9d2be4.jpg';
+      };
+    }
+    if (day9SpotCaptionShort) {
+      day9SpotCaptionShort.textContent = selected.caption || selected.note || 'Nuestro recuerdo';
+    }
+    if (day9SpotTag) {
+      day9SpotTag.textContent = selected.tag || 'Nuestro momento ✨';
+    }
+    if (day9SpotOrigin) {
+      day9SpotOrigin.textContent = selected.dbId
+        ? 'Guardado en MySQL 🟢'
+        : 'Respaldo local 🟡';
+    }
+    if (day9SpotNote) {
+      day9SpotNote.textContent = selected.note || selected.caption || 'Recuerdo navideño en nuestro Pingüiárbol 🎄';
+    }
+    if (day9SpotTime) {
+      day9SpotTime.textContent = formatDay9Time(selected.addedAt);
+    }
+    if (day9EditForm) {
+      day9EditForm.classList.add('hidden');
+    }
+    renderDay9Reactions(selected);
+  }
+
+  function renderDay9Gifts() {
+    const gifts = day9Ornaments.filter((o) => o.type === 'gift');
+    if (day9TreeGifts) {
+      day9TreeGifts.innerHTML = '';
+      gifts.slice(0, 6).forEach((gift) => {
+        const box = document.createElement('button');
+        box.type = 'button';
+        box.className = `day9-gift-box style-${gift.giftStyle || 'gold'}`;
+        box.title = gift.note || gift.caption || 'Regalito navideño 🎁';
+        box.setAttribute('aria-label', gift.note || 'Regalito navideño');
+        box.addEventListener('click', () => {
+          playMagicBell();
+          box.classList.remove('is-opening');
+          void box.offsetWidth;
+          box.classList.add('is-opening');
+          openDay9GiftCard(gift);
+        });
+        day9TreeGifts.appendChild(box);
+      });
+    }
+
+    if (day9GiftsList) {
+      day9GiftsList.innerHTML = '';
+      gifts.forEach((gift) => {
+        const row = document.createElement('div');
+        row.className = 'day9-gift-chip';
+        row.innerHTML = `
+          <span>🎁 ${gift.note || gift.caption}</span>
+          <button type="button" class="day9-gift-del-btn" aria-label="Quitar regalo">✕</button>
+        `;
+        const delBtn = row.querySelector('.day9-gift-del-btn');
+        if (delBtn) {
+          delBtn.addEventListener('click', async () => {
+            playSparkleTap();
+            if (gift.dbId) {
+              await day9ApiFetch('borrar_adorno.php', {
+                method: 'POST',
+                body: JSON.stringify({ id: gift.dbId, sala: DAY9_ROOM }),
+              });
+            }
+            day9Ornaments = day9Ornaments.filter((o) => o.id !== gift.id);
+            saveDay9Ornaments(day9Ornaments);
+            renderDay9Tree();
+          });
+        }
+        day9GiftsList.appendChild(row);
+      });
+    }
+  }
+
+  function renderDay9Tree(justHungId = null) {
+    if (!day9TreeOrnaments) return;
+    day9TreeOrnaments.innerHTML = '';
+
+    const baubles = day9Ornaments.filter((o) => o.type !== 'gift');
+    const gifts = day9Ornaments.filter((o) => o.type === 'gift');
+    const totalItems = baubles.length + gifts.length;
+
+    if (day9OrnamentCount) {
+      day9OrnamentCount.textContent =
+        totalItems === 1 ? '1 adorno 🎄' : `${totalItems} adornos 🎄`;
+    }
+    if (day9EmptyTreeBar) {
+      day9EmptyTreeBar.classList.toggle('hidden', totalItems > 0);
+    }
+
+    // Mapear qué ranuras ya están ocupadas
+    const occupiedSlotKeys = new Set();
+    const placedBaubles = baubles.map((orn, idx) => {
+      let slotObj = DAY9_TREE_SLOTS.find((s) => s.key === orn.slot && !occupiedSlotKeys.has(s.key));
+      if (!slotObj) {
+        slotObj = DAY9_TREE_SLOTS.find((s) => !occupiedSlotKeys.has(s.key)) || DAY9_TREE_SLOTS[idx % DAY9_TREE_SLOTS.length];
+      }
+      occupiedSlotKeys.add(slotObj.key);
+      return { orn, slotObj };
+    });
+
+    // 1. Mostrar ranuras vacías discretas (+) para invitar a colgar adornos en el lugar elegido
+    DAY9_TREE_SLOTS.forEach((slotObj) => {
+      if (occupiedSlotKeys.has(slotObj.key)) return;
+      const slotBtn = document.createElement('button');
+      slotBtn.type = 'button';
+      slotBtn.className = 'day9-empty-slot';
+      if (day9TargetSlotKey === slotObj.key) {
+        slotBtn.classList.add('is-target-slot');
+      }
+      slotBtn.style.left = `${slotObj.x}%`;
+      slotBtn.style.top = `${slotObj.y}%`;
+      slotBtn.textContent = '+';
+      slotBtn.setAttribute('aria-label', `Colgar adorno en ${slotObj.key}`);
+      slotBtn.addEventListener('click', () => {
+        playSparkleTap();
+        day9TargetSlotKey = slotObj.key;
+        openDay9DecorDrawer('baubles');
+        if (day9SlotHint) {
+          day9SlotHint.textContent = `Lugar elegido (${slotObj.key}) · Sube tu foto para colgarla aquí ✨`;
+        }
+        renderDay9Tree();
+        if (day9CaptionInput && window.innerWidth > 640) day9CaptionInput.focus();
+      });
+      day9TreeOrnaments.appendChild(slotBtn);
+    });
+
+    // 2. Renderizar las esferas colgadas con recorte proporcional object-fit: cover
+    placedBaubles.forEach(({ orn, slotObj }) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day9-bauble';
+      btn.setAttribute('role', 'listitem');
+      btn.setAttribute('aria-label', `${orn.tag}: ${orn.caption || orn.note}`);
+      btn.style.left = `${slotObj.x}%`;
+      btn.style.top = `${slotObj.y}%`;
+
+      if (orn.isCustom) btn.classList.add('is-custom');
+      if (orn.id === day9SelectedOrnamentId) btn.classList.add('is-selected');
+      if (justHungId && orn.id === justHungId) btn.classList.add('is-just-hung');
+
+      btn.innerHTML = `<span class="day9-bauble-hanger" aria-hidden="true"></span><img class="day9-bauble-img" src="${orn.src || 'image_9d2be4.jpg'}" alt="${orn.caption || orn.note}" loading="lazy" /><span class="day9-bauble-gloss" aria-hidden="true"></span>`;
+
+      const imgEl = btn.querySelector('.day9-bauble-img');
+      if (imgEl && orn.fallbackSrc) {
+        imgEl.addEventListener('error', () => {
+          imgEl.src = orn.fallbackSrc;
+        }, { once: true });
+      }
+
+      btn.addEventListener('click', () => {
+        playSparkleTap();
+        day9SelectedOrnamentId = orn.id;
+        renderDay9Tree();
+        renderDay9Spotlight();
+      });
+
+      day9TreeOrnaments.appendChild(btn);
+    });
+
+    renderDay9Gifts();
+    renderDay9Spotlight();
+    updateDay9ActivityIndicator();
+  }
+
+  let day9ExportToastTimer = null;
+  let day9LastExportObjectUrl = '';
+
+  function showDay9ExportToast(message, options = {}) {
+    if (!day9ExportToast) return;
+    if (day9ExportToastTimer) {
+      clearTimeout(day9ExportToastTimer);
+      day9ExportToastTimer = null;
+    }
+    const { isError = false, fallbackUrl = '', filename = 'pinguiarbol-pinguicolochita-pinguibaby.png', durationMs = 7000 } = options;
+    day9ExportToast.classList.toggle('is-error', Boolean(isError));
+    day9ExportToast.innerHTML = '';
+
+    const textSpan = document.createElement('span');
+    textSpan.textContent = message;
+    day9ExportToast.appendChild(textSpan);
+
+    if (fallbackUrl) {
+      const link = document.createElement('a');
+      link.className = 'day9-export-fallback-link';
+      link.href = fallbackUrl;
+      link.download = filename;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Abrir / Guardar PNG';
+      day9ExportToast.appendChild(link);
+    }
+
+    day9ExportToast.classList.remove('hidden');
+    if (durationMs > 0) {
+      day9ExportToastTimer = setTimeout(() => {
+        if (day9ExportToast) day9ExportToast.classList.add('hidden');
+      }, durationMs);
+    }
+  }
+
+  function loadDay9CanvasImageSafe(src) {
+    return new Promise((resolve) => {
+      if (!src) {
+        resolve(null);
+        return;
+      }
+      const img = new Image();
+      if (!src.startsWith('data:')) {
+        img.crossOrigin = 'anonymous';
+      }
+      img.onload = () => {
+        try {
+          const probe = document.createElement('canvas');
+          probe.width = 2;
+          probe.height = 2;
+          const pCtx = probe.getContext('2d');
+          if (pCtx) {
+            pCtx.drawImage(img, 0, 0, 2, 2);
+            pCtx.getImageData(0, 0, 1, 1);
+          }
+          resolve(img);
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function serializeDay9TreeSvgToImage() {
+    return new Promise((resolve, reject) => {
+      const sourceSvg = day9TreeStage ? day9TreeStage.querySelector('.day9-tree-svg') : null;
+      if (!sourceSvg) {
+        reject(new Error('No se encontró la ilustración del Pingüiárbol.'));
+        return;
+      }
+      const clone = sourceSvg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', '520');
+      clone.setAttribute('height', '600');
+
+      const lightsActive = day9LightsCfg.garland === 'warm' || day9LightsCfg.garland === 'twinkle';
+      clone.querySelectorAll('.day9-garland-wire').forEach((el) => {
+        el.setAttribute('opacity', lightsActive ? '0.95' : '0.2');
+      });
+      clone.querySelectorAll('.day9-fairy-bulb').forEach((el) => {
+        el.setAttribute('opacity', lightsActive ? '1' : '0.14');
+      });
+
+      const serializer = new XMLSerializer();
+      const svgText = serializer.serializeToString(clone);
+      const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText)}`;
+
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('No se pudo renderizar el Pingüiárbol para exportar.'));
+      img.src = svgDataUrl;
+    });
+  }
+
+  function drawDay9ExportGiftBox(ctx, x, y, w, h, style) {
+    const palettes = {
+      gold: { top: '#E8C258', bottom: '#B88D1B', ribbon: '#FDF8EE' },
+      crimson: { top: '#D2424B', bottom: '#9C242C', ribbon: '#F4D47A' },
+      pine: { top: '#3D7E54', bottom: '#214F32', ribbon: '#E8C25B' },
+    };
+    const pal = palettes[style] || palettes.gold;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(26, 16, 8, 0.34)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 6;
+
+    const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+    grad.addColorStop(0, pal.top);
+    grad.addColorStop(1, pal.bottom);
+
+    const r = 10;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#4A3520';
+    ctx.stroke();
+
+    ctx.shadowColor = 'transparent';
+    const ribW = Math.max(8, w * 0.18);
+    ctx.fillStyle = pal.ribbon;
+    ctx.fillRect(x + (w - ribW) / 2, y + 1.5, ribW, h - 3);
+    ctx.fillRect(x + 1.5, y + h * 0.42, w - 3, ribW * 0.72);
+
+    // Moño superior doradito/crema
+    ctx.strokeStyle = '#4A3520';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2 - 9, y - 5, 9, 5.5, -0.35, 0, Math.PI * 2);
+    ctx.fillStyle = pal.ribbon;
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2 + 9, y - 5, 9, 5.5, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y - 3, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  async function exportDay9TreeToPng() {
+    if (day9DownloadBtn && day9DownloadBtn.disabled) return;
+    const filename = 'pinguiarbol-pinguicolochita-pinguibaby.png';
+
+    // Ocultar temporalmente controles flotantes y cajones abiertos para una captura limpia
+    closeDay9DecorDrawer();
+    closeDay9GiftCard();
+    closeDay9StarModal();
+    if (day9Spotlight) day9Spotlight.classList.add('hidden');
+    if (day9ClearConfirm) day9ClearConfirm.classList.add('hidden');
+    day9SelectedOrnamentId = null;
+    syncDay9SheetBodyState();
+
+    if (day9DownloadBtn) day9DownloadBtn.disabled = true;
+    if (day9TreeView) day9TreeView.classList.add('is-exporting');
+
+    try {
+      const W = 1080;
+      const H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        throw new Error('Tu navegador no permitió crear el lienzo de exportación.');
+      }
+
+      // 1. Fondo nocturno cálido (respetando modo Luces de medianoche)
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      if (day9MidnightLightsOn) {
+        bgGrad.addColorStop(0, '#120C08');
+        bgGrad.addColorStop(0.46, '#1F150E');
+        bgGrad.addColorStop(0.8, '#2B1C12');
+        bgGrad.addColorStop(1, '#170F09');
+      } else {
+        bgGrad.addColorStop(0, '#241810');
+        bgGrad.addColorStop(0.42, '#372517');
+        bgGrad.addColorStop(0.76, '#48311F');
+        bgGrad.addColorStop(1, '#2F1F13');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Luz ambiental cálida detrás del árbol
+      const haloGrad = ctx.createRadialGradient(W * 0.5, H * 0.48, 30, W * 0.5, H * 0.48, 520);
+      haloGrad.addColorStop(0, day9MidnightLightsOn ? 'rgba(255, 224, 130, 0.36)' : 'rgba(255, 232, 168, 0.32)');
+      haloGrad.addColorStop(0.45, 'rgba(217, 168, 46, 0.14)');
+      haloGrad.addColorStop(1, 'rgba(42, 26, 14, 0)');
+      ctx.fillStyle = haloGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 3. Estrellitas y copos de nieve delicados en el cielo
+      const stars = [
+        [0.09, 0.11, 18, 0.72], [0.2, 0.19, 13, 0.5], [0.3, 0.08, 15, 0.65],
+        [0.71, 0.09, 16, 0.7], [0.83, 0.18, 14, 0.55], [0.91, 0.12, 17, 0.72],
+        [0.11, 0.38, 14, 0.55], [0.89, 0.41, 15, 0.6], [0.14, 0.62, 13, 0.48],
+        [0.86, 0.64, 14, 0.52],
+      ];
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      stars.forEach(([sx, sy, sz, op], idx) => {
+        ctx.fillStyle = `rgba(255, 234, 168, ${day9MidnightLightsOn ? Math.min(1, op + 0.22) : op})`;
+        ctx.font = `${sz}px Georgia, serif`;
+        ctx.fillText(idx % 2 === 0 ? '✦' : '✧', sx * W, sy * H);
+      });
+
+      const flakes = [
+        [0.07, 0.25, 5, 0.55], [0.16, 0.34, 4, 0.48], [0.24, 0.16, 3.5, 0.5],
+        [0.37, 0.22, 4.5, 0.42], [0.64, 0.18, 4, 0.46], [0.76, 0.28, 5, 0.52],
+        [0.88, 0.29, 3.5, 0.58], [0.93, 0.52, 4.5, 0.45], [0.06, 0.54, 4, 0.5],
+        [0.19, 0.72, 3.5, 0.44], [0.82, 0.71, 4.5, 0.48], [0.46, 0.14, 3, 0.45],
+      ];
+      flakes.forEach(([fx, fy, fr, op]) => {
+        ctx.beginPath();
+        ctx.arc(fx * W, fy * H, fr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 252, 244, ${op})`;
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // 4. Horizonte nevado acogedor en la base
+      ctx.save();
+      const snowGrad = ctx.createLinearGradient(0, H - 300, 0, H);
+      snowGrad.addColorStop(0, 'rgba(255, 253, 248, 0.96)');
+      snowGrad.addColorStop(0.5, 'rgba(247, 235, 212, 0.96)');
+      snowGrad.addColorStop(1, 'rgba(227, 206, 166, 0.98)');
+      ctx.beginPath();
+      ctx.moveTo(-60, H - 175);
+      ctx.quadraticCurveTo(W * 0.5, H - 295, W + 60, H - 175);
+      ctx.lineTo(W + 60, H + 10);
+      ctx.lineTo(-60, H + 10);
+      ctx.closePath();
+      ctx.fillStyle = snowGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // 5. Encabezado romántico limpio arriba del Pingüiárbol
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#F3D681';
+      ctx.font = '700 22px "Quicksand", sans-serif';
+      ctx.fillText('✦  9 DE DICIEMBRE · PINGUINAVIDAD  ✦', W / 2, 74);
+
+      ctx.fillStyle = '#FDF8EE';
+      ctx.shadowColor = 'rgba(22, 12, 4, 0.45)';
+      ctx.shadowBlur = 12;
+      ctx.font = '700 50px Georgia, "Times New Roman", serif';
+      ctx.fillText('Pinguicolochita & Pinguibaby', W / 2, 130);
+      ctx.restore();
+
+      // 6. Dibujar el SVG vectorial exacto del Pingüiárbol (520×600 -> 910×1050)
+      const treeSvgImg = await serializeDay9TreeSvgToImage();
+      const treeW = 910;
+      const treeH = 1050;
+      const treeX = (W - treeW) / 2;
+      const treeY = 186;
+      ctx.save();
+      ctx.shadowColor = 'rgba(14, 8, 4, 0.36)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 14;
+      ctx.drawImage(treeSvgImg, treeX, treeY, treeW, treeH);
+      ctx.restore();
+
+      // 7. Dibujar los regalos interactivos colocados en la alfombra nevada
+      const gifts = day9Ornaments.filter((o) => o.type === 'gift').slice(0, 6);
+      if (gifts.length > 0) {
+        const gW = 66;
+        const gH = 50;
+        const gGap = 14;
+        const totalGWidth = gifts.length * gW + (gifts.length - 1) * gGap;
+        const startX = W / 2 - totalGWidth / 2;
+        const giftY = treeY + treeH * 0.878 - gH;
+        gifts.forEach((gift, idx) => {
+          drawDay9ExportGiftBox(ctx, startX + idx * (gW + gGap), giftY, gW, gH, gift.giftStyle || 'gold');
+        });
+      }
+
+      // 8. Dibujar las esferas con fotos (object-fit: cover proporcional + hilo + marco dorado)
+      const baubles = day9Ornaments.filter((o) => o.type !== 'gift');
+      const occupiedSlotKeys = new Set();
+      const placedBaubles = baubles.map((orn, idx) => {
+        let slotObj = DAY9_TREE_SLOTS.find((s) => s.key === orn.slot && !occupiedSlotKeys.has(s.key));
+        if (!slotObj) {
+          slotObj = DAY9_TREE_SLOTS.find((s) => !occupiedSlotKeys.has(s.key)) || DAY9_TREE_SLOTS[idx % DAY9_TREE_SLOTS.length];
+        }
+        occupiedSlotKeys.add(slotObj.key);
+        return { orn, slotObj };
+      });
+
+      const baubleR = 45;
+      for (const { orn, slotObj } of placedBaubles) {
+        const bx = treeX + (slotObj.x / 100) * treeW;
+        const by = treeY + (slotObj.y / 100) * treeH;
+
+        ctx.save();
+        // Hilo dorado colgando de la rama
+        const wireGrad = ctx.createLinearGradient(bx, by - baubleR - 30, bx, by - baubleR - 8);
+        wireGrad.addColorStop(0, 'rgba(255, 240, 186, 0.25)');
+        wireGrad.addColorStop(1, '#F3D272');
+        ctx.strokeStyle = wireGrad;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(bx, by - baubleR - 28);
+        ctx.lineTo(bx, by - baubleR - 10);
+        ctx.stroke();
+
+        // Argolla y casquillo dorado superior
+        ctx.strokeStyle = '#F2D070';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(bx, by - baubleR - 10, 5.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const capGrad = ctx.createLinearGradient(bx - 10, by - baubleR - 7, bx + 10, by - baubleR + 3);
+        capGrad.addColorStop(0, '#FFF0B6');
+        capGrad.addColorStop(0.6, '#D4A632');
+        capGrad.addColorStop(1, '#8B650D');
+        ctx.fillStyle = capGrad;
+        ctx.fillRect(bx - 9, by - baubleR - 6, 18, 9);
+        ctx.strokeStyle = 'rgba(74, 53, 32, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(bx - 9, by - baubleR - 6, 18, 9);
+
+        // Sombra y aro exterior dorado metálico
+        ctx.shadowColor = 'rgba(10, 18, 12, 0.48)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 8;
+        const ringGrad = ctx.createLinearGradient(bx - baubleR, by - baubleR, bx + baubleR, by + baubleR);
+        ringGrad.addColorStop(0, '#FFFCE6');
+        ringGrad.addColorStop(0.42, '#E7BE4E');
+        ringGrad.addColorStop(1, '#9B7412');
+        ctx.beginPath();
+        ctx.arc(bx, by, baubleR, 0, Math.PI * 2);
+        ctx.fillStyle = ringGrad;
+        ctx.fill();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#F3D57C';
+        ctx.stroke();
+        ctx.restore();
+
+        // Recorte circular interno con object-fit: cover
+        const innerR = baubleR - 5.5;
+        const photoImg = await loadDay9CanvasImageSafe(orn.src || '');
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(bx, by, innerR, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+
+        if (photoImg && photoImg.naturalWidth > 0 && photoImg.naturalHeight > 0) {
+          const iw = photoImg.naturalWidth;
+          const ih = photoImg.naturalHeight;
+          const diameter = innerR * 2;
+          const scale = Math.max(diameter / iw, diameter / ih);
+          const drawW = iw * scale;
+          const drawH = ih * scale;
+          ctx.drawImage(photoImg, bx - drawW / 2, by - drawH / 2, drawW, drawH);
+        } else {
+          const fallbackGrad = ctx.createRadialGradient(bx - 10, by - 10, 4, bx, by, innerR);
+          fallbackGrad.addColorStop(0, '#FFFDF6');
+          fallbackGrad.addColorStop(1, '#E8CE8E');
+          ctx.fillStyle = fallbackGrad;
+          ctx.fillRect(bx - innerR, by - innerR, innerR * 2, innerR * 2);
+          ctx.fillStyle = '#4A3520';
+          ctx.font = '32px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('💛', bx, by + 2);
+        }
+
+        // Reflejo vítreo sutil sobre la esfera
+        const glossGrad = ctx.createRadialGradient(
+          bx - innerR * 0.38,
+          by - innerR * 0.45,
+          2,
+          bx - innerR * 0.2,
+          by - innerR * 0.25,
+          innerR * 1.1
+        );
+        glossGrad.addColorStop(0, 'rgba(255, 255, 255, 0.36)');
+        glossGrad.addColorStop(0.32, 'rgba(255, 255, 255, 0.08)');
+        glossGrad.addColorStop(0.65, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = glossGrad;
+        ctx.fillRect(bx - innerR, by - innerR, innerR * 2, innerR * 2);
+        ctx.restore();
+
+        // Filete crema interior limpio
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(bx, by, innerR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 253, 242, 0.9)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 9. Marco fino dorado de tarjeta postal alrededor de la imagen
+      ctx.save();
+      ctx.strokeStyle = 'rgba(235, 198, 96, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.restore();
+
+      // 10. Exportar a PNG con try/catch seguro (toBlob -> fallback toDataURL)
+      let downloadUrl = '';
+      if (typeof canvas.toBlob === 'function') {
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+        if (blob) {
+          if (day9LastExportObjectUrl) {
+            try { URL.revokeObjectURL(day9LastExportObjectUrl); } catch {}
+          }
+          day9LastExportObjectUrl = URL.createObjectURL(blob);
+          downloadUrl = day9LastExportObjectUrl;
+        }
+      }
+      if (!downloadUrl) {
+        downloadUrl = canvas.toDataURL('image/png');
+      }
+
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      playMagicBell();
+      celebrateDay9Penguin();
+      showDay9ExportToast('¡Pingüiárbol guardado como PNG! 🎄💛', {
+        fallbackUrl: downloadUrl,
+        filename,
+        durationMs: 8500,
+      });
+    } catch (err) {
+      showDay9ExportToast(
+        `No se pudo descargar automáticamente (${err?.message || 'el navegador bloqueó la descarga'}). Intenta de nuevo desde Chrome o Safari 💛`,
+        { isError: true, durationMs: 8000 }
+      );
+    } finally {
+      if (day9TreeView) day9TreeView.classList.remove('is-exporting');
+      if (day9DownloadBtn) day9DownloadBtn.disabled = false;
+    }
+  }
+
+  function openDay9TreeView() {
+    day9Ornaments = loadDay9Ornaments();
+    day9LightsCfg = loadDay9LightsConfig();
+    day9StarWish = loadDay9StarWish();
+    day9WishDbId = day9StarWish.dbId || null;
+    day9MagicSnowOn = loadDay9MagicSnowState();
+    day9SelectedOrnamentId = null;
+    closeDay9DecorDrawer();
+    closeDay9GiftCard();
+    closeDay9StarModal();
+    syncDay9LightsUI();
+    syncDay9MagicSnowUI();
+    syncDay9TagPills();
+    renderDay9StarUI();
+    renderDay9Tree();
+    syncDay9FromServer(false);
+    try {
+      playSongForDay(9);
+    } catch {}
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -4325,9 +6213,15 @@
     const hasDay5Wrapped = item.tema === 'wrapped' || item.dia === 5;
     const hasDay6Wishlist = item.tema === 'wishlist' || item.dia === 6;
     const hasDay7Senses = item.tema === 'senses' || item.dia === 7;
+    const hasDay8Capsule = item.tema === 'capsule' || item.dia === 8;
+    const hasDay9Tree = item.tema === 'tree' || item.dia === 9;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
+    document.body.classList.toggle('modal-day9-open', hasDay9Tree);
+    if (!hasDay9Tree) {
+      document.body.classList.remove('day9-sheet-open');
+    }
 
     const modalCardEl = dayModal.querySelector('.modal-card');
     if (modalCardEl) {
@@ -4336,6 +6230,8 @@
       modalCardEl.classList.toggle('theme-day5-wrapped', hasDay5Wrapped);
       modalCardEl.classList.toggle('theme-day6-wishlist', hasDay6Wishlist);
       modalCardEl.classList.toggle('theme-day7-senses', hasDay7Senses);
+      modalCardEl.classList.toggle('theme-day8-capsule', hasDay8Capsule);
+      modalCardEl.classList.toggle('theme-day9-tree', hasDay9Tree);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -4346,11 +6242,46 @@
 
     modalTitle.textContent = hasTitle ? item.titulo : `Sorpresa del Día ${item.dia}`;
 
-    if (hasDay7Senses && day7SensesView) {
+    if (hasDay9Tree && day9TreeView) {
       stopGoldenEmblemTimer();
       activeScrapItems = null;
       activeGoldenGift = null;
       activePages = null;
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day9TreeView.classList.remove('hidden');
+      openDay9TreeView();
+    } else if (hasDay8Capsule && day8CapsuleView) {
+      stopGoldenEmblemTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day8CapsuleView.classList.remove('hidden');
+      openDay8CapsuleView();
+    } else if (hasDay7Senses && day7SensesView) {
+      stopGoldenEmblemTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
       if (day6WishlistView) day6WishlistView.classList.add('hidden');
       if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
@@ -4365,6 +6296,8 @@
       activeScrapItems = null;
       activeGoldenGift = null;
       activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
       if (day7SensesView) day7SensesView.classList.add('hidden');
       if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
@@ -4379,6 +6312,8 @@
       activeScrapItems = null;
       activeGoldenGift = null;
       activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
       if (day7SensesView) day7SensesView.classList.add('hidden');
       if (day6WishlistView) day6WishlistView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
@@ -4393,6 +6328,9 @@
       activeScrapItems = null;
       activeGoldenGift = null;
       activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
       if (day6WishlistView) day6WishlistView.classList.add('hidden');
       if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
@@ -4402,6 +6340,10 @@
       day4GoldenView.classList.remove('hidden');
       renderDay4GoldenView(item);
     } else if (hasScrapbook && scrapbookGallery) {
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
       if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activeScrapItems = item.tarjetas;
@@ -4415,6 +6357,10 @@
       updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
     } else if (hasPages && letterCarousel) {
       stopGoldenEmblemTimer();
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
       if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activePages = item.paginas;
@@ -4427,6 +6373,10 @@
       renderCarouselPage(0, false);
     } else {
       stopGoldenEmblemTimer();
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
       if (day5WrappedView) day5WrappedView.classList.add('hidden');
       if (day4GoldenView) day4GoldenView.classList.add('hidden');
       activePages = null;
@@ -4505,7 +6455,12 @@
     if (day5WrappedView) day5WrappedView.classList.add('hidden');
     if (day6WishlistView) day6WishlistView.classList.add('hidden');
     if (day7SensesView) day7SensesView.classList.add('hidden');
-    document.body.classList.remove('modal-scrapbook-open');
+    if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+    if (day9TreeView) day9TreeView.classList.add('hidden');
+    if (day9ExportToast) day9ExportToast.classList.add('hidden');
+    closeDay9GiftCard();
+    closeDay9StarModal();
+    document.body.classList.remove('modal-scrapbook-open', 'modal-day9-open', 'day9-sheet-open');
     const modalCardEl = dayModal.querySelector('.modal-card');
     if (modalCardEl) {
       modalCardEl.classList.remove(
@@ -4514,6 +6469,8 @@
         'theme-day5-wrapped',
         'theme-day6-wishlist',
         'theme-day7-senses',
+        'theme-day8-capsule',
+        'theme-day9-tree',
         'is-vinyl-open'
       );
     }
@@ -5138,7 +7095,7 @@
             setTimeout(() => {
               try {
                 URL.revokeObjectURL(url);
-              } catch {}
+              } catch { }
             }, 60000);
           }
         }
@@ -5274,6 +7231,2299 @@
 
   if (day7LbBackdrop) {
     day7LbBackdrop.addEventListener('click', closeDay7Lightbox);
+  }
+
+  // Puerta 8 · Cápsula del Tiempo de Navidad
+  if (day8GoldSeal) {
+    day8GoldSeal.addEventListener('click', () => {
+      playMagicBell();
+      celebrateDay8Penguin();
+      pulseDay8GoldSeal();
+      if (day8CapsuleForm && !day8CapsuleForm.classList.contains('hidden') && day8CapsuleInput) {
+        day8CapsuleInput.focus();
+      }
+    });
+  }
+
+  day8PromptButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playSparkleTap();
+      const starter = btn.dataset.starter || '';
+      if (day8CapsuleForm && day8CapsuleForm.classList.contains('hidden')) {
+        renderDay8CapsuleState(true, false);
+      }
+      if (day8CapsuleInput) {
+        if (!day8CapsuleInput.value.trim() && starter) {
+          day8CapsuleInput.value = starter;
+          updateDay8CharCount();
+        }
+        day8CapsuleInput.classList.remove('is-prompt-highlight');
+        void day8CapsuleInput.offsetWidth;
+        day8CapsuleInput.classList.add('is-prompt-highlight');
+        day8CapsuleInput.focus();
+        const endPos = day8CapsuleInput.value.length;
+        try {
+          day8CapsuleInput.setSelectionRange(endPos, endPos);
+        } catch { }
+      }
+    });
+  });
+
+  day8VibeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playSparkleTap();
+      const vibe = btn.dataset.vibe || '';
+      day8SelectedVibe = day8SelectedVibe === vibe ? '' : vibe;
+      if (day8VibeCustomInput) {
+        day8VibeCustomInput.value = day8SelectedVibe;
+      }
+      syncDay8VibePills();
+    });
+  });
+
+  if (day8VibeCustomInput) {
+    day8VibeCustomInput.addEventListener('input', () => {
+      day8SelectedVibe = day8VibeCustomInput.value.trim();
+      syncDay8VibePills();
+    });
+  }
+
+  if (day8CapsuleInput) {
+    day8CapsuleInput.addEventListener('input', () => {
+      updateDay8CharCount();
+      if (day8FormHint) {
+        day8FormHint.classList.add('hidden');
+      }
+    });
+  }
+
+  if (day8PhotoFileInput) {
+    day8PhotoFileInput.addEventListener('change', async () => {
+      const file = day8PhotoFileInput.files && day8PhotoFileInput.files[0];
+      if (!file) return;
+      try {
+        const compressedDataUrl = await compressUploadedPhoto(file);
+        day8DraftCustomPhoto = compressedDataUrl;
+        syncDay8PhotoEditThumb();
+        playSparkleTap();
+      } catch (uploadErr) {
+        if (day8FormHint) {
+          day8FormHint.textContent = uploadErr?.message || 'No se pudo cargar esa foto, intenta con otra.';
+          day8FormHint.classList.remove('hidden');
+        }
+      } finally {
+        day8PhotoFileInput.value = '';
+      }
+    });
+  }
+
+  if (day8PhotoResetBtn) {
+    day8PhotoResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day8DraftCustomPhoto = '';
+      syncDay8PhotoEditThumb();
+    });
+  }
+
+  if (day8CapsuleForm && day8CapsuleInput) {
+    day8CapsuleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = day8CapsuleInput.value.trim();
+      const customVibe = day8VibeCustomInput ? day8VibeCustomInput.value.trim() : day8SelectedVibe;
+      const customPlan = day8PlanInput ? day8PlanInput.value.trim() : '';
+      const customCaption = day8CaptionInput ? day8CaptionInput.value.trim() : '';
+      const customPromise = day8PromiseInput
+        ? (day8PromiseInput.value.trim() || DAY8_DEFAULT_PROMISE)
+        : DAY8_DEFAULT_PROMISE;
+
+      if (!text) {
+        if (day8FormHint) {
+          day8FormHint.textContent = 'Escribe aquí lo que quieras guardar antes de sellar tu cápsula ✨';
+          day8FormHint.classList.remove('hidden');
+        }
+        day8CapsuleInput.focus();
+        return;
+      }
+
+      day8SelectedVibe = customVibe;
+      day8CapsuleData = {
+        text,
+        vibe: customVibe,
+        plan: customPlan,
+        caption: customCaption,
+        promise: customPromise,
+        customPhotoDataUrl: day8DraftCustomPhoto,
+        savedAt: new Date().toISOString(),
+        photoIdx: day8SelectedPhotoIdx,
+      };
+      saveDay8Capsule(day8CapsuleData);
+      playMagicBell();
+      celebrateDay8Penguin();
+      renderDay8CapsuleState(false, true);
+      refreshDay8LivePreviewIfOpen();
+    });
+  }
+
+  if (day8CapsuleEditBtn) {
+    day8CapsuleEditBtn.addEventListener('click', () => {
+      playSparkleTap();
+      renderDay8CapsuleState(true, false);
+      if (day8CapsuleInput) {
+        day8CapsuleInput.focus();
+      }
+    });
+  }
+
+  if (day8CapsuleCancelBtn) {
+    day8CapsuleCancelBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day8SelectedVibe = day8CapsuleData.vibe || '';
+      day8DraftCustomPhoto = day8CapsuleData.customPhotoDataUrl || '';
+      renderDay8CapsuleState(false, false);
+    });
+  }
+
+  if (day8WaBtn) {
+    day8WaBtn.addEventListener('click', () => {
+      playMagicBell();
+      const isFormOpen = day8CapsuleForm && !day8CapsuleForm.classList.contains('hidden');
+      const typedText = day8CapsuleInput ? day8CapsuleInput.value.trim() : '';
+      const typedVibe = day8VibeCustomInput ? day8VibeCustomInput.value.trim() : day8SelectedVibe;
+      const typedPlan = day8PlanInput ? day8PlanInput.value.trim() : '';
+      const typedCaption = day8CaptionInput ? day8CaptionInput.value.trim() : '';
+      const typedPromise = day8PromiseInput
+        ? (day8PromiseInput.value.trim() || DAY8_DEFAULT_PROMISE)
+        : (day8CapsuleData.promise || DAY8_DEFAULT_PROMISE);
+
+      const activeText = isFormOpen ? typedText : (day8CapsuleData.text || '').trim();
+      const activeVibe = isFormOpen ? typedVibe : (day8CapsuleData.vibe || '').trim();
+      const activePlan = isFormOpen ? typedPlan : (day8CapsuleData.plan || '').trim();
+      const chosenPol = day8Polaroids[day8SelectedPhotoIdx] || day8Polaroids[0];
+      const activeCaption =
+        (isFormOpen ? typedCaption : (day8CapsuleData.caption || '').trim()) ||
+        (chosenPol ? chosenPol.caption : '');
+
+      if (
+        activeText &&
+        (activeText !== day8CapsuleData.text ||
+          activeVibe !== day8CapsuleData.vibe ||
+          activePlan !== day8CapsuleData.plan ||
+          activeCaption !== day8CapsuleData.caption ||
+          typedPromise !== day8CapsuleData.promise ||
+          (isFormOpen && day8DraftCustomPhoto !== day8CapsuleData.customPhotoDataUrl))
+      ) {
+        day8SelectedVibe = activeVibe;
+        day8CapsuleData = {
+          text: activeText,
+          vibe: activeVibe,
+          plan: activePlan,
+          caption: activeCaption,
+          promise: typedPromise,
+          customPhotoDataUrl: isFormOpen ? day8DraftCustomPhoto : day8CapsuleData.customPhotoDataUrl,
+          savedAt: new Date().toISOString(),
+          photoIdx: day8SelectedPhotoIdx,
+        };
+        saveDay8Capsule(day8CapsuleData);
+        renderDay8CapsuleState(false, true);
+        refreshDay8LivePreviewIfOpen();
+      }
+
+      if (day8WaReminder) {
+        day8WaReminder.classList.remove('hidden');
+      }
+
+      let message = '';
+      if (activeText) {
+        const vibePart = activeVibe ? ` (${activeVibe})` : '';
+        const timestampLabel = formatDay8Timestamp(day8CapsuleData.savedAt);
+        const lines = [
+          `Hola mi amor 🐧💛 Acabo de sellar nuestra Puerta 8 · Cápsula del Tiempo de Navidad${vibePart}:`,
+          '',
+          `💌 "${activeText}"`,
+        ];
+        if (activePlan) {
+          lines.push('');
+          lines.push(`✨ Deseo / plan: ${activePlan} ✨`);
+        }
+        if (activeCaption) {
+          lines.push('');
+          lines.push(`📸 Foto Polaroid: ${activeCaption}`);
+        }
+        if (timestampLabel) {
+          lines.push('');
+          lines.push(`💛 ${timestampLabel}`);
+        }
+        message = lines.join('\n');
+      } else {
+        message =
+          'Hola mi amor 🐧💛 Acabo de abrir nuestra Puerta 8 · Cápsula del Tiempo de Navidad ✨ Ya quiero cerrar este año contigo 🎄🥂';
+      }
+
+      const waUrl = buildWhatsAppUrl(message);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  /* =========================================================
+     PUERTA 8 · GENERADOR DE POSTAL NAVIDEÑA 1080×1440 (PNG)
+     ========================================================= */
+  function wrapCanvasText(ctx, text, maxWidth, maxLines = 6) {
+    const paragraphs = String(text || '').split(/\r?\n/);
+    const lines = [];
+
+    for (const para of paragraphs) {
+      const words = para.trim().split(/\s+/).filter(Boolean);
+      if (!words.length) continue;
+      let current = words[0];
+
+      for (let i = 1; i < words.length; i += 1) {
+        const next = `${current} ${words[i]}`;
+        if (ctx.measureText(next).width <= maxWidth) {
+          current = next;
+        } else {
+          lines.push(current);
+          current = words[i];
+          if (lines.length >= maxLines - 1) break;
+        }
+      }
+      lines.push(current);
+      if (lines.length >= maxLines) break;
+    }
+
+    if (lines.length > maxLines) {
+      lines.length = maxLines;
+    }
+    if (lines.length === maxLines) {
+      let last = lines[maxLines - 1];
+      while (last.length > 3 && ctx.measureText(`${last}…`).width > maxWidth) {
+        last = last.slice(0, -1).trimEnd();
+      }
+      if (String(text || '').trim().length > lines.join(' ').length + 4) {
+        lines[maxLines - 1] = `${last}…`;
+      }
+    }
+    return lines;
+  }
+
+  function drawCanvasPineBranch(ctx, x, y, angle, length, flip = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(1, flip);
+
+    // Tallo de rama
+    ctx.strokeStyle = '#3b4e2f';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(length * 0.5, -10, length, 4);
+    ctx.stroke();
+
+    // Agujas de pino en dos tonos verdes cálidos
+    const steps = Math.max(12, Math.floor(length / 10));
+    for (let i = 1; i <= steps; i += 1) {
+      const t = i / steps;
+      const bx = t * length;
+      const by = Math.sin(t * Math.PI) * -5;
+      const needleLen = (1 - t * 0.45) * 34;
+
+      ctx.strokeStyle = i % 2 === 0 ? '#355939' : '#4d7349';
+      ctx.lineWidth = 2.4;
+
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx - needleLen * 0.42, by - needleLen);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx - needleLen * 0.25, by + needleLen * 0.88);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawCanvasPinecone(ctx, cx, cy, scale = 1, angle = 0) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#6c492d';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 26, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Escamas de la piña
+    const rows = [-22, -11, 0, 11, 21];
+    rows.forEach((ry, rIdx) => {
+      const cols = rIdx === 0 || rIdx === 4 ? [-7, 7] : [-14, 0, 14];
+      cols.forEach((rx) => {
+        ctx.fillStyle = (rx + ry) % 2 === 0 ? '#8c613d' : '#583920';
+        ctx.strokeStyle = '#d7b78c';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, 9, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+    });
+
+    ctx.restore();
+  }
+
+  function drawCanvasHollyCluster(ctx, cx, cy, scale = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    const drawLeaf = (rot) => {
+      ctx.save();
+      ctx.rotate(rot);
+      ctx.fillStyle = '#385e3c';
+      ctx.strokeStyle = '#244127';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(18, -18, 42, -8);
+      ctx.quadraticCurveTo(32, 0, 44, 10);
+      ctx.quadraticCurveTo(18, 16, 0, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    drawLeaf(-0.7);
+    drawLeaf(0.45);
+    drawLeaf(2.35);
+
+    const berries = [
+      { x: -7, y: -4 },
+      { x: 7, y: -5 },
+      { x: 0, y: 7 },
+    ];
+    berries.forEach((b) => {
+      ctx.fillStyle = '#b9262e';
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 235, 235, 0.72)';
+      ctx.beginPath();
+      ctx.arc(b.x - 2.3, b.y - 2.3, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.restore();
+  }
+
+  function drawCanvasGoldStar(ctx, cx, cy, outerR, innerR, color = '#C59B27') {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 10; i += 1) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const a = (i * Math.PI) / 5 - Math.PI / 2;
+      const px = Math.cos(a) * r;
+      const py = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCanvasSnowflake(ctx, cx, cy, r, color = 'rgba(197, 155, 39, 0.55)') {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i += 1) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -r);
+      ctx.moveTo(0, -r * 0.58);
+      ctx.lineTo(-r * 0.25, -r * 0.78);
+      ctx.moveTo(0, -r * 0.58);
+      ctx.lineTo(r * 0.25, -r * 0.78);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawCanvasHuggingPenguins(ctx, cx, cy, scale = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    // Sombra suave bajo la pareja
+    ctx.fillStyle = 'rgba(74, 53, 32, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(0, 82, 114, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pingüinito izquierdo (bufanda roja/azul)
+    ctx.save();
+    ctx.translate(-52, 0);
+    // Patitas
+    ctx.fillStyle = '#E5A238';
+    ctx.strokeStyle = '#382a20';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(-20, 74, 16, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(18, 74, 16, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Cuerpo y panza
+    ctx.fillStyle = '#3d4658';
+    ctx.beginPath();
+    ctx.ellipse(0, 14, 52, 62, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF8';
+    ctx.beginPath();
+    ctx.ellipse(4, 24, 34, 44, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Cabecita
+    ctx.fillStyle = '#3d4658';
+    ctx.beginPath();
+    ctx.arc(0, -44, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF8';
+    ctx.beginPath();
+    ctx.ellipse(4, -38, 32, 27, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Alita izquierda
+    ctx.fillStyle = '#3d4658';
+    ctx.beginPath();
+    ctx.ellipse(-48, 12, 14, 34, 0.25, 0, Math.PI * 2);
+    ctx.fill();
+    // Bufanda azul/roja
+    drawRoundedRectPath(ctx, -40, -14, 80, 17, 8);
+    ctx.fillStyle = '#243a69';
+    ctx.fill();
+    ctx.fillStyle = '#b43038';
+    ctx.fillRect(-26, -14, 12, 17);
+    ctx.fillRect(10, -14, 12, 17);
+    drawRoundedRectPath(ctx, -28, -2, 22, 34, 6);
+    ctx.fillStyle = '#b43038';
+    ctx.fill();
+    ctx.fillStyle = '#243a69';
+    ctx.fillRect(-28, 10, 22, 10);
+    // Ojitos felices cerrados, mejillas y piquito
+    ctx.strokeStyle = '#2b2018';
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(-10, -44, 7, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(16, -44, 7, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(235, 138, 146, 0.65)';
+    ctx.beginPath();
+    ctx.ellipse(-20, -34, 8, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(26, -34, 8, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#E59B34';
+    ctx.beginPath();
+    ctx.moveTo(-4, -36);
+    ctx.lineTo(12, -36);
+    ctx.lineTo(4, -26);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Pingüinita derecha (bufanda verde/blanca + moñito verde)
+    ctx.save();
+    ctx.translate(46, 8);
+    // Patitas
+    ctx.fillStyle = '#E5A238';
+    ctx.strokeStyle = '#382a20';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(-18, 66, 15, 7.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(18, 66, 15, 7.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Cuerpo y panza
+    ctx.fillStyle = '#485266';
+    ctx.beginPath();
+    ctx.ellipse(0, 12, 48, 56, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF8';
+    ctx.beginPath();
+    ctx.ellipse(-3, 20, 31, 40, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Cabecita
+    ctx.fillStyle = '#485266';
+    ctx.beginPath();
+    ctx.arc(0, -40, 39, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF8';
+    ctx.beginPath();
+    ctx.ellipse(-3, -34, 30, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Moñito verde arriba
+    ctx.fillStyle = '#2d6847';
+    ctx.beginPath();
+    ctx.ellipse(10, -76, 13, 8, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(28, -70, 13, 8, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(19, -73, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    // Bufanda verde/blanca
+    drawRoundedRectPath(ctx, -38, -12, 76, 16, 8);
+    ctx.fillStyle = '#2d6847';
+    ctx.fill();
+    ctx.fillStyle = '#e8efe9';
+    ctx.fillRect(-20, -12, 10, 16);
+    ctx.fillRect(8, -12, 10, 16);
+    drawRoundedRectPath(ctx, 8, 0, 20, 32, 6);
+    ctx.fillStyle = '#2d6847';
+    ctx.fill();
+    ctx.fillStyle = '#e8efe9';
+    ctx.fillRect(8, 12, 20, 8);
+    // Alitas abrazando
+    ctx.fillStyle = '#485266';
+    ctx.beginPath();
+    ctx.ellipse(44, 12, 13, 30, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#3d4658';
+    ctx.beginPath();
+    ctx.ellipse(-34, 12, 24, 12, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    // Ojitos felices cerrados, mejillas y piquito
+    ctx.strokeStyle = '#2b2018';
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(-14, -40, 6.5, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(12, -40, 6.5, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(235, 138, 146, 0.65)';
+    ctx.beginPath();
+    ctx.ellipse(-24, -30, 7.5, 4.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(22, -30, 7.5, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#E59B34';
+    ctx.beginPath();
+    ctx.moveTo(-8, -32);
+    ctx.lineTo(6, -32);
+    ctx.lineTo(-1, -23);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function drawCanvasCornerPinguibaby(ctx, cx, cy, scale = 1, scarfColor = '#2d6847', flip = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale * flip, scale);
+
+    ctx.fillStyle = 'rgba(74, 53, 32, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(0, 44, 28, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Patitas
+    ctx.fillStyle = '#E5A238';
+    ctx.beginPath();
+    ctx.ellipse(-12, 40, 9, 4.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(12, 40, 9, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cuerpo y panza
+    ctx.fillStyle = '#3d4557';
+    ctx.beginPath();
+    ctx.ellipse(0, 12, 28, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF8';
+    ctx.beginPath();
+    ctx.ellipse(0, 15, 19, 23, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cabecita
+    ctx.fillStyle = '#3d4557';
+    ctx.beginPath();
+    ctx.arc(0, -14, 23, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFDF8';
+    ctx.beginPath();
+    ctx.ellipse(0, -11, 17, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gorrito navideño rojo
+    ctx.fillStyle = '#B8333B';
+    ctx.beginPath();
+    ctx.moveTo(-22, -26);
+    ctx.quadraticCurveTo(-4, -52, 22, -32);
+    ctx.lineTo(18, -22);
+    ctx.closePath();
+    ctx.fill();
+    drawRoundedRectPath(ctx, -23, -29, 44, 9, 4.5);
+    ctx.fillStyle = '#FFFDF8';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(24, -31, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bufanda
+    drawRoundedRectPath(ctx, -20, 2, 40, 9, 4.5);
+    ctx.fillStyle = scarfColor;
+    ctx.fill();
+    drawRoundedRectPath(ctx, 4, 8, 10, 16, 4);
+    ctx.fillStyle = scarfColor === '#2d6847' ? '#b8333b' : '#2d6847';
+    ctx.fill();
+
+    // Ojitos, mejillas y piquito
+    ctx.fillStyle = '#241b13';
+    ctx.beginPath();
+    ctx.arc(-8, -13, 3.2, 0, Math.PI * 2);
+    ctx.arc(8, -13, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(-7, -14.2, 1.1, 0, Math.PI * 2);
+    ctx.arc(9, -14.2, 1.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(235, 138, 146, 0.68)';
+    ctx.beginPath();
+    ctx.ellipse(-15, -7, 4.5, 2.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(15, -7, 4.5, 2.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#E5A238';
+    ctx.beginPath();
+    ctx.moveTo(-4.5, -9);
+    ctx.lineTo(4.5, -9);
+    ctx.lineTo(0, -3.5);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function getDay8ActivePlanOrWish() {
+    try {
+      const topWish = Array.isArray(day6WishlistItems)
+        ? (day6WishlistItems.find((w) => w.isTopFav) || day6WishlistItems[0])
+        : null;
+      if (topWish && topWish.nombre) {
+        return `Deseo guardado: ${topWish.nombre}`;
+      }
+    } catch {}
+    try {
+      if (Array.isArray(day5CheckedPlans) && day5CheckedPlans.length) {
+        return `Plan elegido: ${day5CheckedPlans[0]}`;
+      }
+    } catch {}
+    return 'Para abrir juntos en Navidad';
+  }
+
+  function loadDataUrlImage(dataUrl) {
+    return new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = dataUrl;
+    });
+  }
+
+  function getInlineDay8Asset(key) {
+    const store = window.DAY8_INLINE_ASSETS;
+    if (!store || !key) return null;
+    const cleanKey = String(key).replace(/^\.\//, '');
+    return store[key] || store[cleanKey] || null;
+  }
+
+  async function loadSafeCanvasImage(src, inlineKey = '') {
+    const lookupKey = inlineKey || src;
+    const inlineDataUrl = getInlineDay8Asset(lookupKey);
+
+    // En file://, los Data URLs locales evitan por completo "Tainted canvases may not be exported"
+    if (window.location.protocol === 'file:' && inlineDataUrl) {
+      try {
+        return await loadDataUrlImage(inlineDataUrl);
+      } catch {}
+    }
+
+    // 1. En http/https cargar vía fetch -> Blob (alta resolución y sin contaminación CORS)
+    if (src && window.location.protocol !== 'file:' && typeof fetch === 'function') {
+      try {
+        const res = await fetch(src, { mode: 'cors', cache: 'force-cache' });
+        if (res.ok) {
+          const blob = await res.blob();
+          const objUrl = URL.createObjectURL(blob);
+          try {
+            const img = await loadDataUrlImage(objUrl);
+            URL.revokeObjectURL(objUrl);
+            return img;
+          } catch {
+            try {
+              URL.revokeObjectURL(objUrl);
+            } catch {}
+          }
+        }
+      } catch {}
+    }
+
+    // 2. Respaldo con Data URL incrustada (cero taint en cualquier entorno)
+    if (inlineDataUrl) {
+      try {
+        return await loadDataUrlImage(inlineDataUrl);
+      } catch {}
+    }
+
+    // 3. Respaldo con img.crossOrigin = 'anonymous'
+    if (src) {
+      try {
+        return await new Promise((resolve, reject) => {
+          const el = new Image();
+          if (window.location.protocol !== 'file:') {
+            el.crossOrigin = 'anonymous';
+          }
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = src;
+        });
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function drawPolaroidFallbackIllustration(ctx, px, py, pw, ph) {
+    ctx.save();
+    // Fondo nocturno cálido con lucecitas navideñas doradas
+    const skyGrad = ctx.createLinearGradient(px, py, px, py + ph);
+    skyGrad.addColorStop(0, '#3a2a1c');
+    skyGrad.addColorStop(0.55, '#594028');
+    skyGrad.addColorStop(1, '#7a5934');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(px, py, pw, ph);
+
+    // Guirnalda de lucecitas doradas bokeh arriba
+    ctx.strokeStyle = 'rgba(246, 220, 146, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(px, py + 44);
+    ctx.quadraticCurveTo(px + pw / 2, py + 84, px + pw, py + 40);
+    ctx.stroke();
+
+    const bokeh = [
+      { x: 0.16, y: 0.18, r: 9 },
+      { x: 0.34, y: 0.22, r: 12 },
+      { x: 0.52, y: 0.24, r: 10 },
+      { x: 0.7, y: 0.21, r: 13 },
+      { x: 0.86, y: 0.17, r: 9 },
+    ];
+    bokeh.forEach((b) => {
+      const gx = px + pw * b.x;
+      const gy = py + ph * b.y;
+      const glow = ctx.createRadialGradient(gx, gy, 1, gx, gy, b.r * 1.9);
+      glow.addColorStop(0, 'rgba(255, 246, 206, 0.95)');
+      glow.addColorStop(0.5, 'rgba(229, 193, 98, 0.45)');
+      glow.addColorStop(1, 'rgba(229, 193, 98, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(gx, gy, b.r * 1.9, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Nieve suave en la parte inferior
+    ctx.fillStyle = 'rgba(253, 248, 238, 0.92)';
+    ctx.beginPath();
+    ctx.ellipse(px + pw / 2, py + ph + 16, pw * 0.72, 66, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pareja tierna de pingüinitos acurrucados dentro de la Polaroid
+    drawCanvasHuggingPenguins(ctx, px + pw / 2, py + ph * 0.65, 0.76);
+
+    // Corazón dorado arriba de la pareja
+    ctx.fillStyle = '#F2CF72';
+    ctx.font = '700 28px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✦ 💛 ✦', px + pw / 2, py + ph * 0.34);
+    ctx.restore();
+  }
+
+  function getDay8CapsuleRenderState() {
+    const isFormOpen = day8CapsuleForm && !day8CapsuleForm.classList.contains('hidden');
+    const typedText = day8CapsuleInput ? day8CapsuleInput.value.trim() : '';
+    const typedVibe = day8VibeCustomInput ? day8VibeCustomInput.value.trim() : day8SelectedVibe;
+    const typedPlan = day8PlanInput ? day8PlanInput.value.trim() : '';
+    const typedCaption = day8CaptionInput ? day8CaptionInput.value.trim() : '';
+    const typedPromise = day8PromiseInput ? day8PromiseInput.value.trim() : '';
+
+    // 100% personalizable: refleja exactamente lo que ella escribió en cada campo
+    const capsuleMsg = isFormOpen ? typedText : (day8CapsuleData.text || '').trim();
+    const capsuleVibe = isFormOpen ? typedVibe : (day8CapsuleData.vibe || '').trim();
+    const rawPlan = isFormOpen ? typedPlan : (day8CapsuleData.plan || '').trim();
+    const planLabel = rawPlan ? `✨ ${rawPlan} ✨` : '';
+    const promiseText =
+      (isFormOpen ? typedPromise : (day8CapsuleData.promise || '').trim()) || DAY8_DEFAULT_PROMISE;
+    const stampTime = day8CapsuleData.savedAt ? formatDay8Timestamp(day8CapsuleData.savedAt) : '';
+    const basePolaroid = day8Polaroids[day8SelectedPhotoIdx] || {
+      src: 'image_9d2be4.jpg',
+      fallbackSrc: 'image_9d2be4.jpg',
+      caption: '',
+    };
+    const customPhoto = isFormOpen ? day8DraftCustomPhoto : (day8CapsuleData.customPhotoDataUrl || '');
+    const customCap = isFormOpen ? typedCaption : (day8CapsuleData.caption || '').trim();
+    const chosenPolaroid = {
+      src: customPhoto || basePolaroid.src,
+      fallbackSrc: basePolaroid.fallbackSrc || 'image_9d2be4.jpg',
+      caption: customCap || basePolaroid.caption || '',
+      isCustomDataUrl: Boolean(customPhoto),
+    };
+    return { capsuleMsg, capsuleVibe, planLabel, promiseText, stampTime, chosenPolaroid };
+  }
+
+  async function renderDay8CapsuleCanvas(options = {}) {
+    const safeMode = Boolean(options && options.safeMode);
+    const width = 1080;
+    const height = 1440;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    const { capsuleMsg, capsuleVibe, planLabel, promiseText, stampTime, chosenPolaroid } =
+      getDay8CapsuleRenderState();
+    const polaroidCaption = chosenPolaroid.caption || '';
+
+    // MODO FIEL A LA REFERENCIA: carga la plantilla real (img/plantilla-capsula-dia8.jpg / image_46a7a2.jpg)
+    // como capa base de 1080x1440 para conservar exactamente los pingüinos, piñas, ramas y adornos.
+    if (!safeMode) {
+      let refImg = await loadSafeCanvasImage('./img/plantilla-capsula-dia8.jpg', 'base');
+      if (!refImg) {
+        refImg = await loadSafeCanvasImage('./image_46a7a2.jpg', 'base');
+      }
+
+      if (refImg && refImg.naturalWidth > 0 && refImg.naturalHeight > 0) {
+        try {
+          ctx.drawImage(refImg, 0, 0, width, height);
+
+          // 1. Cargar la foto real activa de la cápsula (foto subida DataURL o foto seleccionada del collage)
+          let photoImg = chosenPolaroid.isCustomDataUrl
+            ? await loadDataUrlImage(chosenPolaroid.src).catch(() => null)
+            : await loadSafeCanvasImage(chosenPolaroid.src, chosenPolaroid.src);
+          if (!photoImg && chosenPolaroid.fallbackSrc) {
+            photoImg = await loadSafeCanvasImage(chosenPolaroid.fallbackSrc, chosenPolaroid.fallbackSrc);
+          }
+          if (!photoImg) {
+            photoImg = await loadSafeCanvasImage('image_9d2be4.jpg', 'image_9d2be4.jpg');
+          }
+
+          ctx.save();
+          ctx.translate(438, 628);
+          ctx.rotate(-0.092);
+
+          const pw = 322;
+          const ph = 336;
+          const px = -pw / 2;
+          const py = -ph / 2;
+
+          ctx.save();
+          drawRoundedRectPath(ctx, px, py, pw, ph, 3);
+          ctx.clip();
+          ctx.fillStyle = '#EFE3CA';
+          ctx.fillRect(px, py, pw, ph);
+
+          if (photoImg && photoImg.naturalWidth > 0 && photoImg.naturalHeight > 0) {
+            const imgRatio = photoImg.naturalWidth / photoImg.naturalHeight;
+            const boxRatio = pw / ph;
+            let sx = 0;
+            let sy = 0;
+            let sw = photoImg.naturalWidth;
+            let sh = photoImg.naturalHeight;
+
+            if (imgRatio > boxRatio) {
+              sw = photoImg.naturalHeight * boxRatio;
+              sx = (photoImg.naturalWidth - sw) / 2;
+            } else {
+              sh = photoImg.naturalWidth / boxRatio;
+              sy = (photoImg.naturalHeight - sh) / 2;
+            }
+            ctx.drawImage(photoImg, sx, sy, sw, sh, px, py, pw, ph);
+          } else {
+            drawPolaroidFallbackIllustration(ctx, px, py, pw, ph);
+          }
+          ctx.restore();
+
+          // Pie de foto activo ajustado dinámicamente para no salirse de los bordes blancos de la Polaroid
+          ctx.fillStyle = '#EFF0E8';
+          ctx.fillRect(px - 2, py + ph + 4, pw + 4, 62);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          let capSize = 29;
+          ctx.font = `italic 700 ${capSize}px Georgia, "Times New Roman", serif`;
+          while (capSize > 18 && ctx.measureText(polaroidCaption).width > pw - 16) {
+            capSize -= 1;
+            ctx.font = `italic 700 ${capSize}px Georgia, "Times New Roman", serif`;
+          }
+          ctx.fillStyle = '#3f2e1d';
+          ctx.fillText(polaroidCaption, 0, py + ph + 35, pw - 12);
+
+          // Conservar la cinta dorada superior pegada sobre el borde de la Polaroid
+          ctx.save();
+          ctx.translate(2, py - 12);
+          ctx.rotate(-0.03);
+          drawRoundedRectPath(ctx, -74, -19, 148, 38, 3);
+          const refTapeGrad = ctx.createLinearGradient(-74, 0, 74, 0);
+          refTapeGrad.addColorStop(0, 'rgba(206, 170, 74, 0.88)');
+          refTapeGrad.addColorStop(0.5, 'rgba(239, 212, 128, 0.94)');
+          refTapeGrad.addColorStop(1, 'rgba(191, 152, 54, 0.88)');
+          ctx.fillStyle = refTapeGrad;
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(162, 124, 34, 0.45)';
+          ctx.stroke();
+          ctx.restore();
+          ctx.restore();
+
+          // 2. Limpiar únicamente el centro crema entre las guirnaldas y los pinguibabys inferiores
+          ctx.fillStyle = '#F8F5E9';
+          ctx.fillRect(262, 904, 556, 296);
+          ctx.fillRect(274, 1196, 532, 198);
+
+          // 3. Recuadro "MI PROMESA PARA TI:" completa (sin "...") y 100% legible
+          const promX = 264;
+          const promY = 906;
+          const promW = 552;
+          const promH = 150;
+
+          drawRoundedRectPath(ctx, promX, promY, promW, promH, 20);
+          ctx.fillStyle = 'rgba(255, 253, 247, 0.97)';
+          ctx.fill();
+          ctx.lineWidth = 2.8;
+          ctx.strokeStyle = '#C59B27';
+          ctx.stroke();
+
+          drawRoundedRectPath(ctx, promX + 8, promY + 8, promW - 16, promH - 16, 14);
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = 'rgba(197, 155, 39, 0.65)';
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '800 23px Georgia, "Times New Roman", serif';
+          ctx.fillStyle = '#4A3520';
+          ctx.fillText('MI PROMESA PARA TI:', width / 2, promY + 32);
+
+          ctx.font = '600 19px Georgia, "Times New Roman", serif';
+          ctx.fillStyle = '#533b22';
+          const refPromiseLines = wrapCanvasText(ctx, promiseText, promW - 50, 4);
+          const promLineH = 24;
+          const promStartY = promY + 56 + ((promH - 66 - refPromiseLines.length * promLineH) / 2) + 10;
+          refPromiseLines.forEach((line, idx) => {
+            ctx.fillText(line, width / 2, promStartY + idx * promLineH);
+          });
+
+          // 4. Listón dorado real "LO QUE GUARDÉ HOY" tomado fielmente de la plantilla
+          ctx.drawImage(refImg, 192, 878, 380, 52, 270, 1064, 540, 66);
+
+          // 5. Bloque compacto y continuo "LO QUE GUARDÉ HOY" reflejando solo lo escrito por ella
+          const boxX = 278;
+          const boxY = 1136;
+          const boxW = 524;
+
+          const msgLen = capsuleMsg.length;
+          const msgFontSize = msgLen > 220 ? 17 : msgLen > 120 ? 19 : 21;
+          const msgLineH = msgFontSize + 6;
+          const maxMsgLines = msgLen > 220 ? 5 : 4;
+          ctx.font = `italic 600 ${msgFontSize}px Georgia, "Times New Roman", serif`;
+          const refMsgLines = capsuleMsg ? wrapCanvasText(ctx, `"${capsuleMsg}"`, boxW - 44, maxMsgLines) : [];
+
+          const topLineText = capsuleVibe
+            ? `PARA ABRIR JUNTOS EN NAVIDAD  ·  ${capsuleVibe.toUpperCase()}`
+            : 'PARA ABRIR JUNTOS EN NAVIDAD';
+          const hasFooterLines = Boolean(planLabel || stampTime);
+
+          const vibeH = 22;
+          const gapAfterVibe = refMsgLines.length ? 14 : (hasFooterLines ? 12 : 0);
+          const msgBlockH = refMsgLines.length * msgLineH;
+          const gapBeforeDivider = hasFooterLines ? 14 : 0;
+          const footerH = (planLabel ? 22 : 0) + (stampTime ? 20 : 0);
+          const innerTotalH = vibeH + gapAfterVibe + msgBlockH + gapBeforeDivider + footerH;
+          const boxH = Math.min(252, Math.max(116, innerTotalH + 40));
+
+          drawRoundedRectPath(ctx, boxX, boxY, boxW, boxH, 18);
+          ctx.fillStyle = 'rgba(255, 253, 248, 0.95)';
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = 'rgba(197, 155, 39, 0.64)';
+          ctx.stroke();
+
+          let curY = boxY + Math.max(16, (boxH - innerTotalH) / 2);
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '800 15px "Segoe UI", system-ui, sans-serif';
+          ctx.fillStyle = '#9a7412';
+          ctx.fillText(topLineText, width / 2, curY + vibeH / 2, boxW - 32);
+          curY += vibeH + gapAfterVibe;
+
+          if (refMsgLines.length) {
+            ctx.font = `italic 600 ${msgFontSize}px Georgia, "Times New Roman", serif`;
+            ctx.fillStyle = '#4A3520';
+            refMsgLines.forEach((line, idx) => {
+              ctx.fillText(line, width / 2, curY + idx * msgLineH + msgLineH / 2);
+            });
+            curY += msgBlockH;
+          }
+
+          if (hasFooterLines) {
+            curY += gapBeforeDivider;
+            ctx.strokeStyle = 'rgba(197, 155, 39, 0.4)';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(boxX + 40, curY);
+            ctx.lineTo(boxX + boxW - 40, curY);
+            ctx.stroke();
+
+            let footY = curY + 18;
+            if (planLabel) {
+              ctx.font = '700 16px Georgia, "Times New Roman", serif';
+              ctx.fillStyle = '#5f4426';
+              ctx.fillText(planLabel, width / 2, footY, boxW - 34);
+              footY += 22;
+            }
+            if (stampTime) {
+              ctx.font = '700 14px "Segoe UI", system-ui, sans-serif';
+              ctx.fillStyle = '#9a7412';
+              ctx.fillText(stampTime, width / 2, footY, boxW - 34);
+            }
+          }
+
+          return canvas;
+        } catch (refErr) {
+          console.warn('[Puerta 8] Respaldo a composición vectorial por error con plantilla:', refErr);
+        }
+      }
+    }
+
+    // MODO RESPALDO VECTORIAL LIMPIO (0 píxeles externos: garantiza exportación sin Tainted Canvas)
+    // 1. Fondo crema cálido (#FDF8EE) con textura sutil de papel postal
+    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+    bgGrad.addColorStop(0, '#FFFDF9');
+    bgGrad.addColorStop(0.5, '#FDF8EE');
+    bgGrad.addColorStop(1, '#F5E7C9');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Marco doble dorado (#C59B27)
+    drawRoundedRectPath(ctx, 34, 34, width - 68, height - 68, 22);
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = '#C59B27';
+    ctx.stroke();
+
+    drawRoundedRectPath(ctx, 48, 48, width - 96, height - 96, 16);
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(197, 155, 39, 0.58)';
+    ctx.stroke();
+
+    // 2. Adornos navideños en bordes y esquinas (pino, piñas, frutos rojos, copos y estrellas doradas)
+    drawCanvasPineBranch(ctx, 10, 22, 0.25, 240, 1);
+    drawCanvasPineBranch(ctx, 14, 70, 1.15, 210, -1);
+    drawCanvasPinecone(ctx, 74, 72, 1.15, -0.25);
+    drawCanvasHollyCluster(ctx, 74, 156, 1.0);
+
+    drawCanvasPineBranch(ctx, width - 10, 20, Math.PI - 0.25, 240, -1);
+    drawCanvasPineBranch(ctx, width - 12, 84, Math.PI - 1.18, 210, 1);
+    drawCanvasHollyCluster(ctx, width - 66, 72, 1.05);
+    drawCanvasPinecone(ctx, width - 58, 214, 1.0, 0.2);
+
+    drawCanvasHollyCluster(ctx, 56, 650, 0.95);
+    drawCanvasPinecone(ctx, 48, 760, 0.85, 0.25);
+    drawCanvasHollyCluster(ctx, width - 56, 650, 0.95);
+    drawCanvasPineBranch(ctx, width - 16, 700, Math.PI - 0.55, 165, 1);
+
+    drawCanvasPineBranch(ctx, 18, height - 24, -0.35, 215, -1);
+    drawCanvasPineBranch(ctx, width - 18, height - 24, Math.PI + 0.35, 215, 1);
+    drawCanvasHollyCluster(ctx, 64, height - 62, 0.92);
+
+    // Copos y destellos dorados repartidos con elegancia
+    drawCanvasSnowflake(ctx, 128, 305, 24);
+    drawCanvasSnowflake(ctx, width - 134, 300, 22);
+    drawCanvasSnowflake(ctx, 102, 855, 20);
+    drawCanvasSnowflake(ctx, width - 98, 865, 20);
+    drawCanvasGoldStar(ctx, 678, 104, 18, 8, '#C59B27');
+    drawCanvasGoldStar(ctx, 305, 114, 11, 5, '#D9B146');
+    drawCanvasGoldStar(ctx, 152, 690, 14, 6, '#C59B27');
+    drawCanvasGoldStar(ctx, width - 118, 560, 15, 6.5, '#C59B27');
+    drawCanvasGoldStar(ctx, width - 132, 920, 16, 7, '#D2A634');
+
+    // 3. Sello dorado "08 DIC" en la esquina superior derecha
+    ctx.save();
+    ctx.translate(width - 148, 122);
+    drawRoundedRectPath(ctx, -56, -62, 112, 124, 12);
+    const stampGrad = ctx.createLinearGradient(-56, -62, 56, 62);
+    stampGrad.addColorStop(0, '#F1D482');
+    stampGrad.addColorStop(0.55, '#C59B27');
+    stampGrad.addColorStop(1, '#987213');
+    ctx.fillStyle = stampGrad;
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#FDF8EE';
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#FDF8EE';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 44px Georgia, "Times New Roman", serif';
+    ctx.fillText('08', 0, -14);
+    ctx.font = '800 28px Georgia, "Times New Roman", serif';
+    ctx.fillText('DIC', 0, 28);
+    ctx.restore();
+
+    // 4. Encabezados principales centrados en el espacio libre sin tocar el sello "08 DIC"
+    const headerCenterX = (130 + (width - 220)) / 2;
+    const headerMaxW = width - 360;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 33px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = '#4A3520';
+    ctx.fillText('DÍA 8 · CÁPSULA DEL TIEMPO DE NAVIDAD', headerCenterX, 196, headerMaxW);
+
+    ctx.font = 'italic 600 27px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = '#5c4228';
+    ctx.fillText('Un recuerdo guardado para abrir juntos', headerCenterX, 244, headerMaxW);
+
+    // Ornamento divisor dorado bajo el subtítulo
+    ctx.strokeStyle = '#C59B27';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(310, 274);
+    ctx.lineTo(495, 274);
+    ctx.moveTo(585, 274);
+    ctx.lineTo(770, 274);
+    ctx.stroke();
+    drawCanvasGoldStar(ctx, width / 2, 274, 10, 4.5, '#C59B27');
+
+    // 5. Sobre kraft + sello de lacre + rama de pino detrás de la Polaroid
+    ctx.save();
+    ctx.translate(585, 470);
+    ctx.rotate(0.08);
+    drawRoundedRectPath(ctx, -205, -132, 410, 264, 10);
+    ctx.fillStyle = '#d3b385';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(136, 98, 48, 0.35)';
+    ctx.stroke();
+    ctx.restore();
+
+    drawCanvasPineBranch(ctx, 680, 505, -1.12, 165, 1);
+
+    // Sello de lacre rojo navideño
+    ctx.save();
+    ctx.translate(682, 512);
+    ctx.fillStyle = '#a8272e';
+    ctx.beginPath();
+    ctx.arc(0, 0, 32, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#7c181e';
+    ctx.beginPath();
+    ctx.arc(0, 0, 24, 0, Math.PI * 2);
+    ctx.stroke();
+    drawCanvasGoldStar(ctx, 0, 0, 10, 4.5, '#f2d792');
+    ctx.restore();
+
+    // 6. Tarjeta Polaroid con cinta dorada y foto recortada proporcionalmente (object-fit: cover)
+    let photoImg = null;
+    if (!safeMode) {
+      photoImg = await loadSafeCanvasImage(chosenPolaroid.src);
+      if (!photoImg && chosenPolaroid.fallbackSrc) {
+        photoImg = await loadSafeCanvasImage(chosenPolaroid.fallbackSrc);
+      }
+      if (!photoImg) {
+        photoImg = await loadSafeCanvasImage('image_9d2be4.jpg');
+      }
+    }
+
+    ctx.save();
+    ctx.translate(396, 516);
+    ctx.rotate(-0.065);
+
+    // Sombra cálida de la Polaroid
+    ctx.save();
+    ctx.shadowColor = 'rgba(74, 53, 32, 0.25)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetX = 6;
+    ctx.shadowOffsetY = 14;
+    drawRoundedRectPath(ctx, -184, -206, 368, 412, 8);
+    ctx.fillStyle = '#FFFDF9';
+    ctx.fill();
+    ctx.restore();
+
+    drawRoundedRectPath(ctx, -184, -206, 368, 412, 8);
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(197, 155, 39, 0.55)';
+    ctx.stroke();
+
+    // Área de foto (332×314) con recorte object-fit: cover centrado
+    const px = -166;
+    const py = -186;
+    const pw = 332;
+    const ph = 314;
+
+    ctx.save();
+    drawRoundedRectPath(ctx, px, py, pw, ph, 4);
+    ctx.clip();
+    ctx.fillStyle = '#EFE3CA';
+    ctx.fillRect(px, py, pw, ph);
+
+    if (!safeMode && photoImg && photoImg.naturalWidth > 0 && photoImg.naturalHeight > 0) {
+      try {
+        const imgRatio = photoImg.naturalWidth / photoImg.naturalHeight;
+        const boxRatio = pw / ph;
+        let sx = 0;
+        let sy = 0;
+        let sw = photoImg.naturalWidth;
+        let sh = photoImg.naturalHeight;
+
+        if (imgRatio > boxRatio) {
+          sw = photoImg.naturalHeight * boxRatio;
+          sx = (photoImg.naturalWidth - sw) / 2;
+        } else {
+          sh = photoImg.naturalWidth / boxRatio;
+          sy = (photoImg.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(photoImg, sx, sy, sw, sh, px, py, pw, ph);
+      } catch (drawErr) {
+        console.warn('[Puerta 8] No se pudo dibujar la foto Polaroid, usando ilustración:', drawErr);
+        drawPolaroidFallbackIllustration(ctx, px, py, pw, ph);
+      }
+    } else {
+      drawPolaroidFallbackIllustration(ctx, px, py, pw, ph);
+    }
+    ctx.restore();
+
+    // Cinta dorada translúcida pegada arriba de la Polaroid
+    ctx.save();
+    ctx.translate(0, -206);
+    ctx.rotate(-0.04);
+    drawRoundedRectPath(ctx, -64, -18, 128, 36, 4);
+    const tapeGrad = ctx.createLinearGradient(-64, 0, 64, 0);
+    tapeGrad.addColorStop(0, 'rgba(218, 179, 78, 0.78)');
+    tapeGrad.addColorStop(0.5, 'rgba(244, 218, 140, 0.9)');
+    tapeGrad.addColorStop(1, 'rgba(197, 155, 39, 0.76)');
+    ctx.fillStyle = tapeGrad;
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(176, 134, 24, 0.42)';
+    ctx.stroke();
+    ctx.restore();
+
+    // Pie de foto estilo manuscrito
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'italic 700 31px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = '#4A3520';
+    ctx.fillText(polaroidCaption, 0, 166, 326);
+    ctx.restore();
+
+    // 7. Pareja de pingüinitos abrazados al costado derecho de la Polaroid
+    drawCanvasHuggingPenguins(ctx, 764, 622, 1.02);
+
+    // 8. Recuadro dorado "MI PROMESA PARA TI:"
+    const promX = 160;
+    const promY = 758;
+    const promW = width - 320;
+    const promH = 176;
+
+    drawRoundedRectPath(ctx, promX, promY, promW, promH, 24);
+    ctx.fillStyle = 'rgba(255, 253, 247, 0.94)';
+    ctx.fill();
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = '#C59B27';
+    ctx.stroke();
+
+    drawRoundedRectPath(ctx, promX + 10, promY + 10, promW - 20, promH - 20, 16);
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(197, 155, 39, 0.62)';
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 28px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = '#4A3520';
+    ctx.fillText('MI PROMESA PARA TI:', width / 2, promY + 42);
+
+    ctx.font = '600 22px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = '#573d23';
+    const promiseLines = wrapCanvasText(ctx, promiseText, promW - 76, 4);
+    promiseLines.forEach((line, idx) => {
+      ctx.fillText(line, width / 2, promY + 76 + idx * 29);
+    });
+
+    // 9. Sección "LO QUE GUARDÉ HOY" (listón dorado + tarjeta de mensaje sellado)
+    const ribbonY = 964;
+    const ribbonW = 540;
+    const ribbonH = 54;
+    const ribbonX = (width - ribbonW) / 2;
+
+    // Colitas del listón dorado
+    ctx.fillStyle = '#9e7615';
+    ctx.beginPath();
+    ctx.moveTo(ribbonX - 42, ribbonY + 14);
+    ctx.lineTo(ribbonX + 14, ribbonY + 14);
+    ctx.lineTo(ribbonX + 14, ribbonY + ribbonH + 8);
+    ctx.lineTo(ribbonX - 42, ribbonY + ribbonH + 8);
+    ctx.lineTo(ribbonX - 24, ribbonY + ribbonH / 2 + 10);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(ribbonX + ribbonW + 42, ribbonY + 14);
+    ctx.lineTo(ribbonX + ribbonW - 14, ribbonY + 14);
+    ctx.lineTo(ribbonX + ribbonW - 14, ribbonY + ribbonH + 8);
+    ctx.lineTo(ribbonX + ribbonW + 42, ribbonY + ribbonH + 8);
+    ctx.lineTo(ribbonX + ribbonW + 24, ribbonY + ribbonH / 2 + 10);
+    ctx.closePath();
+    ctx.fill();
+
+    drawRoundedRectPath(ctx, ribbonX, ribbonY, ribbonW, ribbonH, 10);
+    const ribGrad = ctx.createLinearGradient(ribbonX, ribbonY, ribbonX + ribbonW, ribbonY);
+    ribGrad.addColorStop(0, '#B98E20');
+    ribGrad.addColorStop(0.5, '#E9C86B');
+    ribGrad.addColorStop(1, '#B98E20');
+    ctx.fillStyle = ribGrad;
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#8b6610';
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 30px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = '#4A3520';
+    ctx.fillText('LO QUE GUARDÉ HOY', width / 2, ribbonY + ribbonH / 2 + 1);
+
+    // Tarjeta central compacta de mensaje guardado (sin huecos vacíos en medio)
+    const msgCardX = 224;
+    const msgCardY = 1034;
+    const msgCardW = width - 448;
+
+    ctx.font = 'italic 600 22px Georgia, "Times New Roman", serif';
+    const msgLines = capsuleMsg ? wrapCanvasText(ctx, `"${capsuleMsg}"`, msgCardW - 52, 5) : [];
+    const msgLineHeight = 30;
+    const hasFallFooter = Boolean(planLabel || stampTime);
+    const fallFooterH = (planLabel ? 24 : 0) + (stampTime ? 22 : 0);
+    const cardInnerH =
+      26 + (msgLines.length ? 14 + msgLines.length * msgLineHeight : 0) + (hasFallFooter ? 16 + fallFooterH : 0);
+    const msgCardH = Math.min(314, Math.max(120, cardInnerH + 38));
+
+    drawRoundedRectPath(ctx, msgCardX, msgCardY, msgCardW, msgCardH, 22);
+    ctx.fillStyle = 'rgba(255, 253, 248, 0.94)';
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = 'rgba(197, 155, 39, 0.72)';
+    ctx.stroke();
+
+    let flowY = msgCardY + Math.max(18, (msgCardH - cardInnerH) / 2);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 17px "Segoe UI", system-ui, sans-serif';
+    ctx.fillStyle = '#9a7412';
+    const fallTopText = capsuleVibe
+      ? `PARA ABRIR JUNTOS EN NAVIDAD  ·  ${capsuleVibe.toUpperCase()}`
+      : 'PARA ABRIR JUNTOS EN NAVIDAD';
+    ctx.fillText(fallTopText, width / 2, flowY + 12, msgCardW - 40);
+    flowY += 26;
+
+    if (msgLines.length) {
+      flowY += 14;
+      ctx.font = 'italic 600 22px Georgia, "Times New Roman", serif';
+      ctx.fillStyle = '#4A3520';
+      msgLines.forEach((line, idx) => {
+        ctx.fillText(line, width / 2, flowY + idx * msgLineHeight + 12);
+      });
+      flowY += msgLines.length * msgLineHeight;
+    }
+
+    if (hasFallFooter) {
+      flowY += 16;
+      ctx.strokeStyle = 'rgba(197, 155, 39, 0.42)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(msgCardX + 46, flowY);
+      ctx.lineTo(msgCardX + msgCardW - 46, flowY);
+      ctx.stroke();
+
+      let fY = flowY + 20;
+      if (planLabel) {
+        ctx.font = '700 18px Georgia, "Times New Roman", serif';
+        ctx.fillStyle = '#6a4d2c';
+        ctx.fillText(planLabel, width / 2, fY, msgCardW - 44);
+        fY += 24;
+      }
+      if (stampTime) {
+        ctx.font = '700 16px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = '#9a7412';
+        ctx.fillText(stampTime, width / 2, fY, msgCardW - 44);
+      }
+    }
+
+    // 10. Pinguibabys navideños en la parte inferior izquierda y derecha
+    drawCanvasCornerPinguibaby(ctx, 102, 1264, 1.15, '#2d6847', 1);
+    drawCanvasCornerPinguibaby(ctx, 166, 1306, 1.22, '#b8333b', 1);
+    drawCanvasCornerPinguibaby(ctx, width - 102, 1264, 1.15, '#2d6847', -1);
+    drawCanvasCornerPinguibaby(ctx, width - 166, 1306, 1.22, '#b8333b', -1);
+
+    // Firma inferior
+    ctx.textAlign = 'center';
+    ctx.font = '800 16px "Segoe UI", system-ui, sans-serif';
+    ctx.fillStyle = '#8f6b14';
+    ctx.fillText('PINGUINAVIDAD 2026 · PUERTA 8', width / 2, height - 62);
+
+    return canvas;
+  }
+
+  function exportCanvasSafely(canvas) {
+    return new Promise((resolve, reject) => {
+      const exportDataUrl = () => {
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          resolve({ url: dataUrl, isObjectUrl: false });
+        } catch (err) {
+          reject(err);
+        }
+      };
+
+      if (typeof canvas.toBlob === 'function') {
+        try {
+          canvas.toBlob((blob) => {
+            if (blob && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+              resolve({ url: URL.createObjectURL(blob), isObjectUrl: true });
+            } else {
+              exportDataUrl();
+            }
+          }, 'image/png');
+        } catch (err) {
+          reject(err);
+        }
+      } else {
+        exportDataUrl();
+      }
+    });
+  }
+
+  async function descargarPostalCapsulaDay8() {
+    console.log('[Puerta 8] Generando postal descargable 1080x1440...');
+    if (day8PngPreviewWrap) day8PngPreviewWrap.classList.remove('hidden');
+    if (day8PngStatus) {
+      day8PngStatus.textContent = 'Creando tu postal navideña (1080×1440)... ✨';
+    }
+
+    try {
+      const isFormOpen = day8CapsuleForm && !day8CapsuleForm.classList.contains('hidden');
+      const typedText = day8CapsuleInput ? day8CapsuleInput.value.trim() : '';
+      const typedVibe = day8VibeCustomInput ? day8VibeCustomInput.value.trim() : day8SelectedVibe;
+      const typedPlan = day8PlanInput ? day8PlanInput.value.trim() : '';
+      const typedCaption = day8CaptionInput ? day8CaptionInput.value.trim() : '';
+      const typedPromise = day8PromiseInput
+        ? (day8PromiseInput.value.trim() || DAY8_DEFAULT_PROMISE)
+        : (day8CapsuleData.promise || DAY8_DEFAULT_PROMISE);
+      if (isFormOpen && typedText) {
+        day8SelectedVibe = typedVibe;
+        day8CapsuleData = {
+          text: typedText,
+          vibe: typedVibe,
+          plan: typedPlan,
+          caption: typedCaption,
+          promise: typedPromise,
+          customPhotoDataUrl: day8DraftCustomPhoto,
+          savedAt: new Date().toISOString(),
+          photoIdx: day8SelectedPhotoIdx,
+        };
+        saveDay8Capsule(day8CapsuleData);
+        renderDay8CapsuleState(false, true);
+      }
+
+      let canvas = await renderDay8CapsuleCanvas({ safeMode: false });
+      if (!canvas) {
+        throw new Error('No se pudo inicializar el lienzo 2D.');
+      }
+
+      let exported = null;
+      let usedCleanIllustration = false;
+
+      try {
+        exported = await exportCanvasSafely(canvas);
+      } catch (taintErr) {
+        console.warn(
+          '[Puerta 8] Canvas contaminado (SecurityError / Tainted), re-renderizando postal segura sin píxeles externos:',
+          taintErr
+        );
+        usedCleanIllustration = true;
+        canvas = await renderDay8CapsuleCanvas({ safeMode: true });
+        if (!canvas) {
+          throw new Error('No se pudo generar la postal segura.');
+        }
+        exported = await exportCanvasSafely(canvas);
+      }
+
+      const { url, isObjectUrl } = exported;
+
+      if (day8PngPreviewImg && day8PngPreviewWrap) {
+        day8PngPreviewImg.src = url;
+        day8PngPreviewWrap.classList.remove('hidden');
+      }
+      if (day8WaReminder) {
+        day8WaReminder.classList.remove('hidden');
+      }
+
+      try {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'capsula-dia-8-pinguinavidad.png';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        console.log('[Puerta 8] Postal descargada correctamente: capsula-dia-8-pinguinavidad.png');
+        if (day8PngStatus) {
+          day8PngStatus.textContent = usedCleanIllustration
+            ? '¡Postal ilustrada descargada! (capsula-dia-8-pinguinavidad.png) · Lista para adjuntar en WhatsApp 💛'
+            : '¡Postal descargada! (capsula-dia-8-pinguinavidad.png) · Lista para adjuntar en WhatsApp 💛';
+        }
+      } catch (dlErr) {
+        console.warn('[Puerta 8] Descarga directa bloqueada, vista previa disponible:', dlErr);
+        if (day8PngStatus) {
+          day8PngStatus.textContent =
+            'Mantén presionada la postal de arriba para guardarla y adjuntarla en WhatsApp 💛';
+        }
+      } finally {
+        if (isObjectUrl) {
+          setTimeout(() => {
+            try {
+              URL.revokeObjectURL(url);
+            } catch {}
+          }, 60000);
+        }
+      }
+    } catch (err) {
+      console.error('[Puerta 8] Error al generar la postal:', err);
+      if (day8PngPreviewWrap) day8PngPreviewWrap.classList.remove('hidden');
+      if (day8PngStatus) {
+        day8PngStatus.textContent = 'No se pudo exportar la postal en este navegador, pero puedes enviar tu mensaje por WhatsApp 💛';
+      }
+    }
+  }
+
+  window.renderDay8CapsuleCanvas = renderDay8CapsuleCanvas;
+  window.descargarPostalCapsulaDay8 = descargarPostalCapsulaDay8;
+
+  if (day8DownloadPngBtn) {
+    day8DownloadPngBtn.addEventListener('click', () => {
+      playMagicBell();
+      celebrateDay8Penguin();
+      pulseDay8GoldSeal();
+      descargarPostalCapsulaDay8();
+    });
+  }
+
+  if (day8PngCloseBtn && day8PngPreviewWrap) {
+    day8PngCloseBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day8PngPreviewWrap.classList.add('hidden');
+    });
+  }
+
+  // Puerta 9 · Pinguicolochita & Pinguibaby (eventos fullscreen y drawers)
+  if (day9FsBackBtn) {
+    day9FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeDayModal();
+    });
+  }
+
+  day9DockDrawerBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playSparkleTap();
+      const targetTab = btn.dataset.openDrawer || 'baubles';
+      const isAlreadyOpen =
+        day9DecorDrawer &&
+        !day9DecorDrawer.classList.contains('hidden') &&
+        btn.classList.contains('is-active');
+      if (isAlreadyOpen) {
+        closeDay9DecorDrawer();
+      } else {
+        openDay9DecorDrawer(targetTab);
+      }
+    });
+  });
+
+  if (day9DrawerCloseBtn) {
+    day9DrawerCloseBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeDay9DecorDrawer();
+    });
+  }
+
+  if (day9SpotCloseBtn) {
+    day9SpotCloseBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day9SelectedOrnamentId = null;
+      renderDay9Tree();
+    });
+  }
+
+  if (day9TreeStage) {
+    day9TreeStage.addEventListener('click', (e) => {
+      if (e.target.closest('.day9-bauble, .day9-empty-slot, .day9-gift-box, .day9-star-hotspot, .day9-stage-hud')) return;
+      const drawerOpen = day9DecorDrawer && !day9DecorDrawer.classList.contains('hidden');
+      const spotOpen = day9Spotlight && !day9Spotlight.classList.contains('hidden');
+      const giftOpen = day9GiftCard && !day9GiftCard.classList.contains('hidden');
+      if (drawerOpen) {
+        closeDay9DecorDrawer();
+      }
+      if (giftOpen) {
+        closeDay9GiftCard();
+      }
+      if (spotOpen) {
+        day9SelectedOrnamentId = null;
+        renderDay9Tree();
+      }
+    });
+  }
+
+  if (day9MagicSnowBtn) {
+    day9MagicSnowBtn.addEventListener('click', () => {
+      day9MagicSnowOn = !day9MagicSnowOn;
+      saveDay9MagicSnowState(day9MagicSnowOn);
+      syncDay9MagicSnowUI();
+      if (day9MagicSnowOn) {
+        playMagicBell();
+        celebrateDay9Penguin();
+      } else {
+        playSparkleTap();
+      }
+    });
+  }
+
+  if (day9StarBtn) {
+    day9StarBtn.addEventListener('click', () => {
+      playMagicBell();
+      openDay9StarModal();
+    });
+  }
+
+  if (day9StarBackdrop) {
+    day9StarBackdrop.addEventListener('click', () => {
+      playSparkleTap();
+      closeDay9StarModal();
+    });
+  }
+
+  if (day9StarCloseBtn) {
+    day9StarCloseBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeDay9StarModal();
+    });
+  }
+
+  day9WishAuthorBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playSparkleTap();
+      day9WishAuthor = btn.dataset.wishAuthor || 'Pinguicolochita 💛';
+      syncDay9WishAuthorPills();
+    });
+  });
+
+  if (day9StarForm && day9StarWishInput) {
+    day9StarForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wishText = day9StarWishInput.value.trim();
+      if (!wishText) {
+        if (day9StarStatus) {
+          day9StarStatus.textContent = 'Escribe su deseo navideño antes de guardarlo en la estrella ✨';
+          day9StarStatus.classList.remove('hidden');
+        }
+        return;
+      }
+
+      playMagicBell();
+      const nowIso = new Date().toISOString();
+      day9StarWish = {
+        text: wishText,
+        author: day9WishAuthor || 'Pinguicolochita 💛',
+        updatedAt: nowIso,
+        dbId: day9WishDbId || null,
+      };
+      saveDay9StarWishLocal(day9StarWish);
+      renderDay9StarUI();
+
+      const savedRow = await saveDay9StarWishToMysql(day9StarWish);
+      if (savedRow && savedRow.id) {
+        day9StarWish = {
+          ...day9StarWish,
+          dbId: Number(savedRow.id),
+          updatedAt: savedRow.actualizado_en || savedRow.creado_en || nowIso,
+        };
+        saveDay9StarWishLocal(day9StarWish);
+        renderDay9StarUI();
+      }
+
+      celebrateDay9Penguin();
+      if (day9StarStatus) {
+        day9StarStatus.textContent = day9StarWish.dbId
+          ? '¡Deseo guardado en la estrella y sincronizado con MySQL! ⭐🟢'
+          : '¡Deseo guardado en la estrella (respaldo local activo)! ⭐🟡';
+        day9StarStatus.classList.remove('hidden');
+      }
+    });
+  }
+
+  if (day9GiftCardClose) {
+    day9GiftCardClose.addEventListener('click', () => {
+      playSparkleTap();
+      closeDay9GiftCard();
+    });
+  }
+
+  if (day9GiftCardAddMore) {
+    day9GiftCardAddMore.addEventListener('click', () => {
+      playSparkleTap();
+      openDay9DecorDrawer('gifts');
+    });
+  }
+
+  if (day9GiftCardRemove) {
+    day9GiftCardRemove.addEventListener('click', async () => {
+      if (!day9SelectedGiftId) return;
+      const targetGift = day9Ornaments.find((o) => o.id === day9SelectedGiftId);
+      playSparkleTap();
+      if (targetGift && targetGift.dbId) {
+        await day9ApiFetch('borrar_adorno.php', {
+          method: 'POST',
+          body: JSON.stringify({ id: targetGift.dbId, sala: DAY9_ROOM }),
+        });
+      }
+      day9Ornaments = day9Ornaments.filter((o) => o.id !== day9SelectedGiftId);
+      saveDay9Ornaments(day9Ornaments);
+      closeDay9GiftCard();
+      renderDay9Tree();
+    });
+  }
+
+  day9DecorTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      playSparkleTap();
+      const targetTab = tab.dataset.decorTab || 'baubles';
+      switchDay9DecorTab(targetTab);
+      if (day9DecorDrawer) day9DecorDrawer.scrollTop = 0;
+      day9DockDrawerBtns.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.openDrawer === targetTab);
+      });
+    });
+  });
+
+  if (day9SyncBtn) {
+    day9SyncBtn.addEventListener('click', async () => {
+      playSparkleTap();
+      await syncDay9FromServer(true);
+    });
+  }
+
+  if (day9DownloadBtn) {
+    day9DownloadBtn.addEventListener('click', async () => {
+      playSparkleTap();
+      await exportDay9TreeToPng();
+    });
+  }
+
+  if (day9ClearTreeBtn && day9ClearConfirm) {
+    day9ClearTreeBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day9ClearConfirm.classList.toggle('hidden');
+    });
+  }
+
+  if (day9ClearCancelBtn && day9ClearConfirm) {
+    day9ClearCancelBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day9ClearConfirm.classList.add('hidden');
+    });
+  }
+
+  if (day9ClearYesBtn) {
+    day9ClearYesBtn.addEventListener('click', async () => {
+      playMagicBell();
+      const toDelete = day9Ornaments.filter((o) => o.dbId);
+      for (const item of toDelete) {
+        await day9ApiFetch('borrar_adorno.php', {
+          method: 'POST',
+          body: JSON.stringify({ id: item.dbId, sala: DAY9_ROOM }),
+        });
+      }
+      if (day9LightsDbId) {
+        await day9ApiFetch('borrar_adorno.php', {
+          method: 'POST',
+          body: JSON.stringify({ id: day9LightsDbId, sala: DAY9_ROOM }),
+        });
+        day9LightsDbId = null;
+      }
+      day9Ornaments = [];
+      day9SelectedOrnamentId = null;
+      day9TargetSlotKey = '';
+      day9LightsCfg = { garland: 'off', midnight: false };
+      saveDay9Ornaments(day9Ornaments);
+      saveDay9LightsConfig(day9LightsCfg);
+      syncDay9LightsUI();
+      if (day9ClearConfirm) day9ClearConfirm.classList.add('hidden');
+      renderDay9Tree();
+      if (day9FormStatus) {
+        day9FormStatus.textContent = 'Árbol vaciado ✨ ¡Listo para volver a decorarlo juntos!';
+        day9FormStatus.classList.remove('hidden');
+      }
+    });
+  }
+
+  day9GarlandButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      day9LightsCfg.garland = btn.dataset.garland || 'off';
+      saveDay9LightsConfig(day9LightsCfg);
+      syncDay9LightsUI();
+      playMagicBell();
+      celebrateDay9Penguin();
+      await saveDay9LightsToMysql();
+    });
+  });
+
+  if (day9LightsToggle) {
+    day9LightsToggle.addEventListener('click', async () => {
+      day9LightsCfg.midnight = !day9LightsCfg.midnight;
+      if (day9LightsCfg.midnight && day9LightsCfg.garland === 'off') {
+        day9LightsCfg.garland = 'twinkle';
+      }
+      saveDay9LightsConfig(day9LightsCfg);
+      syncDay9LightsUI();
+      playMagicBell();
+      celebrateDay9Penguin();
+      await saveDay9LightsToMysql();
+    });
+  }
+
+  day9GiftStyleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playSparkleTap();
+      day9SelectedGiftStyle = btn.dataset.giftStyle || 'gold';
+      day9GiftStyleButtons.forEach((b) => {
+        const act = b.dataset.giftStyle === day9SelectedGiftStyle;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-pressed', act ? 'true' : 'false');
+      });
+    });
+  });
+
+  if (day9GiftForm) {
+    day9GiftForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const label = day9GiftLabelInput ? day9GiftLabelInput.value.trim() : '';
+      const finalLabel = label || 'Un regalito lleno de amor para Navidad 💛';
+      const giftSlot = `gift-${day9SelectedGiftStyle || 'gold'}`;
+
+      const apiRes = await day9ApiFetch('guardar_adorno.php', {
+        method: 'POST',
+        body: JSON.stringify({
+          sala: DAY9_ROOM,
+          autor: day9SelectedTag || 'Pinguicolochita 💛',
+          pie_foto: finalLabel.slice(0, 180),
+          nota: finalLabel,
+          foto_data: '',
+          posicion_slot: giftSlot,
+          es_medianoche: day9MidnightLightsOn ? 1 : 0,
+        }),
+      });
+
+      const newGift =
+        apiRes && apiRes.adorno
+          ? mapDbRowToDay9Ornament(apiRes.adorno)
+          : {
+              id: `gift-${Date.now()}`,
+              type: 'gift',
+              giftStyle: day9SelectedGiftStyle || 'gold',
+              src: '',
+              caption: finalLabel,
+              note: finalLabel,
+              tag: day9SelectedTag || 'Pinguicolochita 💛',
+              slot: giftSlot,
+              isCustom: true,
+              addedAt: new Date().toISOString(),
+              reacciones: [],
+            };
+
+      day9Ornaments = [...day9Ornaments, newGift];
+      saveDay9Ornaments(day9Ornaments);
+      if (day9GiftLabelInput) day9GiftLabelInput.value = '';
+      playMagicBell();
+      celebrateDay9Penguin();
+      renderDay9Tree();
+
+      if (day9FormStatus) {
+        day9FormStatus.textContent = apiRes
+          ? '¡Regalito guardado en MySQL y colocado en la base! 🎁🟢'
+          : '¡Regalito colocado en la base del árbol! (Respaldo local) 🎁🟡';
+        day9FormStatus.classList.remove('hidden');
+      }
+    });
+  }
+
+  day9TagButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playSparkleTap();
+      day9SelectedTag = btn.dataset.tag || 'Pinguicolochita 💛';
+      syncDay9TagPills();
+    });
+  });
+
+  if (day9FileInput) {
+    day9FileInput.addEventListener('change', async () => {
+      const file = day9FileInput.files && day9FileInput.files[0];
+      if (!file) return;
+      if (day9FormStatus) {
+        day9FormStatus.classList.add('hidden');
+      }
+      try {
+        const compressed = await compressDay9OrnamentPhoto(file);
+        day9PendingPhotoDataUrl = compressed;
+        if (day9UploadPreviewImg) {
+          day9UploadPreviewImg.src = compressed;
+          day9UploadPreviewImg.classList.remove('hidden');
+        }
+        if (day9UploadPlaceholder) {
+          day9UploadPlaceholder.classList.add('hidden');
+        }
+        if (day9FileName) {
+          day9FileName.textContent = `Foto lista: ${file.name} ✨`;
+        }
+        playSparkleTap();
+      } catch (err) {
+        if (day9FormStatus) {
+          day9FormStatus.textContent = err?.message || 'No se pudo cargar esa imagen, intenta con otra 💛';
+          day9FormStatus.classList.remove('hidden');
+        }
+      } finally {
+        day9FileInput.value = '';
+      }
+    });
+  }
+
+  if (day9AddForm) {
+    day9AddForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const caption = day9CaptionInput ? day9CaptionInput.value.trim() : '';
+      const note = day9NoteInput ? day9NoteInput.value.trim() : '';
+
+      if (!day9PendingPhotoDataUrl) {
+        if (day9FormStatus) {
+          day9FormStatus.textContent = 'Primero elige una foto bonita para colgar en la esfera 📷🎄';
+          day9FormStatus.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const photoToSave = day9PendingPhotoDataUrl;
+      const finalCaption = caption || note || 'Nuestro recuerdo en el Pingüiárbol ✨';
+      const finalNote = note || finalCaption;
+      const finalTag = day9SelectedTag || 'Pinguicolochita 💛';
+      const usedSlots = new Set(day9Ornaments.filter((o) => o.type !== 'gift').map((o) => o.slot));
+      const freeSlot = DAY9_TREE_SLOTS.find((s) => !usedSlots.has(s.key));
+      const slotName = day9TargetSlotKey || (freeSlot ? freeSlot.key : `slot-${day9Ornaments.length + 1}`);
+
+      const apiRes = await day9ApiFetch('guardar_adorno.php', {
+        method: 'POST',
+        body: JSON.stringify({
+          sala: DAY9_ROOM,
+          autor: finalTag,
+          pie_foto: finalCaption.slice(0, 180),
+          nota: finalNote,
+          foto_data: photoToSave,
+          posicion_slot: slotName,
+          es_medianoche: day9MidnightLightsOn ? 1 : 0,
+        }),
+      });
+
+      const newOrnament =
+        apiRes && apiRes.adorno
+          ? mapDbRowToDay9Ornament(apiRes.adorno)
+          : {
+              id: `custom-${Date.now()}`,
+              type: 'bauble',
+              src: photoToSave,
+              fallbackSrc: 'image_9d2be4.jpg',
+              caption: finalCaption.slice(0, 180),
+              note: finalNote,
+              tag: finalTag,
+              slot: slotName,
+              esMedianoche: day9MidnightLightsOn,
+              isCustom: true,
+              addedAt: new Date().toISOString(),
+              reacciones: [],
+            };
+
+      day9Ornaments = [...day9Ornaments, newOrnament];
+      day9SelectedOrnamentId = newOrnament.id;
+      day9TargetSlotKey = '';
+      if (day9SlotHint) day9SlotHint.textContent = 'Elige qué quieres poner en el árbol 🎄';
+      const saveResult = saveDay9Ornaments(day9Ornaments);
+
+      day9PendingPhotoDataUrl = '';
+      if (day9CaptionInput) day9CaptionInput.value = '';
+      if (day9NoteInput) day9NoteInput.value = '';
+      if (day9UploadPreviewImg) {
+        day9UploadPreviewImg.src = '';
+        day9UploadPreviewImg.classList.add('hidden');
+      }
+      if (day9UploadPlaceholder) {
+        day9UploadPlaceholder.classList.remove('hidden');
+      }
+      if (day9FileName) {
+        day9FileName.textContent = 'Aún no has elegido una foto';
+      }
+
+      playMagicBell();
+      celebrateDay9Penguin();
+      renderDay9Tree(newOrnament.id);
+
+      if (day9FormStatus) {
+        day9FormStatus.textContent = apiRes
+          ? '¡Esfera guardada en MySQL y colgada en el Pingüiárbol! 🎄🟢'
+          : saveResult.quotaExceeded
+            ? 'Tu esfera ya está colgada en el árbol 🎄 (el espacio local se llenó; puedes quitar alguna para guardar más 💛).'
+            : '¡Esfera colgada en nuestro Pingüiárbol! (Respaldo local) 🎄🟡';
+        day9FormStatus.classList.remove('hidden');
+      }
+    });
+  }
+
+  if (day9SpotEditBtn && day9EditForm) {
+    day9SpotEditBtn.addEventListener('click', () => {
+      const selected = day9Ornaments.find((o) => o.id === day9SelectedOrnamentId);
+      if (!selected) return;
+      playSparkleTap();
+      day9EditDraftPhoto = '';
+      if (day9EditAuthor) day9EditAuthor.value = selected.tag || '';
+      if (day9EditCaption) day9EditCaption.value = selected.caption || selected.note || '';
+      if (day9EditNote) day9EditNote.value = selected.note || '';
+      day9EditForm.classList.toggle('hidden');
+    });
+  }
+
+  if (day9EditCancelBtn && day9EditForm) {
+    day9EditCancelBtn.addEventListener('click', () => {
+      playSparkleTap();
+      day9EditDraftPhoto = '';
+      day9EditForm.classList.add('hidden');
+    });
+  }
+
+  if (day9EditFile) {
+    day9EditFile.addEventListener('change', async () => {
+      const file = day9EditFile.files && day9EditFile.files[0];
+      if (!file) return;
+      try {
+        day9EditDraftPhoto = await compressDay9OrnamentPhoto(file);
+        if (day9SpotImg) day9SpotImg.src = day9EditDraftPhoto;
+        playSparkleTap();
+      } catch {} finally {
+        day9EditFile.value = '';
+      }
+    });
+  }
+
+  if (day9EditForm) {
+    day9EditForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idx = day9Ornaments.findIndex((o) => o.id === day9SelectedOrnamentId);
+      if (idx === -1) return;
+
+      const current = day9Ornaments[idx];
+      const nextAutor = (day9EditAuthor ? day9EditAuthor.value.trim() : '') || current.tag;
+      const nextCaption = (day9EditCaption ? day9EditCaption.value.trim() : '') || current.caption || current.note;
+      const nextNote = (day9EditNote ? day9EditNote.value.trim() : '') || nextCaption;
+      const nextPhoto = day9EditDraftPhoto || current.src;
+
+      if (current.dbId) {
+        const payload = {
+          id: current.dbId,
+          sala: DAY9_ROOM,
+          autor: nextAutor,
+          pie_foto: nextCaption,
+          nota: nextNote,
+          es_medianoche: day9MidnightLightsOn ? 1 : 0,
+        };
+        if (day9EditDraftPhoto) {
+          payload.foto_data = day9EditDraftPhoto;
+        }
+        const updRes = await day9ApiFetch('actualizar_adorno.php', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        if (updRes && updRes.adorno) {
+          day9Ornaments[idx] = mapDbRowToDay9Ornament(updRes.adorno);
+        } else {
+          day9Ornaments[idx] = { ...current, tag: nextAutor, caption: nextCaption, note: nextNote, src: nextPhoto };
+        }
+      } else {
+        day9Ornaments[idx] = { ...current, tag: nextAutor, caption: nextCaption, note: nextNote, src: nextPhoto };
+      }
+
+      day9EditDraftPhoto = '';
+      saveDay9Ornaments(day9Ornaments);
+      playMagicBell();
+      renderDay9Tree();
+    });
+  }
+
+  async function addDay9Reaction(emoji, commentText = '') {
+    const idx = day9Ornaments.findIndex((o) => o.id === day9SelectedOrnamentId);
+    if (idx === -1) return;
+    const target = day9Ornaments[idx];
+
+    let savedRx = {
+      id: Date.now(),
+      autor: day9SelectedTag || 'Puesto por ella 💛',
+      reaccion: emoji || '💛',
+      comentario: commentText || null,
+      creado_en: new Date().toISOString(),
+    };
+
+    if (target.dbId) {
+      const rxRes = await day9ApiFetch('reaccionar_adorno.php', {
+        method: 'POST',
+        body: JSON.stringify({
+          adorno_id: target.dbId,
+          autor: savedRx.autor,
+          reaccion: savedRx.reaccion,
+          comentario: savedRx.comentario,
+        }),
+      });
+      if (rxRes && rxRes.reaccion) {
+        savedRx = rxRes.reaccion;
+      }
+    }
+
+    const existing = Array.isArray(target.reacciones) ? target.reacciones : [];
+    day9Ornaments[idx] = { ...target, reacciones: [...existing, savedRx] };
+    saveDay9Ornaments(day9Ornaments);
+    playSparkleTap();
+    renderDay9Reactions(day9Ornaments[idx]);
+  }
+
+  day9RxButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      addDay9Reaction(btn.dataset.rx || '💛', '');
+    });
+  });
+
+  if (day9ReactionForm && day9ReactionInput) {
+    day9ReactionForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = day9ReactionInput.value.trim();
+      if (!text) return;
+      day9ReactionInput.value = '';
+      await addDay9Reaction('💛', text);
+    });
+  }
+
+  if (day9SpotRemoveBtn) {
+    day9SpotRemoveBtn.addEventListener('click', async () => {
+      if (!day9SelectedOrnamentId) return;
+      const target = day9Ornaments.find((o) => o.id === day9SelectedOrnamentId);
+      playSparkleTap();
+
+      if (target && target.dbId) {
+        await day9ApiFetch('borrar_adorno.php', {
+          method: 'POST',
+          body: JSON.stringify({ id: target.dbId, sala: DAY9_ROOM }),
+        });
+      }
+
+      day9Ornaments = day9Ornaments.filter((o) => o.id !== day9SelectedOrnamentId);
+      day9SelectedOrnamentId = day9Ornaments[0] ? day9Ornaments[0].id : null;
+      saveDay9Ornaments(day9Ornaments);
+      renderDay9Tree();
+    });
+  }
+
+  if (day9WaBtn) {
+    day9WaBtn.addEventListener('click', () => {
+      playMagicBell();
+      const baubles = day9Ornaments.filter((o) => o.type !== 'gift');
+      const gifts = day9Ornaments.filter((o) => o.type === 'gift');
+      const selected =
+        baubles.find((o) => o.id === day9SelectedOrnamentId) || baubles[0] || null;
+
+      const lines = [
+        'Hola mi amor 🐧💛 Acabo de decorar nuestra Puerta 9 · Pinguicolochita & Pinguibaby 🎄✨',
+        '',
+        `🎄 Esferas colgadas: ${baubles.length} · Regalos en la base: ${gifts.length}`,
+      ];
+
+      if (day9LightsCfg.garland !== 'off' || day9MidnightLightsOn) {
+        const lightsDesc = [
+          day9LightsCfg.garland === 'twinkle'
+            ? 'Guirnalda destello ✨'
+            : day9LightsCfg.garland === 'warm'
+              ? 'Guirnalda cálida ✨'
+              : '',
+          day9MidnightLightsOn ? 'Luces de medianoche ✨' : '',
+        ].filter(Boolean).join(' · ');
+        lines.push(`✨ Luces activas: ${lightsDesc}`);
+      }
+
+      if (baubles.length) {
+        lines.push('');
+        lines.push('✨ Nuestros adornos en el Pingüiárbol:');
+        baubles.forEach((o, idx) => {
+          lines.push(`${idx + 1}. [${o.tag}] "${o.note || o.caption}"`);
+        });
+      }
+
+      if (gifts.length) {
+        lines.push('');
+        lines.push('💛 Regalos en la base:');
+        gifts.forEach((g, idx) => {
+          lines.push(`${idx + 1}. "${g.note || g.caption}"`);
+        });
+      }
+
+      if (day9StarWish && day9StarWish.text) {
+        lines.push('');
+        lines.push(`⭐ Deseo en la estrella (${day9StarWish.author}): "${day9StarWish.text}"`);
+      }
+
+      if (selected) {
+        lines.push('');
+        lines.push(`🐧 Esfera destacada ahora: [${selected.tag}] "${selected.note || selected.caption}"`);
+      }
+
+      lines.push('');
+      lines.push('¡Me encanta decorar nuestra Navidad contigo! 🐧🎄💛');
+
+      const waUrl = buildWhatsAppUrl(lines.join('\n'));
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
   }
 
   if (day7LbPrev) {
@@ -5835,7 +10085,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261207e', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261210j', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -6071,6 +10321,30 @@
             link: '',
             especial: true,
             etiqueta: '5 Sentidos',
+          };
+        }
+        if (dia === 8) {
+          return {
+            dia: 8,
+            tema: 'capsule',
+            titulo: 'Cápsula del Tiempo de Navidad',
+            mensaje: '',
+            imagen: 'img/capsula-4.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Cápsula',
+          };
+        }
+        if (dia === 9) {
+          return {
+            dia: 9,
+            tema: 'tree',
+            titulo: 'Pinguicolochita & Pinguibaby',
+            mensaje: '',
+            imagen: 'img/capsula-1.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Árbol 🎄',
           };
         }
         return {

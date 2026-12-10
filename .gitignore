@@ -1,0 +1,3 @@
+# Evitar subir credenciales o certificados locales a GitHub
+api/pinguiarbol/config.php
+api/pinguiarbol/ca.pem
