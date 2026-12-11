@@ -234,12 +234,13 @@
   },
   {
     "dia": 10,
-    "titulo": "",
+    "tema": "chest",
+    "titulo": "El Cofre de los Pingüinitos · 3 Meses",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta10-cofre.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "3 Meses 🐧"
   },
   {
     "dia": 11,
