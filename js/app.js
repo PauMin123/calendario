@@ -23,6 +23,7 @@
   const STORAGE_DAY9_WISH_KEY = 'pinguinavidad_dia9_estrella_v1';
   const STORAGE_DAY9_MAGIC_SNOW_KEY = 'pinguinavidad_dia9_nieve_magica_v1';
   const STORAGE_DAY10_CHEST_KEY = 'pinguinavidad_dia10_cofre_v2';
+  const STORAGE_DAY11_PUZZLE_KEY = 'pinguinavidad_dia11_puzzle_v1';
 
   const params = new URLSearchParams(window.location.search);
   const isTestMode = params.get('test') === '1';
@@ -292,6 +293,7 @@
   const day10ArtStage = document.getElementById('day10-art-stage');
   const day10HeroCtaWrap = document.getElementById('day10-hero-cta-wrap');
   const day10LiveSparkles = document.getElementById('day10-live-sparkles');
+  const day10ArtToast = document.getElementById('day10-art-toast');
   const day10BurstLayer = document.getElementById('day10-burst-layer');
   const day10CodeForm = document.getElementById('day10-code-form');
   const day10CodeBoxes = document.getElementById('day10-code-boxes');
@@ -299,14 +301,34 @@
   const day10CodeFeedback = document.getElementById('day10-code-feedback');
   const day10OpenChestBtn = document.getElementById('day10-open-chest-btn');
   const day10ChestOpened = document.getElementById('day10-chest-opened');
-  const day10ProgressPill = document.getElementById('day10-progress-pill');
-  const day10TreasureCards = document.querySelectorAll('.day10-treasure-card');
-  const day10TreasureCovers = document.querySelectorAll('.day10-treasure-cover');
-  const day10ReceiptsSection = document.getElementById('day10-receipts-section');
-  const day10Receipts = document.querySelectorAll('.day10-receipt');
-  const day10FinalLetter = document.getElementById('day10-final-letter');
+  const day10TimerDays = document.getElementById('day10-timer-days');
+  const day10TimerHours = document.getElementById('day10-timer-hours');
+  const day10TimerMinutes = document.getElementById('day10-timer-minutes');
+  const day10TimerSeconds = document.getElementById('day10-timer-seconds');
+  const day10TicketCard = document.getElementById('day10-ticket-card');
+  const day10TicketStatus = document.getElementById('day10-ticket-status');
+  const day10ConfirmTicketBtn = document.getElementById('day10-confirm-ticket-btn');
+  const day10TicketConfirmNote = document.getElementById('day10-ticket-confirm-note');
+  const day10DedicationCard = document.getElementById('day10-dedication-card');
   const day10WaBtn = document.getElementById('day10-wa-btn');
   const day10ReplayBtn = document.getElementById('day10-replay-btn');
+  const day11PuzzleView = document.getElementById('day11-puzzle-view');
+  const day11Penguin = document.getElementById('day11-penguin');
+  const day11FsBackBtn = document.getElementById('day11-fs-back-btn');
+  const day11ResetBtn = document.getElementById('day11-reset-btn');
+  const day11ProgressPill = document.getElementById('day11-progress-pill');
+  const day11MovesPill = document.getElementById('day11-moves-pill');
+  const day11GuideBtn = document.getElementById('day11-guide-btn');
+  const day11StatusMsg = document.getElementById('day11-status-msg');
+  const day11BoardFrame = document.getElementById('day11-board-frame');
+  const day11Board = document.getElementById('day11-board');
+  const day11GuideOverlay = document.getElementById('day11-guide-overlay');
+  const day11CelebrationLayer = document.getElementById('day11-celebration-layer');
+  const day11RefCard = document.getElementById('day11-ref-card');
+  const day11CompleteCard = document.getElementById('day11-complete-card');
+  const day11CompleteStats = document.getElementById('day11-complete-stats');
+  const day11WaBtn = document.getElementById('day11-wa-btn');
+  const day11ReplayBtn = document.getElementById('day11-replay-btn');
   const day9DecorDrawer = document.getElementById('day9-decor-drawer');
   const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
   const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
@@ -441,15 +463,21 @@
       startAt: 0,
     },
     door9: {
-      titulo: 'Ours — Taylor Swift',
-      title: 'Ours — Taylor Swift',
-      src: 'musica/Ours.mp3',
+      titulo: 'Me Mata — Morat',
+      title: 'Me Mata — Morat',
+      src: 'musica/Me%20Mata.mp3',
       startAt: 0,
     },
     door10: {
-      titulo: 'Daylight — Taylor Swift',
-      title: 'Daylight — Taylor Swift',
-      src: 'musica/Daylight.mp3',
+      titulo: 'Ojitos Lindos',
+      title: 'Ojitos Lindos',
+      src: 'musica/Ojitos_Lindos.mp3',
+      startAt: 0,
+    },
+    door11: {
+      titulo: 'Gone Gone Gone',
+      title: 'Gone Gone Gone',
+      src: 'musica/Gone%20gone%20gone.mp3',
       startAt: 0,
     },
   };
@@ -466,6 +494,7 @@
     8: doorTracks.door8,
     9: doorTracks.door9,
     10: doorTracks.door10,
+    11: doorTracks.door11,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -1619,21 +1648,27 @@
       bgMusic.addEventListener('loadedmetadata', seekStart, { once: true });
     }
 
-    const playPromise = bgMusic.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => {
-          if (!isSameSong) seekStart();
-          fadeInAudio(fadeDurationMs);
-          updateMusicUI(true);
-        })
-        .catch(() => {
-          updateMusicUI(false);
-        });
-    } else {
-      if (!isSameSong) seekStart();
-      fadeInAudio(fadeDurationMs);
-      updateMusicUI(true);
+    try {
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (!isSameSong) seekStart();
+            fadeInAudio(fadeDurationMs);
+            updateMusicUI(true);
+          })
+          .catch(() => {
+            cancelFade();
+            updateMusicUI(false);
+          });
+      } else {
+        if (!isSameSong) seekStart();
+        fadeInAudio(fadeDurationMs);
+        updateMusicUI(true);
+      }
+    } catch {
+      cancelFade();
+      updateMusicUI(false);
     }
   }
 
@@ -6236,28 +6271,44 @@
      PUERTA 10 · EL COFRE DE LOS PINGÜINITOS · 3 MESES (CÓDIGO 040926)
      ========================================================= */
   const DAY10_SECRET_CODE = '040926';
+  const DAY10_ANNIVERSARY_START = new Date('2026-09-04T00:00:00');
+  const DAY10_PENGUIN_NOTES = [
+    '3 meses abrazaditos como estos pingüinitos, y apenas estamos empezando 🐧💛',
+    'Cada lucecita de nuestra cajita brilla pensando en tu sonrisa ✨',
+    'Ya quiero que adornemos juntos nuestra caja de novios, con un pedacito de los dos 🎨💛',
+    'Aquí vamos a guardar cada factura, cada cita y mil recuerdos juntitos 🧾💌',
+  ];
   let day10SessionUnlocked = false;
+  let day10PenguinNoteIdx = 0;
+  let day10ArtToastTimer = null;
+  let day10ConfirmPulseTimer = null;
+  let day10LoveTimerInterval = null;
   let day10ChestState = {
     chestOpened: false,
-    openedTreasures: [],
+    ticketConfirmed: false,
   };
   let day10OpeningTimer = null;
 
   function loadDay10ChestState() {
     try {
       const raw = localStorage.getItem(STORAGE_DAY10_CHEST_KEY);
-      if (!raw) return { chestOpened: day10SessionUnlocked, openedTreasures: [] };
+      if (!raw) {
+        return {
+          chestOpened: day10SessionUnlocked,
+          ticketConfirmed: false,
+        };
+      }
       const parsed = JSON.parse(raw);
-      const validIds = Array.isArray(parsed?.openedTreasures)
-        ? [...new Set(parsed.openedTreasures.map(Number).filter((n) => n >= 1 && n <= 4))]
-        : [];
       return {
         // Siempre vuelve a pedir 040926 al recargar la página o reiniciar el cofre
         chestOpened: day10SessionUnlocked,
-        openedTreasures: validIds,
+        ticketConfirmed: Boolean(parsed?.ticketConfirmed),
       };
     } catch {
-      return { chestOpened: day10SessionUnlocked, openedTreasures: [] };
+      return {
+        chestOpened: day10SessionUnlocked,
+        ticketConfirmed: false,
+      };
     }
   }
 
@@ -6266,7 +6317,7 @@
       localStorage.setItem(
         STORAGE_DAY10_CHEST_KEY,
         JSON.stringify({
-          openedTreasures: Array.isArray(stateObj.openedTreasures) ? stateObj.openedTreasures : [],
+          ticketConfirmed: Boolean(stateObj.ticketConfirmed),
         })
       );
     } catch { }
@@ -6359,6 +6410,63 @@
     }, 1100);
   }
 
+  function showDay10ArtToast(customMessage = '') {
+    if (!day10ArtToast) return;
+    const text =
+      customMessage ||
+      DAY10_PENGUIN_NOTES[day10PenguinNoteIdx % DAY10_PENGUIN_NOTES.length];
+    if (!customMessage) {
+      day10PenguinNoteIdx = (day10PenguinNoteIdx + 1) % DAY10_PENGUIN_NOTES.length;
+    }
+    day10ArtToast.textContent = text;
+    day10ArtToast.classList.remove('is-visible');
+    void day10ArtToast.offsetWidth;
+    day10ArtToast.classList.add('is-visible');
+
+    if (day10ArtToastTimer) clearTimeout(day10ArtToastTimer);
+    day10ArtToastTimer = setTimeout(() => {
+      if (day10ArtToast) day10ArtToast.classList.remove('is-visible');
+    }, 3600);
+  }
+
+  function triggerDay10ConfirmCelebration() {
+    if (day10ChestView) day10ChestView.classList.add('is-confirm-celebrating');
+    if (day10ArtStage) day10ArtStage.classList.add('is-confirm-celebrating');
+    if (day10ConfirmPulseTimer) clearTimeout(day10ConfirmPulseTimer);
+    day10ConfirmPulseTimer = setTimeout(() => {
+      if (day10ChestView) day10ChestView.classList.remove('is-confirm-celebrating');
+      if (day10ArtStage) day10ArtStage.classList.remove('is-confirm-celebrating');
+    }, 2600);
+  }
+
+  function updateDay10LoveTimer() {
+    if (!day10TimerDays || !day10TimerHours || !day10TimerMinutes || !day10TimerSeconds) return;
+    const diffMs = Math.max(0, Date.now() - DAY10_ANNIVERSARY_START.getTime());
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    day10TimerDays.textContent = String(days);
+    day10TimerHours.textContent = String(hours).padStart(2, '0');
+    day10TimerMinutes.textContent = String(minutes).padStart(2, '0');
+    day10TimerSeconds.textContent = String(seconds).padStart(2, '0');
+  }
+
+  function startDay10LoveTimer() {
+    stopDay10LoveTimer();
+    updateDay10LoveTimer();
+    day10LoveTimerInterval = setInterval(updateDay10LoveTimer, 1000);
+  }
+
+  function stopDay10LoveTimer() {
+    if (day10LoveTimerInterval) {
+      clearInterval(day10LoveTimerInterval);
+      day10LoveTimerInterval = null;
+    }
+  }
+
   function spawnDay10ChestSparkles(count = 18) {
     if (!day10BurstLayer) return;
     day10BurstLayer.innerHTML = '';
@@ -6381,11 +6489,9 @@
   }
 
   function renderDay10ChestUI(options = {}) {
-    const { newlyOpenedChest = false, justOpenedId = null, newlyUnlockedAll = false } = options;
+    const { newlyOpenedChest = false, justConfirmed = false } = options;
     const isOpened = Boolean(day10ChestState.chestOpened);
-    const openedSet = new Set(day10ChestState.openedTreasures || []);
-    const openedCount = openedSet.size;
-    const allOpened = isOpened && openedCount >= 4;
+    const isConfirmed = Boolean(day10ChestState.ticketConfirmed);
 
     if (day10ChestView) {
       day10ChestView.classList.toggle('is-lit', isOpened);
@@ -6406,41 +6512,60 @@
         day10ChestOpened.classList.remove('is-stagger-enter');
       }
     }
+    if (isOpened) {
+      startDay10LoveTimer();
+    } else {
+      stopDay10LoveTimer();
+    }
     if (day10ResetBtn) {
       day10ResetBtn.classList.toggle('hidden', !isOpened);
     }
-    if (day10ProgressPill) {
-      day10ProgressPill.textContent = allOpened
-        ? '4 / 4 regalos abiertos 💛'
-        : `${openedCount} / 4 abiertos ✨`;
-    }
-
-    day10TreasureCards.forEach((card) => {
-      const id = Number(card.dataset.treasure);
-      const revealed = openedSet.has(id);
-      card.classList.toggle('is-opened', revealed);
-      card.classList.toggle('is-just-opened', revealed && justOpenedId === id);
-      const cover = card.querySelector('.day10-treasure-cover');
-      const content = card.querySelector('.day10-treasure-content');
-      if (cover) {
-        cover.classList.toggle('hidden', revealed);
-        cover.setAttribute('aria-expanded', revealed ? 'true' : 'false');
+    if (day10TicketCard) {
+      day10TicketCard.classList.toggle('is-confirmed', isConfirmed);
+      if (justConfirmed) {
+        day10TicketCard.classList.remove('is-just-confirmed');
+        void day10TicketCard.offsetWidth;
+        day10TicketCard.classList.add('is-just-confirmed');
+      } else if (!isConfirmed) {
+        day10TicketCard.classList.remove('is-just-confirmed');
       }
-      if (content) {
-        content.classList.toggle('hidden', !revealed);
-      }
-    });
-
-    if (day10ReceiptsSection) {
-      day10ReceiptsSection.classList.toggle('is-lit-receipts', openedSet.has(4));
     }
-
-    if (day10FinalLetter) {
-      day10FinalLetter.classList.toggle('hidden', !allOpened);
-      if (newlyUnlockedAll) {
+    if (day10TicketStatus) {
+      day10TicketStatus.textContent = isConfirmed
+        ? 'Cita apartada para los dos ✨'
+        : 'Listo para apartar ✨';
+      day10TicketStatus.classList.toggle('is-confirmed', isConfirmed);
+    }
+    if (day10ConfirmTicketBtn) {
+      day10ConfirmTicketBtn.textContent = isConfirmed
+        ? 'Cita apartada para los dos ✨'
+        : 'Confirmar nuestra cita para adornar la caja 💛';
+      day10ConfirmTicketBtn.classList.toggle('is-confirmed', isConfirmed);
+    }
+    if (day10TicketConfirmNote) {
+      if (isConfirmed) {
+        day10TicketConfirmNote.textContent =
+          '¡Listo, mi amor! Nuestra cita para adornar juntitos la caja de novios ya quedó apartada para los dos 🐧💛✨';
+        day10TicketConfirmNote.classList.remove('hidden');
+      } else {
+        day10TicketConfirmNote.classList.add('hidden');
+        day10TicketConfirmNote.textContent = '';
+      }
+    }
+    if (day10DedicationCard) {
+      const showDedication = isOpened && isConfirmed;
+      day10DedicationCard.classList.toggle('hidden', !showDedication);
+      if (showDedication && justConfirmed) {
+        day10DedicationCard.classList.remove('is-just-revealed');
+        void day10DedicationCard.offsetWidth;
+        day10DedicationCard.classList.add('is-just-revealed');
         setTimeout(() => {
-          day10FinalLetter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 320);
+          if (day10DedicationCard && !day10DedicationCard.classList.contains('hidden')) {
+            day10DedicationCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 460);
+      } else if (!showDedication) {
+        day10DedicationCard.classList.remove('is-just-revealed');
       }
     }
   }
@@ -6457,7 +6582,7 @@
       }
       if (day10CodeFeedback) {
         day10CodeFeedback.classList.remove('hidden', 'is-success');
-        day10CodeFeedback.textContent = 'Completa los 6 dígitos de nuestra clave secreta 🐧💛';
+        day10CodeFeedback.textContent = 'Completa los 6 dígitos de nuestra fecha de aniversario 🐧💛';
       }
       const firstEmpty = Array.from(day10CodeDigits).find((inp) => !inp.value.trim());
       if (firstEmpty) firstEmpty.focus();
@@ -6473,7 +6598,7 @@
       }
       if (day10CodeFeedback) {
         day10CodeFeedback.classList.remove('hidden', 'is-success');
-        day10CodeFeedback.textContent = 'Mmm, esa clavecita aún no abre nuestro cofre 🐧💛 Intenta de nuevo, mi amor ✨';
+        day10CodeFeedback.textContent = 'Mmm, esa fechita aún no abre nuestro rincón secreto 🐧💛 Intenta de nuevo, mi amor ✨';
       }
       setTimeout(() => {
         if (!day10ChestState.chestOpened && day10CodeBoxes) {
@@ -6485,7 +6610,7 @@
       return;
     }
 
-    // Código correcto (040926): desbloqueo mágico con destellos dorados
+    // Fecha de aniversario correcta (040926): desbloqueo mágico con destellos dorados
     playMagicBell();
     celebrateDay10Penguin();
     pulseDay10HeroHalo();
@@ -6497,7 +6622,7 @@
     if (day10CodeFeedback) {
       day10CodeFeedback.classList.remove('hidden');
       day10CodeFeedback.classList.add('is-success');
-      day10CodeFeedback.textContent = '¡Clave correcta! Encendiendo la magia de nuestros 3 meses ✨💛';
+      day10CodeFeedback.textContent = '¡Nuestra fecha de aniversario! Encendiendo la magia de nuestros 3 meses ✨💛';
     }
     if (day10ChestView) day10ChestView.classList.add('is-lit');
     if (day10ArtStage) day10ArtStage.classList.add('is-opening');
@@ -6510,15 +6635,13 @@
       day10ChestState = { ...day10ChestState, chestOpened: true };
       saveDay10ChestState(day10ChestState);
       renderDay10ChestUI({ newlyOpenedChest: true });
-      if (day10ChestOpened) {
-        setTimeout(() => {
-          day10ChestOpened.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 160);
-      }
+      const stageEl = day10ChestView ? day10ChestView.querySelector('.day10-stage') : null;
+      if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
     }, 640);
   }
 
   function resetDay10Chest() {
+    stopDay10LoveTimer();
     if (day10OpeningTimer) {
       clearTimeout(day10OpeningTimer);
       day10OpeningTimer = null;
@@ -6527,10 +6650,26 @@
       clearTimeout(day10GlowBoostTimer);
       day10GlowBoostTimer = null;
     }
-    if (day10ArtStage) day10ArtStage.classList.remove('is-opening', 'is-glow-boost');
+    if (day10ArtToastTimer) {
+      clearTimeout(day10ArtToastTimer);
+      day10ArtToastTimer = null;
+    }
+    if (day10ConfirmPulseTimer) {
+      clearTimeout(day10ConfirmPulseTimer);
+      day10ConfirmPulseTimer = null;
+    }
+    if (day10ChestView) day10ChestView.classList.remove('is-confirm-celebrating');
+    if (day10ArtStage) day10ArtStage.classList.remove('is-opening', 'is-glow-boost', 'is-confirm-celebrating');
+    if (day10ArtToast) {
+      day10ArtToast.classList.remove('is-visible');
+      day10ArtToast.textContent = '';
+    }
     if (day10BurstLayer) day10BurstLayer.innerHTML = '';
     day10SessionUnlocked = false;
-    day10ChestState = { chestOpened: false, openedTreasures: [] };
+    day10ChestState = {
+      chestOpened: false,
+      ticketConfirmed: false,
+    };
     try {
       localStorage.removeItem(STORAGE_DAY10_CHEST_KEY);
     } catch { }
@@ -6649,11 +6788,9 @@
       pulseDay10HeroHalo();
       spawnDay10ChestSparkles(14);
       playSparkleTap();
-      if (day10ChestState.chestOpened) {
-        if (day10ChestOpened) {
-          day10ChestOpened.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      } else {
+      celebrateDay10Penguin();
+      showDay10ArtToast();
+      if (!day10ChestState.chestOpened) {
         const firstEmpty = Array.from(day10CodeDigits).find((inp) => !inp.value.trim()) || day10CodeDigits[0];
         if (firstEmpty) firstEmpty.focus();
       }
@@ -6667,54 +6804,513 @@
     });
   }
 
-  day10TreasureCovers.forEach((coverBtn) => {
-    coverBtn.addEventListener('click', () => {
+  if (day10ConfirmTicketBtn) {
+    day10ConfirmTicketBtn.addEventListener('click', () => {
       if (!day10ChestState.chestOpened) return;
-      const id = Number(coverBtn.dataset.openTreasure);
-      if (!id || day10ChestState.openedTreasures.includes(id)) return;
-
-      const cardEl = coverBtn.closest('.day10-treasure-card');
-      const updated = [...day10ChestState.openedTreasures, id];
       day10ChestState = {
-        chestOpened: true,
-        openedTreasures: updated,
+        ...day10ChestState,
+        ticketConfirmed: true,
       };
       saveDay10ChestState(day10ChestState);
-
-      const justFinishedAll = updated.length >= 4;
-      pulseDay10HeroHalo();
-      spawnDay10ElementSparks(cardEl || coverBtn, 10);
-      if (justFinishedAll) {
-        playMagicBell();
-        spawnDay10ChestSparkles(24);
-      } else {
-        playSparkleTap();
-        spawnDay10ChestSparkles(10);
-      }
+      playMagicBell();
       celebrateDay10Penguin();
-      renderDay10ChestUI({ justOpenedId: id, newlyUnlockedAll: justFinishedAll });
+      pulseDay10HeroHalo();
+      triggerDay10ConfirmCelebration();
+      spawnDay10ElementSparks(day10ConfirmTicketBtn, 14);
+      if (day10TicketCard) spawnDay10ElementSparks(day10TicketCard, 12);
+      spawnDay10ChestSparkles(26);
+      showDay10ArtToast('¡Cita apartada para los dos! Nuestros pingüinitos ya están celebrando 🐧✨💛');
+      renderDay10ChestUI({ justConfirmed: true });
     });
-  });
-
-  day10Receipts.forEach((ticketEl) => {
-    ticketEl.addEventListener('click', () => {
-      playSparkleTap();
-      spawnDay10ElementSparks(ticketEl, 7);
-      day10Receipts.forEach((el) => el.classList.remove('is-tapped'));
-      ticketEl.classList.add('is-tapped');
-      setTimeout(() => ticketEl.classList.remove('is-tapped'), 900);
-    });
-  });
+  }
 
   if (day10WaBtn) {
     day10WaBtn.addEventListener('click', () => {
       playMagicBell();
+      const statusLine = day10ChestState.ticketConfirmed
+        ? '¡Ya aparté nuestro boleto de cita para adornar juntos nuestra caja de novios! ✨💛'
+        : '¡Me encantó el boleto de cita para adornar juntos nuestra caja de novios por nuestros 3 meses! ✨💛';
       const msg = [
-        'Hola mi amor Pinguibaby 🐧💛 ¡Acabo de abrir la Puerta 10 ("El Cofre de los Pingüinitos · 3 Meses")! ✨',
+        'Hola mi amor Pinguibaby 🐧💛 ¡Acabo de abrir con nuestra fecha de aniversario la Puerta 10 ("El Cofre de los Pingüinitos · 3 Meses")! ✨',
         '',
-        'Me encantó ver a nuestros pingüinitos abrazados junto al cofre iluminado, abrir los 4 regalos (⚡ Harry Potter, 🐧 Pingüinito, ⌚ Correa del reloj y ✨ Cofre con luces y los 3 mini-tickets de nuestras citas) y leer tu cartita de nuestros 3 meses 💛',
+        'Me encantó ver a nuestros pingüinitos abrazados junto al cofre iluminado y leer tu dedicatoria tan linda por nuestros 3 meses 💛',
+        '',
+        statusLine,
         '',
         '¡Felices 3 meses juntos, te pinguiamo muchísimo! 🐧🎄✨',
+      ].join('\n');
+      window.open(
+        `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  }
+
+  /* =========================================================
+     PUERTA 11 · ROMPECABEZAS 3x3 NAVIDEÑO (NUESTRO MOMENTO NAVIDEÑO)
+     ========================================================= */
+  const DAY11_PUZZLE_IMAGE = 'img/puerta10-navidad.jpg';
+  const DAY11_SOLVED_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  let day11State = {
+    order: [...DAY11_SOLVED_ORDER],
+    moves: 0,
+    solved: false,
+  };
+  let day11SelectedSlot = null;
+  let day11GuideVisible = false;
+  let day11DragState = null;
+
+  function isValidDay11Order(arr) {
+    if (!Array.isArray(arr) || arr.length !== 9) return false;
+    const nums = arr.map(Number);
+    const set = new Set(nums);
+    if (set.size !== 9) return false;
+    for (let i = 0; i < 9; i++) {
+      if (!set.has(i)) return false;
+    }
+    return true;
+  }
+
+  function countDay11Correct(orderArr) {
+    let correct = 0;
+    for (let i = 0; i < 9; i++) {
+      if (orderArr[i] === i) correct++;
+    }
+    return correct;
+  }
+
+  function createDay11ShuffledOrder() {
+    let candidate = [...DAY11_SOLVED_ORDER];
+    for (let attempt = 0; attempt < 30; attempt++) {
+      candidate = [...DAY11_SOLVED_ORDER];
+      for (let i = candidate.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidate[i], candidate[j]] = [candidate[j], candidate[i]];
+      }
+      if (countDay11Correct(candidate) <= 2) {
+        return candidate;
+      }
+    }
+    return [4, 0, 7, 2, 8, 1, 6, 3, 5];
+  }
+
+  function loadDay11PuzzleState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DAY11_PUZZLE_KEY);
+      if (!raw) {
+        return {
+          order: createDay11ShuffledOrder(),
+          moves: 0,
+          solved: false,
+        };
+      }
+      const parsed = JSON.parse(raw);
+      if (!isValidDay11Order(parsed?.order)) {
+        return {
+          order: createDay11ShuffledOrder(),
+          moves: 0,
+          solved: false,
+        };
+      }
+      const order = parsed.order.map(Number);
+      const solved = countDay11Correct(order) === 9;
+      return {
+        order,
+        moves: Math.max(0, Number(parsed?.moves) || 0),
+        solved,
+      };
+    } catch {
+      return {
+        order: createDay11ShuffledOrder(),
+        moves: 0,
+        solved: false,
+      };
+    }
+  }
+
+  function saveDay11PuzzleState(stateObj) {
+    try {
+      localStorage.setItem(
+        STORAGE_DAY11_PUZZLE_KEY,
+        JSON.stringify({
+          order: stateObj.order,
+          moves: stateObj.moves,
+          solved: Boolean(stateObj.solved),
+        })
+      );
+    } catch { }
+  }
+
+  function celebrateDay11Penguin() {
+    if (!day11Penguin) return;
+    day11Penguin.classList.remove('is-celebrating');
+    void day11Penguin.offsetWidth;
+    day11Penguin.classList.add('is-celebrating');
+  }
+
+  function spawnDay11CelebrationSparks(count = 28) {
+    if (!day11CelebrationLayer) return;
+    day11CelebrationLayer.innerHTML = '';
+    const glyphs = ['✦', '✨', '✧', '⭐', '💛', '❄️'];
+    for (let i = 0; i < count; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'day11-celeb-spark';
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.setProperty('--cx', `${6 + Math.random() * 88}%`);
+      sp.style.setProperty('--cy', `${10 + Math.random() * 75}%`);
+      sp.style.setProperty('--csz', `${12 + Math.round(Math.random() * 12)}px`);
+      sp.style.setProperty('--cdur', `${1.4 + Math.random() * 1.2}s`);
+      sp.style.setProperty('--cdel', `${(Math.random() * 0.5).toFixed(2)}s`);
+      sp.style.setProperty('--cdrift', `${Math.round((Math.random() - 0.5) * 90)}px`);
+      day11CelebrationLayer.appendChild(sp);
+    }
+    setTimeout(() => {
+      if (day11CelebrationLayer) day11CelebrationLayer.innerHTML = '';
+    }, 3200);
+  }
+
+  function cleanupDay11Drag() {
+    if (!day11DragState) return;
+    if (day11DragState.ghostEl) day11DragState.ghostEl.remove();
+    if (day11DragState.originTile) day11DragState.originTile.classList.remove('is-dragging');
+    if (day11Board) {
+      day11Board.querySelectorAll('.day11-tile.is-drop-target').forEach((el) => {
+        el.classList.remove('is-drop-target');
+      });
+    }
+    day11DragState = null;
+  }
+
+  function syncDay11GuideUI() {
+    const showGuide = day11GuideVisible && !day11State.solved;
+    if (day11GuideOverlay) {
+      day11GuideOverlay.classList.toggle('hidden', !showGuide);
+    }
+    if (day11RefCard) {
+      day11RefCard.classList.toggle('hidden', !showGuide);
+    }
+    if (day11GuideBtn) {
+      day11GuideBtn.setAttribute('aria-pressed', showGuide ? 'true' : 'false');
+      day11GuideBtn.classList.toggle('is-active', showGuide);
+      day11GuideBtn.textContent = showGuide ? '🙈 Ocultar guía' : '👁️ Ver guía';
+      day11GuideBtn.classList.toggle('hidden', day11State.solved);
+    }
+  }
+
+  function renderDay11Puzzle(options = {}) {
+    const { justSwappedSlots = [], justSolved = false } = options;
+    if (!day11Board) return;
+
+    const correctCount = countDay11Correct(day11State.order);
+    const solved = correctCount === 9;
+    day11State.solved = solved;
+
+    if (day11ProgressPill) {
+      day11ProgressPill.textContent = solved
+        ? '9 / 9 · ¡Completado! ✨'
+        : `Piezas: ${correctCount} / 9`;
+    }
+    if (day11MovesPill) {
+      day11MovesPill.textContent = `Movimientos: ${day11State.moves}`;
+    }
+    if (day11StatusMsg) {
+      if (solved) {
+        day11StatusMsg.textContent =
+          '¡Lo armaste, mi Pinguicolochita! Nuestro momento navideño brilla completo 🎄💛✨';
+      } else if (correctCount >= 6) {
+        day11StatusMsg.textContent =
+          '¡Ya casi, mi amor! Un par de piececitas más y aparece toda la magia ✨';
+      } else if (correctCount >= 3) {
+        day11StatusMsg.textContent =
+          '¡Vas súper bien, mi vida! Ya se empieza a iluminar nuestra foto juntos 🐧💛';
+      } else {
+        day11StatusMsg.textContent =
+          'Toca dos piezas o arrastra una sobre otra para armar nuestro momento navideño 🎄✨';
+      }
+    }
+
+    if (day11BoardFrame) {
+      day11BoardFrame.classList.toggle('is-solved', solved);
+      day11BoardFrame.classList.toggle('is-almost', !solved && correctCount >= 7);
+    }
+    day11Board.classList.toggle('is-solved', solved);
+
+    day11Board.innerHTML = '';
+    day11State.order.forEach((pieceId, slotIdx) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'day11-tile';
+      tile.dataset.slot = String(slotIdx);
+      tile.dataset.piece = String(pieceId);
+      tile.setAttribute('role', 'gridcell');
+      tile.setAttribute(
+        'aria-label',
+        solved
+          ? `Pieza ${pieceId + 1} completada`
+          : `Pieza ${pieceId + 1} en posición ${slotIdx + 1}`
+      );
+      if (solved) {
+        tile.disabled = true;
+      }
+
+      const row = Math.floor(pieceId / 3);
+      const col = pieceId % 3;
+      tile.style.backgroundImage = `url('${DAY11_PUZZLE_IMAGE}')`;
+      tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+
+      const isCorrect = pieceId === slotIdx;
+      if (isCorrect && !solved) {
+        tile.classList.add('is-correct');
+      }
+      if (day11SelectedSlot === slotIdx && !solved) {
+        tile.classList.add('is-selected');
+      }
+      if (justSwappedSlots.includes(slotIdx)) {
+        tile.classList.add('is-just-swapped');
+      }
+
+      if (!solved) {
+        tile.addEventListener('pointerdown', (e) => handleDay11TilePointerDown(e, slotIdx, tile));
+      }
+      day11Board.appendChild(tile);
+    });
+
+    if (solved) {
+      day11GuideVisible = false;
+    }
+    syncDay11GuideUI();
+
+    if (day11CompleteStats && solved) {
+      day11CompleteStats.textContent = `Completado con amor en ${day11State.moves} ${day11State.moves === 1 ? 'movimiento' : 'movimientos'} ✨`;
+    }
+    if (day11CompleteCard) {
+      day11CompleteCard.classList.toggle('hidden', !solved);
+      if (justSolved) {
+        day11CompleteCard.classList.remove('is-just-revealed');
+        void day11CompleteCard.offsetWidth;
+        day11CompleteCard.classList.add('is-just-revealed');
+        setTimeout(() => {
+          if (day11CompleteCard && !day11CompleteCard.classList.contains('hidden')) {
+            day11CompleteCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 480);
+      }
+    }
+  }
+
+  function swapDay11Slots(slotA, slotB) {
+    if (day11State.solved) return;
+    if (slotA === slotB || slotA < 0 || slotB < 0 || slotA > 8 || slotB > 8) return;
+
+    const nextOrder = [...day11State.order];
+    [nextOrder[slotA], nextOrder[slotB]] = [nextOrder[slotB], nextOrder[slotA]];
+    const nextMoves = day11State.moves + 1;
+    const nowSolved = countDay11Correct(nextOrder) === 9;
+    const landedCorrect = nextOrder[slotA] === slotA || nextOrder[slotB] === slotB;
+
+    day11SelectedSlot = null;
+    day11State = {
+      order: nextOrder,
+      moves: nextMoves,
+      solved: nowSolved,
+    };
+    saveDay11PuzzleState(day11State);
+    renderDay11Puzzle({ justSwappedSlots: [slotA, slotB], justSolved: nowSolved });
+
+    if (nowSolved) {
+      playMagicBell();
+      celebrateDay11Penguin();
+      spawnDay11CelebrationSparks(32);
+      if (day11BoardFrame) spawnDay10ElementSparks(day11BoardFrame, 14);
+    } else if (landedCorrect) {
+      playSparkleTap();
+      celebrateDay11Penguin();
+      const targetTile = day11Board ? day11Board.querySelector(`.day11-tile[data-slot="${slotB}"]`) : null;
+      if (targetTile) spawnDay10ElementSparks(targetTile, 7);
+    } else {
+      playSparkleTap();
+    }
+  }
+
+  function handleDay11TilePointerDown(e, slotIdx, tileEl) {
+    if (day11State.solved) return;
+    if (e.button && e.button !== 0) return;
+    e.preventDefault();
+
+    cleanupDay11Drag();
+    const rect = tileEl.getBoundingClientRect();
+    day11DragState = {
+      pointerId: e.pointerId,
+      slotIdx,
+      originTile: tileEl,
+      startX: e.clientX,
+      startY: e.clientY,
+      offsetX: e.clientX - rect.left,
+      offsetY: e.clientY - rect.top,
+      width: rect.width,
+      height: rect.height,
+      dragging: false,
+      ghostEl: null,
+      hoverSlot: null,
+    };
+
+    try {
+      tileEl.setPointerCapture(e.pointerId);
+    } catch { }
+
+    const onMove = (ev) => {
+      if (!day11DragState || ev.pointerId !== day11DragState.pointerId) return;
+      const dx = ev.clientX - day11DragState.startX;
+      const dy = ev.clientY - day11DragState.startY;
+      if (!day11DragState.dragging && Math.hypot(dx, dy) > 8) {
+        day11DragState.dragging = true;
+        tileEl.classList.add('is-dragging');
+        const ghost = document.createElement('div');
+        ghost.className = 'day11-drag-ghost';
+        ghost.style.width = `${day11DragState.width}px`;
+        ghost.style.height = `${day11DragState.height}px`;
+        ghost.style.backgroundImage = tileEl.style.backgroundImage;
+        ghost.style.backgroundPosition = tileEl.style.backgroundPosition;
+        ghost.style.left = `${ev.clientX - day11DragState.offsetX}px`;
+        ghost.style.top = `${ev.clientY - day11DragState.offsetY}px`;
+        document.body.appendChild(ghost);
+        day11DragState.ghostEl = ghost;
+      }
+
+      if (day11DragState.dragging && day11DragState.ghostEl) {
+        day11DragState.ghostEl.style.left = `${ev.clientX - day11DragState.offsetX}px`;
+        day11DragState.ghostEl.style.top = `${ev.clientY - day11DragState.offsetY}px`;
+
+        const under = document.elementFromPoint(ev.clientX, ev.clientY);
+        const targetTile = under ? under.closest('.day11-tile') : null;
+        if (day11Board) {
+          day11Board.querySelectorAll('.day11-tile.is-drop-target').forEach((el) => {
+            if (el !== targetTile) el.classList.remove('is-drop-target');
+          });
+        }
+        if (targetTile && Number(targetTile.dataset.slot) !== day11DragState.slotIdx) {
+          targetTile.classList.add('is-drop-target');
+          day11DragState.hoverSlot = Number(targetTile.dataset.slot);
+        } else {
+          day11DragState.hoverSlot = null;
+        }
+      }
+    };
+
+    const onUpOrCancel = (ev) => {
+      if (!day11DragState || ev.pointerId !== day11DragState.pointerId) return;
+      tileEl.removeEventListener('pointermove', onMove);
+      tileEl.removeEventListener('pointerup', onUpOrCancel);
+      tileEl.removeEventListener('pointercancel', onUpOrCancel);
+      try {
+        if (tileEl.hasPointerCapture(ev.pointerId)) {
+          tileEl.releasePointerCapture(ev.pointerId);
+        }
+      } catch { }
+
+      const wasDragging = day11DragState.dragging;
+      const fromSlot = day11DragState.slotIdx;
+      const dropSlot = day11DragState.hoverSlot;
+      cleanupDay11Drag();
+
+      if (wasDragging) {
+        if (dropSlot !== null && dropSlot !== fromSlot) {
+          swapDay11Slots(fromSlot, dropSlot);
+        }
+        return;
+      }
+
+      // Interacción de toque/clic para intercambiar dos piezas
+      if (day11SelectedSlot === null) {
+        day11SelectedSlot = fromSlot;
+        playSparkleTap();
+        renderDay11Puzzle();
+      } else if (day11SelectedSlot === fromSlot) {
+        day11SelectedSlot = null;
+        playSparkleTap();
+        renderDay11Puzzle();
+      } else {
+        swapDay11Slots(day11SelectedSlot, fromSlot);
+      }
+    };
+
+    tileEl.addEventListener('pointermove', onMove);
+    tileEl.addEventListener('pointerup', onUpOrCancel);
+    tileEl.addEventListener('pointercancel', onUpOrCancel);
+  }
+
+  function resetDay11Puzzle() {
+    cleanupDay11Drag();
+    day11SelectedSlot = null;
+    day11GuideVisible = false;
+    day11State = {
+      order: createDay11ShuffledOrder(),
+      moves: 0,
+      solved: false,
+    };
+    saveDay11PuzzleState(day11State);
+    if (day11CelebrationLayer) day11CelebrationLayer.innerHTML = '';
+    renderDay11Puzzle();
+    const stageEl = day11PuzzleView ? day11PuzzleView.querySelector('.day11-stage') : null;
+    if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDay11PuzzleView() {
+    cleanupDay11Drag();
+    day11SelectedSlot = null;
+    day11GuideVisible = false;
+    day11State = loadDay11PuzzleState();
+    saveDay11PuzzleState(day11State);
+    renderDay11Puzzle();
+    const stageEl = day11PuzzleView ? day11PuzzleView.querySelector('.day11-stage') : null;
+    if (stageEl) stageEl.scrollTop = 0;
+
+    try {
+      playSongForDay(11);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
+  if (day11FsBackBtn) {
+    day11FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
+
+  if (day11ResetBtn) {
+    day11ResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay11Puzzle();
+    });
+  }
+
+  if (day11ReplayBtn) {
+    day11ReplayBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay11Puzzle();
+    });
+  }
+
+  if (day11GuideBtn) {
+    day11GuideBtn.addEventListener('click', () => {
+      if (day11State.solved) return;
+      day11GuideVisible = !day11GuideVisible;
+      playSparkleTap();
+      syncDay11GuideUI();
+    });
+  }
+
+  if (day11WaBtn) {
+    day11WaBtn.addEventListener('click', () => {
+      playMagicBell();
+      const msg = [
+        'Hola mi amor Pinguibaby 🐧💛 ¡Acabo de completar el rompecabezas 3×3 navideño de la Puerta 11 ("Nuestro Momento Navideño")! 🎄✨',
+        '',
+        `Lo armé en ${day11State.moves} ${day11State.moves === 1 ? 'movimiento' : 'movimientos'} y me encantó ver nuestra foto navideña iluminada con las luces, el arco y la nieve ❄️💛`,
+        '',
+        '¡Te pinguiamo muchísimo, mi vida! 🐧🎄✨',
       ].join('\n');
       window.open(
         `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`,
@@ -6740,11 +7336,13 @@
     const hasDay8Capsule = item.tema === 'capsule' || item.dia === 8;
     const hasDay9Tree = item.tema === 'tree' || item.dia === 9;
     const hasDay10Chest = item.tema === 'chest' || item.dia === 10;
+    const hasDay11Puzzle = item.tema === 'puzzle' || item.dia === 11;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
     document.body.classList.toggle('modal-day9-open', hasDay9Tree);
     document.body.classList.toggle('modal-day10-open', hasDay10Chest);
+    document.body.classList.toggle('modal-day11-open', hasDay11Puzzle);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -6759,6 +7357,7 @@
       modalCardEl.classList.toggle('theme-day8-capsule', hasDay8Capsule);
       modalCardEl.classList.toggle('theme-day9-tree', hasDay9Tree);
       modalCardEl.classList.toggle('theme-day10-chest', hasDay10Chest);
+      modalCardEl.classList.toggle('theme-day11-puzzle', hasDay11Puzzle);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -6770,8 +7369,27 @@
     modalTitle.textContent = hasTitle ? item.titulo : `Sorpresa del Día ${item.dia}`;
 
     if (day10ChestView) day10ChestView.classList.add('hidden');
+    if (day11PuzzleView) day11PuzzleView.classList.add('hidden');
 
-    if (hasDay10Chest && day10ChestView) {
+    if (hasDay11Puzzle && day11PuzzleView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day11PuzzleView.classList.remove('hidden');
+      openDay11PuzzleView();
+    } else if (hasDay10Chest && day10ChestView) {
       stopGoldenEmblemTimer();
       activeScrapItems = null;
       activeGoldenGift = null;
@@ -6971,6 +7589,7 @@
   }
 
   function closeModal() {
+    const prevModalDay = activeModalDay;
     dayModal.classList.add('hidden');
     clearGiftUnwrapAnimation();
     clearDay4OpenTimer();
@@ -7004,6 +7623,24 @@
     if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
     if (day9TreeView) day9TreeView.classList.add('hidden');
     if (day10ChestView) day10ChestView.classList.add('hidden');
+    if (day11PuzzleView) day11PuzzleView.classList.add('hidden');
+    cleanupDay11Drag();
+    stopDay10LoveTimer();
+    if ([9, 10, 11].includes(prevModalDay) && bgMusic) {
+      cancelFade();
+      try {
+        if (!bgMusic.paused) bgMusic.pause();
+      } catch { }
+      updateMusicUI(false);
+    }
+    if (day10ArtToastTimer) {
+      clearTimeout(day10ArtToastTimer);
+      day10ArtToastTimer = null;
+    }
+    if (day10ConfirmPulseTimer) {
+      clearTimeout(day10ConfirmPulseTimer);
+      day10ConfirmPulseTimer = null;
+    }
     if (day10OpeningTimer) {
       clearTimeout(day10OpeningTimer);
       day10OpeningTimer = null;
@@ -7011,7 +7648,13 @@
     if (day9ExportToast) day9ExportToast.classList.add('hidden');
     closeDay9GiftCard();
     closeDay9StarModal();
-    document.body.classList.remove('modal-scrapbook-open', 'modal-day9-open', 'modal-day10-open', 'day9-sheet-open');
+    document.body.classList.remove(
+      'modal-scrapbook-open',
+      'modal-day9-open',
+      'modal-day10-open',
+      'modal-day11-open',
+      'day9-sheet-open'
+    );
     const modalCardEl = dayModal.querySelector('.modal-card');
     if (modalCardEl) {
       modalCardEl.classList.remove(
@@ -7023,6 +7666,7 @@
         'theme-day8-capsule',
         'theme-day9-tree',
         'theme-day10-chest',
+        'theme-day11-puzzle',
         'is-vinyl-open'
       );
     }
@@ -9404,7 +10048,7 @@
   if (day9FsBackBtn) {
     day9FsBackBtn.addEventListener('click', () => {
       playSparkleTap();
-      closeDayModal();
+      closeModal();
     });
   }
 
@@ -10475,6 +11119,9 @@
           day5VinylStatus.textContent = `Agrega "${vinyl.titulo}.mp3" en musica/ para escucharla 🎵`;
           day5VinylStatus.classList.remove('hidden');
         }
+      } else {
+        cancelFade();
+        updateMusicUI(false);
       }
     });
   }
@@ -10637,7 +11284,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261211f', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261212i', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -10909,6 +11556,18 @@
             link: '',
             especial: true,
             etiqueta: '3 Meses 🐧',
+          };
+        }
+        if (dia === 11) {
+          return {
+            dia: 11,
+            tema: 'puzzle',
+            titulo: 'Nuestro Momento Navideño',
+            mensaje: '',
+            imagen: 'img/puerta10-navidad.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Puzzle 🎄',
           };
         }
         return {

@@ -24,7 +24,7 @@
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261211f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261212i" />
 </head>
 
 <body>
@@ -2260,7 +2260,7 @@
                 <span class="day10-chest-dedication-pill">Pinguicolochita &amp; Pinguibaby · 3 Meses 🐧💛</span>
 
                 <div id="day10-art-stage" class="day10-art-stage" role="button" tabindex="0"
-                  aria-label="Tocar el cofre y los pingüinitos para abrir nuestro cofre">
+                  aria-label="Tocar suavemente los pingüinitos y el cofre para leer una notita cariñosa">
                   <div class="day10-art-frame">
                     <img class="day10-art-img" src="img/puerta10-cofre.jpg"
                       alt="Dos pingüinitos abrazados junto a un cofre de madera con lazo dorado y luces cálidas" />
@@ -2278,19 +2278,21 @@
                     <!-- Partículas doradas y estrellitas continuas generadas por JS dentro de la escena -->
                     <div id="day10-live-sparkles" class="day10-live-sparkles" aria-hidden="true"></div>
                   </div>
+                  <!-- Notita flotante cálida al tocar suavemente a los pingüinitos y el cofre -->
+                  <div id="day10-art-toast" class="day10-art-toast" role="status" aria-live="polite"></div>
                   <!-- Capa para ráfaga de destellos ascendentes al abrir -->
                   <div id="day10-burst-layer" class="day10-burst-layer" aria-hidden="true"></div>
                 </div>
 
                 <div id="day10-hero-cta-wrap" class="day10-hero-cta-wrap">
-                  <span class="day10-lock-badge">🔐 CANDADO SECRETO · 6 DÍGITOS</span>
-                  <h3 class="day10-closed-title">Desbloquea el cofre de nuestros 3 meses</h3>
+                  <span class="day10-lock-badge">🔐 FECHA DE ANIVERSARIO · 6 DÍGITOS</span>
+                  <h3 class="day10-closed-title">Un rincón secreto para nuestros 3 meses</h3>
                   <p class="day10-closed-copy">
-                    Ingresa nuestra clave secreta de 6 dígitos para encender la magia de los 3 meses ✨
+                    Escribe nuestra fecha de aniversario de 6 dígitos para abrir este rincón secreto ✨
                   </p>
                   <form id="day10-code-form" class="day10-code-form" autocomplete="off" novalidate>
                     <div id="day10-code-boxes" class="day10-code-boxes" role="group"
-                      aria-label="Código secreto de 6 dígitos">
+                      aria-label="Fecha de aniversario de 6 dígitos">
                       <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="day10-code-digit"
                         aria-label="Dígito 1" />
                       <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="day10-code-digit"
@@ -2313,193 +2315,247 @@
               </div>
             </section>
 
-            <!-- FASE 2: Las 4 cápsulas/tarjetas escalonadas y los 3 mini-tickets -->
+            <!-- FASE 2: Contador en vivo + Boleto de Cita Conmemorativo (3 Meses) + Pequeña Dedicatoria -->
             <section id="day10-chest-opened" class="day10-chest-opened hidden"
-              aria-label="Regalos del cofre de los pingüinitos">
-              <div class="day10-opened-banner">
-                <div class="day10-opened-copy">
-                  <span class="day10-kicker">✨ COFRE ILUMINADO · DESTAPA CADA CÁPSULA</span>
-                  <h3 class="day10-opened-title">Toca cada regalo para abrirlo con magia</h3>
+              aria-label="Contador de nuestro tiempo juntos, boleto de cita de 3 meses y dedicatoria">
+              <!-- CONTADOR EN VIVO DEL TIEMPO DE NOVIOS (desde el 04/09/2026) -->
+              <section id="day10-love-timer" class="day10-love-timer"
+                aria-label="Tiempo que llevamos juntos desde el 04 de septiembre de 2026">
+                <div class="day10-timer-head">
+                  <span class="day10-timer-badge">💛 3 Meses · Desde el 04/09/2026</span>
+                  <p class="day10-timer-subtitle">Cada segundo siendo Pinguicolochita &amp; Pinguibaby ✨</p>
                 </div>
-                <span id="day10-progress-pill" class="day10-progress-pill">0 / 4 abiertos ✨</span>
-              </div>
-
-              <!-- Cuadrícula escalonada (stagger) de los 4 regalos -->
-              <div id="day10-treasures-grid" class="day10-treasures-grid">
-                <!-- Regalo 1 -->
-                <article class="day10-treasure-card" data-treasure="1" style="--stagger: 0;">
-                  <div class="day10-treasure-inner">
-                    <button type="button" class="day10-treasure-cover" data-open-treasure="1" aria-expanded="false">
-                      <span class="day10-gift-ribbon" aria-hidden="true">⚡</span>
-                      <span class="day10-gift-num">REGALO #1</span>
-                      <strong class="day10-gift-teaser">Magia de Harry Potter</strong>
-                      <span class="day10-gift-cta">Toca para abrir ✨</span>
-                    </button>
-                    <div class="day10-treasure-content hidden">
-                      <div class="day10-treasure-head">
-                        <span class="day10-treasure-icon" aria-hidden="true">⚡</span>
-                        <div>
-                          <span class="day10-kicker">REGALO #1 · ABIERTO</span>
-                          <h4 class="day10-treasure-title">Magia de Harry Potter</h4>
-                        </div>
-                      </div>
-                      <p class="day10-treasure-text">
-                        Un toque mágico para quien iluminó mi mundo desde el primer día.
-                      </p>
-                    </div>
+                <div class="day10-timer-grid" aria-live="off">
+                  <div class="day10-timer-unit">
+                    <span id="day10-timer-days" class="day10-timer-value">0</span>
+                    <span class="day10-timer-label">Días</span>
                   </div>
-                </article>
-
-                <!-- Regalo 2 -->
-                <article class="day10-treasure-card" data-treasure="2" style="--stagger: 1;">
-                  <div class="day10-treasure-inner">
-                    <button type="button" class="day10-treasure-cover" data-open-treasure="2" aria-expanded="false">
-                      <span class="day10-gift-ribbon" aria-hidden="true">🐧</span>
-                      <span class="day10-gift-num">REGALO #2</span>
-                      <strong class="day10-gift-teaser">Nuestro Pingüinito</strong>
-                      <span class="day10-gift-cta">Toca para abrir ✨</span>
-                    </button>
-                    <div class="day10-treasure-content hidden">
-                      <div class="day10-treasure-head">
-                        <span class="day10-treasure-icon" aria-hidden="true">🐧</span>
-                        <div>
-                          <span class="day10-kicker">REGALO #2 · ABIERTO</span>
-                          <h4 class="day10-treasure-title">Nuestro Pingüinito</h4>
-                        </div>
-                      </div>
-                      <p class="day10-treasure-text">
-                        El pingüinito que nos conquistó a los dos, símbolo de nuestro apodo favorito.
-                      </p>
-                    </div>
+                  <div class="day10-timer-unit">
+                    <span id="day10-timer-hours" class="day10-timer-value">00</span>
+                    <span class="day10-timer-label">Horas</span>
                   </div>
-                </article>
-
-                <!-- Regalo 3 -->
-                <article class="day10-treasure-card" data-treasure="3" style="--stagger: 2;">
-                  <div class="day10-treasure-inner">
-                    <button type="button" class="day10-treasure-cover" data-open-treasure="3" aria-expanded="false">
-                      <span class="day10-gift-ribbon" aria-hidden="true">⌚</span>
-                      <span class="day10-gift-num">REGALO #3</span>
-                      <strong class="day10-gift-teaser">Correa para tu Reloj</strong>
-                      <span class="day10-gift-cta">Toca para abrir ✨</span>
-                    </button>
-                    <div class="day10-treasure-content hidden">
-                      <div class="day10-treasure-head">
-                        <span class="day10-treasure-icon" aria-hidden="true">⌚</span>
-                        <div>
-                          <span class="day10-kicker">REGALO #3 · ABIERTO</span>
-                          <h4 class="day10-treasure-title">Correa para tu Reloj</h4>
-                        </div>
-                      </div>
-                      <p class="day10-treasure-text">
-                        Para acompañarte en cada hora y recordarte cuánto te quiero.
-                      </p>
-                    </div>
+                  <div class="day10-timer-unit">
+                    <span id="day10-timer-minutes" class="day10-timer-value">00</span>
+                    <span class="day10-timer-label">Minutos</span>
                   </div>
-                </article>
-
-                <!-- Regalo 4 -->
-                <article class="day10-treasure-card is-memories" data-treasure="4" style="--stagger: 3;">
-                  <div class="day10-treasure-inner">
-                    <button type="button" class="day10-treasure-cover" data-open-treasure="4" aria-expanded="false">
-                      <span class="day10-gift-ribbon" aria-hidden="true">✨</span>
-                      <span class="day10-gift-num">REGALO #4</span>
-                      <strong class="day10-gift-teaser">Cofre con Luces y Facturas</strong>
-                      <span class="day10-gift-cta">Toca para abrir ✨</span>
-                    </button>
-                    <div class="day10-treasure-content hidden">
-                      <div class="day10-treasure-head">
-                        <span class="day10-treasure-icon" aria-hidden="true">✨</span>
-                        <div>
-                          <span class="day10-kicker">REGALO #4 · ABIERTO</span>
-                          <h4 class="day10-treasure-title">Cofre con Luces y Facturas</h4>
-                        </div>
-                      </div>
-                      <p class="day10-treasure-text">
-                        Iluminado para guardar cada factura de nuestras citas, cada salida y todos los meses que vienen.
-                      </p>
-                    </div>
+                  <div class="day10-timer-unit">
+                    <span id="day10-timer-seconds" class="day10-timer-value">00</span>
+                    <span class="day10-timer-label">Segundos</span>
                   </div>
-                </article>
-              </div>
-
-              <!-- 3 mini-tickets románticos de citas visibles debajo de los 4 tesoros con animación suave -->
-              <section id="day10-receipts-section" class="day10-receipts-section"
-                aria-label="Tickets y facturas de nuestras citas">
-                <div class="day10-receipts-head">
-                  <span class="day10-receipts-kicker">🧾 TICKETS &amp; FACTURAS DE NUESTRAS CITAS</span>
-                  <span class="day10-receipts-hint">Toca cada ticket ✨</span>
-                </div>
-                <div class="day10-receipts-track">
-                  <button type="button" class="day10-receipt" style="--tdelay: 0.12s;">
-                    <div class="day10-receipt-top">
-                      <span>TICKET #01</span>
-                      <span>PINGUINAVIDAD</span>
-                    </div>
-                    <strong class="day10-receipt-title">Cita #1: Nuestras risas</strong>
-                    <div class="day10-receipt-total">
-                      <span>TOTAL</span>
-                      <strong>∞ Sonrisas</strong>
-                    </div>
-                    <span class="day10-receipt-stamp">PAGADO CON AMOR 💛</span>
-                  </button>
-
-                  <button type="button" class="day10-receipt" style="--tdelay: 0.24s;">
-                    <div class="day10-receipt-top">
-                      <span>TICKET #02</span>
-                      <span>PINGUINAVIDAD</span>
-                    </div>
-                    <strong class="day10-receipt-title">Cita #2: Cafecitos y miradores</strong>
-                    <div class="day10-receipt-total">
-                      <span>TOTAL</span>
-                      <strong>1 Corazón feliz</strong>
-                    </div>
-                    <span class="day10-receipt-stamp">PAGADO CON AMOR 💛</span>
-                  </button>
-
-                  <button type="button" class="day10-receipt is-highlight" style="--tdelay: 0.36s;">
-                    <div class="day10-receipt-top">
-                      <span>TICKET #03</span>
-                      <span>10 / 12</span>
-                    </div>
-                    <strong class="day10-receipt-title">Cita #3: 3 Meses de Pinguicolochita &amp; Pinguibaby</strong>
-                    <div class="day10-receipt-total">
-                      <span>TOTAL</span>
-                      <strong>Un día entero juntos 💛</strong>
-                    </div>
-                    <span class="day10-receipt-stamp">PARA SIEMPRE 🐧</span>
-                  </button>
                 </div>
               </section>
 
-              <!-- FASE 3: Carta corta conmemorativa por sus 3 meses -->
-              <section id="day10-final-letter" class="day10-final-letter hidden" aria-live="polite">
+              <!-- BOLETO DE CITA CONMEMORATIVO (3 MESES) -->
+              <article id="day10-ticket-card" class="day10-ticket-card"
+                aria-label="Boleto de cita para adornar juntos nuestra caja de novios">
+                <div class="day10-ticket-stamp-seal" aria-hidden="true">
+                  <span>★ APARTADA ★</span>
+                  <small>3 MESES · 💛</small>
+                </div>
+                <div class="day10-ticket-inner">
+                  <div class="day10-ticket-top">
+                    <span class="day10-ticket-badge">✦ 3 MESES · 04/09 → 10/12 ✦</span>
+                    <span class="day10-ticket-serial">BOLETO N.° 040926</span>
+                  </div>
+
+                  <div class="day10-ticket-hero">
+                    <span class="day10-ticket-couple-pill">🐧 Pinguicolochita &amp; Pinguibaby 💛</span>
+                    <h3 class="day10-ticket-plan">Cita especial para adornar juntos nuestra caja de novios</h3>
+                    <p class="day10-ticket-subtitle">
+                      Una tarde bonita y sin prisas para darle a nuestra cajita un pedacito de ti y otro de mí ✨
+                    </p>
+                  </div>
+
+                  <div class="day10-ticket-perforation" aria-hidden="true">
+                    <span>✦</span>
+                  </div>
+
+                  <div class="day10-ticket-meta-grid">
+                    <div class="day10-ticket-meta-item">
+                      <span class="day10-ticket-meta-label">OCASIÓN</span>
+                      <strong>Nuestros 3 meses juntos</strong>
+                    </div>
+                    <div class="day10-ticket-meta-item">
+                      <span class="day10-ticket-meta-label">INCLUYE</span>
+                      <strong>Lucecitas, pinceles, recuerdos y abrazos</strong>
+                    </div>
+                    <div class="day10-ticket-meta-item">
+                      <span class="day10-ticket-meta-label">ESTADO</span>
+                      <strong id="day10-ticket-status" class="day10-ticket-status">Listo para apartar ✨</strong>
+                    </div>
+                  </div>
+
+                  <div class="day10-ticket-cta-wrap">
+                    <button id="day10-confirm-ticket-btn" class="day10-confirm-ticket-btn" type="button">
+                      Confirmar nuestra cita para adornar la caja 💛
+                    </button>
+                    <p id="day10-ticket-confirm-note" class="day10-ticket-confirm-note hidden" role="status"
+                      aria-live="polite"></p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PEQUEÑA DEDICATORIA POR SUS 3 MESES (se revela suavemente al confirmar el boleto) -->
+              <section id="day10-dedication-card" class="day10-dedication-card hidden"
+                aria-label="Dedicatoria por nuestros 3 meses" aria-live="polite">
                 <div class="day10-letter-seal-row" aria-hidden="true">🐧💛✨</div>
-                <span class="day10-kicker">✦ NUESTROS 3 MESES · 10 DE DICIEMBRE ✦</span>
+                <span class="day10-three-months-seal">✦ SELLO CONMEMORATIVO · 3 MESES · 04/09 → 10/12 ✦</span>
                 <h3 class="day10-final-title">Felices 3 meses, mi Pinguicolochita</h3>
                 <div class="day10-final-body">
                   <p>
-                    Mi amor, hoy celebramos 3 meses de ser Pinguicolochita y Pinguibaby. Cada detalle de este cofre —la
-                    magia, nuestro pingüinito, tu reloj y nuestras facturas de citas— es un pedacito de lo feliz que me
-                    haces.
+                    Mi amor, hoy cumplimos 3 meses siendo Pinguicolochita y Pinguibaby, y no hay regalo que me haga más
+                    ilusión que compartir tiempo bonito contigo. Por eso guardé este boleto para que adornemos juntos
+                    nuestra caja de novios, decidiendo cada detalle con calma para que lleve tu toque, el mío y todos
+                    los
+                    recuerdos que vamos a seguir guardando ahí.
                   </p>
                   <p>
-                    Gracias por tu sonrisa, por tus abrazos y por iluminar mis días con tanta ternura. Que este cofre
-                    siga llenándose de salidas, cafecitos y muchísimos meses más juntos. Te pinguiamo con todo mi
-                    corazón. 🐧💛
+                    Gracias por tu sonrisa, por tus abrazos y por llenar mis días de tanta ternura. Que esta cajita
+                    ilumine muchísimos meses más a tu lado. Te pinguiamo con todo mi corazón. 🐧💛
                   </p>
                 </div>
                 <p class="day10-final-sign">— Con todo mi amor, tu Pinguibaby 💛</p>
+                <p class="day10-postscript">
+                  <strong>P.D.</strong> Cuando terminemos de adornar nuestra cajita juntos, quiero que guardemos en ella
+                  cada factura, cada ticket de nuestras citas y todos los recuerdos bonitos que aún nos faltan por
+                  vivir. 🧾✨
+                </p>
 
                 <div class="day10-final-actions">
                   <button id="day10-wa-btn" class="day10-wa-btn" type="button">
                     Mandarle mi reacción a Pinguibaby por WhatsApp 💛
                   </button>
                   <button id="day10-replay-btn" class="day10-secondary-pill" type="button">
-                    🔒 Bloquear cofre y repetir animación
+                    🔒 Bloquear y repetir
                   </button>
                 </div>
               </section>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <!-- Puerta 11: Rompecabezas 3x3 Navideño · Nuestro Momento Navideño -->
+      <div id="day11-puzzle-view" class="day11-puzzle-view day11-fullscreen hidden"
+        aria-label="Puerta 11: Rompecabezas 3x3 Navideño · Nuestro Momento Navideño">
+        <!-- Fondo cálido navideño con destellos dorados suaves -->
+        <div class="day11-backdrop-fx" aria-hidden="true">
+          <div class="day11-ambient-glow"></div>
+          <div class="day11-particles">
+            <span class="day11-particle" style="--px: 10%; --pdur: 10s; --pdel: -1.5s; --psz: 12px;">✦</span>
+            <span class="day11-particle" style="--px: 26%; --pdur: 12s; --pdel: -4.2s; --psz: 10px;">✧</span>
+            <span class="day11-particle" style="--px: 48%; --pdur: 9.5s; --pdel: -2.4s; --psz: 13px;">✦</span>
+            <span class="day11-particle" style="--px: 69%; --pdur: 11.2s; --pdel: -5.6s; --psz: 10px;">✧</span>
+            <span class="day11-particle" style="--px: 88%; --pdur: 9.8s; --pdel: -3.1s; --psz: 12px;">✦</span>
+          </div>
+        </div>
+
+        <!-- Barra superior glassmorphism -->
+        <header class="day11-fs-topbar">
+          <div class="day11-fs-brand">
+            <div id="day11-penguin" class="day11-penguin" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <ellipse cx="60" cy="76" rx="27" ry="29" fill="#4A3520" />
+                <ellipse cx="60" cy="79" rx="18" ry="22" fill="#FDF8EE" />
+                <circle cx="60" cy="45" r="22" fill="#4A3520" />
+                <ellipse cx="60" cy="48" rx="16.5" ry="14.5" fill="#FDF8EE" />
+                <path d="M40 31 C49 11, 74 11, 82 28 L78 36 L42 36 Z" fill="#B8333B" stroke="#4A3520" stroke-width="1.6"
+                  stroke-linejoin="round" />
+                <rect x="38" y="29" width="42" height="9" rx="4.5" fill="#FDF8EE" stroke="#4A3520" stroke-width="1.5" />
+                <circle cx="84" cy="27" r="5.5" fill="#FFF3C4" stroke="#C59B27" stroke-width="1.5" />
+                <rect x="42" y="60" width="36" height="8" rx="4" fill="#C59B27" stroke="#4A3520" stroke-width="1.4" />
+                <circle cx="52" cy="46" r="3.2" fill="#2f2012" />
+                <circle cx="68" cy="46" r="3.2" fill="#2f2012" />
+                <ellipse cx="45" cy="51" rx="4.5" ry="2.6" fill="rgba(232, 138, 146, 0.72)" />
+                <ellipse cx="75" cy="51" rx="4.5" ry="2.6" fill="rgba(232, 138, 146, 0.72)" />
+                <path d="M56 50 L64 50 L60 55.5 Z" fill="#E5A238" stroke="#4A3520" stroke-width="1.1"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="day11-header-copy">
+              <span class="day11-kicker">✦ PUERTA 11 · 11 DE DICIEMBRE · ROMPECABEZAS 3×3 ✦</span>
+              <h2 class="day11-title">Nuestro Momento Navideño</h2>
+            </div>
+          </div>
+
+          <div class="day11-fs-actions">
+            <button id="day11-reset-btn" class="day11-mini-btn" type="button" title="Mezclar piezas y volver a armar">
+              🔄 <span class="day11-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day11-fs-back-btn" class="day11-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <!-- Escenario principal responsivo -->
+        <main class="day11-stage">
+          <div class="day11-stage-inner">
+            <section class="day11-puzzle-card" aria-label="Tablero interactivo del rompecabezas 3x3 navideño">
+              <div class="day11-hud-row">
+                <div class="day11-hud-pills">
+                  <span id="day11-progress-pill" class="day11-pill is-gold">Piezas: 0 / 9</span>
+                  <span id="day11-moves-pill" class="day11-pill">Movimientos: 0</span>
+                </div>
+                <button id="day11-guide-btn" class="day11-guide-btn" type="button" aria-pressed="false">
+                  👁️ Ver guía
+                </button>
+              </div>
+
+              <p id="day11-status-msg" class="day11-status-msg" role="status" aria-live="polite">
+                Toca dos piezas o arrastra una sobre otra para armar nuestro momento navideño 🎄✨
+              </p>
+
+              <div class="day11-play-layout">
+                <!-- Tablero 3x3 proporcional 3:4 -->
+                <div id="day11-board-frame" class="day11-board-frame">
+                  <div id="day11-board" class="day11-board" role="grid"
+                    aria-label="Rompecabezas navideño de 9 piezas (3 por 3)"></div>
+                  <div id="day11-guide-overlay" class="day11-guide-overlay hidden" aria-hidden="true">
+                    <img src="img/puerta10-navidad.jpg" alt="" />
+                  </div>
+                  <div id="day11-celebration-layer" class="day11-celebration-layer" aria-hidden="true"></div>
+                </div>
+
+                <!-- Mini guía opcional al lado (o arriba/abajo en móvil) -->
+                <aside id="day11-ref-card" class="day11-ref-card hidden" aria-label="Vista previa de la foto completa">
+                  <span class="day11-ref-label">✦ FOTO GUÍA ✦</span>
+                  <img src="img/puerta10-navidad.jpg"
+                    alt="Vista previa de nuestra foto navideña frente al arco iluminado con nieve" />
+                  <small>Toca «Ocultar guía» cuando quieras seguir sin ayuda 🐧</small>
+                </aside>
+              </div>
+            </section>
+
+            <!-- Tarjeta celebratoria al completar las 9 piezas -->
+            <section id="day11-complete-card" class="day11-complete-card hidden" aria-live="polite">
+              <div class="day11-seal-row" aria-hidden="true">🎄🐧💛✨</div>
+              <span class="day11-complete-badge">✦ PUERTA 11 COMPLETADA · NUESTRO MOMENTO NAVIDEÑO ✦</span>
+              <h3 class="day11-complete-title">¡Lo armaste, mi Pinguicolochita!</h3>
+              <p id="day11-complete-stats" class="day11-complete-stats"></p>
+              <div class="day11-complete-body">
+                <p>
+                  Cada pieza contigo ha sido mi regalo favorito, mi amor. Ver esta foto nuestra brillando bajo las
+                  luces,
+                  el arco y la nieve me recuerda lo afortunado que soy de tenerte cerquita y compartir tantas noches
+                  mágicas
+                  juntos.
+                </p>
+                <p>
+                  Aunque las piezas se revuelvan, tú y yo siempre encontramos la forma de encajar perfecto. Te pinguiamo
+                  con todo mi corazón, hoy y en todas nuestras Navidades. 🐧💛🎄
+                </p>
+              </div>
+              <p class="day11-complete-sign">— Con todo mi amor, tu Pinguibaby 💛</p>
+
+              <div class="day11-complete-actions">
+                <button id="day11-wa-btn" class="day11-wa-btn" type="button">
+                  Mandarle mi reacción a Pinguibaby por WhatsApp 💛
+                </button>
+                <button id="day11-replay-btn" class="day11-secondary-pill" type="button">
+                  🔄 Volver a armar el rompecabezas
+                </button>
+              </div>
             </section>
           </div>
         </main>
@@ -2580,8 +2636,8 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261211f"></script>
-  <script src="js/app.js?v=20261211f"></script>
+  <script src="js/day8-assets.js?v=20261212i"></script>
+  <script src="js/app.js?v=20261212i"></script>
 </body>
 
 </html>

@@ -236,6 +236,8 @@
     "dia": 10,
     "tema": "chest",
     "titulo": "El Cofre de los Pingüinitos · 3 Meses",
+    "subtitulo": "3 Meses (04/09/2026) · Tiempo juntos y boleto para nuestra caja de novios",
+    "cancion": "Ojitos Lindos",
     "mensaje": "",
     "imagen": "img/puerta10-cofre.jpg",
     "link": "",
@@ -244,12 +246,15 @@
   },
   {
     "dia": 11,
-    "titulo": "",
+    "tema": "puzzle",
+    "titulo": "Nuestro Momento Navideño",
+    "subtitulo": "Rompecabezas 3×3 navideño de nuestra foto especial",
+    "cancion": "Gone Gone Gone",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta10-navidad.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Puzzle 🎄"
   },
   {
     "dia": 12,
