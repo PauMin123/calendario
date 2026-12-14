@@ -270,12 +270,15 @@
   },
   {
     "dia": 13,
-    "titulo": "",
+    "tema": "sky",
+    "titulo": "Nuestro Cielo de Pinguinavidad",
+    "subtitulo": "Constelación de 4 estrellas, corazón luminoso y promesa juntos",
+    "cancion": "Delicate — Taylor Swift",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/pinguinos.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Cielo ✨"
   },
   {
     "dia": 14,
