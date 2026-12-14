@@ -258,12 +258,15 @@
   },
   {
     "dia": 12,
-    "titulo": "",
+    "tema": "lights",
+    "titulo": "Luces de Pinguinavidad",
+    "subtitulo": "Cielo cálido y 5 luces doradas de cercanía para ti",
+    "cancion": "Te Quiero Tanto",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/pinguinos.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Luces ✨"
   },
   {
     "dia": 13,

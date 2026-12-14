@@ -24,7 +24,7 @@
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261212i" />
+  <link rel="stylesheet" href="css/styles.css?v=20261214b" />
 </head>
 
 <body>
@@ -2561,6 +2561,263 @@
         </main>
       </div>
 
+      <!-- Puerta 12: Enciende las luces de Pinguinavidad -->
+      <div id="day12-lights-view" class="day12-lights-view day12-fullscreen hidden"
+        aria-label="Puerta 12: Enciende las luces de Pinguinavidad">
+        <!-- Fondo cálido con partículas doradas -->
+        <div class="day12-backdrop-fx" aria-hidden="true">
+          <div class="day12-ambient-glow"></div>
+          <div class="day12-particles">
+            <span class="day12-particle" style="--px: 9%; --pdur: 10.5s; --pdel: -1.2s; --psz: 12px;">✦</span>
+            <span class="day12-particle" style="--px: 24%; --pdur: 12s; --pdel: -4.4s; --psz: 10px;">✧</span>
+            <span class="day12-particle" style="--px: 47%; --pdur: 9.8s; --pdel: -2.6s; --psz: 13px;">✦</span>
+            <span class="day12-particle" style="--px: 71%; --pdur: 11.4s; --pdel: -5.1s; --psz: 10px;">✧</span>
+            <span class="day12-particle" style="--px: 90%; --pdur: 9.6s; --pdel: -3.2s; --psz: 12px;">✦</span>
+          </div>
+        </div>
+
+        <!-- Barra superior flotante glassmorphism -->
+        <header class="day12-fs-topbar">
+          <div class="day12-fs-brand">
+            <div id="day12-penguin" class="day12-penguin" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <ellipse cx="60" cy="76" rx="27" ry="29" fill="#4A3520" />
+                <ellipse cx="60" cy="79" rx="18" ry="22" fill="#FDF8EE" />
+                <circle cx="60" cy="45" r="22" fill="#4A3520" />
+                <ellipse cx="60" cy="48" rx="16.5" ry="14.5" fill="#FDF8EE" />
+                <path d="M40 31 C49 11, 74 11, 82 28 L78 36 L42 36 Z" fill="#C59B27" stroke="#4A3520" stroke-width="1.6"
+                  stroke-linejoin="round" />
+                <rect x="38" y="29" width="42" height="9" rx="4.5" fill="#FDF8EE" stroke="#4A3520" stroke-width="1.5" />
+                <circle cx="84" cy="27" r="5.5" fill="#FFF3C4" stroke="#C59B27" stroke-width="1.5" />
+                <rect x="42" y="60" width="36" height="8" rx="4" fill="#B8333B" stroke="#4A3520" stroke-width="1.4" />
+                <circle cx="52" cy="46" r="3.2" fill="#2f2012" />
+                <circle cx="68" cy="46" r="3.2" fill="#2f2012" />
+                <ellipse cx="45" cy="51" rx="4.5" ry="2.6" fill="rgba(232, 138, 146, 0.72)" />
+                <ellipse cx="75" cy="51" rx="4.5" ry="2.6" fill="rgba(232, 138, 146, 0.72)" />
+                <path d="M56 50 L64 50 L60 55.5 Z" fill="#E5A238" stroke="#4A3520" stroke-width="1.1"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="day12-header-copy">
+              <span class="day12-kicker">✦ PUERTA 12 · 12 DE DICIEMBRE · PINGUINAVIDAD ✦</span>
+              <h2 class="day12-title">Enciende las luces de Pinguinavidad</h2>
+            </div>
+          </div>
+
+          <div class="day12-fs-actions">
+            <button id="day12-reset-btn" class="day12-mini-btn" type="button"
+              title="Apagar luces y volver a encenderlas">
+              🔄 <span class="day12-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day12-fs-back-btn" class="day12-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <!-- Escenario principal 100dvh -->
+        <main class="day12-stage">
+          <div class="day12-stage-inner">
+            <!-- Tarjeta principal con la escena acogedora + 5 luces interactivas -->
+            <section id="day12-scene-card" class="day12-scene-card"
+              aria-label="Escena interactiva de las 5 luces de Pinguinavidad">
+              <div class="day12-hud-row">
+                <span class="day12-dedication-pill">🐧 Pinguicolochita &amp; Pinguibaby · Siempre cerquita</span>
+                <span id="day12-progress-pill" class="day12-progress-pill">0 / 5 luces encendidas</span>
+              </div>
+
+              <p class="day12-intro-copy">
+                Toca cada lucecita dorada en el cielo de Pinguinavidad para encenderla y descubrir una notita pensada
+                especialmente para acompañarte hoy ✨
+              </p>
+
+              <!-- Escena nocturna navideña cálida y elegante -->
+              <div id="day12-sky-stage" class="day12-sky-stage">
+                <!-- Copitos de nieve suaves que caen despacio por la escena -->
+                <div class="day12-snowfall" aria-hidden="true">
+                  <span class="day12-flake" style="--fx: 8%; --fdur: 9.2s; --fdel: -1.4s; --fsz: 10px;">❄</span>
+                  <span class="day12-flake" style="--fx: 21%; --fdur: 11.4s; --fdel: -5.2s; --fsz: 8px;">•</span>
+                  <span class="day12-flake" style="--fx: 35%; --fdur: 10.2s; --fdel: -3.1s; --fsz: 11px;">❅</span>
+                  <span class="day12-flake" style="--fx: 52%; --fdur: 12.1s; --fdel: -7.4s; --fsz: 9px;">•</span>
+                  <span class="day12-flake" style="--fx: 67%; --fdur: 9.8s; --fdel: -2.6s; --fsz: 10px;">❄</span>
+                  <span class="day12-flake" style="--fx: 79%; --fdur: 11.6s; --fdel: -6.1s; --fsz: 8px;">•</span>
+                  <span class="day12-flake" style="--fx: 91%; --fdur: 10.6s; --fdel: -4.3s; --fsz: 11px;">❅</span>
+                </div>
+
+                <!-- Micro-estrellas titilantes en el cielo -->
+                <div class="day12-sky-twinkles" aria-hidden="true">
+                  <span class="day12-bg-twinkle" style="left: 7%; top: 16%; --tdur: 3.1s; --tdel: 0s;">✦</span>
+                  <span class="day12-bg-twinkle is-snow" style="left: 15%; top: 44%; --tdur: 4.2s; --tdel: -1.1s;">❄</span>
+                  <span class="day12-bg-twinkle" style="left: 27%; top: 12%; --tdur: 3.6s; --tdel: -0.6s;">·</span>
+                  <span class="day12-bg-twinkle is-snow" style="left: 36%; top: 52%; --tdur: 4.5s; --tdel: -2.2s;">✧</span>
+                  <span class="day12-bg-twinkle" style="left: 49%; top: 11%; --tdur: 2.9s; --tdel: -0.4s;">✦</span>
+                  <span class="day12-bg-twinkle is-snow" style="left: 63%; top: 48%; --tdur: 4.1s; --tdel: -1.7s;">❄</span>
+                  <span class="day12-bg-twinkle" style="left: 74%; top: 15%; --tdur: 3.4s; --tdel: -0.9s;">·</span>
+                  <span class="day12-bg-twinkle is-snow" style="left: 85%; top: 42%; --tdur: 4.3s; --tdel: -2.5s;">✧</span>
+                  <span class="day12-bg-twinkle" style="left: 92%; top: 18%; --tdur: 3.2s; --tdel: -1.4s;">✦</span>
+                  <span class="day12-bg-twinkle" style="left: 20%; top: 72%; --tdur: 3.8s; --tdel: -0.8s;">✧</span>
+                  <span class="day12-bg-twinkle" style="left: 80%; top: 70%; --tdur: 3.5s; --tdel: -1.9s;">✦</span>
+                </div>
+
+                <!-- Guirnalda curva punteada en dorado cálido -->
+                <svg class="day12-sky-cord" viewBox="0 0 640 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M 16 14 Q 168 62 320 26 T 624 14" fill="none" stroke="rgba(247, 227, 161, 0.56)"
+                    stroke-width="2" stroke-dasharray="5 5" />
+                </svg>
+
+                <!-- 5 lucecitas doradas con casquillo colgante, símbolo propio y etiqueta dulce -->
+                <div id="day12-lights-rack" class="day12-lights-rack" role="group"
+                  aria-label="Las 5 lucecitas de cercanía de Pinguinavidad">
+                  <button type="button" class="day12-star-btn" data-light-id="1" style="--float-del: 0s;"
+                    aria-pressed="false" aria-label="Encender luz 1: Tu brillo">
+                    <span class="day12-star-wire" aria-hidden="true"></span>
+                    <span class="day12-star-cap" aria-hidden="true"></span>
+                    <span class="day12-star-halo" aria-hidden="true"></span>
+                    <span class="day12-star-orb" aria-hidden="true">✨</span>
+                    <span class="day12-star-tag">Tu brillo</span>
+                  </button>
+
+                  <button type="button" class="day12-star-btn" data-light-id="2" style="--float-del: 0.45s;"
+                    aria-pressed="false" aria-label="Encender luz 2: En mi mente">
+                    <span class="day12-star-wire" aria-hidden="true"></span>
+                    <span class="day12-star-cap" aria-hidden="true"></span>
+                    <span class="day12-star-halo" aria-hidden="true"></span>
+                    <span class="day12-star-orb" aria-hidden="true">🐧</span>
+                    <span class="day12-star-tag">En mi mente</span>
+                  </button>
+
+                  <button type="button" class="day12-star-btn" data-light-id="3" style="--float-del: 0.9s;"
+                    aria-pressed="false" aria-label="Encender luz 3: Contigo">
+                    <span class="day12-star-wire" aria-hidden="true"></span>
+                    <span class="day12-star-cap" aria-hidden="true"></span>
+                    <span class="day12-star-halo" aria-hidden="true"></span>
+                    <span class="day12-star-orb" aria-hidden="true">🌟</span>
+                    <span class="day12-star-tag">Contigo</span>
+                  </button>
+
+                  <button type="button" class="day12-star-btn" data-light-id="4" style="--float-del: 1.35s;"
+                    aria-pressed="false" aria-label="Encender luz 4: Mi hogar">
+                    <span class="day12-star-wire" aria-hidden="true"></span>
+                    <span class="day12-star-cap" aria-hidden="true"></span>
+                    <span class="day12-star-halo" aria-hidden="true"></span>
+                    <span class="day12-star-orb" aria-hidden="true">💛</span>
+                    <span class="day12-star-tag">Mi hogar</span>
+                  </button>
+
+                  <button type="button" class="day12-star-btn" data-light-id="5" style="--float-del: 1.8s;"
+                    aria-pressed="false" aria-label="Encender luz 5: Mismo cielo">
+                    <span class="day12-star-wire" aria-hidden="true"></span>
+                    <span class="day12-star-cap" aria-hidden="true"></span>
+                    <span class="day12-star-halo" aria-hidden="true"></span>
+                    <span class="day12-star-orb" aria-hidden="true">🎄</span>
+                    <span class="day12-star-tag">Mismo cielo</span>
+                  </button>
+                </div>
+
+                <!-- Parejita de pingüinitos con gorrito navideño y reflejo de luz cálida en la base -->
+                <div id="day12-cozy-penguins" class="day12-cozy-penguins" aria-hidden="true">
+                  <div class="day12-warm-reflection"></div>
+                  <svg class="day12-couple-svg" viewBox="0 0 240 120" fill="none">
+                    <!-- Halo dorado cálido detrás de los pingüinitos -->
+                    <ellipse cx="120" cy="74" rx="82" ry="38" fill="rgba(247, 227, 161, 0.22)" />
+                    <!-- Pingüinito izquierda -->
+                    <g class="day12-p-left">
+                      <ellipse cx="90" cy="78" rx="25" ry="27" fill="#4A3520" />
+                      <ellipse cx="91" cy="81" rx="16.5" ry="20" fill="#FDF8EE" />
+                      <circle cx="90" cy="48" r="20" fill="#4A3520" />
+                      <ellipse cx="91" cy="51" rx="15" ry="13.2" fill="#FDF8EE" />
+                      <path d="M72 35 C80 18, 102 18, 110 33 L106 40 L74 40 Z" fill="#B8333B" stroke="#4A3520"
+                        stroke-width="1.4" />
+                      <rect x="70" y="34" width="38" height="8" rx="4" fill="#FDF8EE" stroke="#4A3520" stroke-width="1.3" />
+                      <circle cx="112" cy="31" r="4.8" fill="#FFF3C4" stroke="#C59B27" stroke-width="1.3" />
+                      <rect x="74" y="61" width="32" height="7" rx="3.5" fill="#C59B27" stroke="#4A3520" stroke-width="1.2" />
+                      <circle cx="84" cy="49" r="2.8" fill="#2f2012" />
+                      <circle cx="98" cy="49" r="2.8" fill="#2f2012" />
+                      <ellipse cx="78" cy="54" rx="3.8" ry="2.2" fill="rgba(232, 138, 146, 0.72)" />
+                      <path d="M88 53 L95 53 L91.5 58 Z" fill="#E5A238" stroke="#4A3520" stroke-width="1" />
+                      <ellipse cx="77" cy="105" rx="7" ry="3.5" fill="#E5A238" />
+                      <ellipse cx="101" cy="105" rx="7" ry="3.5" fill="#E5A238" />
+                    </g>
+                    <!-- Pingüinito derecha -->
+                    <g class="day12-p-right">
+                      <ellipse cx="150" cy="79" rx="24" ry="26" fill="#4A3520" />
+                      <ellipse cx="149" cy="82" rx="15.8" ry="19" fill="#FDF8EE" />
+                      <circle cx="150" cy="50" r="19" fill="#4A3520" />
+                      <ellipse cx="149" cy="53" rx="14.2" ry="12.5" fill="#FDF8EE" />
+                      <path d="M132 37 C140 20, 161 20, 168 35 L165 42 L134 42 Z" fill="#C59B27" stroke="#4A3520"
+                        stroke-width="1.4" />
+                      <rect x="131" y="36" width="36" height="7.5" rx="3.8" fill="#FDF8EE" stroke="#4A3520"
+                        stroke-width="1.3" />
+                      <circle cx="171" cy="33" r="4.5" fill="#FFF3C4" stroke="#B8333B" stroke-width="1.3" />
+                      <rect x="134" y="63" width="31" height="7" rx="3.5" fill="#B8333B" stroke="#4A3520" stroke-width="1.2" />
+                      <circle cx="142" cy="51" r="2.7" fill="#2f2012" />
+                      <circle cx="156" cy="51" r="2.7" fill="#2f2012" />
+                      <ellipse cx="161" cy="55" rx="3.8" ry="2.2" fill="rgba(232, 138, 146, 0.72)" />
+                      <path d="M145 55 L152 55 L148.5 59.5 Z" fill="#E5A238" stroke="#4A3520" stroke-width="1" />
+                      <ellipse cx="139" cy="105" rx="6.8" ry="3.4" fill="#E5A238" />
+                      <ellipse cx="161" cy="105" rx="6.8" ry="3.4" fill="#E5A238" />
+                    </g>
+                    <!-- Corazoncito entre ambos -->
+                    <path class="day12-mid-heart"
+                      d="M120 55 C116 49, 108 50, 108 56 C108 62, 120 69, 120 69 C120 69, 132 62, 132 56 C132 50, 124 49, 120 55 Z"
+                      fill="#F7E3A1" stroke="#C59B27" stroke-width="1.2" />
+                  </svg>
+                </div>
+
+                <!-- Capa de destellos ascendentes dentro de la escena -->
+                <div id="day12-burst-layer" class="day12-burst-layer" aria-hidden="true"></div>
+              </div>
+
+              <!-- Tarjeta tipo nota / pergamino luminoso con ícono, número de luz y notita -->
+              <article id="day12-note-stage" class="day12-note-stage" role="region" aria-live="polite"
+                aria-label="Notita de cercanía descubierta">
+                <div class="day12-note-frame">
+                  <div class="day12-note-top">
+                    <span id="day12-note-icon" class="day12-note-icon" aria-hidden="true">✨</span>
+                    <span id="day12-note-badge" class="day12-note-badge">TOQUE DE LUZ · PINGUINAVIDAD</span>
+                  </div>
+                  <h3 id="day12-note-title" class="day12-note-title">Enciende tu primera lucecita dorada</h3>
+                  <div class="day12-note-divider" aria-hidden="true"><span>✦</span></div>
+                  <p id="day12-note-body" class="day12-note-body">
+                    Cada estrellita guarda un recordatorio de cuánto vales y de lo presente que estoy contigo en cada
+                    momento, aunque hoy nos toque extrañarnos un poquito. 🐧💛
+                  </p>
+                </div>
+              </article>
+            </section>
+
+            <!-- Cierre iluminado más íntimo y romántico al completar las 5 luces -->
+            <section id="day12-final-card" class="day12-final-card hidden" aria-live="polite">
+              <div class="day12-seal-row" aria-hidden="true">✨🐧💛✨</div>
+              <span class="day12-final-badge">✦ 5 / 5 LUCES ENCENDIDAS · PINGUINAVIDAD ILUMINADA ✦</span>
+              <h3 class="day12-final-title">Aunque no estemos frente a frente, mi luz siempre te abraza</h3>
+              <div class="day12-final-body">
+                <p>
+                  Mi Pinguicolochita preciosa, hoy encendiste todas las lucecitas de Pinguinavidad, y quiero que cada
+                  destello te recuerde lo inmensamente valiosa, única y amada que eres. Para mí no eres solo un día bonito:
+                  eres el latido cálido que ilumina incluso mis tardes más tranquilas.
+                </p>
+                <p>
+                  Aunque haya días en los que la distancia o las rutinas no nos dejen vernos frente a frente, mi cariño
+                  sigue pegadito al tuyo: en cada pensamiento, en cada sonrisa tuya que imagino y en cada abrazo que nos
+                  guardamos para el próximo encuentro. Te pinguiamo con todo mi corazón. 🐧💛🎄
+                </p>
+              </div>
+              <p class="day12-final-sign">— Siempre cerquita de ti, tu Pinguibaby 💛</p>
+
+              <div class="day12-final-actions">
+                <button id="day12-wa-btn" class="day12-wa-btn" type="button">
+                  Mandarle mi reacción a Pinguibaby por WhatsApp 💛
+                </button>
+                <button id="day12-replay-btn" class="day12-secondary-pill" type="button">
+                  🔄 Volver a encender las luces
+                </button>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -2636,8 +2893,8 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261212i"></script>
-  <script src="js/app.js?v=20261212i"></script>
+  <script src="js/day8-assets.js?v=20261214b"></script>
+  <script src="js/app.js?v=20261214b"></script>
 </body>
 
 </html>

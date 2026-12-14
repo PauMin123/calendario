@@ -24,6 +24,7 @@
   const STORAGE_DAY9_MAGIC_SNOW_KEY = 'pinguinavidad_dia9_nieve_magica_v1';
   const STORAGE_DAY10_CHEST_KEY = 'pinguinavidad_dia10_cofre_v2';
   const STORAGE_DAY11_PUZZLE_KEY = 'pinguinavidad_dia11_puzzle_v1';
+  const STORAGE_DAY12_LIGHTS_KEY = 'pinguinavidad_dia12_luces_v1';
 
   const params = new URLSearchParams(window.location.search);
   const isTestMode = params.get('test') === '1';
@@ -329,6 +330,23 @@
   const day11CompleteStats = document.getElementById('day11-complete-stats');
   const day11WaBtn = document.getElementById('day11-wa-btn');
   const day11ReplayBtn = document.getElementById('day11-replay-btn');
+  const day12LightsView = document.getElementById('day12-lights-view');
+  const day12Penguin = document.getElementById('day12-penguin');
+  const day12FsBackBtn = document.getElementById('day12-fs-back-btn');
+  const day12ResetBtn = document.getElementById('day12-reset-btn');
+  const day12SceneCard = document.getElementById('day12-scene-card');
+  const day12ProgressPill = document.getElementById('day12-progress-pill');
+  const day12StarButtons = document.querySelectorAll('#day12-lights-rack .day12-star-btn');
+  const day12CozyPenguins = document.getElementById('day12-cozy-penguins');
+  const day12BurstLayer = document.getElementById('day12-burst-layer');
+  const day12NoteStage = document.getElementById('day12-note-stage');
+  const day12NoteIcon = document.getElementById('day12-note-icon');
+  const day12NoteBadge = document.getElementById('day12-note-badge');
+  const day12NoteTitle = document.getElementById('day12-note-title');
+  const day12NoteBody = document.getElementById('day12-note-body');
+  const day12FinalCard = document.getElementById('day12-final-card');
+  const day12WaBtn = document.getElementById('day12-wa-btn');
+  const day12ReplayBtn = document.getElementById('day12-replay-btn');
   const day9DecorDrawer = document.getElementById('day9-decor-drawer');
   const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
   const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
@@ -480,6 +498,12 @@
       src: 'musica/Gone%20gone%20gone.mp3',
       startAt: 0,
     },
+    door12: {
+      titulo: 'Te Quiero Tanto',
+      title: 'Te Quiero Tanto',
+      src: 'musica/Te%20quiero%20tanto.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -495,6 +519,7 @@
     9: doorTracks.door9,
     10: doorTracks.door10,
     11: doorTracks.door11,
+    12: doorTracks.door12,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -6646,6 +6671,11 @@
       clearTimeout(day10OpeningTimer);
       day10OpeningTimer = null;
     }
+    if (day12GreetTimer) {
+      clearTimeout(day12GreetTimer);
+      day12GreetTimer = null;
+    }
+    if (day12CozyPenguins) day12CozyPenguins.classList.remove('is-greeting');
     if (day10GlowBoostTimer) {
       clearTimeout(day10GlowBoostTimer);
       day10GlowBoostTimer = null;
@@ -6685,6 +6715,11 @@
       clearTimeout(day10OpeningTimer);
       day10OpeningTimer = null;
     }
+    if (day12GreetTimer) {
+      clearTimeout(day12GreetTimer);
+      day12GreetTimer = null;
+    }
+    if (day12CozyPenguins) day12CozyPenguins.classList.remove('is-greeting');
     if (day10ArtStage) day10ArtStage.classList.remove('is-opening', 'is-glow-boost');
     day10ChestState = loadDay10ChestState();
     if (!day10ChestState.chestOpened) {
@@ -7320,6 +7355,296 @@
     });
   }
 
+  /* =========================================================
+     PUERTA 12 · ENCIENDE LAS LUCES DE PINGUINAVIDAD
+     ========================================================= */
+  const DAY12_LIGHTS_NOTES = {
+    1: {
+      icon: '✨',
+      badge: 'LUZ 1 DE 5 · TU BRILLO ÚNICO',
+      title: 'Eres más valiosa de lo que imaginas',
+      body: 'Aunque hoy no estemos cerquita físicamente, nunca olvides lo muchísimo que vales: tu forma de ser, tu risa y tu corazón tan lindo iluminan mis días desde lejos. 💛',
+    },
+    2: {
+      icon: '🐧',
+      badge: 'LUZ 2 DE 5 · SIEMPRE EN MI MENTE',
+      title: 'Pienso en ti en cada momentito',
+      body: 'Cuando sientas el día pesado o un poquito solitario, acuérdate de que aquí hay un Pinguibaby pensando en ti, orgulloso de quién eres y deseando abrazarte fuerte. 🐧✨',
+    },
+    3: {
+      icon: '🌟',
+      badge: 'LUZ 3 DE 5 · CONTIGO EN CADA PASO',
+      title: 'Caminamos juntitos incluso a la distancia',
+      body: 'No hace falta estar en el mismo lugar para sentirnos cerca; en cada mensaje, en cada canción y en cada oración del día voy caminando a tu lado y echándote porras. 💛',
+    },
+    4: {
+      icon: '💛',
+      badge: 'LUZ 4 DE 5 · MI LUGAR SEGURO',
+      title: 'Bastante, suficiente y amada tal como eres',
+      body: 'Eres mi Pinguicolochita preciosa, suficiente tal como eres, valiosa como nadie y el lugar más bonito al que mi corazón siempre quiere volver. ✨',
+    },
+    5: {
+      icon: '🎄',
+      badge: 'LUZ 5 DE 5 · LA MISMA LUZ NOS ABRAZA',
+      title: 'Nos acompaña el mismo cielo hasta vernos',
+      body: 'Mira esta lucecita y recuerda que compartimos el mismo cielo: aunque pasen las horas sin vernos, mi cariño te abraza en cada instante hasta nuestro próximo encuentro. 🐧🎄💛',
+    },
+  };
+  let day12GreetTimer = null;
+  let day12LightsState = {
+    litLights: [],
+    activeLightId: null,
+  };
+
+  function loadDay12LightsState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DAY12_LIGHTS_KEY);
+      if (!raw) return { litLights: [], activeLightId: null };
+      const parsed = JSON.parse(raw);
+      const validIds = Array.isArray(parsed?.litLights)
+        ? [...new Set(parsed.litLights.map(Number).filter((n) => n >= 1 && n <= 5))]
+        : [];
+      const activeId =
+        validIds.includes(Number(parsed?.activeLightId))
+          ? Number(parsed.activeLightId)
+          : validIds.length > 0
+            ? validIds[validIds.length - 1]
+            : null;
+      return {
+        litLights: validIds,
+        activeLightId: activeId,
+      };
+    } catch {
+      return { litLights: [], activeLightId: null };
+    }
+  }
+
+  function saveDay12LightsState(stateObj) {
+    try {
+      localStorage.setItem(
+        STORAGE_DAY12_LIGHTS_KEY,
+        JSON.stringify({
+          litLights: Array.isArray(stateObj.litLights) ? stateObj.litLights : [],
+          activeLightId: stateObj.activeLightId || null,
+        })
+      );
+    } catch { }
+  }
+
+  function celebrateDay12Penguin() {
+    if (day12Penguin) {
+      day12Penguin.classList.remove('is-celebrating');
+      void day12Penguin.offsetWidth;
+      day12Penguin.classList.add('is-celebrating');
+    }
+    if (day12CozyPenguins) {
+      day12CozyPenguins.classList.remove('is-greeting');
+      void day12CozyPenguins.offsetWidth;
+      day12CozyPenguins.classList.add('is-greeting');
+      if (day12GreetTimer) clearTimeout(day12GreetTimer);
+      day12GreetTimer = setTimeout(() => {
+        if (day12CozyPenguins) day12CozyPenguins.classList.remove('is-greeting');
+      }, 950);
+    }
+  }
+
+  function spawnDay12SkySparks(count = 22) {
+    if (!day12BurstLayer) return;
+    day12BurstLayer.innerHTML = '';
+    const glyphs = ['✦', '✧', '✨', '⭐', '💛'];
+    for (let i = 0; i < count; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'day12-sky-spark';
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.setProperty('--sx', `${8 + Math.random() * 84}%`);
+      sp.style.setProperty('--sy', `${18 + Math.random() * 58}%`);
+      sp.style.setProperty('--ssz', `${11 + Math.round(Math.random() * 11)}px`);
+      sp.style.setProperty('--sdur', `${1.4 + Math.random() * 1.1}s`);
+      sp.style.setProperty('--sdel', `${(Math.random() * 0.45).toFixed(2)}s`);
+      sp.style.setProperty('--sdrift', `${Math.round((Math.random() - 0.5) * 76)}px`);
+      day12BurstLayer.appendChild(sp);
+    }
+    setTimeout(() => {
+      if (day12BurstLayer) day12BurstLayer.innerHTML = '';
+    }, 3000);
+  }
+
+  function renderDay12LightsUI(options = {}) {
+    const { justLitId = null, justCompletedAll = false, noteChanged = false } = options;
+    const litSet = new Set(day12LightsState.litLights || []);
+    const litCount = litSet.size;
+    const allLit = litCount >= 5;
+
+    if (day12LightsView) {
+      day12LightsView.classList.toggle('is-all-lit', allLit);
+    }
+    if (day12SceneCard) {
+      day12SceneCard.classList.toggle('is-all-lit', allLit);
+      day12SceneCard.style.setProperty('--day12-warmth', (litCount / 5).toFixed(2));
+      day12SceneCard.dataset.litCount = String(litCount);
+    }
+    if (day12ProgressPill) {
+      day12ProgressPill.textContent = allLit
+        ? '5 / 5 luces encendidas ✨'
+        : `${litCount} / 5 luces encendidas`;
+      day12ProgressPill.classList.toggle('is-done', allLit);
+    }
+
+    day12StarButtons.forEach((btn) => {
+      const id = Number(btn.dataset.lightId);
+      const isLit = litSet.has(id);
+      const isActive = day12LightsState.activeLightId === id;
+      btn.classList.toggle('is-lit', isLit);
+      btn.classList.toggle('is-active-note', isLit && isActive);
+      btn.classList.toggle('is-just-lit', justLitId === id);
+      btn.setAttribute('aria-pressed', isLit ? 'true' : 'false');
+    });
+
+    const activeNote =
+      day12LightsState.activeLightId && DAY12_LIGHTS_NOTES[day12LightsState.activeLightId]
+        ? DAY12_LIGHTS_NOTES[day12LightsState.activeLightId]
+        : null;
+
+    if (day12NoteStage && day12NoteBadge && day12NoteTitle && day12NoteBody) {
+      day12NoteStage.classList.toggle('is-has-note', Boolean(activeNote));
+      if (activeNote) {
+        if (day12NoteIcon) day12NoteIcon.textContent = activeNote.icon || '✨';
+        day12NoteBadge.textContent = activeNote.badge;
+        day12NoteTitle.textContent = activeNote.title;
+        day12NoteBody.textContent = activeNote.body;
+      } else {
+        if (day12NoteIcon) day12NoteIcon.textContent = '✨';
+        day12NoteBadge.textContent = 'TOQUE DE LUZ · PINGUINAVIDAD';
+        day12NoteTitle.textContent = 'Enciende tu primera lucecita dorada';
+        day12NoteBody.textContent =
+          'Cada estrellita guarda un recordatorio de cuánto vales y de lo presente que estoy contigo en cada momento, aunque hoy nos toque extrañarnos un poquito. 🐧💛';
+      }
+      if (noteChanged) {
+        day12NoteStage.classList.remove('is-note-swap');
+        void day12NoteStage.offsetWidth;
+        day12NoteStage.classList.add('is-note-swap');
+      }
+    }
+
+    if (day12FinalCard) {
+      day12FinalCard.classList.toggle('hidden', !allLit);
+      if (justCompletedAll) {
+        day12FinalCard.classList.remove('is-just-revealed');
+        void day12FinalCard.offsetWidth;
+        day12FinalCard.classList.add('is-just-revealed');
+        setTimeout(() => {
+          if (day12FinalCard && !day12FinalCard.classList.contains('hidden')) {
+            day12FinalCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 420);
+      }
+    }
+  }
+
+  function resetDay12Lights() {
+    if (day12GreetTimer) {
+      clearTimeout(day12GreetTimer);
+      day12GreetTimer = null;
+    }
+    if (day12CozyPenguins) day12CozyPenguins.classList.remove('is-greeting');
+    day12LightsState = { litLights: [], activeLightId: null };
+    try {
+      localStorage.removeItem(STORAGE_DAY12_LIGHTS_KEY);
+    } catch { }
+    if (day12BurstLayer) day12BurstLayer.innerHTML = '';
+    renderDay12LightsUI({ noteChanged: true });
+    const stageEl = day12LightsView ? day12LightsView.querySelector('.day12-stage') : null;
+    if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDay12LightsView() {
+    day12LightsState = loadDay12LightsState();
+    renderDay12LightsUI();
+    const stageEl = day12LightsView ? day12LightsView.querySelector('.day12-stage') : null;
+    if (stageEl) stageEl.scrollTop = 0;
+
+    try {
+      playSongForDay(12);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
+  if (day12FsBackBtn) {
+    day12FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
+
+  if (day12ResetBtn) {
+    day12ResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay12Lights();
+    });
+  }
+
+  if (day12ReplayBtn) {
+    day12ReplayBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay12Lights();
+    });
+  }
+
+  day12StarButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.lightId);
+      if (!id || !DAY12_LIGHTS_NOTES[id]) return;
+
+      const currentLit = new Set(day12LightsState.litLights || []);
+      const isNewLight = !currentLit.has(id);
+      if (isNewLight) {
+        currentLit.add(id);
+      }
+      const nextLit = [...currentLit].sort((a, b) => a - b);
+      const justCompletedAll = isNewLight && nextLit.length >= 5;
+
+      day12LightsState = {
+        litLights: nextLit,
+        activeLightId: id,
+      };
+      saveDay12LightsState(day12LightsState);
+
+      spawnDay10ElementSparks(btn, isNewLight ? 11 : 6);
+      celebrateDay12Penguin();
+      if (justCompletedAll) {
+        playMagicBell();
+        spawnDay12SkySparks(28);
+      } else {
+        playSparkleTap();
+        if (isNewLight) spawnDay12SkySparks(10);
+      }
+
+      renderDay12LightsUI({
+        justLitId: isNewLight ? id : null,
+        justCompletedAll,
+        noteChanged: true,
+      });
+    });
+  });
+
+  if (day12WaBtn) {
+    day12WaBtn.addEventListener('click', () => {
+      playMagicBell();
+      const msg = [
+        'Hola mi amor Pinguibaby 🐧💛 ¡Acabo de abrir la Puerta 12 ("Enciende las luces de Pinguinavidad") y encendí las 5 lucecitas! ✨',
+        '',
+        'Me encantaron todas las notitas de cercanía para acompañarme y recordarme cuánto valgo y que siempre estás presente conmigo 💛',
+        '',
+        '¡Nuestra luz de Pinguinavidad brilla hermoso! Te pinguiamo muchísimo 🐧🎄✨',
+      ].join('\n');
+      window.open(
+        `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  }
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -7337,12 +7662,14 @@
     const hasDay9Tree = item.tema === 'tree' || item.dia === 9;
     const hasDay10Chest = item.tema === 'chest' || item.dia === 10;
     const hasDay11Puzzle = item.tema === 'puzzle' || item.dia === 11;
+    const hasDay12Lights = item.tema === 'lights' || item.dia === 12;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
     document.body.classList.toggle('modal-day9-open', hasDay9Tree);
     document.body.classList.toggle('modal-day10-open', hasDay10Chest);
     document.body.classList.toggle('modal-day11-open', hasDay11Puzzle);
+    document.body.classList.toggle('modal-day12-open', hasDay12Lights);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -7358,6 +7685,7 @@
       modalCardEl.classList.toggle('theme-day9-tree', hasDay9Tree);
       modalCardEl.classList.toggle('theme-day10-chest', hasDay10Chest);
       modalCardEl.classList.toggle('theme-day11-puzzle', hasDay11Puzzle);
+      modalCardEl.classList.toggle('theme-day12-lights', hasDay12Lights);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -7370,8 +7698,28 @@
 
     if (day10ChestView) day10ChestView.classList.add('hidden');
     if (day11PuzzleView) day11PuzzleView.classList.add('hidden');
+    if (day12LightsView) day12LightsView.classList.add('hidden');
 
-    if (hasDay11Puzzle && day11PuzzleView) {
+    if (hasDay12Lights && day12LightsView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day12LightsView.classList.remove('hidden');
+      openDay12LightsView();
+    } else if (hasDay11Puzzle && day11PuzzleView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       activeScrapItems = null;
@@ -7624,9 +7972,10 @@
     if (day9TreeView) day9TreeView.classList.add('hidden');
     if (day10ChestView) day10ChestView.classList.add('hidden');
     if (day11PuzzleView) day11PuzzleView.classList.add('hidden');
+    if (day12LightsView) day12LightsView.classList.add('hidden');
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -7645,6 +7994,11 @@
       clearTimeout(day10OpeningTimer);
       day10OpeningTimer = null;
     }
+    if (day12GreetTimer) {
+      clearTimeout(day12GreetTimer);
+      day12GreetTimer = null;
+    }
+    if (day12CozyPenguins) day12CozyPenguins.classList.remove('is-greeting');
     if (day9ExportToast) day9ExportToast.classList.add('hidden');
     closeDay9GiftCard();
     closeDay9StarModal();
@@ -7653,6 +8007,7 @@
       'modal-day9-open',
       'modal-day10-open',
       'modal-day11-open',
+      'modal-day12-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -7667,6 +8022,7 @@
         'theme-day9-tree',
         'theme-day10-chest',
         'theme-day11-puzzle',
+        'theme-day12-lights',
         'is-vinyl-open'
       );
     }
@@ -11284,7 +11640,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261212i', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261214b', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -11568,6 +11924,18 @@
             link: '',
             especial: true,
             etiqueta: 'Puzzle 🎄',
+          };
+        }
+        if (dia === 12) {
+          return {
+            dia: 12,
+            tema: 'lights',
+            titulo: 'Luces de Pinguinavidad',
+            mensaje: '',
+            imagen: 'img/pinguinos.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Luces ✨',
           };
         }
         return {
