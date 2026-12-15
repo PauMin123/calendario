@@ -24,7 +24,7 @@
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261217j" />
+  <link rel="stylesheet" href="css/styles.css?v=20261218g" />
 </head>
 
 <body>
@@ -3165,6 +3165,165 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 15: Pista de Patinaje Bajo la Aurora Boreal (100dvh) -->
+      <div id="day15-skate-view" class="day15-skate-view day15-fullscreen hidden" aria-live="polite">
+        <canvas id="day15-bg-stars" class="day15-bg-stars" aria-hidden="true"></canvas>
+
+        <!-- Lluvia mágica al completar el corazón gigante en el hielo -->
+        <div id="day15-magic-overlay" class="day15-magic-overlay" aria-hidden="true">
+          <canvas id="day15-celebration-canvas" class="day15-celebration-canvas"></canvas>
+          <div class="day15-magic-banner">⛸️❤️ ¡Corazón trazado bajo la Aurora! 🐧✨</div>
+        </div>
+
+        <header class="day15-fs-topbar">
+          <div class="day15-fs-brand">
+            <div class="day15-topbar-badge" aria-hidden="true">🌌</div>
+            <div class="day15-header-copy">
+              <span class="day15-kicker">✦ PINGUINAVIDAD • DÍA 15 ✦</span>
+              <h2 class="day15-topbar-title">Pista de Patinaje Bajo la Aurora</h2>
+            </div>
+          </div>
+
+          <div class="day15-fs-actions">
+            <button id="day15-reset-btn" class="day15-mini-btn" type="button"
+              title="Reiniciar la pista de hielo">
+              🔄 <span class="day15-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day15-fs-back-btn" class="day15-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day15-stage">
+          <main class="day15-main">
+            <!-- Encabezado -->
+            <header class="day15-hero-header">
+              <div class="day15-date-badge">
+                <span>🌌</span> Pinguinavidad • Día 15
+              </div>
+              <h1 class="day15-hero-title">
+                Pista de Patinaje Bajo la Aurora
+              </h1>
+              <p class="day15-hero-subtitle">
+                Desliza tu dedo sobre el hielo o toca para guiarlos y trazar un corazón dorado
+              </p>
+            </header>
+
+            <!-- Progreso 0/5 -> 5/5 -->
+            <div class="day15-progress-pill">
+              <div class="day15-skate-track" id="day15-skate-track">
+                <span class="day15-skate-dot">✨</span>
+                <span class="day15-skate-dot">✨</span>
+                <span class="day15-skate-dot">✨</span>
+                <span class="day15-skate-dot">✨</span>
+                <span class="day15-skate-dot">✨</span>
+              </div>
+              <span id="day15-counter-text">0/5</span>
+            </div>
+
+            <!-- Escenario Interactivo de Patinaje -->
+            <section class="day15-rink-stage">
+              <div class="day15-rink-wrapper" id="day15-rink-wrapper"
+                title="Toca para que los pingüinitos den una pirueta sobre el hielo">
+                <canvas id="day15-rink-canvas" class="day15-rink-canvas"></canvas>
+                <div class="day15-spin-toast" id="day15-spin-toast"></div>
+              </div>
+            </section>
+
+            <!-- Controles principales -->
+            <div class="day15-controls">
+              <button id="day15-btn-pirouette" type="button" class="day15-btn-pirouette">
+                Dar pirueta ⛸️✨
+              </button>
+              <button id="day15-btn-sound" type="button" title="Activar o silenciar sonido"
+                class="day15-btn-sound" aria-label="Activar o silenciar sonido">
+                🔔
+              </button>
+            </div>
+
+            <p class="day15-drag-hint">
+              Desliza sobre la pista o toca el botón para iluminar cada tramo dorado del corazón
+            </p>
+
+            <!-- Mensajitos desbloqueados -->
+            <section id="day15-notes-section" class="day15-notes-section hidden">
+              <div class="day15-notes-kicker">
+                ✨ Estrellitas trazadas en el hielo
+              </div>
+              <div id="day15-notes-list" class="day15-notes-list"></div>
+            </section>
+
+            <!-- Interacción Final: Deseo a la Aurora Boreal -->
+            <section id="day15-final-letter" class="day15-final-letter hidden" aria-live="polite">
+              <div class="day15-final-badge">
+                🌌 Puerta 15 • Deseo a la Aurora Boreal
+              </div>
+
+              <h2 class="day15-final-title">
+                <span>✨</span>
+                <span>Pide un deseo bajo nuestra aurora</span>
+                <span>🌌</span>
+              </h2>
+
+              <p class="day15-final-intro">
+                Nuestro corazón dorado ya brilla en el hielo con <strong class="day15-ps-gold">P + S</strong>.
+                Escribe aquí un deseo para nosotros dos en esta Navidad o para el próximo año y envíalo al cielo:
+              </p>
+
+              <!-- Formulario luminoso para escribir el deseo -->
+              <div id="day15-wish-form-box" class="day15-wish-form-box">
+                <div class="day15-wish-input-wrap">
+                  <textarea id="day15-wish-input" class="day15-wish-input" rows="3" maxlength="240"
+                    placeholder="Escribe tu deseo para nosotros dos aquí... (ej. Seguir cumpliendo sueños juntos y vernos muy pronto ❤️)"></textarea>
+                  <span id="day15-wish-char-count" class="day15-wish-char-count">0/240</span>
+                </div>
+
+                <p id="day15-wish-error-msg" class="day15-wish-error-msg hidden">
+                  Escribe primero tu deseo para enviarlo a la aurora ✨
+                </p>
+
+                <button id="day15-btn-send-wish" type="button" class="day15-btn-send-wish">
+                  <span>Enviar deseo al cielo</span>
+                  <span>🌌✨</span>
+                </button>
+              </div>
+
+              <!-- Tarjeta luminosa cuando el deseo sube a la aurora -->
+              <div id="day15-wish-sent-box" class="day15-wish-sent-box hidden">
+                <div class="day15-wish-sent-kicker">
+                  <span>🌠</span> Tu deseo ya brilla en nuestra aurora boreal
+                </div>
+
+                <blockquote id="day15-sent-wish-quote" class="day15-sent-wish-quote"></blockquote>
+
+                <div class="day15-wish-emojis" aria-hidden="true">
+                  <span>🐧</span><span>💚</span><span>✨</span><span>💛</span><span>🐧</span>
+                </div>
+
+                <a id="day15-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                  class="day15-btn-whatsapp">
+                  <span>Mandarte mi deseo por WhatsApp</span>
+                  <span>💬❤️</span>
+                </a>
+
+                <button id="day15-btn-copy-wish" type="button" class="day15-btn-copy-wish">
+                  Copiar mensaje con emojis 📋✨
+                </button>
+
+                <p id="day15-copy-feedback" class="day15-copy-feedback hidden">
+                  ¡Mensaje copiado! Solo pégalo en WhatsApp ❤️
+                </p>
+
+                <button id="day15-btn-edit-wish" type="button" class="day15-btn-edit-wish">
+                  Cambiar o agregar algo a mi deseo ✏️
+                </button>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -3240,8 +3399,8 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261217j"></script>
-  <script src="js/app.js?v=20261217j"></script>
+  <script src="js/day8-assets.js?v=20261218g"></script>
+  <script src="js/app.js?v=20261218g"></script>
 </body>
 
 </html>

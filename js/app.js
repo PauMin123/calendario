@@ -403,6 +403,33 @@
   const day14PngDirectLink = document.getElementById('day14-png-direct-link');
   const day14PngShareBtn = document.getElementById('day14-png-share-btn');
   const day14WaBtn = document.getElementById('day14-wa-btn');
+  const day15SkateView = document.getElementById('day15-skate-view');
+  const day15FsBackBtn = document.getElementById('day15-fs-back-btn');
+  const day15ResetBtn = document.getElementById('day15-reset-btn');
+  const day15BgStars = document.getElementById('day15-bg-stars');
+  const day15RinkWrapper = document.getElementById('day15-rink-wrapper');
+  const day15RinkCanvas = document.getElementById('day15-rink-canvas');
+  const day15BtnPirouette = document.getElementById('day15-btn-pirouette');
+  const day15BtnSound = document.getElementById('day15-btn-sound');
+  const day15CounterText = document.getElementById('day15-counter-text');
+  const day15SkateDots = document.querySelectorAll('#day15-skate-track .day15-skate-dot');
+  const day15SpinToast = document.getElementById('day15-spin-toast');
+  const day15NotesSection = document.getElementById('day15-notes-section');
+  const day15NotesList = document.getElementById('day15-notes-list');
+  const day15MagicOverlay = document.getElementById('day15-magic-overlay');
+  const day15CelebrationCanvas = document.getElementById('day15-celebration-canvas');
+  const day15FinalLetter = document.getElementById('day15-final-letter');
+  const day15WishFormBox = document.getElementById('day15-wish-form-box');
+  const day15WishInput = document.getElementById('day15-wish-input');
+  const day15WishCharCount = document.getElementById('day15-wish-char-count');
+  const day15WishErrorMsg = document.getElementById('day15-wish-error-msg');
+  const day15BtnSendWish = document.getElementById('day15-btn-send-wish');
+  const day15WishSentBox = document.getElementById('day15-wish-sent-box');
+  const day15SentWishQuote = document.getElementById('day15-sent-wish-quote');
+  const day15BtnWhatsapp = document.getElementById('day15-btn-whatsapp');
+  const day15BtnCopyWish = document.getElementById('day15-btn-copy-wish');
+  const day15CopyFeedback = document.getElementById('day15-copy-feedback');
+  const day15BtnEditWish = document.getElementById('day15-btn-edit-wish');
   const day9DecorDrawer = document.getElementById('day9-decor-drawer');
   const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
   const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
@@ -572,6 +599,12 @@
       src: 'musica/Love%20me%20like%20you%20do.mp3',
       startAt: 0,
     },
+    door15: {
+      titulo: 'A Dónde Vamos — Morat',
+      title: 'A Dónde Vamos — Morat',
+      src: 'musica/A%20D%C3%B3nde%20Vamos.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -590,6 +623,7 @@
     12: doorTracks.door12,
     13: doorTracks.door13,
     14: doorTracks.door14,
+    15: doorTracks.door15,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -9853,6 +9887,1233 @@
     resizeDay143DCanvas();
   });
 
+  /* =========================================================
+     PUERTA 15 · PISTA DE PATINAJE BAJO LA AURORA BOREAL
+     ========================================================= */
+  const STORAGE_DAY15_PROGRESS_KEY = 'adviento_puerta15_aurora_count_v1';
+  const STORAGE_DAY15_WISH_KEY = 'puerta15_aurora_wish';
+  const DAY15_HEART_EMOJI = String.fromCodePoint(0x2764, 0xFE0F); // ❤️
+  const DAY15_SKATE_NOTES = [
+    'Que la luz de Lumos ilumine nuestras fiestas y tu sonrisa siga siendo mi magia favorita.',
+    'Tu sonrisa ilumina más que una aurora boreal en diciembre.',
+    'Eres ese lugar seguro al que siempre quiero volver cuando hace frío; mi hogar, mi magia y mi persona favorita siempre.',
+    'Mi único deseo bajo el muérdago eres tú.',
+    `Este corazón en el hielo lleva tu nombre porque mi corazón te pertenece mi amor ${DAY15_HEART_EMOJI}`,
+  ];
+
+  let day15LatestWhatsappMessage = '';
+  let day15UnlockedCount = 0;
+  let day15IsCompleted = false;
+  let day15SoundEnabled = true;
+  let day15ToastTimer = null;
+  let day15RevealTimer = null;
+  let day15Sparkles = [];
+  let day15FloatingWishOrbs = [];
+  let day15SkyWishBanner = { text: '', alpha: 0 };
+
+  let day15HeartDrawProgress = 0;
+  let day15TargetHeartProgress = 0;
+  let day15SkateLoopPhase = 0;
+  let day15PirouetteSpin = 0;
+  let day15PirouetteHop = 0;
+  let day15BgStarsList = [];
+  let day15BgStarsRafId = null;
+  let day15RinkRafId = null;
+  let day15CelebrationRafId = null;
+  let day15IsActive = false;
+
+  const day15BgCtx = day15BgStars ? day15BgStars.getContext('2d') : null;
+  const day15RCtx = day15RinkCanvas ? day15RinkCanvas.getContext('2d') : null;
+  const day15SnowFlakes = Array.from({ length: 48 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.3 + Math.random() * 2.1,
+    vy: 0.0018 + Math.random() * 0.0034,
+    drift: Math.random() * Math.PI * 2,
+  }));
+
+  function encodeDay15WhatsappTextWithEmojis(rawText) {
+    const cleanWithHearts = String(rawText)
+      .replace(/\uFFFD/g, DAY15_HEART_EMOJI)
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, DAY15_HEART_EMOJI)
+      .replace(/[\uD800-\uDFFF]/g, DAY15_HEART_EMOJI);
+    return encodeURIComponent(cleanWithHearts);
+  }
+
+  function buildDay15WhatsappMessage(wishText) {
+    const lines = [
+      `Hola mi amor Pinguibaby ${DAY15_HEART_EMOJI} ¡Acabé de patinar con nuestros pingüinitos bajo la aurora boreal en la Puerta 15 ("Pinguinavidad") y tracé el corazón dorado con P + S! ${DAY15_HEART_EMOJI}`,
+      '',
+      `${DAY15_HEART_EMOJI} Mi deseo enviado a nuestra aurora boreal es:\n“${wishText}” ${DAY15_HEART_EMOJI}`,
+      '',
+      `¡Te pinguiamo muchísimo, ya falta menos para vernos! ${DAY15_HEART_EMOJI}${DAY15_HEART_EMOJI}${DAY15_HEART_EMOJI}`,
+    ];
+    return lines.join('\n');
+  }
+
+  function buildDay15WhatsappUrl(wishText) {
+    day15LatestWhatsappMessage = buildDay15WhatsappMessage(wishText);
+    const encoded = encodeDay15WhatsappTextWithEmojis(day15LatestWhatsappMessage);
+    const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+    const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+    return phoneClean
+      ? `${base}?phone=${phoneClean}&text=${encoded}`
+      : `${base}?text=${encoded}`;
+  }
+
+  function initDay15BgStars() {
+    if (!day15BgStars) return;
+    day15BgStars.width = window.innerWidth;
+    day15BgStars.height = window.innerHeight;
+    day15BgStarsList = Array.from({ length: 70 }, () => ({
+      x: Math.random() * day15BgStars.width,
+      y: Math.random() * day15BgStars.height,
+      r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.025,
+      gold: Math.random() > 0.65,
+    }));
+  }
+
+  function animateDay15BgStars() {
+    if (!day15IsActive || !day15BgStars || !day15BgCtx) return;
+    day15BgCtx.clearRect(0, 0, day15BgStars.width, day15BgStars.height);
+    for (const s of day15BgStarsList) {
+      s.phase += s.speed;
+      const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+      day15BgCtx.beginPath();
+      day15BgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      day15BgCtx.fillStyle = s.gold
+        ? `rgba(245, 208, 118, ${alpha})`
+        : `rgba(255, 255, 255, ${alpha})`;
+      day15BgCtx.fill();
+    }
+    day15BgStarsRafId = requestAnimationFrame(animateDay15BgStars);
+  }
+
+  function playDay15SkateChime(isFinal = false) {
+    if (!day15SoundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = isFinal
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98]
+        : [659.25, 987.77, 1318.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.085);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.085);
+        gain.gain.exponentialRampToValueAtTime(0.085, ctx.currentTime + idx * 0.085 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.085 + 0.7);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.085);
+        osc.stop(ctx.currentTime + idx * 0.085 + 0.75);
+      });
+    } catch { }
+  }
+
+  function resizeDay15RinkCanvas() {
+    if (!day15RinkWrapper || !day15RinkCanvas || !day15RCtx) return;
+    const rect = day15RinkWrapper.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    day15RinkCanvas.width = Math.max(300, rect.width || 360) * dpr;
+    day15RinkCanvas.height = Math.max(320, rect.height || 396) * dpr;
+    day15RCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function getDay15HeartIcePoint(t, cx, cy, rx, ry) {
+    const a = t * Math.PI * 2;
+    const hx = 16 * Math.pow(Math.sin(a), 3);
+    const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+    return {
+      x: cx + (hx / 16) * rx,
+      y: cy + (hy / 16) * ry,
+    };
+  }
+
+  function drawDay15AuroraBorealis(ctx, w, h, time, glowFactor) {
+    ctx.save();
+    const boost = 0.55 + glowFactor * 1.15;
+    const waves = [
+      { yBase: h * 0.13, amp: 17, freq: 0.013, speed: 0.0018, colorTop: 'rgba(52, 211, 153, 0)', colorMid: `rgba(52, 211, 153, ${Math.min(0.75, 0.28 * boost)})`, bandH: 60 },
+      { yBase: h * 0.20, amp: 14, freq: 0.016, speed: -0.0014, colorTop: 'rgba(245, 208, 118, 0)', colorMid: `rgba(245, 208, 118, ${Math.min(0.68, 0.22 * boost)})`, bandH: 50 },
+      { yBase: h * 0.17, amp: 19, freq: 0.011, speed: 0.0012, colorTop: 'rgba(45, 212, 191, 0)', colorMid: `rgba(110, 231, 183, ${Math.min(0.65, 0.22 * boost)})`, bandH: 54 },
+      { yBase: h * 0.24, amp: 12, freq: 0.015, speed: 0.0015, colorTop: 'rgba(244, 114, 182, 0)', colorMid: `rgba(251, 113, 133, ${Math.min(0.45, 0.14 * boost)})`, bandH: 38 },
+    ];
+
+    waves.forEach((wv) => {
+      ctx.beginPath();
+      ctx.moveTo(0, wv.yBase);
+      for (let x = 0; x <= w; x += 12) {
+        const y = wv.yBase + Math.sin(x * wv.freq + time * wv.speed) * wv.amp;
+        ctx.lineTo(x, y);
+      }
+      for (let x = w; x >= 0; x -= 12) {
+        const y = wv.yBase + Math.sin(x * wv.freq + time * wv.speed) * wv.amp + wv.bandH;
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, wv.yBase - 14, 0, wv.yBase + wv.bandH);
+      grad.addColorStop(0, wv.colorTop);
+      grad.addColorStop(0.45, wv.colorMid);
+      grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawDay15SnowPine(ctx, x, y, scale, withLights) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#3f2212';
+    ctx.fillRect(-5, 14, 10, 14);
+
+    const tiers = [
+      { top: -44, bot: -14, w: 17 },
+      { top: -28, bot: 0, w: 23 },
+      { top: -12, bot: 14, w: 30 },
+    ];
+    tiers.forEach((tr) => {
+      const pGrad = ctx.createLinearGradient(-tr.w, tr.top, tr.w, tr.bot);
+      pGrad.addColorStop(0, '#166534');
+      pGrad.addColorStop(1, '#0b3820');
+      ctx.beginPath();
+      ctx.moveTo(0, tr.top);
+      ctx.lineTo(-tr.w, tr.bot);
+      ctx.lineTo(tr.w, tr.bot);
+      ctx.closePath();
+      ctx.fillStyle = pGrad;
+      ctx.fill();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(0, tr.top);
+      ctx.lineTo(-tr.w * 0.48, tr.top + (tr.bot - tr.top) * 0.46);
+      ctx.lineTo(tr.w * 0.48, tr.top + (tr.bot - tr.top) * 0.46);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    if (withLights) {
+      const bulbs = [
+        { bx: -7, by: -12, c: '#fde047' },
+        { bx: 8, by: -2, c: '#fb7185' },
+        { bx: -11, by: 9, c: '#6ee7b7' },
+        { bx: 10, by: 11, c: '#fde047' },
+      ];
+      bulbs.forEach((b) => {
+        ctx.fillStyle = b.c;
+        ctx.shadowBlur = 7;
+        ctx.shadowColor = b.c;
+        ctx.beginPath();
+        ctx.arc(b.bx, b.by, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+  }
+
+  function drawDay15WarmShoreLights(ctx, w, h, time, glowFactor) {
+    const posts = [
+      { x: w * 0.14, y: h * 0.47 },
+      { x: w * 0.34, y: h * 0.43 },
+      { x: w * 0.66, y: h * 0.43 },
+      { x: w * 0.86, y: h * 0.47 },
+    ];
+
+    ctx.save();
+    ctx.strokeStyle = `rgba(253, 224, 71, ${0.28 + glowFactor * 0.48})`;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(posts[0].x, posts[0].y - 16);
+    ctx.quadraticCurveTo(w * 0.24, posts[0].y - 6, posts[1].x, posts[1].y - 16);
+    ctx.quadraticCurveTo(w * 0.5, posts[1].y - 4, posts[2].x, posts[2].y - 16);
+    ctx.quadraticCurveTo(w * 0.76, posts[2].y - 6, posts[3].x, posts[3].y - 16);
+    ctx.stroke();
+
+    posts.forEach((p, idx) => {
+      const pulse = 0.78 + 0.22 * Math.sin(time * 0.004 + idx * 1.4);
+      const intensity = (0.55 + glowFactor * 0.75) * pulse;
+      const radius = 20 + glowFactor * 14;
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x, p.y - 18);
+      ctx.stroke();
+
+      const halo = ctx.createRadialGradient(p.x, p.y - 20, 1, p.x, p.y - 20, radius);
+      halo.addColorStop(0, `rgba(254, 240, 138, ${Math.min(1, 0.85 * intensity)})`);
+      halo.addColorStop(0.5, `rgba(251, 191, 36, ${Math.min(0.65, 0.32 * intensity)})`);
+      halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y - 20, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y - 20, 3.6 + glowFactor * 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawDay15SkatingPenguins(ctx, x, y, spinAngle, hopOffset, scale) {
+    ctx.save();
+    ctx.translate(x, y - hopOffset);
+    ctx.scale(scale, scale);
+
+    ctx.save();
+    ctx.translate(0, hopOffset + 3);
+    const shadowScale = 1 - Math.min(0.3, hopOffset * 0.01);
+    ctx.scale(shadowScale, shadowScale);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 34, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    const spinScaleX = 0.86 + 0.14 * Math.cos(spinAngle * 2);
+    const tilt = Math.sin(spinAngle) * 0.09;
+    ctx.rotate(tilt);
+    ctx.scale(spinScaleX, 1);
+
+    function drawOneSkater(px, py, opts) {
+      ctx.save();
+      ctx.translate(px, py);
+
+      ctx.fillStyle = '#1e293b';
+      drawRoundedRectPath(ctx, -11, -3, 10, 5, 2);
+      ctx.fill();
+      drawRoundedRectPath(ctx, 1, -3, 10, 5, 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-13, 3.5);
+      ctx.lineTo(1, 3.5);
+      ctx.moveTo(-1, 3.5);
+      ctx.lineTo(13, 3.5);
+      ctx.stroke();
+
+      const bodyGrad = ctx.createRadialGradient(-5, -26, 3, 0, -18, 24);
+      bodyGrad.addColorStop(0, '#334155');
+      bodyGrad.addColorStop(0.65, '#1e293b');
+      bodyGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, -19, 17, 21, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bellyGrad = ctx.createRadialGradient(0, -19, 2, 0, -16, 16);
+      bellyGrad.addColorStop(0, '#ffffff');
+      bellyGrad.addColorStop(0.85, '#f8fafc');
+      bellyGrad.addColorStop(1, '#cbd5e1');
+      ctx.fillStyle = bellyGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, -17, 12, 15.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const headGrad = ctx.createRadialGradient(-4, -46, 2, 0, -41, 15);
+      headGrad.addColorStop(0, '#3b4b63');
+      headGrad.addColorStop(0.65, '#1e293b');
+      headGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = headGrad;
+      ctx.beginPath();
+      ctx.arc(0, -41, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(-4.4, -40.5, 6.5, 7.8, -0.1, 0, Math.PI * 2);
+      ctx.ellipse(4.4, -40.5, 6.5, 7.8, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(-5.2, -41.5, 2.8, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(5.2, -41.5, 2.8, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+
+      if (opts.isGirl) {
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-7.8, -42.2);
+        ctx.lineTo(-9.8, -44);
+        ctx.moveTo(7.8, -42.2);
+        ctx.lineTo(9.8, -44);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(7.8, -53.5);
+        ctx.rotate(0.28);
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-8.5, -7, -10, -1);
+        ctx.quadraticCurveTo(-8.5, 5, 0, 0);
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(8.5, -7, 10, -1);
+        ctx.quadraticCurveTo(8.5, 5, 0, 0);
+        ctx.fill();
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(-8, -38, 3.3, 2, 0, 0, Math.PI * 2);
+      ctx.ellipse(8, -38, 3.3, 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath();
+      ctx.ellipse(0, -37.5, 3.9, 2.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      drawRoundedRectPath(ctx, -15, -31, 30, 7.8, 3.5);
+      ctx.clip();
+      for (let sx = -16; sx < 17; sx += 5.5) {
+        ctx.fillStyle = Math.floor((sx + 16) / 5.5) % 2 === 0 ? opts.scarfA : opts.scarfB;
+        ctx.fillRect(sx, -31.5, 5.8, 9);
+      }
+      ctx.restore();
+
+      const tailWave = Math.sin(Date.now() * 0.008 + opts.phase) * 2.2 + Math.sin(spinAngle) * 4;
+      const tailX = opts.isGirl ? 7.5 : -13.5;
+      ctx.save();
+      ctx.translate(tailX, -24.5);
+      ctx.rotate(tailWave * 0.08);
+      drawRoundedRectPath(ctx, 0, 0, 6.8, 13, 2.5);
+      ctx.clip();
+      for (let sy = 0; sy < 14; sy += 4.2) {
+        ctx.fillStyle = Math.floor(sy / 4.2) % 2 === 0 ? opts.scarfA : opts.scarfB;
+        ctx.fillRect(0, sy, 7.5, 4.4);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = opts.crestColor;
+      ctx.beginPath();
+      ctx.arc(tailX + 3.4, -14.5, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    drawOneSkater(-15.5, 0, {
+      isGirl: false,
+      scarfA: '#1d4ed8',
+      scarfB: '#dc2626',
+      crestColor: '#facc15',
+      phase: 0,
+    });
+
+    drawOneSkater(15.5, 1, {
+      isGirl: true,
+      scarfA: '#15803d',
+      scarfB: '#f8fafc',
+      crestColor: '#cbd5e1',
+      phase: 1.5,
+    });
+
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.ellipse(-4.5, -19.5, 10, 4.5, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(4.5, -19, 10, 4.5, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (hopOffset > 2) {
+      ctx.save();
+      ctx.translate(0, -64 - hopOffset * 0.4);
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath();
+      ctx.moveTo(0, 3);
+      ctx.bezierCurveTo(-5, -2.5, -10, 2, 0, 10);
+      ctx.bezierCurveTo(10, 2, 5, -2.5, 0, 3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function renderDay15RinkScene() {
+    if (!day15IsActive || !day15RinkWrapper || !day15RCtx) return;
+    const rect = day15RinkWrapper.getBoundingClientRect();
+    const w = rect.width || 360;
+    const h = rect.height || 396;
+    const now = Date.now();
+    day15RCtx.clearRect(0, 0, w, h);
+
+    day15HeartDrawProgress += (day15TargetHeartProgress - day15HeartDrawProgress) * 0.08;
+    const glowFactor = day15HeartDrawProgress;
+
+    const skyGrad = day15RCtx.createLinearGradient(0, 0, 0, h * 0.56);
+    skyGrad.addColorStop(0, day15IsCompleted ? '#082038' : '#040b18');
+    skyGrad.addColorStop(0.55, day15IsCompleted ? '#113c54' : '#0b2238');
+    skyGrad.addColorStop(1, day15IsCompleted ? '#1b5466' : '#14384a');
+    day15RCtx.fillStyle = skyGrad;
+    day15RCtx.fillRect(0, 0, w, h * 0.56);
+
+    const skyAura = day15RCtx.createRadialGradient(w * 0.5, h * 0.18, 12, w * 0.5, h * 0.18, w * 0.65);
+    skyAura.addColorStop(0, `rgba(110, 231, 183, ${0.12 + glowFactor * 0.34})`);
+    skyAura.addColorStop(0.55, `rgba(245, 208, 118, ${0.05 + glowFactor * 0.24})`);
+    skyAura.addColorStop(1, 'rgba(16, 185, 129, 0)');
+    day15RCtx.fillStyle = skyAura;
+    day15RCtx.fillRect(0, 0, w, h * 0.56);
+
+    drawDay15AuroraBorealis(day15RCtx, w, h, now, glowFactor);
+
+    for (let st = 0; st < 22; st++) {
+      const sx = ((st * 89) % (w - 24)) + 12;
+      const sy = ((st * 53) % (h * 0.34)) + 10;
+      const twinkle = 0.35 + 0.65 * Math.sin(now * 0.004 + st);
+      const starAlpha = (0.25 + glowFactor * 0.75) * twinkle;
+      day15RCtx.fillStyle =
+        st % 2 === 0 ? `rgba(254, 240, 138, ${starAlpha})` : `rgba(255, 255, 255, ${starAlpha})`;
+      day15RCtx.beginPath();
+      day15RCtx.arc(sx, sy, 1.1 + glowFactor * 1.1, 0, Math.PI * 2);
+      day15RCtx.fill();
+    }
+
+    day15RCtx.fillStyle = day15IsCompleted ? '#183f5c' : '#132f46';
+    day15RCtx.beginPath();
+    day15RCtx.moveTo(0, h * 0.46);
+    day15RCtx.lineTo(w * 0.22, h * 0.34);
+    day15RCtx.lineTo(w * 0.46, h * 0.44);
+    day15RCtx.lineTo(w * 0.74, h * 0.32);
+    day15RCtx.lineTo(w, h * 0.45);
+    day15RCtx.lineTo(w, h * 0.52);
+    day15RCtx.lineTo(0, h * 0.52);
+    day15RCtx.closePath();
+    day15RCtx.fill();
+
+    const lakeTopY = h * 0.47;
+    const lakeGrad = day15RCtx.createLinearGradient(0, lakeTopY, 0, h);
+    lakeGrad.addColorStop(0, '#8ecae6');
+    lakeGrad.addColorStop(0.35, '#bae6fd');
+    lakeGrad.addColorStop(0.75, '#e0f2fe');
+    lakeGrad.addColorStop(1, '#cbd5e1');
+    day15RCtx.fillStyle = lakeGrad;
+    day15RCtx.fillRect(0, lakeTopY, w, h - lakeTopY);
+
+    const iceReflect = day15RCtx.createRadialGradient(w * 0.5, h * 0.68, 15, w * 0.5, h * 0.68, w * 0.58);
+    iceReflect.addColorStop(0, `rgba(254, 240, 138, ${0.14 + glowFactor * 0.44})`);
+    iceReflect.addColorStop(0.55, `rgba(110, 231, 183, ${0.12 + glowFactor * 0.28})`);
+    iceReflect.addColorStop(1, 'rgba(186, 230, 253, 0)');
+    day15RCtx.fillStyle = iceReflect;
+    day15RCtx.fillRect(0, lakeTopY, w, h - lakeTopY);
+
+    day15RCtx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    day15RCtx.lineWidth = 2;
+    day15RCtx.beginPath();
+    day15RCtx.moveTo(w * 0.14, h * 0.58);
+    day15RCtx.lineTo(w * 0.28, h * 0.53);
+    day15RCtx.moveTo(w * 0.72, h * 0.82);
+    day15RCtx.lineTo(w * 0.86, h * 0.76);
+    day15RCtx.stroke();
+
+    day15RCtx.fillStyle = '#f8fafc';
+    day15RCtx.beginPath();
+    day15RCtx.moveTo(0, lakeTopY - 4);
+    day15RCtx.quadraticCurveTo(w * 0.5, lakeTopY + 14, w, lakeTopY - 4);
+    day15RCtx.lineTo(w, lakeTopY + 12);
+    day15RCtx.quadraticCurveTo(w * 0.5, lakeTopY + 26, 0, lakeTopY + 12);
+    day15RCtx.closePath();
+    day15RCtx.fill();
+
+    drawDay15SnowPine(day15RCtx, w * 0.08, lakeTopY - 6, 0.78, true);
+    drawDay15SnowPine(day15RCtx, w * 0.24, lakeTopY - 12, 0.65, false);
+    drawDay15SnowPine(day15RCtx, w * 0.5, lakeTopY - 14, 0.6, true);
+    drawDay15SnowPine(day15RCtx, w * 0.76, lakeTopY - 12, 0.65, false);
+    drawDay15SnowPine(day15RCtx, w * 0.92, lakeTopY - 6, 0.78, true);
+    drawDay15WarmShoreLights(day15RCtx, w, h, now, glowFactor);
+
+    const heartCx = w * 0.5;
+    const heartCy = h * 0.72;
+    const heartRx = w * 0.34;
+    const heartRy = h * 0.19;
+
+    day15RCtx.save();
+    day15RCtx.strokeStyle = 'rgba(253, 224, 71, 0.36)';
+    day15RCtx.lineWidth = 2.2;
+    day15RCtx.setLineDash([6, 7]);
+    day15RCtx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const pt = getDay15HeartIcePoint(i / 80, heartCx, heartCy, heartRx, heartRy);
+      if (i === 0) day15RCtx.moveTo(pt.x, pt.y);
+      else day15RCtx.lineTo(pt.x, pt.y);
+    }
+    day15RCtx.stroke();
+    day15RCtx.setLineDash([]);
+
+    for (let m = 1; m <= 5; m++) {
+      const mPt = getDay15HeartIcePoint(m / 5, heartCx, heartCy, heartRx, heartRy);
+      const reached = day15UnlockedCount >= m;
+      const isNext = day15UnlockedCount + 1 === m;
+      const pulseR = isNext ? 6.5 + Math.sin(now * 0.007) * 2 : reached ? 5.5 : 4;
+      day15RCtx.beginPath();
+      day15RCtx.arc(mPt.x, mPt.y, pulseR, 0, Math.PI * 2);
+      day15RCtx.fillStyle = reached
+        ? '#fde047'
+        : isNext
+          ? 'rgba(253, 224, 71, 0.7)'
+          : 'rgba(255, 255, 255, 0.35)';
+      if (reached || isNext) {
+        day15RCtx.shadowBlur = 12;
+        day15RCtx.shadowColor = '#f59e0b';
+      }
+      day15RCtx.fill();
+      day15RCtx.shadowBlur = 0;
+    }
+    day15RCtx.restore();
+
+    if (day15HeartDrawProgress > 0.005) {
+      day15RCtx.save();
+      const steps = Math.max(2, Math.floor(day15HeartDrawProgress * 140));
+
+      day15RCtx.strokeStyle = day15IsCompleted ? 'rgba(251, 191, 36, 0.52)' : 'rgba(245, 208, 118, 0.38)';
+      day15RCtx.lineWidth = day15IsCompleted ? 22 : 16;
+      day15RCtx.lineCap = 'round';
+      day15RCtx.lineJoin = 'round';
+      day15RCtx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const pt = getDay15HeartIcePoint(i / 140, heartCx, heartCy, heartRx, heartRy);
+        if (i === 0) day15RCtx.moveTo(pt.x, pt.y);
+        else day15RCtx.lineTo(pt.x, pt.y);
+      }
+      day15RCtx.stroke();
+
+      const goldStroke = day15RCtx.createLinearGradient(
+        heartCx - heartRx,
+        heartCy - heartRy,
+        heartCx + heartRx,
+        heartCy + heartRy
+      );
+      goldStroke.addColorStop(0, '#f59e0b');
+      goldStroke.addColorStop(0.5, '#fef08a');
+      goldStroke.addColorStop(1, '#d97706');
+      day15RCtx.strokeStyle = goldStroke;
+      day15RCtx.lineWidth = day15IsCompleted ? 6.5 : 5;
+      day15RCtx.stroke();
+
+      day15RCtx.strokeStyle = '#fffbeb';
+      day15RCtx.lineWidth = 2;
+      day15RCtx.stroke();
+      day15RCtx.restore();
+    }
+
+    day15RCtx.save();
+    const initialsAlpha = 0.25 + glowFactor * 0.75;
+    day15RCtx.globalAlpha = initialsAlpha;
+    day15RCtx.font = `italic 700 ${Math.round(w * 0.088)}px "Playfair Display", Georgia, serif`;
+    day15RCtx.textAlign = 'center';
+    day15RCtx.textBaseline = 'middle';
+    day15RCtx.shadowBlur = 16 + glowFactor * 14;
+    day15RCtx.shadowColor = '#f59e0b';
+    day15RCtx.fillStyle = '#fef08a';
+    day15RCtx.fillText('P + S', heartCx, heartCy + 4);
+    day15RCtx.lineWidth = 1.2;
+    day15RCtx.strokeStyle = '#b45309';
+    day15RCtx.strokeText('P + S', heartCx, heartCy + 4);
+    day15RCtx.restore();
+
+    const loopSpeed = 0.0042 + (day15PirouetteHop > 0.05 ? 0.0055 : 0);
+    day15SkateLoopPhase = (day15SkateLoopPhase + loopSpeed) % 1;
+
+    if (day15PirouetteSpin > 0.01) {
+      day15PirouetteSpin *= 0.92;
+    } else {
+      day15PirouetteSpin = 0;
+    }
+    if (day15PirouetteHop > 0.01) {
+      day15PirouetteHop = Math.max(0, day15PirouetteHop - 0.042);
+    }
+
+    const penPt = getDay15HeartIcePoint(day15SkateLoopPhase, heartCx, heartCy, heartRx, heartRy);
+    const hopLift = Math.sin(day15PirouetteHop * Math.PI) * 18;
+
+    for (let tr = 1; tr <= 6; tr++) {
+      const trailT = (day15SkateLoopPhase - tr * 0.014 + 1) % 1;
+      const trPt = getDay15HeartIcePoint(trailT, heartCx, heartCy, heartRx, heartRy);
+      day15RCtx.fillStyle = `rgba(254, 240, 138, ${(0.45 - tr * 0.06) * (0.4 + glowFactor * 0.6)})`;
+      day15RCtx.beginPath();
+      day15RCtx.arc(trPt.x, trPt.y, 4 - tr * 0.4, 0, Math.PI * 2);
+      day15RCtx.fill();
+    }
+
+    drawDay15SkatingPenguins(day15RCtx, penPt.x, penPt.y, day15PirouetteSpin, hopLift, 0.88);
+
+    for (const sf of day15SnowFlakes) {
+      sf.y += sf.vy;
+      sf.drift += 0.024;
+      if (sf.y > 1) {
+        sf.y = -0.02;
+        sf.x = Math.random();
+      }
+      const sx = sf.x * w + Math.sin(sf.drift) * 6;
+      const sy = sf.y * h;
+      day15RCtx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+      day15RCtx.beginPath();
+      day15RCtx.arc(sx, sy, sf.r, 0, Math.PI * 2);
+      day15RCtx.fill();
+    }
+
+    day15Sparkles = day15Sparkles.filter((sp) => sp.alpha > 0.04);
+    for (const sp of day15Sparkles) {
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.alpha *= 0.93;
+      day15RCtx.save();
+      day15RCtx.globalAlpha = sp.alpha;
+      day15RCtx.fillStyle = sp.color;
+      day15RCtx.beginPath();
+      day15RCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      day15RCtx.fill();
+      day15RCtx.restore();
+    }
+
+    day15FloatingWishOrbs = day15FloatingWishOrbs.filter((orb) => orb.alpha > 0.03 && orb.y > h * 0.06);
+    for (const orb of day15FloatingWishOrbs) {
+      orb.y += orb.vy;
+      orb.x += Math.sin(now * 0.005 + orb.phase) * 0.85;
+      if (orb.y < h * 0.24) {
+        orb.alpha *= 0.96;
+      }
+
+      day15RCtx.save();
+      day15RCtx.globalAlpha = orb.alpha;
+      const orbGlow = day15RCtx.createRadialGradient(orb.x, orb.y, 1, orb.x, orb.y, orb.r * 3.4);
+      orbGlow.addColorStop(0, orb.coreColor);
+      orbGlow.addColorStop(0.5, orb.haloColor);
+      orbGlow.addColorStop(1, 'rgba(52, 211, 153, 0)');
+      day15RCtx.fillStyle = orbGlow;
+      day15RCtx.beginPath();
+      day15RCtx.arc(orb.x, orb.y, orb.r * 3.4, 0, Math.PI * 2);
+      day15RCtx.fill();
+
+      day15RCtx.fillStyle = '#ffffff';
+      day15RCtx.beginPath();
+      day15RCtx.arc(orb.x, orb.y, orb.r * 0.65, 0, Math.PI * 2);
+      day15RCtx.fill();
+      day15RCtx.restore();
+    }
+
+    if (day15SkyWishBanner.text && day15SkyWishBanner.alpha > 0.02) {
+      day15RCtx.save();
+      day15RCtx.globalAlpha = day15SkyWishBanner.alpha;
+      day15RCtx.font = `italic 600 ${Math.round(w * 0.038)}px "Playfair Display", Georgia, serif`;
+      day15RCtx.textAlign = 'center';
+      day15RCtx.shadowBlur = 14;
+      day15RCtx.shadowColor = '#34d399';
+      day15RCtx.fillStyle = '#fef9c3';
+      const shortText =
+        day15SkyWishBanner.text.length > 42
+          ? `${day15SkyWishBanner.text.slice(0, 42)}…`
+          : day15SkyWishBanner.text;
+      day15RCtx.fillText(`✨ “${shortText}” ✨`, w * 0.5, h * 0.14);
+      day15RCtx.restore();
+      day15SkyWishBanner.alpha *= 0.996;
+    }
+
+    day15RinkRafId = requestAnimationFrame(renderDay15RinkScene);
+  }
+
+  function showDay15SpinToast(text) {
+    if (!day15SpinToast) return;
+    day15SpinToast.textContent = text;
+    day15SpinToast.classList.remove('visible');
+    void day15SpinToast.offsetWidth;
+    day15SpinToast.classList.add('visible');
+    clearTimeout(day15ToastTimer);
+    day15ToastTimer = setTimeout(() => {
+      if (day15SpinToast) day15SpinToast.classList.remove('visible');
+    }, 4200);
+  }
+
+  function addDay15NoteCard(text) {
+    if (!day15NotesSection || !day15NotesList) return;
+    day15NotesSection.classList.remove('hidden');
+    const item = document.createElement('div');
+    item.className = 'day15-skate-note-card';
+    item.textContent = `⛸️ ${text}`;
+    day15NotesList.appendChild(item);
+  }
+
+  function spawnDay15SparkleBurst(px, py) {
+    const colors = ['#fde047', '#6ee7b7', '#fda4af', '#ffffff'];
+    for (let i = 0; i < 18; i++) {
+      const ang = (Math.PI * 2 * i) / 18;
+      const spd = 1.4 + Math.random() * 2.6;
+      day15Sparkles.push({
+        x: px,
+        y: py,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.5,
+        r: 2.2 + Math.random() * 2.4,
+        color: colors[i % colors.length],
+        alpha: 1,
+      });
+    }
+  }
+
+  function launchDay15CelebrationShower(onComplete) {
+    if (!day15MagicOverlay || !day15CelebrationCanvas) {
+      if (onComplete) onComplete();
+      return;
+    }
+    day15MagicOverlay.classList.add('active');
+    const cCtx = day15CelebrationCanvas.getContext('2d');
+    day15CelebrationCanvas.width = window.innerWidth;
+    day15CelebrationCanvas.height = window.innerHeight;
+
+    const items = Array.from({ length: 42 }, () => ({
+      x: Math.random() * day15CelebrationCanvas.width,
+      y: day15CelebrationCanvas.height + 20 + Math.random() * 260,
+      vy: -(3.2 + Math.random() * 4.2),
+      vx: (Math.random() - 0.5) * 2.2,
+      emoji: Math.random() > 0.35 ? DAY15_HEART_EMOJI : '🐧',
+      size: 20 + Math.random() * 16,
+      rot: (Math.random() - 0.5) * 0.4,
+    }));
+
+    let frame = 0;
+    function step() {
+      if (!day15IsActive) {
+        day15MagicOverlay.classList.remove('active');
+        return;
+      }
+      frame++;
+      cCtx.clearRect(0, 0, day15CelebrationCanvas.width, day15CelebrationCanvas.height);
+      for (const it of items) {
+        it.x += it.vx;
+        it.y += it.vy;
+        cCtx.save();
+        cCtx.translate(it.x, it.y);
+        cCtx.rotate(it.rot);
+        cCtx.font = `${it.size}px serif`;
+        cCtx.textAlign = 'center';
+        cCtx.fillText(it.emoji, 0, 0);
+        cCtx.restore();
+      }
+      if (frame < 125) {
+        day15CelebrationRafId = requestAnimationFrame(step);
+      } else {
+        day15CelebrationRafId = null;
+        day15MagicOverlay.classList.remove('active');
+        if (onComplete) onComplete();
+      }
+    }
+    if (day15CelebrationRafId) cancelAnimationFrame(day15CelebrationRafId);
+    day15CelebrationRafId = requestAnimationFrame(step);
+  }
+
+  function triggerDay15Pirouette() {
+    day15PirouetteSpin = Math.PI * 2;
+    day15PirouetteHop = 1;
+
+    if (day15RinkWrapper) {
+      const rect = day15RinkWrapper.getBoundingClientRect();
+      const pt = getDay15HeartIcePoint(
+        day15SkateLoopPhase,
+        rect.width * 0.5,
+        rect.height * 0.72,
+        rect.width * 0.34,
+        rect.height * 0.19
+      );
+      spawnDay15SparkleBurst(pt.x, pt.y - 16);
+    }
+
+    if (day15UnlockedCount < DAY15_SKATE_NOTES.length) {
+      const note = DAY15_SKATE_NOTES[day15UnlockedCount];
+      day15UnlockedCount++;
+      try {
+        localStorage.setItem(STORAGE_DAY15_PROGRESS_KEY, String(day15UnlockedCount));
+      } catch { }
+      day15TargetHeartProgress = day15UnlockedCount / DAY15_SKATE_NOTES.length;
+      if (day15CounterText) day15CounterText.textContent = `${day15UnlockedCount}/5`;
+      if (day15SkateDots[day15UnlockedCount - 1]) {
+        day15SkateDots[day15UnlockedCount - 1].classList.add('lit');
+      }
+
+      showDay15SpinToast(note);
+      addDay15NoteCard(note);
+
+      const isLast = day15UnlockedCount === DAY15_SKATE_NOTES.length;
+      playDay15SkateChime(isLast);
+
+      if (isLast) {
+        day15IsCompleted = true;
+        if (day15RinkWrapper) day15RinkWrapper.classList.add('completed');
+        if (day15BtnPirouette) day15BtnPirouette.textContent = `¡Corazón iluminado! ${DAY15_HEART_EMOJI}⛸️`;
+
+        clearTimeout(day15RevealTimer);
+        day15RevealTimer = setTimeout(() => {
+          if (!day15IsActive) return;
+          launchDay15CelebrationShower(() => {
+            if (!day15IsActive || !day15FinalLetter) return;
+            day15FinalLetter.classList.remove('hidden');
+            day15FinalLetter.classList.add('final-letter-anim');
+            day15FinalLetter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }, 650);
+      }
+    } else {
+      showDay15SpinToast(`¡Nuestro corazón gigante ya brilla en todo el lago congelado! ${DAY15_HEART_EMOJI}✨`);
+      playDay15SkateChime(false);
+    }
+  }
+
+  function launchDay15WishToAurora(wishText) {
+    const rect = day15RinkWrapper ? day15RinkWrapper.getBoundingClientRect() : null;
+    const w = (rect && rect.width) || 360;
+    const h = (rect && rect.height) || 396;
+
+    for (let i = 0; i < 34; i++) {
+      const isEmerald = i % 2 === 0;
+      day15FloatingWishOrbs.push({
+        x: w * 0.5 + (Math.random() - 0.5) * 95,
+        y: h * 0.72 - Math.random() * 25,
+        vy: -(1.35 + Math.random() * 1.45),
+        r: 3 + Math.random() * 3.5,
+        phase: Math.random() * Math.PI * 2,
+        coreColor: isEmerald ? '#a7f3d0' : '#fef08a',
+        haloColor: isEmerald ? 'rgba(52, 211, 153, 0.55)' : 'rgba(245, 208, 118, 0.55)',
+        alpha: 1,
+      });
+    }
+
+    day15SkyWishBanner = { text: wishText, alpha: 1 };
+    playDay15SkateChime(true);
+    if (day15RinkWrapper) {
+      day15RinkWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function syncDay15UIState() {
+    let savedCount = 0;
+    try {
+      const raw = localStorage.getItem(STORAGE_DAY15_PROGRESS_KEY);
+      const parsed = raw ? Number(raw) : 0;
+      if (Number.isFinite(parsed)) {
+        savedCount = Math.max(0, Math.min(DAY15_SKATE_NOTES.length, Math.floor(parsed)));
+      }
+    } catch { }
+    day15UnlockedCount = savedCount;
+    day15IsCompleted = day15UnlockedCount >= DAY15_SKATE_NOTES.length;
+    day15TargetHeartProgress = day15UnlockedCount / DAY15_SKATE_NOTES.length;
+    day15HeartDrawProgress = day15TargetHeartProgress;
+
+    if (day15CounterText) day15CounterText.textContent = `${day15UnlockedCount}/5`;
+    day15SkateDots.forEach((dot, idx) => {
+      dot.classList.toggle('lit', idx < day15UnlockedCount);
+    });
+    if (day15RinkWrapper) day15RinkWrapper.classList.toggle('completed', day15IsCompleted);
+    if (day15BtnPirouette) {
+      day15BtnPirouette.textContent = day15IsCompleted
+        ? `¡Corazón iluminado! ${DAY15_HEART_EMOJI}⛸️`
+        : 'Dar pirueta ⛸️✨';
+    }
+    if (day15NotesList && day15NotesSection) {
+      day15NotesList.innerHTML = '';
+      if (day15UnlockedCount > 0) {
+        day15NotesSection.classList.remove('hidden');
+        DAY15_SKATE_NOTES.slice(0, day15UnlockedCount).forEach((n) => addDay15NoteCard(n));
+      } else {
+        day15NotesSection.classList.add('hidden');
+      }
+    }
+    if (day15FinalLetter) {
+      day15FinalLetter.classList.remove('final-letter-anim');
+      day15FinalLetter.classList.toggle('hidden', !day15IsCompleted);
+    }
+
+    try {
+      const savedWish = localStorage.getItem(STORAGE_DAY15_WISH_KEY);
+      if (savedWish && day15WishInput) {
+        day15WishInput.value = savedWish;
+        if (day15WishCharCount) day15WishCharCount.textContent = `${savedWish.length}/240`;
+        if (day15SentWishQuote) day15SentWishQuote.textContent = `“${savedWish}”`;
+        if (day15BtnWhatsapp) day15BtnWhatsapp.href = buildDay15WhatsappUrl(savedWish);
+      }
+    } catch { }
+  }
+
+  function stopDay15Loops() {
+    day15IsActive = false;
+    if (day15BgStarsRafId) {
+      cancelAnimationFrame(day15BgStarsRafId);
+      day15BgStarsRafId = null;
+    }
+    if (day15RinkRafId) {
+      cancelAnimationFrame(day15RinkRafId);
+      day15RinkRafId = null;
+    }
+    if (day15CelebrationRafId) {
+      cancelAnimationFrame(day15CelebrationRafId);
+      day15CelebrationRafId = null;
+    }
+    if (day15ToastTimer) {
+      clearTimeout(day15ToastTimer);
+      day15ToastTimer = null;
+    }
+    if (day15RevealTimer) {
+      clearTimeout(day15RevealTimer);
+      day15RevealTimer = null;
+    }
+    if (day15MagicOverlay) day15MagicOverlay.classList.remove('active');
+    if (day15SpinToast) day15SpinToast.classList.remove('visible');
+  }
+
+  function resetDay15Skate() {
+    stopDay15Loops();
+    day15UnlockedCount = 0;
+    day15IsCompleted = false;
+    day15HeartDrawProgress = 0;
+    day15TargetHeartProgress = 0;
+    day15Sparkles = [];
+    day15FloatingWishOrbs = [];
+    day15SkyWishBanner = { text: '', alpha: 0 };
+    try {
+      localStorage.removeItem(STORAGE_DAY15_PROGRESS_KEY);
+    } catch { }
+    if (day15WishSentBox && day15WishFormBox) {
+      day15WishSentBox.classList.add('hidden');
+      day15WishFormBox.classList.remove('hidden');
+    }
+    syncDay15UIState();
+    day15IsActive = true;
+    requestAnimationFrame(() => {
+      initDay15BgStars();
+      resizeDay15RinkCanvas();
+      day15BgStarsRafId = requestAnimationFrame(animateDay15BgStars);
+      day15RinkRafId = requestAnimationFrame(renderDay15RinkScene);
+    });
+    const stageEl = day15SkateView ? day15SkateView.querySelector('.day15-stage') : null;
+    if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDay15SkateView() {
+    stopDay15Loops();
+    day15IsActive = true;
+    syncDay15UIState();
+
+    const stageEl = day15SkateView ? day15SkateView.querySelector('.day15-stage') : null;
+    if (stageEl) stageEl.scrollTop = 0;
+
+    requestAnimationFrame(() => {
+      if (!day15IsActive) return;
+      initDay15BgStars();
+      resizeDay15RinkCanvas();
+      day15BgStarsRafId = requestAnimationFrame(animateDay15BgStars);
+      day15RinkRafId = requestAnimationFrame(renderDay15RinkScene);
+    });
+
+    try {
+      playSongForDay(15);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
+  if (day15BtnSound) {
+    day15BtnSound.addEventListener('click', (e) => {
+      e.stopPropagation();
+      day15SoundEnabled = !day15SoundEnabled;
+      day15BtnSound.textContent = day15SoundEnabled ? '🔔' : '🔕';
+    });
+  }
+
+  if (day15BtnPirouette) {
+    day15BtnPirouette.addEventListener('click', triggerDay15Pirouette);
+  }
+
+  if (day15RinkWrapper) {
+    let day15IsDraggingIce = false;
+    let day15DragDistance = 0;
+    let day15LastDragPt = null;
+
+    function getDay15CanvasLocalPos(e) {
+      const rect = day15RinkWrapper.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      };
+    }
+
+    day15RinkWrapper.addEventListener('pointerdown', (e) => {
+      day15IsDraggingIce = true;
+      day15DragDistance = 0;
+      day15LastDragPt = getDay15CanvasLocalPos(e);
+      day15Sparkles.push({
+        x: day15LastDragPt.x,
+        y: day15LastDragPt.y,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: -0.6 - Math.random(),
+        r: 2.8,
+        color: '#fde047',
+        alpha: 1,
+      });
+    });
+
+    day15RinkWrapper.addEventListener('pointermove', (e) => {
+      if (!day15IsDraggingIce || !day15LastDragPt) return;
+      const pos = getDay15CanvasLocalPos(e);
+      const dist = Math.hypot(pos.x - day15LastDragPt.x, pos.y - day15LastDragPt.y);
+      day15DragDistance += dist;
+      day15LastDragPt = pos;
+
+      day15Sparkles.push({
+        x: pos.x + (Math.random() - 0.5) * 6,
+        y: pos.y + (Math.random() - 0.5) * 6,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -0.4 - Math.random() * 0.8,
+        r: 2.2 + Math.random() * 1.8,
+        color: Math.random() > 0.35 ? '#fde047' : '#fffbeb',
+        alpha: 1,
+      });
+
+      day15SkateLoopPhase = (day15SkateLoopPhase + 0.008) % 1;
+
+      if (day15DragDistance >= 85) {
+        day15DragDistance = 0;
+        triggerDay15Pirouette();
+      }
+    });
+
+    day15RinkWrapper.addEventListener('pointerup', () => {
+      if (day15IsDraggingIce && day15DragDistance < 18) {
+        triggerDay15Pirouette();
+      }
+      day15IsDraggingIce = false;
+      day15LastDragPt = null;
+    });
+
+    day15RinkWrapper.addEventListener('pointerleave', () => {
+      day15IsDraggingIce = false;
+      day15LastDragPt = null;
+    });
+  }
+
+  if (day15WishInput) {
+    day15WishInput.addEventListener('input', () => {
+      if (day15WishCharCount) day15WishCharCount.textContent = `${day15WishInput.value.length}/240`;
+      if (day15WishInput.value.trim().length > 0 && day15WishErrorMsg) {
+        day15WishErrorMsg.classList.add('hidden');
+      }
+    });
+  }
+
+  if (day15BtnSendWish && day15WishInput) {
+    day15BtnSendWish.addEventListener('click', () => {
+      const cleanWish = day15WishInput.value.trim();
+      if (!cleanWish) {
+        if (day15WishErrorMsg) day15WishErrorMsg.classList.remove('hidden');
+        day15WishInput.focus();
+        return;
+      }
+
+      if (day15WishErrorMsg) day15WishErrorMsg.classList.add('hidden');
+      if (day15SentWishQuote) day15SentWishQuote.textContent = `“${cleanWish}”`;
+      if (day15BtnWhatsapp) day15BtnWhatsapp.href = buildDay15WhatsappUrl(cleanWish);
+
+      try {
+        localStorage.setItem(STORAGE_DAY15_WISH_KEY, cleanWish);
+      } catch { }
+
+      if (day15WishFormBox) day15WishFormBox.classList.add('hidden');
+      if (day15WishSentBox) day15WishSentBox.classList.remove('hidden');
+
+      launchDay15WishToAurora(cleanWish);
+    });
+  }
+
+  if (day15BtnWhatsapp) {
+    day15BtnWhatsapp.addEventListener('click', () => {
+      if (!day15LatestWhatsappMessage) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(day15LatestWhatsappMessage).catch(() => { });
+        }
+      } catch { }
+    });
+  }
+
+  if (day15BtnEditWish) {
+    day15BtnEditWish.addEventListener('click', () => {
+      if (day15WishSentBox) day15WishSentBox.classList.add('hidden');
+      if (day15WishFormBox) day15WishFormBox.classList.remove('hidden');
+      if (day15CopyFeedback) day15CopyFeedback.classList.add('hidden');
+      if (day15WishInput) day15WishInput.focus();
+    });
+  }
+
+  if (day15BtnCopyWish) {
+    day15BtnCopyWish.addEventListener('click', async () => {
+      if (!day15LatestWhatsappMessage) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(day15LatestWhatsappMessage);
+          if (day15CopyFeedback) day15CopyFeedback.classList.remove('hidden');
+          return;
+        }
+      } catch { }
+      const helper = document.createElement('textarea');
+      helper.value = day15LatestWhatsappMessage;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        if (day15CopyFeedback) day15CopyFeedback.classList.remove('hidden');
+      } catch { }
+      document.body.removeChild(helper);
+    });
+  }
+
+  if (day15FsBackBtn) {
+    day15FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
+
+  if (day15ResetBtn) {
+    day15ResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay15Skate();
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (!day15IsActive) return;
+    initDay15BgStars();
+    resizeDay15RinkCanvas();
+  });
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -9873,6 +11134,7 @@
     const hasDay12Lights = item.tema === 'lights' || item.dia === 12;
     const hasDay13Sky = item.tema === 'sky' || item.dia === 13;
     const hasDay14SnowGlobe = item.tema === 'snowglobe' || item.dia === 14;
+    const hasDay15AuroraSkate = item.tema === 'aurora-skate' || item.dia === 15;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -9882,6 +11144,7 @@
     document.body.classList.toggle('modal-day12-open', hasDay12Lights);
     document.body.classList.toggle('modal-day13-open', hasDay13Sky);
     document.body.classList.toggle('modal-day14-open', hasDay14SnowGlobe);
+    document.body.classList.toggle('modal-day15-open', hasDay15AuroraSkate);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -9900,6 +11163,7 @@
       modalCardEl.classList.toggle('theme-day12-lights', hasDay12Lights);
       modalCardEl.classList.toggle('theme-day13-sky', hasDay13Sky);
       modalCardEl.classList.toggle('theme-day14-globe', hasDay14SnowGlobe);
+      modalCardEl.classList.toggle('theme-day15-skate', hasDay15AuroraSkate);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -9915,9 +11179,30 @@
     if (day12LightsView) day12LightsView.classList.add('hidden');
     if (day13SkyView) day13SkyView.classList.add('hidden');
     if (day14GlobeView) day14GlobeView.classList.add('hidden');
+    if (day15SkateView) day15SkateView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
+    if (!hasDay15AuroraSkate) stopDay15Loops();
 
-    if (hasDay14SnowGlobe && day14GlobeView) {
+    if (hasDay15AuroraSkate && day15SkateView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day15SkateView.classList.remove('hidden');
+      openDay15SkateView();
+    } else if (hasDay14SnowGlobe && day14GlobeView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -10230,10 +11515,12 @@
     if (day12LightsView) day12LightsView.classList.add('hidden');
     if (day13SkyView) day13SkyView.classList.add('hidden');
     if (day14GlobeView) day14GlobeView.classList.add('hidden');
+    if (day15SkateView) day15SkateView.classList.add('hidden');
     stopDay14Loops();
+    stopDay15Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -10273,6 +11560,7 @@
       'modal-day12-open',
       'modal-day13-open',
       'modal-day14-open',
+      'modal-day15-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -10290,6 +11578,7 @@
         'theme-day12-lights',
         'theme-day13-sky',
         'theme-day14-globe',
+        'theme-day15-skate',
         'is-vinyl-open'
       );
     }
@@ -11964,7 +13253,6 @@
           ctx.fillRect(px, py, pw, ph);
 
           if (photoImg && photoImg.naturalWidth > 0 && photoImg.naturalHeight > 0) {
-            const imgRatio = photoImg.naturalWidth / photoImg.naturalHeight;
             const boxRatio = pw / ph;
             let sx = 0;
             let sy = 0;
@@ -13908,7 +15196,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261217j', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261218g', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -14228,6 +15516,18 @@
             link: '',
             especial: true,
             etiqueta: 'Esfera ❄️',
+          };
+        }
+        if (dia === 15) {
+          return {
+            dia: 15,
+            tema: 'aurora-skate',
+            titulo: 'Pista de Patinaje Bajo la Aurora',
+            mensaje: '',
+            imagen: 'img/puerta15-patinaje.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Aurora ⛸️',
           };
         }
         return {

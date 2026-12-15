@@ -18309,3 +18309,796 @@ body.modal-day14-open .music-toggle-btn {
     text-overflow: ellipsis;
   }
 }
+
+/* =========================================================
+   PUERTA 15 · PISTA DE PATINAJE BAJO LA AURORA BOREAL (100dvh)
+   ========================================================= */
+.modal-card.theme-day15-skate {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  z-index: 150;
+  background: radial-gradient(circle at 50% 10%, #0f3a47 0%, #050f1e 54%, #15122b 100%);
+  color: #fff9f2;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-x: hidden;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card.theme-day15-skate .modal-day-badge,
+.modal-card.theme-day15-skate .modal-title,
+.modal-card.theme-day15-skate .modal-close,
+.modal-card.theme-day15-skate .modal-kiss-btn,
+.modal-card.theme-day15-skate .modal-back-btn {
+  display: none !important;
+}
+
+body.modal-day15-open .music-widget {
+  z-index: 162;
+  background: rgba(9, 24, 41, 0.88);
+  border-color: rgba(245, 208, 118, 0.5);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+body.modal-day15-open .music-label {
+  color: #fff9f2;
+  text-shadow: none;
+}
+
+body.modal-day15-open .music-toggle-btn {
+  border-color: rgba(245, 208, 118, 0.56);
+  background: rgba(52, 211, 153, 0.16);
+  color: #f5d076;
+}
+
+.day15-skate-view.day15-fullscreen,
+.day15-skate-view.day15-fullscreen *,
+.day15-skate-view.day15-fullscreen *::before,
+.day15-skate-view.day15-fullscreen *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day15-skate-view.day15-fullscreen {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif;
+  color: #fff9f2;
+  background: radial-gradient(circle at 50% 10%, #0f3a47 0%, #050f1e 54%, #15122b 100%);
+  overflow: hidden;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.day15-bg-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.day15-magic-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 170;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.day15-magic-overlay.active {
+  display: flex;
+}
+
+.day15-celebration-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.day15-magic-banner {
+  position: relative;
+  z-index: 2;
+  padding: 16px 26px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(13, 52, 66, 0.96), rgba(14, 18, 38, 0.98));
+  border: 2px solid #f5d076;
+  color: #fffaf0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 40px rgba(245, 208, 118, 0.55);
+}
+
+.day15-fs-topbar {
+  position: relative;
+  z-index: 25;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 10px;
+  background: rgba(5, 15, 30, 0.84);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-bottom: 1.2px solid rgba(245, 208, 118, 0.36);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+}
+
+.day15-fs-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.day15-topbar-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(245, 208, 118, 0.45);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.25);
+}
+
+.day15-header-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.day15-kicker {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f5d076;
+  text-transform: uppercase;
+}
+
+.day15-topbar-title {
+  margin: 1px 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1rem, 3vw, 1.32rem);
+  line-height: 1.15;
+  color: #fff9f2;
+}
+
+.day15-fs-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.day15-mini-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.2px solid rgba(245, 208, 118, 0.48);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff9f2;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.18s ease;
+}
+
+.day15-mini-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(245, 208, 118, 0.2);
+}
+
+.day15-fs-back-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.2px solid rgba(253, 230, 138, 0.68);
+  background: linear-gradient(135deg, #f5d076 0%, #b87d28 100%);
+  color: #1c1308;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(184, 125, 40, 0.3);
+  transition: transform 0.16s ease, filter 0.18s ease;
+}
+
+.day15-fs-back-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.day15-stage {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 16px calc(112px + env(safe-area-inset-bottom, 0px));
+}
+
+.day15-main {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.day15-hero-header {
+  text-align: center;
+}
+
+.day15-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  color: #f5d076;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.day15-hero-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.42rem, 4.5vw, 1.7rem);
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(245, 208, 118, 0.3);
+}
+
+.day15-hero-subtitle {
+  margin: 5px 0 0;
+  font-size: 0.84rem;
+  color: #cce4eb;
+  line-height: 1.45;
+}
+
+.day15-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(9, 24, 41, 0.85);
+  border: 1px solid rgba(252, 211, 77, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f5d076;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.day15-skate-track {
+  display: flex;
+  gap: 4px;
+}
+
+.day15-skate-dot {
+  font-size: 1rem;
+  opacity: 0.28;
+  transform: scale(0.9);
+  transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.day15-skate-dot.lit {
+  opacity: 1;
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 7px rgba(245, 208, 118, 0.95));
+}
+
+.day15-rink-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin: 6px 0 4px;
+}
+
+.day15-rink-wrapper {
+  position: relative;
+  width: min(92vw, 390px);
+  aspect-ratio: 4 / 4.4;
+  border-radius: 30px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: pan-y;
+  border: 1.5px solid rgba(245, 208, 118, 0.72);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72), 0 0 36px rgba(52, 211, 153, 0.2);
+  transition: transform 0.35s ease, box-shadow 0.55s ease;
+}
+
+.day15-rink-wrapper.completed {
+  border-color: rgba(245, 208, 118, 0.98);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.75), 0 0 48px rgba(245, 208, 118, 0.52);
+}
+
+.day15-rink-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes day15SpinToastPop {
+  0% { opacity: 0; transform: translate(-50%, 14px) scale(0.88); }
+  65% { opacity: 1; transform: translate(-50%, -4px) scale(1.03); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.day15-spin-toast {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translate(-50%, 0);
+  width: 92%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(10, 38, 52, 0.95), rgba(29, 17, 46, 0.97));
+  border: 1.5px solid rgba(245, 208, 118, 0.92);
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.38;
+  color: #fff9ef;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 208, 118, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.day15-spin-toast.visible {
+  opacity: 1;
+  animation: day15SpinToastPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.day15-controls {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.day15-btn-pirouette {
+  flex: 1;
+  max-width: 260px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.65);
+  background: linear-gradient(135deg, #f5d076 0%, #e5b24c 52%, #b87d28 100%);
+  color: #1c1308;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(216, 155, 60, 0.34);
+  transition: transform 0.16s ease, filter 0.18s ease;
+}
+
+.day15-btn-pirouette:active {
+  transform: scale(0.95);
+}
+
+.day15-btn-sound {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5d076;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.16s ease, background 0.18s ease;
+}
+
+.day15-btn-sound:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.day15-btn-sound:active {
+  transform: scale(0.95);
+}
+
+.day15-drag-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: rgba(204, 228, 235, 0.85);
+  text-align: center;
+}
+
+.day15-notes-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.day15-notes-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f5d076;
+  text-align: center;
+}
+
+.day15-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes day15NoteCardIn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day15-skate-note-card {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(13, 46, 62, 0.92), rgba(26, 18, 44, 0.95));
+  border: 1px solid rgba(245, 208, 118, 0.65);
+  color: #fff8ee;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36);
+  animation: day15NoteCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes day15LetterRevealIn {
+  0% { opacity: 0; transform: translateY(34px) scale(0.9); }
+  65% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day15-final-letter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(17, 47, 63, 0.96) 0%, rgba(22, 33, 62, 0.98) 52%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1.5px solid rgba(252, 211, 77, 0.7);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 40px rgba(52, 211, 153, 0.28);
+  margin-top: 8px;
+}
+
+.day15-final-letter.final-letter-anim {
+  animation: day15LetterRevealIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.day15-final-badge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #f5d076;
+  text-align: center;
+}
+
+.day15-final-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.44rem;
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day15-final-intro {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #cce4eb;
+  text-align: center;
+  line-height: 1.55;
+  padding: 0 4px;
+}
+
+.day15-ps-gold {
+  color: #fde047;
+}
+
+.day15-wish-form-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day15-wish-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.day15-wish-input {
+  width: 100%;
+  border-radius: 16px;
+  background: rgba(9, 24, 41, 0.9);
+  border: 1.5px solid rgba(110, 231, 183, 0.5);
+  padding: 14px 14px 26px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #fff9f2;
+  resize: none;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45), 0 0 20px rgba(52, 211, 153, 0.12);
+  user-select: text;
+  -webkit-user-select: text;
+  transition: border-color 0.2s ease;
+}
+
+.day15-wish-input::placeholder {
+  color: #94b8c4;
+}
+
+.day15-wish-input:focus {
+  outline: none;
+  border-color: #fcd34d;
+}
+
+.day15-wish-char-count {
+  position: absolute;
+  bottom: 9px;
+  right: 12px;
+  font-size: 0.69rem;
+  color: #94b8c4;
+}
+
+.day15-wish-error-msg {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #fcd34d;
+  text-align: center;
+  font-weight: 600;
+}
+
+.day15-btn-send-wish {
+  width: 100%;
+  min-height: 46px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(253, 230, 138, 0.65);
+  background: linear-gradient(90deg, #10b981 0%, #34d399 48%, #f5d076 100%);
+  color: #08201e;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(52, 211, 153, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease, filter 0.18s ease;
+}
+
+.day15-btn-send-wish:active {
+  transform: scale(0.96);
+}
+
+@keyframes day15WishFloatGlow {
+  0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day15-wish-sent-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(6, 78, 59, 0.65) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(110, 231, 183, 0.55);
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.22);
+  animation: day15WishFloatGlow 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.day15-wish-sent-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6ee7b7;
+  text-align: center;
+}
+
+.day15-sent-wish-quote {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.04rem;
+  color: #fef9c3;
+  text-align: center;
+  line-height: 1.55;
+  padding: 0 6px;
+}
+
+.day15-wish-emojis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.day15-btn-whatsapp {
+  width: 100%;
+  min-height: 46px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(110, 231, 183, 0.55);
+  background: linear-gradient(135deg, #2ecc71 0%, #1e9e54 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(46, 204, 113, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease, filter 0.18s ease;
+}
+
+.day15-btn-whatsapp:hover {
+  filter: brightness(1.06);
+}
+
+.day15-btn-whatsapp:active {
+  transform: scale(0.96);
+}
+
+.day15-btn-copy-wish {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  background: rgba(6, 78, 59, 0.55);
+  color: #d1fae5;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.18s ease;
+}
+
+.day15-btn-copy-wish:hover {
+  background: rgba(6, 95, 70, 0.75);
+}
+
+.day15-copy-feedback {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #6ee7b7;
+  text-align: center;
+  font-weight: 600;
+}
+
+.day15-btn-edit-wish {
+  font-family: inherit;
+  font-size: 0.76rem;
+  color: rgba(204, 228, 235, 0.84);
+  text-decoration: underline;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+}
+
+.day15-btn-edit-wish:hover {
+  color: #fde68a;
+}
+
+@media (max-width: 640px) {
+  .day15-fs-topbar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    gap: 8px;
+  }
+
+  .day15-btn-ext {
+    display: none;
+  }
+
+  .day15-stage {
+    padding: 14px 12px calc(118px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .day15-final-letter {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  body.modal-day15-open .music-widget {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 5px 7px 5px 11px;
+  }
+
+  body.modal-day15-open .music-toggle-btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  body.modal-day15-open .music-label {
+    font-size: 0.7rem;
+    max-width: 136px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

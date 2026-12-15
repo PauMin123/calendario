@@ -294,12 +294,15 @@
   },
   {
     "dia": 15,
-    "titulo": "",
+    "tema": "aurora-skate",
+    "titulo": "Pista de Patinaje Bajo la Aurora",
+    "subtitulo": "Desliza sobre el hielo para trazar nuestro corazón dorado P + S y enviar tu deseo",
+    "cancion": "A Dónde Vamos — Morat",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta15-patinaje.jpg",
     "link": "",
     "especial": true,
-    "etiqueta": ""
+    "etiqueta": "Aurora ⛸️"
   },
   {
     "dia": 16,
