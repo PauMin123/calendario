@@ -275,19 +275,22 @@
     "subtitulo": "Constelación de 4 estrellas, corazón luminoso y promesa juntos",
     "cancion": "Delicate — Taylor Swift",
     "mensaje": "",
-    "imagen": "img/pinguinos.jpg",
+    "imagen": "img/puerta13-cielo.jpg",
     "link": "",
     "especial": true,
     "etiqueta": "Cielo ✨"
   },
   {
     "dia": 14,
-    "titulo": "",
+    "tema": "snowglobe",
+    "titulo": "Nuestra 1ra Navidad",
+    "subtitulo": "Esfera de cristal 3D con 5 mensajes mágicos y carta Polaroid",
+    "cancion": "Love Me Like You Do",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta14-carta.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Esfera ❄️"
   },
   {
     "dia": 15,

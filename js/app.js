@@ -375,6 +375,34 @@
   const day13PromiseSeal = document.getElementById('day13-promise-seal');
   const day13WaBtn = document.getElementById('day13-wa-btn');
   const day13ReplayBtn = document.getElementById('day13-replay-btn');
+  const day14GlobeView = document.getElementById('day14-globe-view');
+  const day14FsBackBtn = document.getElementById('day14-fs-back-btn');
+  const day14ResetBtn = document.getElementById('day14-reset-btn');
+  const day14BgStars = document.getElementById('day14-bg-stars');
+  const day14MagicOverlay = document.getElementById('day14-magic-overlay');
+  const day14CelebrationCanvas = document.getElementById('day14-celebration-canvas');
+  const day14GlobeWrapper = document.getElementById('day14-globe-wrapper');
+  const day14Globe3dCanvas = document.getElementById('day14-globe3d-canvas');
+  const day14DomeCloudToast = document.getElementById('day14-dome-cloud-toast');
+  const day14BtnSpin = document.getElementById('day14-btn-spin');
+  const day14BtnSound = document.getElementById('day14-btn-sound');
+  const day14CounterText = document.getElementById('day14-counter-text');
+  const day14StarDots = document.querySelectorAll('#day14-stars-track .day14-star-dot');
+  const day14CloudsSection = document.getElementById('day14-clouds-section');
+  const day14CloudsList = document.getElementById('day14-clouds-list');
+  const day14FinalLetter = document.getElementById('day14-final-letter');
+  const day14PostalArt = document.getElementById('day14-postal-art');
+  const day14CouplePhoto = document.getElementById('day14-couple-photo');
+  const day14PolaroidCanvas = document.getElementById('day14-polaroid-canvas');
+  const day14CoupleFileInput = document.getElementById('day14-couple-file-input');
+  const day14ResetPhotoBtn = document.getElementById('day14-reset-photo-btn');
+  const day14BtnDownload = document.getElementById('day14-btn-download');
+  const day14DownloadFeedback = document.getElementById('day14-download-feedback');
+  const day14PngPreviewWrap = document.getElementById('day14-png-preview-wrap');
+  const day14PngPreviewImg = document.getElementById('day14-png-preview-img');
+  const day14PngDirectLink = document.getElementById('day14-png-direct-link');
+  const day14PngShareBtn = document.getElementById('day14-png-share-btn');
+  const day14WaBtn = document.getElementById('day14-wa-btn');
   const day9DecorDrawer = document.getElementById('day9-decor-drawer');
   const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
   const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
@@ -538,6 +566,12 @@
       src: 'musica/Delicate.mp3',
       startAt: 0,
     },
+    door14: {
+      titulo: 'Love Me Like You Do',
+      title: 'Love Me Like You Do',
+      src: 'musica/Love%20me%20like%20you%20do.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -555,6 +589,7 @@
     11: doorTracks.door11,
     12: doorTracks.door12,
     13: doorTracks.door13,
+    14: doorTracks.door14,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -7684,10 +7719,10 @@
      PUERTA 13 · NUESTRO CIELO DE PINGUINAVIDAD (CONSTELACIÓN)
      ========================================================= */
   const DAY13_STAR_POINTS = {
-    1: { x: 184, y: 118 },
-    2: { x: 300, y: 148 },
-    3: { x: 416, y: 118 },
-    4: { x: 300, y: 272 },
+    1: { x: 184, y: 170 },
+    2: { x: 300, y: 200 },
+    3: { x: 416, y: 170 },
+    4: { x: 300, y: 292 },
   };
   const DAY13_STAR_CONFESSIONS = {
     1: {
@@ -8183,6 +8218,1641 @@
     });
   }
 
+  /* =========================================================
+     PUERTA 14 · NUESTRA 1RA NAVIDAD (BOLA DE CRISTAL 3D)
+     ========================================================= */
+  const STORAGE_DAY14_GLOBE_KEY = 'adviento_puerta14_globe_v1';
+  const STORAGE_DAY14_PHOTO_KEY = 'puerta14_pareja_v3';
+  const DAY14_PHRASES = [
+    'Tú eres mi Amortentia en mis días malos.',
+    'Con solo el sonido de tu voz todo mejora.',
+    'Alohomora le hiciste a mi corazoncito cuando me enamoré de ti.',
+    'Si tuviera un Giratiempo, lo usaría para siempre estar a tu lado.',
+    'Sé que mi Expecto Patronum eres tú, mi amor ❤️',
+  ];
+  const DAY14_SNOW_COLORS = ['#ffffff', '#f8fafc', '#fff7d6', '#f5d076', '#a7f3d0'];
+  const DAY14_HEART_COLORS = ['#ff4d6d', '#fb7185', '#f43f5e', '#fda4af'];
+
+  const day14SnowParticles = Array.from({ length: 145 }, (_, idx) => {
+    const kind = idx % 3 === 0 ? 'heart' : idx % 4 === 1 ? 'sparkle' : 'flake';
+    const radius3D = 0.25 + Math.random() * 0.68;
+    const theta = Math.random() * Math.PI * 2;
+    return {
+      kind,
+      theta,
+      radius3D,
+      yNorm: Math.random() * 1.78 - 0.89,
+      vy: 0.0026 + Math.random() * 0.004,
+      vThetaBase: (Math.random() - 0.5) * 0.005,
+      vyBoost: 0,
+      size:
+        kind === 'heart'
+          ? 5.4 + Math.random() * 3.8
+          : kind === 'flake'
+            ? 3.8 + Math.random() * 2.8
+            : 1.7 + Math.random() * 2.2,
+      color:
+        kind === 'heart'
+          ? DAY14_HEART_COLORS[Math.floor(Math.random() * DAY14_HEART_COLORS.length)]
+          : DAY14_SNOW_COLORS[Math.floor(Math.random() * DAY14_SNOW_COLORS.length)],
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.028,
+      phase: Math.random() * Math.PI * 2,
+    };
+  });
+
+  const day14BokehLights = [
+    { x: -0.78, y: -0.58, r: 22, color: 'rgba(253, 224, 132, 0.24)' },
+    { x: 0.82, y: -0.45, r: 28, color: 'rgba(251, 191, 36, 0.2)' },
+    { x: -0.84, y: 0.18, r: 18, color: 'rgba(244, 114, 182, 0.18)' },
+    { x: 0.85, y: 0.25, r: 24, color: 'rgba(52, 211, 153, 0.18)' },
+    { x: -0.55, y: -0.82, r: 15, color: 'rgba(255, 255, 255, 0.22)' },
+    { x: 0.62, y: -0.78, r: 19, color: 'rgba(253, 230, 138, 0.26)' },
+  ];
+
+  let day14UnlockedCount = 0;
+  let day14SoundEnabled = true;
+  let day14ToastTimeout = null;
+  let day14RevealTimer = null;
+  let day14CelebrationRafId = null;
+  let day14GlobeRafId = null;
+  let day14BgStarsRafId = null;
+  let day14IsActive = false;
+
+  let day14SphereAngle = 0;
+  let day14SphereVelocity = 0;
+  let day14GlassShimmer = 0;
+  let day14AccumulatedSpin = 0;
+  let day14IsDragging = false;
+  let day14DragMoved = false;
+  let day14LastPointerX = 0;
+  let day14WarmthGlow = 0.22;
+  let day14BgStarsList = [];
+  let day14PostalBuffer = null;
+  let day14PostalPreloadPromise = null;
+  let day14PhpDownloadAvailable = false;
+  let day14LastExportBlob = null;
+  let day14LastExportObjectUrl = '';
+  let day14LastDownloadObjectUrl = '';
+  let day14LastExportFilename = 'Puerta14_Nuestra_1ra_Navidad.jpg';
+
+  const day14Ctx = day14Globe3dCanvas ? day14Globe3dCanvas.getContext('2d') : null;
+  const day14BgCtx = day14BgStars ? day14BgStars.getContext('2d') : null;
+  const day14CoupleSources = ['img/puerta14-carta.jpg', 'image_b2c0c3.jpg', 'nosotros.jpg'];
+  let day14CoupleSrcIndex = 0;
+  let day14HasCustomPhoto = false;
+
+  function loadDay14UnlockedCount() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DAY14_GLOBE_KEY);
+      const parsed = raw ? Number(raw) : 0;
+      if (!Number.isFinite(parsed)) return 0;
+      return Math.max(0, Math.min(DAY14_PHRASES.length, Math.floor(parsed)));
+    } catch {
+      return 0;
+    }
+  }
+
+  function saveDay14UnlockedCount(count) {
+    try {
+      localStorage.setItem(STORAGE_DAY14_GLOBE_KEY, String(count));
+    } catch { }
+  }
+
+  function resizeDay143DCanvas() {
+    if (!day14GlobeWrapper || !day14Globe3dCanvas || !day14Ctx) return;
+    const rect = day14GlobeWrapper.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = rect.width || 350;
+    const height = rect.height || 432;
+    day14Globe3dCanvas.width = Math.round(width * dpr);
+    day14Globe3dCanvas.height = Math.round(height * dpr);
+    day14Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initDay14BgStars() {
+    if (!day14BgStars) return;
+    day14BgStars.width = window.innerWidth;
+    day14BgStars.height = window.innerHeight;
+    const count = Math.min(85, Math.floor((day14BgStars.width * day14BgStars.height) / 9500));
+    day14BgStarsList = Array.from({ length: count }, () => ({
+      x: Math.random() * day14BgStars.width,
+      y: Math.random() * day14BgStars.height,
+      r: Math.random() * 1.6 + 0.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.02 + 0.008,
+      gold: Math.random() > 0.6,
+    }));
+  }
+
+  function animateDay14BgStars() {
+    if (!day14IsActive || !day14BgStars || !day14BgCtx) return;
+    day14BgCtx.clearRect(0, 0, day14BgStars.width, day14BgStars.height);
+    for (const s of day14BgStarsList) {
+      s.phase += s.speed;
+      const alpha = 0.25 + ((Math.sin(s.phase) + 1) / 2) * 0.65;
+      day14BgCtx.beginPath();
+      day14BgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      day14BgCtx.fillStyle = s.gold
+        ? `rgba(245, 208, 118, ${alpha.toFixed(2)})`
+        : `rgba(255, 249, 242, ${alpha.toFixed(2)})`;
+      day14BgCtx.fill();
+    }
+    day14BgStarsRafId = requestAnimationFrame(animateDay14BgStars);
+  }
+
+  function drawDay14Snowflake(x, y, radius, rot, color, alpha) {
+    if (!day14Ctx) return;
+    day14Ctx.save();
+    day14Ctx.translate(x, y);
+    day14Ctx.rotate(rot);
+    day14Ctx.globalAlpha = alpha;
+    day14Ctx.strokeStyle = color;
+    day14Ctx.lineWidth = Math.max(1.1, radius * 0.24);
+    day14Ctx.lineCap = 'round';
+    day14Ctx.shadowBlur = 5;
+    day14Ctx.shadowColor = 'rgba(255, 255, 255, 0.65)';
+    for (let i = 0; i < 3; i++) {
+      day14Ctx.rotate(Math.PI / 3);
+      day14Ctx.beginPath();
+      day14Ctx.moveTo(-radius, 0);
+      day14Ctx.lineTo(radius, 0);
+      day14Ctx.stroke();
+    }
+    day14Ctx.restore();
+  }
+
+  function drawDay14HeartParticle(x, y, size, rot, color, alpha) {
+    if (!day14Ctx) return;
+    day14Ctx.save();
+    day14Ctx.translate(x, y);
+    day14Ctx.rotate(Math.sin(rot) * 0.25);
+    day14Ctx.globalAlpha = alpha;
+    day14Ctx.fillStyle = color;
+    day14Ctx.shadowBlur = 8;
+    day14Ctx.shadowColor = 'rgba(255, 77, 109, 0.55)';
+    const s = size * 0.58;
+    day14Ctx.beginPath();
+    day14Ctx.moveTo(0, s * 0.85);
+    day14Ctx.bezierCurveTo(-s * 1.35, -s * 0.15, -s * 1.15, -s * 1.25, 0, -s * 0.45);
+    day14Ctx.bezierCurveTo(s * 1.15, -s * 1.25, s * 1.35, -s * 0.15, 0, s * 0.85);
+    day14Ctx.fill();
+    day14Ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    day14Ctx.beginPath();
+    day14Ctx.arc(-s * 0.38, -s * 0.42, s * 0.18, 0, Math.PI * 2);
+    day14Ctx.fill();
+    day14Ctx.restore();
+  }
+
+  function drawDay143DPine(px, py, scale, withLights = true) {
+    if (!day14Ctx) return;
+    day14Ctx.save();
+    day14Ctx.translate(px, py);
+    day14Ctx.scale(scale, scale);
+
+    day14Ctx.fillStyle = '#2c1810';
+    day14Ctx.fillRect(-6, 32, 12, 16);
+
+    const layers = [
+      { topY: -94, botY: -36, w: 35 },
+      { topY: -64, botY: -2, w: 48 },
+      { topY: -30, botY: 36, w: 60 },
+    ];
+
+    layers.forEach((l) => {
+      const foliageGrad = day14Ctx.createLinearGradient(-l.w, l.topY, l.w, l.botY);
+      foliageGrad.addColorStop(0, '#143629');
+      foliageGrad.addColorStop(0.5, '#1e4a39');
+      foliageGrad.addColorStop(1, '#0f291f');
+      day14Ctx.fillStyle = foliageGrad;
+      day14Ctx.beginPath();
+      day14Ctx.moveTo(0, l.topY);
+      day14Ctx.lineTo(-l.w, l.botY);
+      day14Ctx.quadraticCurveTo(0, l.botY + 9, l.w, l.botY);
+      day14Ctx.closePath();
+      day14Ctx.fill();
+
+      const snowGrad = day14Ctx.createLinearGradient(0, l.topY, 0, l.botY);
+      snowGrad.addColorStop(0, '#ffffff');
+      snowGrad.addColorStop(1, '#dbeafe');
+      day14Ctx.fillStyle = snowGrad;
+      day14Ctx.beginPath();
+      day14Ctx.moveTo(0, l.topY);
+      day14Ctx.lineTo(-l.w * 0.68, l.topY + (l.botY - l.topY) * 0.58);
+      day14Ctx.quadraticCurveTo(
+        -l.w * 0.25,
+        l.topY + (l.botY - l.topY) * 0.48,
+        0,
+        l.topY + (l.botY - l.topY) * 0.62
+      );
+      day14Ctx.quadraticCurveTo(
+        l.w * 0.25,
+        l.topY + (l.botY - l.topY) * 0.48,
+        l.w * 0.68,
+        l.topY + (l.botY - l.topY) * 0.58
+      );
+      day14Ctx.closePath();
+      day14Ctx.fill();
+    });
+
+    if (withLights) {
+      const bulbs = [
+        { x: -12, y: -48 },
+        { x: 10, y: -42 },
+        { x: -20, y: -12 },
+        { x: 4, y: -8 },
+        { x: 22, y: -15 },
+        { x: -28, y: 22 },
+        { x: -4, y: 26 },
+        { x: 24, y: 20 },
+      ];
+      bulbs.forEach((b) => {
+        day14Ctx.save();
+        day14Ctx.fillStyle = '#fde68a';
+        day14Ctx.shadowBlur = 9;
+        day14Ctx.shadowColor = '#f59e0b';
+        day14Ctx.beginPath();
+        day14Ctx.arc(b.x, b.y, 2.6, 0, Math.PI * 2);
+        day14Ctx.fill();
+        day14Ctx.restore();
+      });
+    }
+
+    day14Ctx.restore();
+  }
+
+  function drawDay14CutePenguins(cx, baseY) {
+    if (!day14Ctx) return;
+    day14Ctx.save();
+    day14Ctx.translate(cx, baseY);
+
+    const shadowGrad = day14Ctx.createRadialGradient(0, 69, 10, 0, 69, 106);
+    shadowGrad.addColorStop(0, 'rgba(30, 41, 59, 0.36)');
+    shadowGrad.addColorStop(1, 'rgba(30, 41, 59, 0)');
+    day14Ctx.fillStyle = shadowGrad;
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(0, 69, 106, 22, 0, 0, Math.PI * 2);
+    day14Ctx.fill();
+
+    function drawSinglePenguin(x, y, isGirl) {
+      day14Ctx.save();
+      day14Ctx.translate(x, y);
+
+      day14Ctx.fillStyle = '#ea580c';
+      day14Ctx.beginPath();
+      day14Ctx.ellipse(-15, 64, 12, 6.2, -0.1, 0, Math.PI * 2);
+      day14Ctx.ellipse(15, 64, 12, 6.2, 0.1, 0, Math.PI * 2);
+      day14Ctx.fill();
+
+      const bodyGrad = day14Ctx.createRadialGradient(-8, -8, 6, 0, 12, 56);
+      bodyGrad.addColorStop(0, '#475569');
+      bodyGrad.addColorStop(0.72, '#273244');
+      bodyGrad.addColorStop(1, '#18202c');
+      day14Ctx.fillStyle = bodyGrad;
+      day14Ctx.beginPath();
+      day14Ctx.ellipse(0, 14, 42, 52, 0, 0, Math.PI * 2);
+      day14Ctx.fill();
+
+      const bellyGrad = day14Ctx.createRadialGradient(0, 12, 4, 0, 18, 40);
+      bellyGrad.addColorStop(0, '#ffffff');
+      bellyGrad.addColorStop(0.82, '#f8fafc');
+      bellyGrad.addColorStop(1, '#cbd5e1');
+      day14Ctx.fillStyle = bellyGrad;
+      day14Ctx.beginPath();
+      day14Ctx.ellipse(0, 20, 29, 39, 0, 0, Math.PI * 2);
+      day14Ctx.fill();
+
+      day14Ctx.save();
+      day14Ctx.rotate(isGirl ? -0.06 : 0.06);
+
+      const headGrad = day14Ctx.createRadialGradient(-8, -48, 5, 0, -40, 40);
+      headGrad.addColorStop(0, '#475569');
+      headGrad.addColorStop(0.75, '#273244');
+      headGrad.addColorStop(1, '#18202c');
+      day14Ctx.fillStyle = headGrad;
+      day14Ctx.beginPath();
+      day14Ctx.arc(0, -40, 35, 0, Math.PI * 2);
+      day14Ctx.fill();
+
+      day14Ctx.fillStyle = '#ffffff';
+      day14Ctx.beginPath();
+      day14Ctx.moveTo(0, -50);
+      day14Ctx.bezierCurveTo(-10, -64, -29, -59, -29, -40);
+      day14Ctx.bezierCurveTo(-29, -20, 29, -20, 29, -40);
+      day14Ctx.bezierCurveTo(29, -59, 10, -64, 0, -50);
+      day14Ctx.fill();
+
+      day14Ctx.strokeStyle = '#1e293b';
+      day14Ctx.lineWidth = 2.7;
+      day14Ctx.lineCap = 'round';
+      day14Ctx.beginPath();
+      day14Ctx.arc(-12, -41, 6.2, Math.PI * 1.12, Math.PI * 1.88);
+      day14Ctx.stroke();
+      day14Ctx.beginPath();
+      day14Ctx.arc(12, -41, 6.2, Math.PI * 1.12, Math.PI * 1.88);
+      day14Ctx.stroke();
+
+      if (isGirl) {
+        day14Ctx.lineWidth = 1.9;
+        day14Ctx.beginPath();
+        day14Ctx.moveTo(18, -43);
+        day14Ctx.lineTo(22, -45.5);
+        day14Ctx.moveTo(-18, -43);
+        day14Ctx.lineTo(-22, -45.5);
+        day14Ctx.stroke();
+      }
+
+      day14Ctx.fillStyle = 'rgba(251, 113, 133, 0.58)';
+      day14Ctx.beginPath();
+      day14Ctx.arc(-17, -33, 6.8, 0, Math.PI * 2);
+      day14Ctx.arc(17, -33, 6.8, 0, Math.PI * 2);
+      day14Ctx.fill();
+
+      const beakGrad = day14Ctx.createLinearGradient(0, -38, 0, -28);
+      beakGrad.addColorStop(0, '#fb923c');
+      beakGrad.addColorStop(1, '#ea580c');
+      day14Ctx.fillStyle = beakGrad;
+      day14Ctx.beginPath();
+      day14Ctx.moveTo(-6.5, -36);
+      day14Ctx.quadraticCurveTo(0, -40, 6.5, -36);
+      day14Ctx.quadraticCurveTo(0, -27, -6.5, -36);
+      day14Ctx.fill();
+
+      if (isGirl) {
+        day14Ctx.save();
+        day14Ctx.translate(18, -68);
+        day14Ctx.rotate(0.42);
+        day14Ctx.fillStyle = '#15803d';
+        day14Ctx.beginPath();
+        day14Ctx.moveTo(0, 0);
+        day14Ctx.quadraticCurveTo(-14, -10, -15, 0);
+        day14Ctx.quadraticCurveTo(-14, 10, 0, 0);
+        day14Ctx.moveTo(0, 0);
+        day14Ctx.quadraticCurveTo(14, -10, 15, 0);
+        day14Ctx.quadraticCurveTo(14, 10, 0, 0);
+        day14Ctx.fill();
+        day14Ctx.fillStyle = '#22c55e';
+        day14Ctx.beginPath();
+        day14Ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+        day14Ctx.fill();
+        day14Ctx.restore();
+      }
+
+      day14Ctx.restore();
+
+      if (!isGirl) {
+        day14Ctx.fillStyle = '#b91c1c';
+        drawRoundedRectPath(day14Ctx, -33, -16, 66, 15, 7);
+        day14Ctx.fill();
+        day14Ctx.fillStyle = '#1d4ed8';
+        day14Ctx.fillRect(-22, -15, 10, 13);
+        day14Ctx.fillRect(-3, -15, 10, 13);
+        day14Ctx.fillRect(16, -15, 10, 13);
+
+        day14Ctx.fillStyle = '#b91c1c';
+        drawRoundedRectPath(day14Ctx, -22, -3, 18, 41, 4);
+        day14Ctx.fill();
+        day14Ctx.fillStyle = '#1d4ed8';
+        day14Ctx.fillRect(-22, 5, 18, 8);
+        day14Ctx.fillRect(-22, 22, 18, 8);
+        day14Ctx.strokeStyle = '#b91c1c';
+        day14Ctx.lineWidth = 1.6;
+        for (let f = -20; f <= -6; f += 4.5) {
+          day14Ctx.beginPath();
+          day14Ctx.moveTo(f, 38);
+          day14Ctx.lineTo(f, 44);
+          day14Ctx.stroke();
+        }
+        day14Ctx.fillStyle = '#f5d076';
+        day14Ctx.beginPath();
+        day14Ctx.arc(-13, 17, 4.6, 0, Math.PI * 2);
+        day14Ctx.fill();
+      } else {
+        day14Ctx.fillStyle = '#15803d';
+        drawRoundedRectPath(day14Ctx, -33, -16, 66, 15, 7);
+        day14Ctx.fill();
+        day14Ctx.fillStyle = '#f8fafc';
+        day14Ctx.fillRect(-22, -15, 10, 13);
+        day14Ctx.fillRect(-3, -15, 10, 13);
+        day14Ctx.fillRect(16, -15, 10, 13);
+
+        day14Ctx.fillStyle = '#15803d';
+        drawRoundedRectPath(day14Ctx, 6, -3, 18, 41, 4);
+        day14Ctx.fill();
+        day14Ctx.fillStyle = '#f8fafc';
+        day14Ctx.fillRect(6, 5, 18, 8);
+        day14Ctx.fillRect(6, 22, 18, 8);
+        day14Ctx.strokeStyle = '#15803d';
+        day14Ctx.lineWidth = 1.6;
+        for (let f = 8; f <= 22; f += 4.5) {
+          day14Ctx.beginPath();
+          day14Ctx.moveTo(f, 38);
+          day14Ctx.lineTo(f, 44);
+          day14Ctx.stroke();
+        }
+        day14Ctx.fillStyle = '#e2e8f0';
+        day14Ctx.beginPath();
+        day14Ctx.arc(15, 17, 4.6, 0, Math.PI * 2);
+        day14Ctx.fill();
+      }
+
+      day14Ctx.restore();
+    }
+
+    drawSinglePenguin(-34, 0, false);
+    drawSinglePenguin(34, 0, true);
+
+    day14Ctx.fillStyle = '#273244';
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(-8, 12, 22, 8.5, 0.24, 0, Math.PI * 2);
+    day14Ctx.fill();
+    day14Ctx.fillStyle = '#334155';
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(8, 18, 22, 8.5, -0.24, 0, Math.PI * 2);
+    day14Ctx.fill();
+
+    day14Ctx.restore();
+  }
+
+  function playDay14Chime(isFinal = false) {
+    if (!day14SoundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const aCtx = new AudioCtx();
+      const notes = isFinal ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 880, 1174.66];
+      notes.forEach((freq, i) => {
+        const osc = aCtx.createOscillator();
+        const gain = aCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, aCtx.currentTime + i * 0.11);
+        gain.gain.setValueAtTime(0.001, aCtx.currentTime + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.11, aCtx.currentTime + i * 0.11 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, aCtx.currentTime + i * 0.11 + 0.75);
+        osc.connect(gain);
+        gain.connect(aCtx.destination);
+        osc.start(aCtx.currentTime + i * 0.11);
+        osc.stop(aCtx.currentTime + i * 0.11 + 0.8);
+      });
+    } catch { }
+  }
+
+  function renderDay14SnowGlobe(time) {
+    if (!day14IsActive || !day14Globe3dCanvas || !day14Ctx) return;
+    const rect = day14Globe3dCanvas.getBoundingClientRect();
+    const w = rect.width || 350;
+    const h = rect.height || 432;
+    day14Ctx.clearRect(0, 0, w, h);
+
+    day14SphereAngle += day14SphereVelocity;
+    day14SphereVelocity *= 0.94;
+    day14GlassShimmer *= 0.94;
+
+    const cx = w * 0.5;
+    const cy = h * 0.415;
+    const R = Math.min(w * 0.43, h * 0.355);
+
+    day14BokehLights.forEach((b, idx) => {
+      const pulse = 0.85 + 0.25 * Math.sin(time * 0.002 + idx);
+      day14Ctx.fillStyle = b.color;
+      day14Ctx.beginPath();
+      day14Ctx.arc(cx + b.x * R, cy + b.y * R, b.r * pulse, 0, Math.PI * 2);
+      day14Ctx.fill();
+    });
+
+    day14Ctx.save();
+    day14Ctx.beginPath();
+    day14Ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    day14Ctx.clip();
+
+    const skyGrad = day14Ctx.createRadialGradient(cx, cy + R * 0.16, R * 0.06, cx, cy, R);
+    skyGrad.addColorStop(0, `rgba(255, 243, 196, ${0.52 + day14WarmthGlow * 0.48})`);
+    skyGrad.addColorStop(0.35, `rgba(253, 224, 132, ${0.28 + day14WarmthGlow * 0.42})`);
+    skyGrad.addColorStop(0.66, '#364973');
+    skyGrad.addColorStop(1, '#141c36');
+    day14Ctx.fillStyle = skyGrad;
+    day14Ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+    const hillShift = Math.sin(day14SphereAngle) * R * 0.14;
+    day14Ctx.fillStyle = 'rgba(203, 213, 225, 0.38)';
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(cx - R * 0.48 + hillShift, cy + R * 0.42, R * 0.78, R * 0.32, -0.1, 0, Math.PI * 2);
+    day14Ctx.fill();
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(cx + R * 0.48 + hillShift, cy + R * 0.42, R * 0.78, R * 0.32, 0.1, 0, Math.PI * 2);
+    day14Ctx.fill();
+
+    const treeAngles = [0.65, 2.48, 3.85, 5.62];
+    treeAngles.forEach((baseA, i) => {
+      const a = baseA + day14SphereAngle;
+      const depth = Math.sin(a);
+      if (depth < -0.15) {
+        const tx = cx + Math.cos(a) * R * 0.78;
+        const ty = cy + R * 0.2 + depth * 12;
+        const sc = 0.52 + Math.abs(depth) * 0.2;
+        drawDay143DPine(tx, ty, sc, i % 2 === 0);
+      }
+    });
+
+    const snowFloorGrad = day14Ctx.createLinearGradient(0, cy + R * 0.35, 0, cy + R);
+    snowFloorGrad.addColorStop(0, '#ffffff');
+    snowFloorGrad.addColorStop(0.55, '#e2e8f0');
+    snowFloorGrad.addColorStop(1, '#94a3b8');
+    day14Ctx.fillStyle = snowFloorGrad;
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(cx, cy + R * 0.74, R * 1.04, R * 0.42, 0, 0, Math.PI * 2);
+    day14Ctx.fill();
+
+    const projectedParticles = day14SnowParticles.map((p) => {
+      p.phase += 0.04;
+      p.rot += p.vRot;
+      p.theta += p.vThetaBase + day14SphereVelocity * 1.28;
+      p.yNorm += p.vy + p.vyBoost;
+      p.vyBoost *= 0.94;
+
+      if (p.yNorm > 0.88) {
+        p.yNorm = -0.92;
+        p.theta = Math.random() * Math.PI * 2;
+      }
+      if (p.yNorm < -0.96) {
+        p.yNorm = -0.92;
+      }
+
+      const maxChord = Math.sqrt(Math.max(0.05, 1 - p.yNorm * p.yNorm));
+      const rProj = p.radius3D * maxChord;
+      const x3d = Math.cos(p.theta) * rProj;
+      const z3d = Math.sin(p.theta) * rProj;
+      const persp = 0.85 + (z3d + 1) * 0.22;
+
+      return {
+        p,
+        px: cx + x3d * R * 0.96,
+        py: cy + p.yNorm * R * 0.9,
+        z3d,
+        scale: persp,
+      };
+    });
+
+    projectedParticles.sort((a, b) => a.z3d - b.z3d);
+    projectedParticles.forEach(({ p, px, py, z3d, scale }) => {
+      if (z3d < 0) {
+        const alpha = 0.55 + (z3d + 1) * 0.25;
+        if (p.kind === 'heart') {
+          drawDay14HeartParticle(px, py, p.size * scale, p.rot, p.color, alpha);
+        } else if (p.kind === 'flake') {
+          drawDay14Snowflake(px, py, p.size * scale, p.rot, p.color, alpha);
+        } else {
+          day14Ctx.fillStyle = p.color;
+          day14Ctx.globalAlpha = alpha;
+          day14Ctx.beginPath();
+          day14Ctx.arc(px, py, p.size * scale, 0, Math.PI * 2);
+          day14Ctx.fill();
+          day14Ctx.globalAlpha = 1;
+        }
+      }
+    });
+
+    drawDay14CutePenguins(cx, cy + R * 0.22);
+
+    projectedParticles.forEach(({ p, px, py, z3d, scale }) => {
+      if (z3d >= 0) {
+        const alpha = 0.78 + 0.22 * Math.sin(p.phase * 1.5);
+        if (p.kind === 'heart') {
+          drawDay14HeartParticle(px, py, p.size * scale, p.rot, p.color, alpha);
+        } else if (p.kind === 'flake') {
+          drawDay14Snowflake(px, py, p.size * scale, p.rot, p.color, alpha);
+        } else {
+          day14Ctx.save();
+          day14Ctx.fillStyle = p.color;
+          day14Ctx.globalAlpha = alpha;
+          day14Ctx.shadowBlur = 7;
+          day14Ctx.shadowColor = p.color;
+          day14Ctx.beginPath();
+          day14Ctx.arc(px, py, p.size * scale, 0, Math.PI * 2);
+          day14Ctx.fill();
+          day14Ctx.restore();
+        }
+      }
+    });
+
+    const rimGrad = day14Ctx.createRadialGradient(cx, cy, R * 0.74, cx, cy, R);
+    rimGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    rimGrad.addColorStop(0.82, 'rgba(219, 234, 254, 0.16)');
+    rimGrad.addColorStop(0.95, 'rgba(255, 255, 255, 0.48)');
+    rimGrad.addColorStop(1, 'rgba(15, 23, 42, 0.52)');
+    day14Ctx.fillStyle = rimGrad;
+    day14Ctx.beginPath();
+    day14Ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    day14Ctx.fill();
+
+    const glassOrbit = Math.sin(day14SphereAngle);
+    day14Ctx.save();
+    day14Ctx.translate(cx - R * (0.42 - glassOrbit * 0.22), cy - R * 0.42);
+    day14Ctx.rotate(-0.62 + glassOrbit * 0.35);
+    const specGrad = day14Ctx.createLinearGradient(0, -24, 0, 24);
+    specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.68)');
+    specGrad.addColorStop(1, 'rgba(255, 255, 255, 0.04)');
+    day14Ctx.fillStyle = specGrad;
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(0, 0, R * (0.24 + Math.abs(glassOrbit) * 0.05), R * 0.088, 0, 0, Math.PI * 2);
+    day14Ctx.fill();
+    day14Ctx.restore();
+
+    if (day14GlassShimmer > 0.02) {
+      day14Ctx.save();
+      const sweepX = cx - R * 1.4 + (1 - day14GlassShimmer) * R * 2.8;
+      day14Ctx.translate(sweepX, cy);
+      day14Ctx.rotate(-0.45);
+      const sweepGrad = day14Ctx.createLinearGradient(-45, 0, 45, 0);
+      sweepGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      sweepGrad.addColorStop(0.5, `rgba(255, 250, 230, ${day14GlassShimmer * 0.58})`);
+      sweepGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      day14Ctx.fillStyle = sweepGrad;
+      day14Ctx.fillRect(-45, -R * 1.3, 90, R * 2.6);
+      day14Ctx.restore();
+    }
+
+    day14Ctx.save();
+    day14Ctx.translate(cx + R * (0.48 - glassOrbit * 0.22), cy + R * 0.45);
+    day14Ctx.rotate(-0.65 + glassOrbit * 0.35);
+    day14Ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(0, 0, R * 0.16, R * 0.042, 0, 0, Math.PI * 2);
+    day14Ctx.fill();
+    day14Ctx.restore();
+
+    day14Ctx.restore();
+
+    day14Ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
+    day14Ctx.lineWidth = 2;
+    day14Ctx.beginPath();
+    day14Ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    day14Ctx.stroke();
+
+    const baseTopY = cy + R * 0.87;
+    const baseBotY = baseTopY + R * 0.54;
+    const topHalfW = R * 0.64;
+    const botHalfW = R * 0.82;
+
+    day14Ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+    day14Ctx.beginPath();
+    day14Ctx.ellipse(cx, baseBotY + 6, botHalfW * 1.03, 14, 0, 0, Math.PI * 2);
+    day14Ctx.fill();
+
+    const woodGrad = day14Ctx.createLinearGradient(cx - botHalfW, baseTopY, cx + botHalfW, baseBotY);
+    woodGrad.addColorStop(0, '#3b1e0e');
+    woodGrad.addColorStop(0.28, '#6e3b1e');
+    woodGrad.addColorStop(0.55, '#854925');
+    woodGrad.addColorStop(0.82, '#542c15');
+    woodGrad.addColorStop(1, '#2b1509');
+    day14Ctx.fillStyle = woodGrad;
+    day14Ctx.beginPath();
+    day14Ctx.moveTo(cx - topHalfW, baseTopY);
+    day14Ctx.quadraticCurveTo(cx, baseTopY + 18, cx + topHalfW, baseTopY);
+    day14Ctx.lineTo(cx + botHalfW, baseBotY - 12);
+    day14Ctx.quadraticCurveTo(cx, baseBotY + 24, cx - botHalfW, baseBotY - 12);
+    day14Ctx.closePath();
+    day14Ctx.fill();
+
+    day14Ctx.strokeStyle = 'rgba(245, 208, 118, 0.68)';
+    day14Ctx.lineWidth = 2.2;
+    day14Ctx.beginPath();
+    day14Ctx.moveTo(cx - botHalfW * 0.96, baseBotY - 18);
+    day14Ctx.quadraticCurveTo(cx, baseBotY + 14, cx + botHalfW * 0.96, baseBotY - 18);
+    day14Ctx.stroke();
+
+    const pw = R * 0.96;
+    const ph = R * 0.31;
+    const px = cx - pw / 2;
+    const py = baseTopY + (baseBotY - baseTopY) * 0.24;
+
+    const brassGrad = day14Ctx.createLinearGradient(px, py, px + pw, py + ph);
+    brassGrad.addColorStop(0, '#b47b2b');
+    brassGrad.addColorStop(0.3, '#f7dc88');
+    brassGrad.addColorStop(0.55, '#e5b84b');
+    brassGrad.addColorStop(0.85, '#fce59c');
+    brassGrad.addColorStop(1, '#9a631c');
+
+    day14Ctx.save();
+    day14Ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    day14Ctx.shadowBlur = 8;
+    day14Ctx.shadowOffsetY = 3;
+    day14Ctx.fillStyle = brassGrad;
+    drawRoundedRectPath(day14Ctx, px, py, pw, ph, 10);
+    day14Ctx.fill();
+    day14Ctx.restore();
+
+    day14Ctx.strokeStyle = '#5c3a0e';
+    day14Ctx.lineWidth = 1.4;
+    drawRoundedRectPath(day14Ctx, px + 2, py + 2, pw - 4, ph - 4, 8);
+    day14Ctx.stroke();
+
+    day14Ctx.fillStyle = '#5c3a0e';
+    day14Ctx.beginPath();
+    day14Ctx.arc(px + 10, py + ph / 2, 2.3, 0, Math.PI * 2);
+    day14Ctx.arc(px + pw - 10, py + ph / 2, 2.3, 0, Math.PI * 2);
+    day14Ctx.fill();
+
+    day14Ctx.fillStyle = '#2b1705';
+    day14Ctx.textAlign = 'center';
+    day14Ctx.font = `700 ${Math.round(R * 0.115)}px "Cinzel", Georgia, serif`;
+    day14Ctx.fillText('14', cx, py + ph * 0.46);
+    day14Ctx.font = `700 ${Math.round(R * 0.072)}px "Playfair Display", Georgia, serif`;
+    day14Ctx.fillText('Nuestra 1ra Navidad', cx, py + ph * 0.81);
+
+    day14GlobeRafId = requestAnimationFrame(renderDay14SnowGlobe);
+  }
+
+  function burstDay14HeartsAndSnow(dir = 1) {
+    day14SphereVelocity += dir * 0.14;
+    day14GlassShimmer = 1;
+    day14SnowParticles.forEach((p) => {
+      p.vyBoost = -(0.015 + Math.random() * 0.026);
+    });
+  }
+
+  function showDay14DomeToast(text) {
+    if (!day14DomeCloudToast) return;
+    day14DomeCloudToast.innerHTML = `<span class="day14-toast-heart">❤️</span>“${text}”`;
+    day14DomeCloudToast.classList.add('visible');
+    clearTimeout(day14ToastTimeout);
+    day14ToastTimeout = setTimeout(() => {
+      if (day14DomeCloudToast) day14DomeCloudToast.classList.remove('visible');
+    }, 3800);
+  }
+
+  function addDay14CloudPill(text) {
+    if (!day14CloudsSection || !day14CloudsList) return;
+    day14CloudsSection.classList.remove('hidden');
+    const cloud = document.createElement('div');
+    cloud.className = 'day14-love-cloud-pill';
+    cloud.innerHTML = `<span class="day14-cloud-inner"><span class="day14-cloud-heart">❤️</span>“${text}”</span>`;
+    day14CloudsList.appendChild(cloud);
+  }
+
+  function launchDay14PenguinHeartsMagic(onComplete) {
+    if (!day14MagicOverlay || !day14CelebrationCanvas) {
+      if (onComplete) onComplete();
+      return;
+    }
+    const cCtx = day14CelebrationCanvas.getContext('2d');
+    day14MagicOverlay.classList.add('active');
+    day14CelebrationCanvas.width = window.innerWidth;
+    day14CelebrationCanvas.height = window.innerHeight;
+
+    const icons = ['❤️', '🐧', '💖', '❄️', '🐧', '💕', '✨'];
+    const floaters = Array.from({ length: 48 }, () => ({
+      x: Math.random() * day14CelebrationCanvas.width,
+      y: day14CelebrationCanvas.height + 30 + Math.random() * 240,
+      vy: -(3.2 + Math.random() * 4.2),
+      vx: (Math.random() - 0.5) * 2.2,
+      size: 22 + Math.random() * 18,
+      icon: icons[Math.floor(Math.random() * icons.length)],
+      rot: (Math.random() - 0.5) * 0.5,
+      vRot: (Math.random() - 0.5) * 0.04,
+    }));
+
+    const start = performance.now();
+    const duration = 2200;
+
+    function step(now) {
+      if (!day14IsActive) {
+        day14MagicOverlay.classList.remove('active');
+        return;
+      }
+      const elapsed = now - start;
+      cCtx.clearRect(0, 0, day14CelebrationCanvas.width, day14CelebrationCanvas.height);
+
+      floaters.forEach((f) => {
+        f.x += f.vx;
+        f.y += f.vy;
+        f.rot += f.vRot;
+        cCtx.save();
+        cCtx.translate(f.x, f.y);
+        cCtx.rotate(f.rot);
+        cCtx.font = `${f.size}px sans-serif`;
+        cCtx.textAlign = 'center';
+        cCtx.fillText(f.icon, 0, 0);
+        cCtx.restore();
+      });
+
+      if (elapsed < duration) {
+        day14CelebrationRafId = requestAnimationFrame(step);
+      } else {
+        day14CelebrationRafId = null;
+        day14MagicOverlay.classList.remove('active');
+        if (onComplete) onComplete();
+      }
+    }
+
+    if (day14CelebrationRafId) cancelAnimationFrame(day14CelebrationRafId);
+    day14CelebrationRafId = requestAnimationFrame(step);
+  }
+
+  function onDay14GlobeMilestoneSpin(dir = 1) {
+    burstDay14HeartsAndSnow(dir);
+
+    if (day14UnlockedCount < DAY14_PHRASES.length) {
+      const phrase = DAY14_PHRASES[day14UnlockedCount];
+      day14UnlockedCount++;
+      saveDay14UnlockedCount(day14UnlockedCount);
+
+      if (day14CounterText) day14CounterText.textContent = `${day14UnlockedCount}/5`;
+      if (day14StarDots[day14UnlockedCount - 1]) {
+        day14StarDots[day14UnlockedCount - 1].classList.add('active');
+      }
+      day14WarmthGlow = 0.22 + (day14UnlockedCount / 5) * 0.72;
+
+      showDay14DomeToast(phrase);
+      addDay14CloudPill(phrase);
+
+      const isLast = day14UnlockedCount === DAY14_PHRASES.length;
+      playDay14Chime(isLast);
+
+      if (isLast) {
+        if (day14GlobeWrapper) day14GlobeWrapper.classList.add('lit');
+        if (day14BtnSpin) day14BtnSpin.textContent = '¡Esfera iluminada! ✨';
+        clearTimeout(day14RevealTimer);
+        day14RevealTimer = setTimeout(() => {
+          if (!day14IsActive) return;
+          launchDay14PenguinHeartsMagic(() => {
+            if (!day14IsActive || !day14FinalLetter) return;
+            day14FinalLetter.classList.remove('hidden');
+            day14FinalLetter.classList.add('final-letter-anim');
+            day14FinalLetter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        }, 1150);
+      }
+    } else {
+      const randomPhrase = DAY14_PHRASES[Math.floor(Math.random() * DAY14_PHRASES.length)];
+      showDay14DomeToast(randomPhrase);
+      playDay14Chime(false);
+    }
+  }
+
+  function drawDay14DefaultPolaroidArt() {
+    if (!day14PolaroidCanvas) return;
+    const w = 440;
+    const h = 480;
+    day14PolaroidCanvas.width = w;
+    day14PolaroidCanvas.height = h;
+    const c = day14PolaroidCanvas.getContext('2d');
+
+    const bg = c.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#1e1b4b');
+    bg.addColorStop(0.5, '#4c1d95');
+    bg.addColorStop(1, '#831843');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, w, h);
+
+    for (let i = 0; i < 40; i++) {
+      c.fillStyle = i % 2 === 0 ? 'rgba(253, 230, 138, 0.7)' : 'rgba(255, 255, 255, 0.5)';
+      c.beginPath();
+      c.arc(Math.random() * w, Math.random() * h, Math.random() * 2 + 0.8, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    c.save();
+    c.translate(w / 2, h * 0.44);
+    c.fillStyle = 'rgba(251, 113, 133, 0.25)';
+    c.beginPath();
+    c.arc(0, 0, 95, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#fb7185';
+    c.beginPath();
+    c.moveTo(0, 28);
+    c.bezierCurveTo(-48, -10, -48, -52, 0, -24);
+    c.bezierCurveTo(48, -52, 48, -10, 0, 28);
+    c.fill();
+    c.restore();
+
+    c.fillStyle = '#fef3c7';
+    c.textAlign = 'center';
+    c.font = 'italic 24px "Playfair Display", Georgia, serif';
+    c.fillText('Tú y Yo ❤️', w / 2, h * 0.72);
+    c.font = '600 16px "Plus Jakarta Sans", sans-serif';
+    c.fillStyle = '#fbcfe8';
+    c.fillText('Nuestra 1ra Navidad Juntos ✨', w / 2, h * 0.8);
+  }
+
+  function syncDay14CouplePhoto() {
+    if (!day14CouplePhoto) return;
+    day14CoupleSrcIndex = 0;
+    try {
+      const savedCouple = localStorage.getItem(STORAGE_DAY14_PHOTO_KEY);
+      if (savedCouple) {
+        day14HasCustomPhoto = true;
+        day14CouplePhoto.src = savedCouple;
+        day14CouplePhoto.classList.remove('hidden');
+        if (day14ResetPhotoBtn) day14ResetPhotoBtn.classList.remove('hidden');
+        return;
+      }
+    } catch { }
+    day14HasCustomPhoto = false;
+    day14CouplePhoto.classList.add('hidden');
+    if (day14ResetPhotoBtn) day14ResetPhotoBtn.classList.add('hidden');
+  }
+
+  function syncDay14GlobeUI() {
+    day14UnlockedCount = loadDay14UnlockedCount();
+    day14WarmthGlow = 0.22 + (day14UnlockedCount / 5) * 0.72;
+    if (day14CounterText) day14CounterText.textContent = `${day14UnlockedCount}/5`;
+    day14StarDots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx < day14UnlockedCount);
+    });
+    if (day14GlobeWrapper) {
+      day14GlobeWrapper.classList.toggle('lit', day14UnlockedCount >= DAY14_PHRASES.length);
+    }
+    if (day14BtnSpin) {
+      day14BtnSpin.textContent =
+        day14UnlockedCount >= DAY14_PHRASES.length ? '¡Esfera iluminada! ✨' : 'Girar esfera ✨';
+    }
+    if (day14CloudsList && day14CloudsSection) {
+      day14CloudsList.innerHTML = '';
+      if (day14UnlockedCount > 0) {
+        day14CloudsSection.classList.remove('hidden');
+        DAY14_PHRASES.slice(0, day14UnlockedCount).forEach((phrase) => {
+          addDay14CloudPill(phrase);
+        });
+      } else {
+        day14CloudsSection.classList.add('hidden');
+      }
+    }
+    if (day14FinalLetter) {
+      day14FinalLetter.classList.remove('final-letter-anim');
+      day14FinalLetter.classList.toggle('hidden', day14UnlockedCount < DAY14_PHRASES.length);
+    }
+    if (day14DownloadFeedback) {
+      day14DownloadFeedback.classList.add('hidden');
+      day14DownloadFeedback.textContent = '';
+    }
+    if (day14PngPreviewWrap) {
+      day14PngPreviewWrap.classList.add('hidden');
+    }
+  }
+
+  function stopDay14Loops() {
+    day14IsActive = false;
+    if (day14GlobeRafId) {
+      cancelAnimationFrame(day14GlobeRafId);
+      day14GlobeRafId = null;
+    }
+    if (day14BgStarsRafId) {
+      cancelAnimationFrame(day14BgStarsRafId);
+      day14BgStarsRafId = null;
+    }
+    if (day14CelebrationRafId) {
+      cancelAnimationFrame(day14CelebrationRafId);
+      day14CelebrationRafId = null;
+    }
+    if (day14ToastTimeout) {
+      clearTimeout(day14ToastTimeout);
+      day14ToastTimeout = null;
+    }
+    if (day14RevealTimer) {
+      clearTimeout(day14RevealTimer);
+      day14RevealTimer = null;
+    }
+    if (day14MagicOverlay) day14MagicOverlay.classList.remove('active');
+    if (day14DomeCloudToast) day14DomeCloudToast.classList.remove('visible');
+  }
+
+  function resetDay14Globe() {
+    stopDay14Loops();
+    day14SphereAngle = 0;
+    day14SphereVelocity = 0;
+    day14GlassShimmer = 0;
+    day14AccumulatedSpin = 0;
+    saveDay14UnlockedCount(0);
+    syncDay14GlobeUI();
+    day14IsActive = true;
+    requestAnimationFrame(() => {
+      initDay14BgStars();
+      resizeDay143DCanvas();
+      day14BgStarsRafId = requestAnimationFrame(animateDay14BgStars);
+      day14GlobeRafId = requestAnimationFrame(renderDay14SnowGlobe);
+    });
+    const stageEl = day14GlobeView ? day14GlobeView.querySelector('.day14-stage') : null;
+    if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function isDay14IOS() {
+    if (typeof navigator === 'undefined') return false;
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function preloadDay14PostalBuffer() {
+    if (!day14PhpDownloadAvailable) {
+      fetch('api/download-postal.php?check=1', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && data.ok) {
+            day14PhpDownloadAvailable = true;
+          }
+        })
+        .catch(() => { });
+    }
+    if (day14PostalBuffer) return Promise.resolve(day14PostalBuffer);
+    if (day14PostalPreloadPromise) return day14PostalPreloadPromise;
+    day14PostalPreloadPromise = fetch('img/puerta14-postal.jpg', { cache: 'no-store' })
+      .then((resp) => {
+        if (!resp.ok) throw new Error('HTTP error');
+        return resp.arrayBuffer();
+      })
+      .then((buf) => {
+        day14PostalBuffer = buf;
+        return buf;
+      })
+      .catch(() => null)
+      .finally(() => {
+        day14PostalPreloadPromise = null;
+      });
+    return day14PostalPreloadPromise;
+  }
+
+  function openDay14GlobeView() {
+    stopDay14Loops();
+    day14IsActive = true;
+    preloadDay14PostalBuffer();
+    drawDay14DefaultPolaroidArt();
+    syncDay14CouplePhoto();
+    syncDay14GlobeUI();
+
+    const stageEl = day14GlobeView ? day14GlobeView.querySelector('.day14-stage') : null;
+    if (stageEl) stageEl.scrollTop = 0;
+
+    requestAnimationFrame(() => {
+      if (!day14IsActive) return;
+      initDay14BgStars();
+      resizeDay143DCanvas();
+      day14BgStarsRafId = requestAnimationFrame(animateDay14BgStars);
+      day14GlobeRafId = requestAnimationFrame(renderDay14SnowGlobe);
+    });
+
+    try {
+      playSongForDay(14);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
+  if (day14CouplePhoto) {
+    day14CouplePhoto.addEventListener('load', () => {
+      if (day14HasCustomPhoto && day14CouplePhoto.naturalWidth > 0) {
+        day14CouplePhoto.classList.remove('hidden');
+      }
+    });
+    day14CouplePhoto.addEventListener('error', () => {
+      day14CoupleSrcIndex++;
+      if (day14HasCustomPhoto && day14CoupleSrcIndex < day14CoupleSources.length) {
+        day14CouplePhoto.src = day14CoupleSources[day14CoupleSrcIndex];
+      } else {
+        day14CouplePhoto.classList.add('hidden');
+      }
+    });
+  }
+
+  if (day14CoupleFileInput && day14CouplePhoto) {
+    day14CoupleFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        day14HasCustomPhoto = true;
+        day14CouplePhoto.src = ev.target.result;
+        day14CouplePhoto.classList.remove('hidden');
+        if (day14ResetPhotoBtn) day14ResetPhotoBtn.classList.remove('hidden');
+        try {
+          localStorage.setItem(STORAGE_DAY14_PHOTO_KEY, ev.target.result);
+        } catch { }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (day14ResetPhotoBtn) {
+    day14ResetPhotoBtn.addEventListener('click', () => {
+      day14HasCustomPhoto = false;
+      if (day14CouplePhoto) day14CouplePhoto.classList.add('hidden');
+      day14ResetPhotoBtn.classList.add('hidden');
+      if (day14CoupleFileInput) day14CoupleFileInput.value = '';
+      try {
+        localStorage.removeItem(STORAGE_DAY14_PHOTO_KEY);
+      } catch { }
+    });
+  }
+
+  if (day14BtnSound) {
+    day14BtnSound.addEventListener('click', () => {
+      day14SoundEnabled = !day14SoundEnabled;
+      day14BtnSound.textContent = day14SoundEnabled ? '🔔' : '🔕';
+    });
+  }
+
+  if (day14BtnSpin) {
+    day14BtnSpin.addEventListener('click', () => {
+      onDay14GlobeMilestoneSpin(1);
+    });
+  }
+
+  if (day14GlobeWrapper) {
+    day14GlobeWrapper.addEventListener('pointerdown', (e) => {
+      day14IsDragging = true;
+      day14DragMoved = false;
+      day14LastPointerX = e.clientX;
+      try {
+        day14GlobeWrapper.setPointerCapture(e.pointerId);
+      } catch { }
+    });
+
+    day14GlobeWrapper.addEventListener('pointermove', (e) => {
+      if (!day14IsDragging) return;
+      const dx = e.clientX - day14LastPointerX;
+      day14LastPointerX = e.clientX;
+      if (Math.abs(dx) > 0.5) {
+        day14DragMoved = true;
+        const dir = dx >= 0 ? 1 : -1;
+        day14SphereAngle += dx * 0.014;
+        day14SphereVelocity = dx * 0.0045;
+        day14AccumulatedSpin += Math.abs(dx) * 0.014;
+
+        if (day14AccumulatedSpin >= 1.05) {
+          day14AccumulatedSpin = 0;
+          onDay14GlobeMilestoneSpin(dir);
+        }
+      }
+    });
+
+    day14GlobeWrapper.addEventListener('pointerup', (e) => {
+      if (!day14IsDragging) return;
+      day14IsDragging = false;
+      try {
+        day14GlobeWrapper.releasePointerCapture(e.pointerId);
+      } catch { }
+      if (!day14DragMoved) {
+        onDay14GlobeMilestoneSpin(1);
+      }
+    });
+
+    day14GlobeWrapper.addEventListener('pointercancel', () => {
+      day14IsDragging = false;
+    });
+  }
+
+  function renderDay14CardCanvas(includePostalArt = true) {
+    const W = 1146;
+    const H = 1536;
+    const cardCanvas = document.createElement('canvas');
+    cardCanvas.width = W;
+    cardCanvas.height = H;
+    const c = cardCanvas.getContext('2d');
+    if (!c) return null;
+
+    if (
+      includePostalArt &&
+      day14PostalArt &&
+      day14PostalArt.complete &&
+      day14PostalArt.naturalWidth > 0
+    ) {
+      c.drawImage(day14PostalArt, 0, 0, W, H);
+
+      if (
+        day14HasCustomPhoto &&
+        day14CouplePhoto &&
+        day14CouplePhoto.complete &&
+        day14CouplePhoto.naturalWidth > 0
+      ) {
+        const boxW = W * 0.468;
+        const boxH = H * 0.285;
+        const cx = W * 0.495;
+        const cy = H * 0.328;
+        c.save();
+        c.translate(cx, cy);
+        c.rotate((-6.2 * Math.PI) / 180);
+        c.beginPath();
+        c.rect(-boxW / 2, -boxH / 2, boxW, boxH);
+        c.clip();
+        const scale = Math.max(boxW / day14CouplePhoto.naturalWidth, boxH / day14CouplePhoto.naturalHeight);
+        const drawW = day14CouplePhoto.naturalWidth * scale;
+        const drawH = day14CouplePhoto.naturalHeight * scale;
+        c.drawImage(day14CouplePhoto, -drawW / 2, -boxH / 2 + (boxH - drawH) * 0.22, drawW, drawH);
+        c.restore();
+      }
+      return cardCanvas;
+    }
+
+    const grad = c.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#131736');
+    grad.addColorStop(0.5, '#25173d');
+    grad.addColorStop(1, '#33152a');
+    c.fillStyle = grad;
+    c.fillRect(0, 0, W, H);
+
+    for (let i = 0; i < 65; i++) {
+      c.fillStyle = i % 2 === 0 ? 'rgba(245, 208, 118, 0.45)' : 'rgba(255, 255, 255, 0.35)';
+      c.beginPath();
+      c.arc(Math.random() * W, Math.random() * H, Math.random() * 2.5 + 1, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    c.strokeStyle = '#f5d076';
+    c.lineWidth = 5;
+    c.strokeRect(46, 46, W - 92, H - 92);
+
+    c.fillStyle = '#f5d076';
+    c.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+    c.textAlign = 'center';
+    c.fillText('✦ PUERTA 14 • NUESTRA 1RA NAVIDAD ✦', W / 2, 120, W - 140);
+
+    c.save();
+    c.translate(W / 2, 510);
+    c.rotate(-0.045);
+    c.fillStyle = '#fffdf9';
+    c.shadowColor = 'rgba(0,0,0,0.45)';
+    c.shadowBlur = 32;
+    c.fillRect(-275, -310, 550, 645);
+    c.shadowBlur = 0;
+
+    const targetW = 500;
+    const targetH = 520;
+    c.save();
+    c.beginPath();
+    c.rect(-targetW / 2, -285, targetW, targetH);
+    c.clip();
+    if (day14PolaroidCanvas) {
+      c.drawImage(day14PolaroidCanvas, -targetW / 2, -285, targetW, targetH);
+    }
+    c.restore();
+
+    c.fillStyle = '#2c1e2e';
+    c.font = 'italic 27px "Playfair Display", Georgia, serif';
+    c.fillText('14 de diciembre • Contigo todo es magia ✨', 0, 295, 500);
+    c.restore();
+
+    c.fillStyle = '#fff9f2';
+    c.font = '28px "Playfair Display", Georgia, serif';
+    const lines = [
+      '“Tú eres mi Amortentia en mis días malos,',
+      'con solo el sonido de tu voz todo mejora.',
+      'Alohomora le hiciste a mi corazoncito cuando me enamoré de ti,',
+      'si tuviera un Giratiempo, lo usaría para siempre estar a tu lado,',
+      'y sé que mi Expecto Patronum eres tú, mi amor ❤️”',
+      '',
+      'Feliz 14 de diciembre en nuestra primera Navidad juntos.',
+    ];
+    lines.forEach((line, idx) => {
+      c.fillText(line, W / 2, 980 + idx * 56, W - 160);
+    });
+
+    return cardCanvas;
+  }
+
+  async function exportDay14CanvasToPng(cardCanvas) {
+    if (typeof cardCanvas.toBlob === 'function') {
+      const blob = await new Promise((resolve) => {
+        let settled = false;
+        const finish = (b) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(b || null);
+        };
+        const timer = setTimeout(() => finish(null), 1800);
+        try {
+          cardCanvas.toBlob((b) => finish(b), 'image/png');
+        } catch {
+          finish(null);
+        }
+      });
+      if (blob) {
+        return {
+          blob,
+          url: URL.createObjectURL(blob),
+          isObjectUrl: true,
+        };
+      }
+    }
+    const dataUrl = cardCanvas.toDataURL('image/png');
+    return {
+      blob: null,
+      url: dataUrl,
+      isObjectUrl: false,
+    };
+  }
+
+  function triggerDay14DirectSave(previewUrl, downloadUrl, previewBlob, filename, isBlobUrls, options = {}) {
+    const skipAutoAnchorClick = Boolean(options.skipAutoAnchorClick);
+    const useAttachmentEndpoint = Boolean(options.useAttachmentEndpoint);
+    if (day14LastExportObjectUrl && day14LastExportObjectUrl !== previewUrl) {
+      try {
+        URL.revokeObjectURL(day14LastExportObjectUrl);
+      } catch { }
+      day14LastExportObjectUrl = '';
+    }
+    if (day14LastDownloadObjectUrl && day14LastDownloadObjectUrl !== downloadUrl) {
+      try {
+        URL.revokeObjectURL(day14LastDownloadObjectUrl);
+      } catch { }
+      day14LastDownloadObjectUrl = '';
+    }
+    if (isBlobUrls) {
+      day14LastExportObjectUrl = previewUrl;
+      if (downloadUrl && downloadUrl.startsWith('blob:')) {
+        day14LastDownloadObjectUrl = downloadUrl;
+      }
+    }
+    day14LastExportBlob = previewBlob;
+    day14LastExportFilename = filename;
+
+    if (day14PngPreviewImg) {
+      day14PngPreviewImg.src = previewUrl;
+    }
+    if (day14PngDirectLink) {
+      day14PngDirectLink.href = useAttachmentEndpoint ? 'api/download-postal.php' : downloadUrl;
+      day14PngDirectLink.download = filename;
+    }
+    if (day14PngShareBtn) {
+      let canShareFile = false;
+      if (day14LastExportBlob && typeof navigator !== 'undefined' && typeof navigator.canShare === 'function') {
+        try {
+          const file = new File([day14LastExportBlob], filename, {
+            type: day14LastExportBlob.type || 'image/jpeg',
+          });
+          canShareFile = navigator.canShare({ files: [file] });
+        } catch {
+          canShareFile = false;
+        }
+      }
+      day14PngShareBtn.classList.toggle('hidden', !canShareFile);
+    }
+    if (day14PngPreviewWrap) {
+      day14PngPreviewWrap.classList.remove('hidden');
+    }
+
+    if (!skipAutoAnchorClick) {
+      const link = document.createElement('a');
+      if (useAttachmentEndpoint) {
+        link.href = 'api/download-postal.php';
+      } else {
+        link.download = filename;
+        link.href = downloadUrl;
+      }
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        try {
+          link.remove();
+        } catch { }
+      }, 1000);
+    }
+
+    playDay14Chime(true);
+    if (day14DownloadFeedback) {
+      day14DownloadFeedback.textContent = skipAutoAnchorClick
+        ? '¡Postal lista! Elige "Guardar imagen" en el menú o mantén presionada la postal abajo 💌✨'
+        : '¡Postal descargada! Si estás en celular también puedes guardarla en Fotos abajo 💌✨';
+      day14DownloadFeedback.classList.remove('hidden');
+    }
+  }
+
+  if (day14BtnDownload) {
+    day14BtnDownload.addEventListener('click', async () => {
+      const onIOS = isDay14IOS();
+
+      // En iPhone/iPad:
+      // 1) Si PHP está disponible y usamos la postal original, abrir api/download-postal.php (Content-Disposition: attachment)
+      //    muestra el diálogo nativo de descarga de iOS sin navegar a un visor de imagen.
+      // 2) Si no hay PHP (sitio estático), usar Web Share API con File (Guardar en Fotos) en lugar de <a href="blob:">
+      //    porque iOS Safari abre los blob: en una vista de imagen sin descargar.
+      if (!day14HasCustomPhoto && onIOS) {
+        if (day14PhpDownloadAvailable) {
+          const previewUrl = day14PostalBuffer
+            ? URL.createObjectURL(new Blob([day14PostalBuffer], { type: 'image/jpeg' }))
+            : 'img/puerta14-postal.jpg';
+          const previewBlob = day14PostalBuffer
+            ? new Blob([day14PostalBuffer], { type: 'image/jpeg' })
+            : null;
+          triggerDay14DirectSave(
+            previewUrl,
+            'api/download-postal.php',
+            previewBlob,
+            'Puerta14_Nuestra_1ra_Navidad.jpg',
+            Boolean(day14PostalBuffer),
+            { useAttachmentEndpoint: true }
+          );
+          return;
+        }
+        if (day14PostalBuffer) {
+          const previewBlob = new Blob([day14PostalBuffer], { type: 'image/jpeg' });
+          const previewUrl = URL.createObjectURL(previewBlob);
+          let sharedOnIOS = false;
+          if (typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
+            try {
+              const file = new File([previewBlob], 'Puerta14_Nuestra_1ra_Navidad.jpg', { type: 'image/jpeg' });
+              if (navigator.canShare({ files: [file] })) {
+                navigator.share({
+                  title: 'Puerta 14 • Nuestra 1ra Navidad',
+                  files: [file],
+                }).catch(() => { });
+                sharedOnIOS = true;
+              }
+            } catch { }
+          }
+          triggerDay14DirectSave(
+            previewUrl,
+            previewUrl,
+            previewBlob,
+            'Puerta14_Nuestra_1ra_Navidad.jpg',
+            true,
+            { skipAutoAnchorClick: sharedOnIOS || onIOS }
+          );
+          return;
+        }
+      }
+
+      // Ruta 100% síncrona en escritorio/Android cuando puerta14-postal.jpg ya está en memoria
+      if (!day14HasCustomPhoto && !onIOS && day14PostalBuffer) {
+        const previewBlob = new Blob([day14PostalBuffer], { type: 'image/jpeg' });
+        const downloadBlob = new Blob([day14PostalBuffer], { type: 'application/octet-stream' });
+        const previewUrl = URL.createObjectURL(previewBlob);
+        const downloadUrl = URL.createObjectURL(downloadBlob);
+        triggerDay14DirectSave(
+          previewUrl,
+          downloadUrl,
+          previewBlob,
+          'Puerta14_Nuestra_1ra_Navidad.jpg',
+          true
+        );
+        return;
+      }
+
+      day14BtnDownload.disabled = true;
+      const originalLabel = day14BtnDownload.textContent;
+      day14BtnDownload.textContent = 'Preparando descarga... ✨';
+
+      try {
+        if (!day14HasCustomPhoto) {
+          const buf = await preloadDay14PostalBuffer();
+          if (day14PhpDownloadAvailable && onIOS) {
+            const previewUrl = buf
+              ? URL.createObjectURL(new Blob([buf], { type: 'image/jpeg' }))
+              : 'img/puerta14-postal.jpg';
+            const previewBlob = buf ? new Blob([buf], { type: 'image/jpeg' }) : null;
+            triggerDay14DirectSave(
+              previewUrl,
+              'api/download-postal.php',
+              previewBlob,
+              'Puerta14_Nuestra_1ra_Navidad.jpg',
+              Boolean(buf),
+              { useAttachmentEndpoint: true }
+            );
+            return;
+          }
+          if (buf) {
+            const previewBlob = new Blob([buf], { type: 'image/jpeg' });
+            const downloadBlob = new Blob([buf], { type: 'application/octet-stream' });
+            const previewUrl = URL.createObjectURL(previewBlob);
+            const downloadUrl = URL.createObjectURL(downloadBlob);
+            triggerDay14DirectSave(
+              previewUrl,
+              downloadUrl,
+              previewBlob,
+              'Puerta14_Nuestra_1ra_Navidad.jpg',
+              true,
+              { skipAutoAnchorClick: onIOS }
+            );
+          } else {
+            triggerDay14DirectSave(
+              'img/puerta14-postal.jpg',
+              'img/puerta14-postal.jpg',
+              null,
+              'Puerta14_Nuestra_1ra_Navidad.jpg',
+              false,
+              { skipAutoAnchorClick: onIOS }
+            );
+          }
+          return;
+        }
+
+        if (day14PostalArt && !day14PostalArt.complete) {
+          await new Promise((resolve) => {
+            const done = () => resolve();
+            day14PostalArt.addEventListener('load', done, { once: true });
+            day14PostalArt.addEventListener('error', done, { once: true });
+            setTimeout(done, 1500);
+          });
+        }
+        if (day14CouplePhoto && !day14CouplePhoto.complete) {
+          await new Promise((resolve) => {
+            const done = () => resolve();
+            day14CouplePhoto.addEventListener('load', done, { once: true });
+            day14CouplePhoto.addEventListener('error', done, { once: true });
+            setTimeout(done, 1500);
+          });
+        }
+
+        const cardCanvas = renderDay14CardCanvas(true);
+        if (!cardCanvas) {
+          throw new Error('No se pudo crear el lienzo de la postal.');
+        }
+
+        try {
+          const exported = await exportDay14CanvasToPng(cardCanvas);
+          let downloadUrl = exported.url;
+          if (exported.blob && !onIOS) {
+            const dlBlob = new Blob([exported.blob], { type: 'application/octet-stream' });
+            downloadUrl = URL.createObjectURL(dlBlob);
+          }
+          triggerDay14DirectSave(
+            exported.url,
+            downloadUrl,
+            exported.blob,
+            'Puerta14_Nuestra_1ra_Navidad.png',
+            exported.isObjectUrl,
+            { skipAutoAnchorClick: onIOS }
+          );
+        } catch {
+          triggerDay14DirectSave(
+            'img/puerta14-postal.jpg',
+            'img/puerta14-postal.jpg',
+            null,
+            'Puerta14_Nuestra_1ra_Navidad.jpg',
+            false,
+            { skipAutoAnchorClick: onIOS }
+          );
+        }
+      } catch (err) {
+        if (day14DownloadFeedback) {
+          day14DownloadFeedback.textContent = `No se pudo descargar automáticamente (${err?.message || 'error del navegador'}). Intenta de nuevo 💛`;
+          day14DownloadFeedback.classList.remove('hidden');
+        }
+      } finally {
+        day14BtnDownload.disabled = false;
+        day14BtnDownload.textContent = originalLabel || 'Descargar mi carta 💌';
+      }
+    });
+  }
+
+  if (day14PngShareBtn) {
+    day14PngShareBtn.addEventListener('click', async () => {
+      if (!day14LastExportBlob || typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+        return;
+      }
+      try {
+        const file = new File([day14LastExportBlob], day14LastExportFilename || 'Puerta14_Nuestra_1ra_Navidad.jpg', {
+          type: day14LastExportBlob.type || 'image/jpeg',
+        });
+        await navigator.share({
+          title: 'Puerta 14 • Nuestra 1ra Navidad',
+          text: 'Nuestra carta de la Puerta 14 🐧❤️✨',
+          files: [file],
+        });
+      } catch { }
+    });
+  }
+
+  if (day14WaBtn) {
+    day14WaBtn.addEventListener('click', () => {
+      playDay14Chime(true);
+      const msg = [
+        'Hola mi amor Pinguibaby \u2764\uFE0F ¡Acabo de girar la esfera mágica de la Puerta 14 ("Nuestra 1ra Navidad") y desbloqueé los 5 mensajitos + nuestra carta Polaroid! \u2764\uFE0F',
+        '',
+        'Tú también eres mi Amortentia, mi Giratiempo favorito y mi Expecto Patronum en nuestra primera Navidad juntos \u2764\uFE0F\uD83C\uDF84',
+        '',
+        '¡Te pinguiamo muchísimo, ya falta menos para vernos! \uD83D\uDC27\u2764\uFE0F\u2744\uFE0F'
+      ].join('\n');
+
+      const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+      const url = phoneClean
+        ? `https://api.whatsapp.com/send?phone=${phoneClean}&text=${encodeURIComponent(msg)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  if (day14FsBackBtn) {
+    day14FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
+
+  if (day14ResetBtn) {
+    day14ResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay14Globe();
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (!day14IsActive) return;
+    initDay14BgStars();
+    resizeDay143DCanvas();
+  });
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -8202,6 +9872,7 @@
     const hasDay11Puzzle = item.tema === 'puzzle' || item.dia === 11;
     const hasDay12Lights = item.tema === 'lights' || item.dia === 12;
     const hasDay13Sky = item.tema === 'sky' || item.dia === 13;
+    const hasDay14SnowGlobe = item.tema === 'snowglobe' || item.dia === 14;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -8210,6 +9881,7 @@
     document.body.classList.toggle('modal-day11-open', hasDay11Puzzle);
     document.body.classList.toggle('modal-day12-open', hasDay12Lights);
     document.body.classList.toggle('modal-day13-open', hasDay13Sky);
+    document.body.classList.toggle('modal-day14-open', hasDay14SnowGlobe);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -8227,6 +9899,7 @@
       modalCardEl.classList.toggle('theme-day11-puzzle', hasDay11Puzzle);
       modalCardEl.classList.toggle('theme-day12-lights', hasDay12Lights);
       modalCardEl.classList.toggle('theme-day13-sky', hasDay13Sky);
+      modalCardEl.classList.toggle('theme-day14-globe', hasDay14SnowGlobe);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -8241,8 +9914,29 @@
     if (day11PuzzleView) day11PuzzleView.classList.add('hidden');
     if (day12LightsView) day12LightsView.classList.add('hidden');
     if (day13SkyView) day13SkyView.classList.add('hidden');
+    if (day14GlobeView) day14GlobeView.classList.add('hidden');
+    if (!hasDay14SnowGlobe) stopDay14Loops();
 
-    if (hasDay13Sky && day13SkyView) {
+    if (hasDay14SnowGlobe && day14GlobeView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day14GlobeView.classList.remove('hidden');
+      openDay14GlobeView();
+    } else if (hasDay13Sky && day13SkyView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -8535,9 +10229,11 @@
     if (day11PuzzleView) day11PuzzleView.classList.add('hidden');
     if (day12LightsView) day12LightsView.classList.add('hidden');
     if (day13SkyView) day13SkyView.classList.add('hidden');
+    if (day14GlobeView) day14GlobeView.classList.add('hidden');
+    stopDay14Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -8576,6 +10272,7 @@
       'modal-day11-open',
       'modal-day12-open',
       'modal-day13-open',
+      'modal-day14-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -8592,6 +10289,7 @@
         'theme-day11-puzzle',
         'theme-day12-lights',
         'theme-day13-sky',
+        'theme-day14-globe',
         'is-vinyl-open'
       );
     }
@@ -11838,6 +13536,7 @@
     });
   }
 
+
   if (day4VinylShuffleBtn) {
     day4VinylShuffleBtn.addEventListener('click', () => {
       if (DAY4_VINYL_TRACKS.length < 2) return;
@@ -12209,7 +13908,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261214c', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261217j', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -12501,7 +14200,7 @@
             tema: 'lights',
             titulo: 'Luces de Pinguinavidad',
             mensaje: '',
-            imagen: 'img/pinguinos.jpg',
+            imagen: 'img/puerta12-luces.jpg',
             link: '',
             especial: true,
             etiqueta: 'Luces ✨',
@@ -12513,10 +14212,22 @@
             tema: 'sky',
             titulo: 'Nuestro Cielo de Pinguinavidad',
             mensaje: '',
-            imagen: 'img/pinguinos.jpg',
+            imagen: 'img/puerta13-cielo.jpg',
             link: '',
             especial: true,
             etiqueta: 'Cielo ✨',
+          };
+        }
+        if (dia === 14) {
+          return {
+            dia: 14,
+            tema: 'snowglobe',
+            titulo: 'Nuestra 1ra Navidad',
+            mensaje: '',
+            imagen: 'img/puerta14-carta.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Esfera ❄️',
           };
         }
         return {
