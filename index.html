@@ -24,7 +24,7 @@
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261218g" />
+  <link rel="stylesheet" href="css/styles.css?v=20261218k" />
 </head>
 
 <body>
@@ -3185,8 +3185,7 @@
           </div>
 
           <div class="day15-fs-actions">
-            <button id="day15-reset-btn" class="day15-mini-btn" type="button"
-              title="Reiniciar la pista de hielo">
+            <button id="day15-reset-btn" class="day15-mini-btn" type="button" title="Reiniciar la pista de hielo">
               🔄 <span class="day15-btn-ext">Reiniciar</span>
             </button>
             <button id="day15-fs-back-btn" class="day15-fs-back-btn" type="button">
@@ -3236,8 +3235,8 @@
               <button id="day15-btn-pirouette" type="button" class="day15-btn-pirouette">
                 Dar pirueta ⛸️✨
               </button>
-              <button id="day15-btn-sound" type="button" title="Activar o silenciar sonido"
-                class="day15-btn-sound" aria-label="Activar o silenciar sonido">
+              <button id="day15-btn-sound" type="button" title="Activar o silenciar sonido" class="day15-btn-sound"
+                aria-label="Activar o silenciar sonido">
                 🔔
               </button>
             </div>
@@ -3324,6 +3323,254 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 16: El Farolillo Flotante de los Deseos (100dvh) -->
+      <div id="day16-lantern-view" class="day16-lantern-view day16-fullscreen hidden" aria-live="polite">
+        <canvas id="day16-bg-stars" class="day16-bg-stars" aria-hidden="true"></canvas>
+
+        <!-- Celebración cuando el farolillo sube y forma el corazón en el cielo -->
+        <div id="day16-magic-overlay" class="day16-magic-overlay" aria-hidden="true">
+          <canvas id="day16-celebration-canvas" class="day16-celebration-canvas"></canvas>
+          <div class="day16-magic-banner">🏮❤️ ¡Nuestro cielo se llenó de luz por ti! 🐧✨</div>
+        </div>
+
+        <header class="day16-fs-topbar">
+          <div class="day16-fs-brand">
+            <div class="day16-topbar-badge" aria-hidden="true">🏮</div>
+            <div class="day16-header-copy">
+              <span class="day16-kicker">✦ PINGUINAVIDAD • DÍA 16 ✦</span>
+              <h2 class="day16-topbar-title">Las Lamparas Flotantes de los Deseos</h2>
+            </div>
+          </div>
+
+          <div class="day16-fs-actions">
+            <button id="day16-reset-btn" class="day16-mini-btn" type="button"
+              title="Reiniciar el farolillo y las promesas">
+              🔄 <span class="day16-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day16-fs-back-btn" class="day16-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day16-stage">
+          <main class="day16-main">
+            <!-- Encabezado -->
+            <header class="day16-hero-header">
+              <div class="day16-date-badge">
+                <span>🏮</span> Pinguinavidad • Día 16
+              </div>
+              <h1 class="day16-hero-title">
+                Las Lamparas Flotante de los Deseos
+              </h1>
+              <p class="day16-hero-subtitle">
+                Toca la lampara 5 veces para encender su llamita y elevar nuestra luz al cielo
+              </p>
+            </header>
+
+            <!-- Progreso 0/5 -> 5/5 -->
+            <div class="day16-progress-pill">
+              <div class="day16-lantern-track" id="day16-lantern-track">
+                <span class="day16-lantern-dot">🏮</span>
+                <span class="day16-lantern-dot">🏮</span>
+                <span class="day16-lantern-dot">🏮</span>
+                <span class="day16-lantern-dot">🏮</span>
+                <span class="day16-lantern-dot">🏮</span>
+              </div>
+              <span id="day16-counter-text">0/5</span>
+            </div>
+
+            <!-- Escenario Interactivo del Bote y el Farolillo -->
+            <section class="day16-lantern-stage">
+              <div class="day16-lantern-wrapper" id="day16-lantern-wrapper"
+                title="Toca para avivar la llamita de la lampara">
+                <canvas id="day16-lantern-canvas" class="day16-lantern-canvas"></canvas>
+                <div class="day16-lantern-toast" id="day16-lantern-toast"></div>
+              </div>
+            </section>
+
+            <!-- Controles -->
+            <div class="day16-controls">
+              <button id="day16-btn-spark" type="button" class="day16-btn-spark">
+                Encender llamita 🏮✨
+              </button>
+              <button id="day16-btn-sound" type="button" title="Activar o silenciar sonido" class="day16-btn-sound"
+                aria-label="Activar o silenciar sonido">
+                🔔
+              </button>
+            </div>
+
+            <p class="day16-drag-hint">
+              Cada chispa eleva un poco más la luz y libera un pedacito de lo que iluminaste en mí
+            </p>
+
+            <!-- Mensajitos desbloqueados -->
+            <section id="day16-notes-section" class="day16-notes-section hidden">
+              <div class="day16-notes-kicker">
+                ✨ Chispas de luz que encendiste en mi vida
+              </div>
+              <div id="day16-notes-list" class="day16-notes-list"></div>
+            </section>
+
+            <!-- Dedicatoria Final + El Cofre de Promesas de Luz (5 Juramentos Reales) -->
+            <section id="day16-final-voucher" class="day16-final-voucher hidden" aria-live="polite">
+              <div class="day16-final-badge">
+                🏮 Puerta 16 Desbloqueada • Luz de Pinguinavidad
+              </div>
+
+              <h2 class="day16-final-title">
+                <span>🐧</span>
+                <span>“Y al fin ya veo la luz…” ❤️</span>
+                <span>🐧</span>
+              </h2>
+
+              <!-- Tarjeta de Dedicatoria -->
+              <div class="day16-dedication-card">
+                <p class="day16-dedication-text">
+                  “Antes de ti todo se sentía como una noche sin estrellas, pero llegaste tú con tu dulzura,
+                  tu voz y tu corazón tan bonito a encender mi vida entera. Sanaste mis días grises y me enseñaste
+                  lo hermoso que es amar sin miedo. Tú eres mi luz y mi hogar ❤️”
+                </p>
+                <div class="day16-ps-cinzel">
+                  ✨ P + S • POR SIEMPRE MI LUZ ✨
+                </div>
+              </div>
+
+              <!-- El Cofre de Promesas de Luz -->
+              <div class="day16-promises-wrap">
+                <div class="day16-promises-head">
+                  <div class="day16-promises-kicker">
+                    🕯️ El Cofre de Promesas de Luz • 5 Juramentos Reales
+                  </div>
+                  <p class="day16-promises-intro">
+                    Toca cada promesa para encender su sello dorado y guardar juntos nuestro compromiso bajo este cielo
+                    iluminado (<span id="day16-sealed-counter-text" class="day16-sealed-counter">0/5 selladas</span>):
+                  </p>
+                </div>
+
+                <button type="button" class="day16-promise-card"
+                  data-promise="1. Promesa de Ser Tu Lugar Seguro: Siempre tendrás en mí un refugio donde descansar sin miedo ni inseguridades.">
+                  <div class="day16-promise-row">
+                    <span class="day16-promise-icon">🕯️</span>
+                    <p class="day16-promise-body">
+                      <strong class="day16-promise-title">Promesa I • Ser tu lugar seguro</strong>
+                      “Prometo ser siempre ese refugio donde puedas descansar el alma, hablar con total libertad y
+                      sentirte amada sin miedo ni inseguridades.”
+                    </p>
+                  </div>
+                  <div class="day16-promise-seal-row">
+                    <span class="day16-promise-seal-badge">
+                      <span>Toca para encender sello</span>
+                      <span>✨</span>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="day16-promise-card"
+                  data-promise="2. Promesa de Escucharte con Calma y Nunca Juzgarte: En los días difíciles hablaremos desde el amor y la paciencia, nunca para herirnos.">
+                  <div class="day16-promise-row">
+                    <span class="day16-promise-icon">🤍</span>
+                    <p class="day16-promise-body">
+                      <strong class="day16-promise-title">Promesa II • Escucharte con calma y nunca juzgarte</strong>
+                      “Prometo darte siempre mi atención plena, escucharte con paciencia cuando tengas un mal día y
+                      resolver cualquier malentendido desde el cariño, jamás desde el enojo.”
+                    </p>
+                  </div>
+                  <div class="day16-promise-seal-row">
+                    <span class="day16-promise-seal-badge">
+                      <span>Toca para encender sello</span>
+                      <span>✨</span>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="day16-promise-card"
+                  data-promise="3. Promesa de Cuidar Tu Corazón y Recordarte Lo Hermosa Que Eres: Nunca dejaré que vuelvas a dudar de lo valiosa y perfecta que eres para mí.">
+                  <div class="day16-promise-row">
+                    <span class="day16-promise-icon">✨</span>
+                    <p class="day16-promise-body">
+                      <strong class="day16-promise-title">Promesa III • Recordarte siempre lo hermosa que eres</strong>
+                      “Prometo cuidar tu autoestima con ternura, admirarte tal como eres y recordarte cada día que tu
+                      sonrisa, tu cuerpo y tu corazón noble son lo más hermoso de mi vida.”
+                    </p>
+                  </div>
+                  <div class="day16-promise-seal-row">
+                    <span class="day16-promise-seal-badge">
+                      <span>Toca para encender sello</span>
+                      <span>✨</span>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="day16-promise-card"
+                  data-promise="4. Promesa de Presumirte Con Orgullo: Jamás volveremos a sentirnos escondidos; siempre caminaré a tu lado orgulloso de llamarte mi novia.">
+                  <div class="day16-promise-row">
+                    <span class="day16-promise-icon">👑</span>
+                    <p class="day16-promise-body">
+                      <strong class="day16-promise-title">Promesa IV • Presumirte siempre con orgullo</strong>
+                      “Prometo darte siempre tu lugar ante el mundo, tomar tu mano con orgullo y que nunca más exista
+                      sombra ni silencio alrededor de lo mucho que te amo.”
+                    </p>
+                  </div>
+                  <div class="day16-promise-seal-row">
+                    <span class="day16-promise-seal-badge">
+                      <span>Toca para encender sello</span>
+                      <span>✨</span>
+                    </span>
+                  </div>
+                </button>
+
+                <button type="button" class="day16-promise-card"
+                  data-promise="5. Promesa de Elegirte Todos Los Días: En la distancia o cerquita, en las buenas y en las difíciles, siempre te elegiré a ti.">
+                  <div class="day16-promise-row">
+                    <span class="day16-promise-icon">💍</span>
+                    <p class="day16-promise-body">
+                      <strong class="day16-promise-title">Promesa V • Elegirte todos los días</strong>
+                      “Prometo no dar nunca tu amor por sentado, seguir conquistándote con detalles sinceros y elegirte
+                      cada mañana, hoy, este viernes y en todas nuestras Navidades juntos.”
+                    </p>
+                  </div>
+                  <div class="day16-promise-seal-row">
+                    <span class="day16-promise-seal-badge">
+                      <span>Toca para encender sello</span>
+                      <span>✨</span>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Nota o promesa personal de ella -->
+              <div class="day16-custom-note-box">
+                <label for="day16-custom-note-input" class="day16-custom-note-label">
+                  ¿Quieres agregar una promesa o mensajito tuyo para sellar nuestro pacto? (opcional)
+                </label>
+                <input id="day16-custom-note-input" type="text" maxlength="180"
+                  placeholder="Ej. Yo también prometo cuidarte, escucharte con calma y amarte bonito siempre..."
+                  class="day16-custom-note-input" />
+              </div>
+
+              <div class="day16-wish-emojis" aria-hidden="true">
+                <span>🐧</span><span>🕯️</span><span>❤️</span><span>✨</span><span>🐧</span>
+              </div>
+
+              <!-- Botón WhatsApp -->
+              <a id="day16-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="day16-btn-whatsapp">
+                <span>Sellar nuestras promesas por WhatsApp</span>
+                <span>💬❤️</span>
+              </a>
+
+              <button id="day16-btn-copy-msg" type="button" class="day16-btn-copy-msg">
+                Copiar nuestro pacto para enviártelo 📋❤️
+              </button>
+
+              <p id="day16-copy-feedback" class="day16-copy-feedback hidden">
+                ¡Pacto copiado! Solo pégalo en WhatsApp ❤️
+              </p>
+            </section>
+          </main>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -3399,8 +3646,8 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261218g"></script>
-  <script src="js/app.js?v=20261218g"></script>
+  <script src="js/day8-assets.js?v=20261218k"></script>
+  <script src="js/app.js?v=20261218k"></script>
 </body>
 
 </html>

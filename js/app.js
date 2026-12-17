@@ -430,6 +430,28 @@
   const day15BtnCopyWish = document.getElementById('day15-btn-copy-wish');
   const day15CopyFeedback = document.getElementById('day15-copy-feedback');
   const day15BtnEditWish = document.getElementById('day15-btn-edit-wish');
+  const day16LanternView = document.getElementById('day16-lantern-view');
+  const day16FsBackBtn = document.getElementById('day16-fs-back-btn');
+  const day16ResetBtn = document.getElementById('day16-reset-btn');
+  const day16BgStars = document.getElementById('day16-bg-stars');
+  const day16LanternWrapper = document.getElementById('day16-lantern-wrapper');
+  const day16LanternCanvas = document.getElementById('day16-lantern-canvas');
+  const day16BtnSpark = document.getElementById('day16-btn-spark');
+  const day16BtnSound = document.getElementById('day16-btn-sound');
+  const day16CounterText = document.getElementById('day16-counter-text');
+  const day16LanternDots = document.querySelectorAll('#day16-lantern-track .day16-lantern-dot');
+  const day16LanternToast = document.getElementById('day16-lantern-toast');
+  const day16NotesSection = document.getElementById('day16-notes-section');
+  const day16NotesList = document.getElementById('day16-notes-list');
+  const day16MagicOverlay = document.getElementById('day16-magic-overlay');
+  const day16CelebrationCanvas = document.getElementById('day16-celebration-canvas');
+  const day16FinalVoucher = document.getElementById('day16-final-voucher');
+  const day16PromiseCards = document.querySelectorAll('#day16-final-voucher .day16-promise-card');
+  const day16SealedCounterText = document.getElementById('day16-sealed-counter-text');
+  const day16CustomNoteInput = document.getElementById('day16-custom-note-input');
+  const day16BtnWhatsapp = document.getElementById('day16-btn-whatsapp');
+  const day16BtnCopyMsg = document.getElementById('day16-btn-copy-msg');
+  const day16CopyFeedback = document.getElementById('day16-copy-feedback');
   const day9DecorDrawer = document.getElementById('day9-decor-drawer');
   const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
   const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
@@ -605,6 +627,12 @@
       src: 'musica/A%20D%C3%B3nde%20Vamos.mp3',
       startAt: 0,
     },
+    door16: {
+      titulo: 'Enredados',
+      title: 'Enredados',
+      src: 'musica/Enredados.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -624,6 +652,7 @@
     13: doorTracks.door13,
     14: doorTracks.door14,
     15: doorTracks.door15,
+    16: doorTracks.door16,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -11114,6 +11143,1096 @@
     resizeDay15RinkCanvas();
   });
 
+  /* =========================================================
+     PUERTA 16 · EL FAROLILLO FLOTANTE DE LOS DESEOS
+     ========================================================= */
+  const STORAGE_DAY16_PROGRESS_KEY = 'adviento_puerta16_lantern_count_v1';
+  const STORAGE_DAY16_PROMISES_KEY = 'adviento_puerta16_sealed_promises_v1';
+  const STORAGE_DAY16_NOTE_KEY = 'adviento_puerta16_custom_note_v1';
+  const DAY16_HEART_EMOJI = String.fromCodePoint(0x2764, 0xFE0F); // ❤️
+  const DAY16_LANTERN_MESSAGES = [
+    'Primera chispa: Llegaste en silencio a mi vida y encendiste una luz que no sabía cuánto necesitaba.',
+    'Segunda chispa: Con tu ternura y tu forma tan bonita de quererme, fuiste sanando cada herida de mi pasado.',
+    'Tercera chispa: Cuando escucho tu voz o veo tu sonrisa, todo lo gris del día desaparece al instante.',
+    'Cuarta chispa: Contigo aprendí que el amor verdadero no se esconde ni duele; brilla y se siente como hogar.',
+    `Quinta chispa: Tú eres mi deseo cumplido, mi luz en la oscuridad y la mujer con la que quiero iluminar toda mi vida ${DAY16_HEART_EMOJI}`,
+  ];
+
+  let day16SealedPromises = [];
+  let day16LatestWhatsappMessage = '';
+  let day16UnlockedCount = 0;
+  let day16IsCompleted = false;
+  let day16SoundEnabled = true;
+  let day16ToastTimer = null;
+  let day16RevealTimer = null;
+
+  let day16FlamePower = 0.08;
+  let day16TargetFlamePower = 0.08;
+  let day16MainLanternLift = 0;
+  let day16TargetLanternLift = 0;
+  let day16SkyReleaseProgress = 0;
+  let day16SparkParticles = [];
+  let day16RisingExtraLanterns = [];
+
+  let day16BgStarsList = [];
+  let day16BgStarsRafId = null;
+  let day16LanternRafId = null;
+  let day16CelebrationRafId = null;
+  let day16IsActive = false;
+
+  const day16BgCtx = day16BgStars ? day16BgStars.getContext('2d') : null;
+  const day16LCtx = day16LanternCanvas ? day16LanternCanvas.getContext('2d') : null;
+
+  const DAY16_SKY_HEART_COUNT = 34;
+  const day16HeartSkyLanterns = Array.from({ length: DAY16_SKY_HEART_COUNT }, (_, i) => {
+    const t = (i / DAY16_SKY_HEART_COUNT) * Math.PI * 2;
+    const hx = 16 * Math.pow(Math.sin(t), 3);
+    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+    return {
+      nx: hx / 16,
+      ny: hy / 16,
+      delay: (i % 7) * 0.04,
+      phase: Math.random() * Math.PI * 2,
+      scale: 0.44 + (i % 3) * 0.08,
+    };
+  });
+
+  const day16AmbientSkyLanterns = Array.from({ length: 16 }, (_, i) => ({
+    xNorm: 0.08 + ((i * 0.17) % 0.84),
+    yNorm: 0.08 + ((i * 0.13) % 0.36),
+    speedY: 0.00018 + (i % 4) * 0.00006,
+    phase: i * 1.1,
+    scale: 0.26 + (i % 3) * 0.07,
+  }));
+
+  const day16SnowFlakes = Array.from({ length: 36 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.1 + Math.random() * 1.8,
+    vy: 0.0014 + Math.random() * 0.0024,
+    drift: Math.random() * Math.PI * 2,
+  }));
+
+  function encodeDay16WhatsappTextWithEmojis(rawText) {
+    const cleanWithHearts = String(rawText)
+      .replace(/\uFFFD/g, DAY16_HEART_EMOJI)
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, DAY16_HEART_EMOJI)
+      .replace(/[\uD800-\uDFFF]/g, DAY16_HEART_EMOJI);
+    return encodeURIComponent(cleanWithHearts);
+  }
+
+  function buildDay16WhatsappMessage() {
+    const extraNote = day16CustomNoteInput ? day16CustomNoteInput.value.trim() : '';
+    const promisesBlock = day16SealedPromises.length > 0
+      ? day16SealedPromises.map((p) => `${DAY16_HEART_EMOJI} ${p}`).join('\n')
+      : `${DAY16_HEART_EMOJI} Acepto todas nuestras 5 Promesas de Luz para cuidar y hacer crecer nuestro amor todos los días.`;
+
+    const lines = [
+      `Hola mi amor Pinguibaby ${DAY16_HEART_EMOJI} ¡Encendí nuestro farolillo flotante en la Puerta 16 ("Pinguinavidad") y abrí El Cofre de Promesas de Luz bajo el corazón dorado de P + S! ${DAY16_HEART_EMOJI}`,
+      '',
+      `Hoy sello contigo nuestro compromiso (${day16SealedPromises.length}/5 promesas encendidas):`,
+      promisesBlock,
+    ];
+    if (extraNote) {
+      lines.push('', `${DAY16_HEART_EMOJI} Mi promesa para ti: “${extraNote}”`);
+    }
+    lines.push('', `¡Guardamos este compromiso en nuestro corazón, te pinguiamo muchísimo! ${DAY16_HEART_EMOJI}${DAY16_HEART_EMOJI}${DAY16_HEART_EMOJI}`);
+
+    return lines.join('\n');
+  }
+
+  function updateDay16WhatsappHref() {
+    day16LatestWhatsappMessage = buildDay16WhatsappMessage();
+    const encoded = encodeDay16WhatsappTextWithEmojis(day16LatestWhatsappMessage);
+    const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+    const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+    const url = phoneClean
+      ? `${base}?phone=${phoneClean}&text=${encoded}`
+      : `${base}?text=${encoded}`;
+    if (day16BtnWhatsapp) day16BtnWhatsapp.href = url;
+    return url;
+  }
+
+  function initDay16BgStars() {
+    if (!day16BgStars) return;
+    day16BgStars.width = window.innerWidth;
+    day16BgStars.height = window.innerHeight;
+    day16BgStarsList = Array.from({ length: 75 }, () => ({
+      x: Math.random() * day16BgStars.width,
+      y: Math.random() * day16BgStars.height,
+      r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.014 + Math.random() * 0.024,
+      gold: Math.random() > 0.55,
+    }));
+  }
+
+  function animateDay16BgStars() {
+    if (!day16IsActive || !day16BgStars || !day16BgCtx) return;
+    day16BgCtx.clearRect(0, 0, day16BgStars.width, day16BgStars.height);
+    for (const s of day16BgStarsList) {
+      s.phase += s.speed;
+      const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+      day16BgCtx.beginPath();
+      day16BgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      day16BgCtx.fillStyle = s.gold
+        ? `rgba(246, 207, 110, ${alpha})`
+        : `rgba(255, 255, 255, ${alpha})`;
+      day16BgCtx.fill();
+    }
+    day16BgStarsRafId = requestAnimationFrame(animateDay16BgStars);
+  }
+
+  function playDay16LanternChime(isFinal = false) {
+    if (!day16SoundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = isFinal
+        ? [440, 554.37, 659.25, 880, 1108.73, 1318.51]
+        : [587.33, 739.99, 880];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.09);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + idx * 0.09 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.09 + 0.75);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.09);
+        osc.stop(ctx.currentTime + idx * 0.09 + 0.8);
+      });
+    } catch { }
+  }
+
+  function resizeDay16LanternCanvas() {
+    if (!day16LanternWrapper || !day16LanternCanvas || !day16LCtx) return;
+    const rect = day16LanternWrapper.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    day16LanternCanvas.width = Math.max(300, rect.width || 360) * dpr;
+    day16LanternCanvas.height = Math.max(340, rect.height || 408) * dpr;
+    day16LCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawDay16RoundRect(ctx, x, y, w, h, r) {
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function drawDay16SingleLantern(ctx, x, y, scale, glow, swayAngle, labelText = '') {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(swayAngle);
+    ctx.scale(scale, scale);
+
+    const outerRadius = 42 + glow * 46;
+    const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, outerRadius);
+    aura.addColorStop(0, `rgba(254, 240, 138, ${0.35 + glow * 0.55})`);
+    aura.addColorStop(0.45, `rgba(245, 158, 11, ${0.15 + glow * 0.35})`);
+    aura.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    const bodyGrad = ctx.createRadialGradient(0, 4, 3, 0, 0, 34);
+    if (glow > 0.2) {
+      bodyGrad.addColorStop(0, '#fffbeb');
+      bodyGrad.addColorStop(0.42, '#fde047');
+      bodyGrad.addColorStop(0.82, '#f59e0b');
+      bodyGrad.addColorStop(1, '#b45309');
+    } else {
+      bodyGrad.addColorStop(0, '#92400e');
+      bodyGrad.addColorStop(0.7, '#78350f');
+      bodyGrad.addColorStop(1, '#451a03');
+    }
+
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.moveTo(-17, -24);
+    ctx.quadraticCurveTo(0, -28, 17, -24);
+    ctx.lineTo(13, 21);
+    ctx.quadraticCurveTo(0, 24, -13, 21);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = glow > 0.2 ? 'rgba(254, 243, 199, 0.85)' : 'rgba(217, 119, 6, 0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(146, 64, 14, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-7, -25);
+    ctx.quadraticCurveTo(-9, 0, -5, 22);
+    ctx.moveTo(7, -25);
+    ctx.quadraticCurveTo(9, 0, 5, 22);
+    ctx.stroke();
+
+    ctx.fillStyle = '#451a03';
+    ctx.fillRect(-15, -26, 30, 3);
+    ctx.fillRect(-11, 20, 22, 3.2);
+
+    if (glow > 0.05) {
+      const flameH = 7 + glow * 8;
+      const flameW = 3.5 + glow * 3.5;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(0, 12 - flameH * 0.4, flameW, flameH, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (labelText) {
+      ctx.fillStyle = glow > 0.35 ? 'rgba(120, 53, 15, 0.85)' : 'rgba(253, 224, 71, 0.45)';
+      ctx.font = 'italic 700 11px "Playfair Display", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(labelText, 0, -2);
+    }
+
+    ctx.restore();
+  }
+
+  function drawDay16SnowPine(ctx, x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#2b1810';
+    ctx.fillRect(-4, 14, 8, 12);
+
+    const tiers = [
+      { top: -42, bot: -14, w: 16 },
+      { top: -26, bot: 0, w: 22 },
+      { top: -10, bot: 14, w: 28 },
+    ];
+    tiers.forEach((tr) => {
+      ctx.fillStyle = '#0f3926';
+      ctx.beginPath();
+      ctx.moveTo(0, tr.top);
+      ctx.lineTo(-tr.w, tr.bot);
+      ctx.lineTo(tr.w, tr.bot);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.moveTo(0, tr.top);
+      ctx.lineTo(-tr.w * 0.45, tr.top + (tr.bot - tr.top) * 0.45);
+      ctx.lineTo(tr.w * 0.45, tr.top + (tr.bot - tr.top) * 0.45);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    ctx.restore();
+  }
+
+  function drawDay16BoatAndPenguins(ctx, cx, waterY, time, lightGlow) {
+    ctx.save();
+    const bobY = Math.sin(time * 0.0024) * 2.5;
+    const tilt = Math.sin(time * 0.0018) * 0.025;
+    ctx.translate(cx, waterY + bobY);
+    ctx.rotate(tilt);
+
+    ctx.strokeStyle = `rgba(253, 224, 71, ${0.18 + lightGlow * 0.34})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(0, 14, 76 + Math.sin(time * 0.003) * 4, 11, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    function drawSeatedPenguin(px, py, opts) {
+      ctx.save();
+      ctx.translate(px, py);
+
+      const bodyGrad = ctx.createRadialGradient(-4, -22, 3, 0, -16, 22);
+      bodyGrad.addColorStop(0, '#334155');
+      bodyGrad.addColorStop(0.7, '#1e293b');
+      bodyGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, -15, 16, 19, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.ellipse(0, -14, 11, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(0, -36, 13.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(-4.2, -36, 6.2, 7.5, -0.1, 0, Math.PI * 2);
+      ctx.ellipse(4.2, -36, 6.2, 7.5, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(-4.8, -37.2, 2.3, 0, Math.PI * 2);
+      ctx.arc(4.8, -37.2, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(-5.4, -38, 1, 0, Math.PI * 2);
+      ctx.arc(4.2, -38, 1, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (opts.isGirl) {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(-7, -38.5);
+        ctx.lineTo(-9, -40);
+        ctx.moveTo(7, -38.5);
+        ctx.lineTo(9, -40);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(7.5, -48);
+        ctx.rotate(0.28);
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-8, -6.5, -9.5, -1);
+        ctx.quadraticCurveTo(-8, 4.5, 0, 0);
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(8, -6.5, 9.5, -1);
+        ctx.quadraticCurveTo(8, 4.5, 0, 0);
+        ctx.fill();
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(-7.5, -34, 3, 1.8, 0, 0, Math.PI * 2);
+      ctx.ellipse(7.5, -34, 3, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath();
+      ctx.ellipse(0, -33.5, 3.6, 2.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      drawDay16RoundRect(ctx, -14, -27, 28, 7.2, 3.5);
+      ctx.clip();
+      for (let sx = -15; sx < 16; sx += 5.2) {
+        ctx.fillStyle = Math.floor((sx + 15) / 5.2) % 2 === 0 ? opts.scarfA : opts.scarfB;
+        ctx.fillRect(sx, -27.5, 5.4, 8.5);
+      }
+      ctx.restore();
+
+      const tailX = opts.isGirl ? 7 : -12.5;
+      ctx.save();
+      ctx.beginPath();
+      drawDay16RoundRect(ctx, tailX, -21, 6.2, 11, 2);
+      ctx.clip();
+      for (let sy = -21; sy < -9; sy += 4) {
+        ctx.fillStyle = Math.floor((sy + 21) / 4) % 2 === 0 ? opts.scarfA : opts.scarfB;
+        ctx.fillRect(tailX, sy, 6.5, 4.2);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = opts.crestColor;
+      ctx.beginPath();
+      ctx.arc(tailX + 3.1, -12, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    drawSeatedPenguin(-16, -2, {
+      isGirl: false,
+      scarfA: '#1d4ed8',
+      scarfB: '#dc2626',
+      crestColor: '#facc15',
+    });
+
+    drawSeatedPenguin(16, -1, {
+      isGirl: true,
+      scarfA: '#15803d',
+      scarfB: '#f8fafc',
+      crestColor: '#cbd5e1',
+    });
+
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.ellipse(-6, -22, 10, 4.3, -0.45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(6, -22, 10, 4.3, 0.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    const boatGrad = ctx.createLinearGradient(-64, -10, 64, 16);
+    boatGrad.addColorStop(0, '#451a03');
+    boatGrad.addColorStop(0.45, '#78350f');
+    boatGrad.addColorStop(0.75, '#92400e');
+    boatGrad.addColorStop(1, '#3b1504');
+
+    ctx.fillStyle = boatGrad;
+    ctx.beginPath();
+    ctx.moveTo(-66, -8);
+    ctx.quadraticCurveTo(0, -1, 66, -8);
+    ctx.lineTo(48, 13);
+    ctx.quadraticCurveTo(0, 18, -48, 13);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = lightGlow > 0.3 ? '#fde047' : '#d97706';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-66, -8);
+    ctx.quadraticCurveTo(0, -1, 66, -8);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde047';
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = '#f59e0b';
+    ctx.beginPath();
+    ctx.arc(63, -11, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.restore();
+  }
+
+  function renderDay16LanternScene() {
+    if (!day16IsActive || !day16LanternWrapper || !day16LCtx) return;
+    const rect = day16LanternWrapper.getBoundingClientRect();
+    const w = rect.width || 360;
+    const h = rect.height || 408;
+    const now = Date.now();
+    day16LCtx.clearRect(0, 0, w, h);
+
+    day16FlamePower += (day16TargetFlamePower - day16FlamePower) * 0.08;
+    day16MainLanternLift += (day16TargetLanternLift - day16MainLanternLift) * 0.065;
+    if (day16IsCompleted) {
+      day16SkyReleaseProgress = Math.min(1, day16SkyReleaseProgress + 0.011);
+    }
+
+    const skyGrad = day16LCtx.createLinearGradient(0, 0, 0, h * 0.65);
+    skyGrad.addColorStop(0, '#050817');
+    skyGrad.addColorStop(0.55, day16IsCompleted ? '#1d1842' : '#0f1330');
+    skyGrad.addColorStop(1, day16IsCompleted ? '#3b233e' : '#1b1838');
+    day16LCtx.fillStyle = skyGrad;
+    day16LCtx.fillRect(0, 0, w, h * 0.65);
+
+    if (day16SkyReleaseProgress > 0.01) {
+      const skyWarmth = day16LCtx.createRadialGradient(w * 0.5, h * 0.24, 15, w * 0.5, h * 0.24, w * 0.72);
+      skyWarmth.addColorStop(0, `rgba(253, 224, 71, ${0.34 * day16SkyReleaseProgress})`);
+      skyWarmth.addColorStop(0.55, `rgba(245, 158, 11, ${0.18 * day16SkyReleaseProgress})`);
+      skyWarmth.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      day16LCtx.fillStyle = skyWarmth;
+      day16LCtx.fillRect(0, 0, w, h * 0.65);
+    }
+
+    for (let st = 0; st < 28; st++) {
+      const sx = ((st * 97) % Math.max(40, w - 20)) + 10;
+      const sy = ((st * 59) % Math.max(40, h * 0.48)) + 10;
+      const twinkle = 0.35 + 0.65 * Math.sin(now * 0.0035 + st);
+      day16LCtx.fillStyle = st % 2 === 0
+        ? `rgba(254, 240, 138, ${twinkle})`
+        : `rgba(255, 255, 255, ${twinkle})`;
+      day16LCtx.beginPath();
+      day16LCtx.arc(sx, sy, st % 4 === 0 ? 1.8 : 1.1, 0, Math.PI * 2);
+      day16LCtx.fill();
+    }
+
+    const ambientVis = 0.22 + day16FlamePower * 0.78;
+    day16AmbientSkyLanterns.forEach((al, idx) => {
+      al.yNorm -= al.speedY;
+      if (al.yNorm < -0.05) al.yNorm = 0.46;
+      const ax = al.xNorm * w + Math.sin(now * 0.0012 + al.phase) * 8;
+      const ay = al.yNorm * h;
+      const sway = Math.sin(now * 0.002 + idx) * 0.06;
+      drawDay16SingleLantern(day16LCtx, ax, ay, al.scale, ambientVis * 0.85, sway);
+    });
+
+    if (day16SkyReleaseProgress > 0.01) {
+      const heartCx = w * 0.5;
+      const heartCy = h * 0.25;
+      const heartRx = w * 0.31;
+      const heartRy = h * 0.165;
+
+      day16HeartSkyLanterns.forEach((hl, idx) => {
+        const p = Math.max(0, Math.min(1, (day16SkyReleaseProgress - hl.delay) / 0.65));
+        if (p <= 0) return;
+        const ease = 1 - Math.pow(1 - p, 3);
+        const targetX = heartCx + hl.nx * heartRx;
+        const targetY = heartCy + hl.ny * heartRy + Math.sin(now * 0.0025 + hl.phase) * 3;
+        const startY = h * 0.62;
+        const currX = heartCx + (targetX - heartCx) * ease;
+        const currY = startY + (targetY - startY) * ease;
+        const sway = Math.sin(now * 0.0022 + idx) * 0.07;
+
+        drawDay16SingleLantern(day16LCtx, currX, currY, hl.scale * ease, 0.95 * ease, sway);
+      });
+
+      if (day16SkyReleaseProgress > 0.45) {
+        const textAlpha = Math.min(1, (day16SkyReleaseProgress - 0.45) / 0.45);
+        day16LCtx.save();
+        day16LCtx.globalAlpha = textAlpha;
+        day16LCtx.font = `italic 700 ${Math.round(w * 0.078)}px "Playfair Display", Georgia, serif`;
+        day16LCtx.textAlign = 'center';
+        day16LCtx.textBaseline = 'middle';
+        day16LCtx.shadowBlur = 18;
+        day16LCtx.shadowColor = '#f59e0b';
+        day16LCtx.fillStyle = '#fef9c3';
+        day16LCtx.fillText('P + S', heartCx, heartCy);
+        day16LCtx.restore();
+      }
+    }
+
+    const horizonY = h * 0.56;
+    day16LCtx.fillStyle = '#111936';
+    day16LCtx.beginPath();
+    day16LCtx.moveTo(0, horizonY);
+    day16LCtx.lineTo(w * 0.24, horizonY - h * 0.11);
+    day16LCtx.lineTo(w * 0.52, horizonY - h * 0.04);
+    day16LCtx.lineTo(w * 0.78, horizonY - h * 0.12);
+    day16LCtx.lineTo(w, horizonY - h * 0.03);
+    day16LCtx.lineTo(w, horizonY + 10);
+    day16LCtx.lineTo(0, horizonY + 10);
+    day16LCtx.closePath();
+    day16LCtx.fill();
+
+    day16LCtx.fillStyle = '#cbd5e1';
+    day16LCtx.beginPath();
+    day16LCtx.ellipse(w * 0.5, horizonY + 4, w * 0.65, 14, 0, 0, Math.PI * 2);
+    day16LCtx.fill();
+
+    drawDay16SnowPine(day16LCtx, w * 0.08, horizonY - 4, 0.72);
+    drawDay16SnowPine(day16LCtx, w * 0.22, horizonY - 8, 0.58);
+    drawDay16SnowPine(day16LCtx, w * 0.78, horizonY - 8, 0.58);
+    drawDay16SnowPine(day16LCtx, w * 0.92, horizonY - 4, 0.72);
+
+    const waterGrad = day16LCtx.createLinearGradient(0, horizonY, 0, h);
+    waterGrad.addColorStop(0, '#0c1633');
+    waterGrad.addColorStop(0.5, '#131d42');
+    waterGrad.addColorStop(1, '#090d21');
+    day16LCtx.fillStyle = waterGrad;
+    day16LCtx.fillRect(0, horizonY, w, h - horizonY);
+
+    const waterGlow = day16LCtx.createRadialGradient(w * 0.5, h * 0.74, 12, w * 0.5, h * 0.74, w * 0.56);
+    waterGlow.addColorStop(0, `rgba(253, 224, 71, ${0.14 + day16FlamePower * 0.38})`);
+    waterGlow.addColorStop(0.55, `rgba(245, 158, 11, ${0.07 + day16FlamePower * 0.22})`);
+    waterGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    day16LCtx.fillStyle = waterGlow;
+    day16LCtx.fillRect(0, horizonY, w, h - horizonY);
+
+    for (let r = 0; r < 14; r++) {
+      const ry = horizonY + 14 + r * ((h - horizonY - 20) / 14);
+      const rw = (18 + (r % 5) * 14) * (0.45 + day16FlamePower * 0.85);
+      const rx = w * 0.5 + Math.sin(now * 0.002 + r * 1.7) * (24 + r * 3);
+      day16LCtx.strokeStyle = `rgba(253, 224, 71, ${0.12 + day16FlamePower * 0.26})`;
+      day16LCtx.lineWidth = 1.6;
+      day16LCtx.beginPath();
+      day16LCtx.moveTo(rx - rw * 0.5, ry);
+      day16LCtx.lineTo(rx + rw * 0.5, ry);
+      day16LCtx.stroke();
+    }
+
+    const boatY = h * 0.79;
+    drawDay16BoatAndPenguins(day16LCtx, w * 0.5, boatY, now, day16FlamePower);
+
+    const baseLanternY = boatY - 62;
+    const stepLiftPx = day16MainLanternLift * (h * 0.16);
+    const finalSkyRisePx = day16SkyReleaseProgress * (h * 0.34);
+    const lanternX = w * 0.5 + Math.sin(now * 0.0022) * (5 + day16MainLanternLift * 7);
+    const lanternY = baseLanternY - stepLiftPx - finalSkyRisePx;
+    const lanternScale = 1.08 - day16SkyReleaseProgress * 0.42;
+    const lanternSway = Math.sin(now * 0.0025) * 0.06;
+
+    drawDay16SingleLantern(day16LCtx, lanternX, lanternY, lanternScale, day16FlamePower, lanternSway, 'P+S');
+
+    day16RisingExtraLanterns = day16RisingExtraLanterns.filter((rl) => rl.y > -40);
+    for (const rl of day16RisingExtraLanterns) {
+      rl.y += rl.vy;
+      rl.x += Math.sin(now * 0.003 + rl.phase) * 0.65;
+      drawDay16SingleLantern(day16LCtx, rl.x, rl.y, rl.scale, 0.92, Math.sin(now * 0.003 + rl.phase) * 0.08);
+    }
+
+    day16SparkParticles = day16SparkParticles.filter((sp) => sp.alpha > 0.04);
+    for (const sp of day16SparkParticles) {
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.alpha *= 0.93;
+      day16LCtx.save();
+      day16LCtx.globalAlpha = sp.alpha;
+      day16LCtx.fillStyle = sp.color;
+      day16LCtx.beginPath();
+      day16LCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      day16LCtx.fill();
+      day16LCtx.restore();
+    }
+
+    for (const sf of day16SnowFlakes) {
+      sf.y += sf.vy;
+      sf.drift += 0.022;
+      if (sf.y > 1) {
+        sf.y = -0.02;
+        sf.x = Math.random();
+      }
+      const sx = sf.x * w + Math.sin(sf.drift) * 5;
+      const sy = sf.y * h;
+      day16LCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      day16LCtx.beginPath();
+      day16LCtx.arc(sx, sy, sf.r, 0, Math.PI * 2);
+      day16LCtx.fill();
+    }
+
+    day16LanternRafId = requestAnimationFrame(renderDay16LanternScene);
+  }
+
+  function showDay16LanternToast(text) {
+    if (!day16LanternToast) return;
+    day16LanternToast.textContent = text;
+    day16LanternToast.classList.remove('visible');
+    void day16LanternToast.offsetWidth;
+    day16LanternToast.classList.add('visible');
+    clearTimeout(day16ToastTimer);
+    day16ToastTimer = setTimeout(() => {
+      if (day16LanternToast) day16LanternToast.classList.remove('visible');
+    }, 4400);
+  }
+
+  function addDay16SparkNoteCard(text) {
+    if (!day16NotesSection || !day16NotesList) return;
+    day16NotesSection.classList.remove('hidden');
+    const card = document.createElement('div');
+    card.className = 'day16-spark-note-card';
+    card.textContent = `🏮 ${text}`;
+    day16NotesList.appendChild(card);
+  }
+
+  function spawnDay16GoldenSparks() {
+    if (!day16LanternWrapper) return;
+    const rect = day16LanternWrapper.getBoundingClientRect();
+    const cx = (rect.width || 360) * 0.5;
+    const cy = (rect.height || 408) * (0.64 - day16MainLanternLift * 0.16);
+    const colors = ['#fef08a', '#fde047', '#fb923c', '#ffffff'];
+    for (let i = 0; i < 22; i++) {
+      const ang = (Math.PI * 2 * i) / 22;
+      const spd = 1.4 + Math.random() * 2.8;
+      day16SparkParticles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.8,
+        r: 2.2 + Math.random() * 2.4,
+        color: colors[i % colors.length],
+        alpha: 1,
+      });
+    }
+  }
+
+  function spawnDay16SkyFleet() {
+    if (!day16LanternWrapper) return;
+    const rect = day16LanternWrapper.getBoundingClientRect();
+    const w = rect.width || 360;
+    const h = rect.height || 408;
+    for (let i = 0; i < 18; i++) {
+      day16RisingExtraLanterns.push({
+        x: w * (0.1 + Math.random() * 0.8),
+        y: h * (0.58 + Math.random() * 0.25),
+        vy: -(1.2 + Math.random() * 1.3),
+        scale: 0.34 + Math.random() * 0.24,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function launchDay16CelebrationShower(onComplete) {
+    if (!day16MagicOverlay || !day16CelebrationCanvas) {
+      if (onComplete) onComplete();
+      return;
+    }
+    day16MagicOverlay.classList.add('active');
+    const cCtx = day16CelebrationCanvas.getContext('2d');
+    day16CelebrationCanvas.width = window.innerWidth;
+    day16CelebrationCanvas.height = window.innerHeight;
+
+    const items = Array.from({ length: 44 }, () => ({
+      x: Math.random() * day16CelebrationCanvas.width,
+      y: day16CelebrationCanvas.height + 20 + Math.random() * 260,
+      vy: -(3.2 + Math.random() * 4.2),
+      vx: (Math.random() - 0.5) * 2.2,
+      emoji: Math.random() > 0.32 ? '🏮' : Math.random() > 0.5 ? DAY16_HEART_EMOJI : '🐧',
+      size: 20 + Math.random() * 16,
+      rot: (Math.random() - 0.5) * 0.35,
+    }));
+
+    const startTime = performance.now();
+    let lastTime = startTime;
+    function step(now) {
+      if (!day16IsActive) {
+        day16MagicOverlay.classList.remove('active');
+        return;
+      }
+      const dtScale = Math.min(3, Math.max(0.5, (now - lastTime) / 16.67));
+      lastTime = now;
+      cCtx.clearRect(0, 0, day16CelebrationCanvas.width, day16CelebrationCanvas.height);
+      for (const it of items) {
+        it.x += it.vx * dtScale;
+        it.y += it.vy * dtScale;
+        cCtx.save();
+        cCtx.translate(it.x, it.y);
+        cCtx.rotate(it.rot);
+        cCtx.font = `${it.size}px serif`;
+        cCtx.textAlign = 'center';
+        cCtx.fillText(it.emoji, 0, 0);
+        cCtx.restore();
+      }
+      if (now - startTime < 2100) {
+        day16CelebrationRafId = requestAnimationFrame(step);
+      } else {
+        day16CelebrationRafId = null;
+        day16MagicOverlay.classList.remove('active');
+        if (onComplete) onComplete();
+      }
+    }
+    if (day16CelebrationRafId) cancelAnimationFrame(day16CelebrationRafId);
+    day16CelebrationRafId = requestAnimationFrame(step);
+  }
+
+  function igniteDay16LanternStep() {
+    spawnDay16GoldenSparks();
+
+    if (day16UnlockedCount < DAY16_LANTERN_MESSAGES.length) {
+      const msg = DAY16_LANTERN_MESSAGES[day16UnlockedCount];
+      day16UnlockedCount++;
+      try {
+        localStorage.setItem(STORAGE_DAY16_PROGRESS_KEY, String(day16UnlockedCount));
+      } catch { }
+
+      const ratio = day16UnlockedCount / DAY16_LANTERN_MESSAGES.length;
+      day16TargetFlamePower = 0.2 + ratio * 0.8;
+      day16TargetLanternLift = ratio * 0.85;
+
+      if (day16CounterText) day16CounterText.textContent = `${day16UnlockedCount}/5`;
+      if (day16LanternDots[day16UnlockedCount - 1]) {
+        day16LanternDots[day16UnlockedCount - 1].classList.add('lit');
+      }
+
+      showDay16LanternToast(msg);
+      addDay16SparkNoteCard(msg);
+
+      const isLast = day16UnlockedCount === DAY16_LANTERN_MESSAGES.length;
+      playDay16LanternChime(isLast);
+
+      if (isLast) {
+        day16IsCompleted = true;
+        if (day16LanternWrapper) day16LanternWrapper.classList.add('completed');
+        if (day16BtnSpark) day16BtnSpark.textContent = `¡Farolillo en el cielo! 🏮${DAY16_HEART_EMOJI}`;
+        spawnDay16SkyFleet();
+
+        clearTimeout(day16RevealTimer);
+        day16RevealTimer = setTimeout(() => {
+          if (!day16IsActive) return;
+          launchDay16CelebrationShower(() => {
+            if (!day16IsActive || !day16FinalVoucher) return;
+            day16FinalVoucher.classList.remove('hidden');
+            day16FinalVoucher.classList.add('final-voucher-anim');
+            day16FinalVoucher.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }, 900);
+      }
+    } else {
+      spawnDay16SkyFleet();
+      showDay16LanternToast(`¡Nuestros farolillos ya forman un corazón gigante en el cielo por ti! ${DAY16_HEART_EMOJI}🏮`);
+      playDay16LanternChime(false);
+    }
+  }
+
+  function refreshDay16PromisesUI() {
+    day16SealedPromises = Array.from(day16PromiseCards)
+      .filter((c) => c.classList.contains('sealed'))
+      .map((c) => c.dataset.promise);
+
+    if (day16SealedCounterText) {
+      day16SealedCounterText.textContent = day16SealedPromises.length === day16PromiseCards.length && day16PromiseCards.length > 0
+        ? `5/5 selladas ${DAY16_HEART_EMOJI}✨`
+        : `${day16SealedPromises.length}/5 selladas`;
+    }
+    updateDay16WhatsappHref();
+  }
+
+  function syncDay16UIState() {
+    let savedCount = 0;
+    try {
+      const raw = localStorage.getItem(STORAGE_DAY16_PROGRESS_KEY);
+      const parsed = raw ? Number(raw) : 0;
+      if (Number.isFinite(parsed)) {
+        savedCount = Math.max(0, Math.min(DAY16_LANTERN_MESSAGES.length, Math.floor(parsed)));
+      }
+    } catch { }
+
+    day16UnlockedCount = savedCount;
+    day16IsCompleted = day16UnlockedCount >= DAY16_LANTERN_MESSAGES.length;
+    const ratio = day16UnlockedCount / DAY16_LANTERN_MESSAGES.length;
+    day16TargetFlamePower = day16UnlockedCount > 0 ? 0.2 + ratio * 0.8 : 0.08;
+    day16FlamePower = day16TargetFlamePower;
+    day16TargetLanternLift = ratio * 0.85;
+    day16MainLanternLift = day16TargetLanternLift;
+    day16SkyReleaseProgress = day16IsCompleted ? 1 : 0;
+
+    if (day16CounterText) day16CounterText.textContent = `${day16UnlockedCount}/5`;
+    day16LanternDots.forEach((dot, idx) => {
+      dot.classList.toggle('lit', idx < day16UnlockedCount);
+    });
+    if (day16LanternWrapper) day16LanternWrapper.classList.toggle('completed', day16IsCompleted);
+    if (day16BtnSpark) {
+      day16BtnSpark.textContent = day16IsCompleted
+        ? `¡Farolillo en el cielo! 🏮${DAY16_HEART_EMOJI}`
+        : 'Encender llamita 🏮✨';
+    }
+    if (day16NotesList && day16NotesSection) {
+      day16NotesList.innerHTML = '';
+      if (day16UnlockedCount > 0) {
+        day16NotesSection.classList.remove('hidden');
+        DAY16_LANTERN_MESSAGES.slice(0, day16UnlockedCount).forEach((n) => addDay16SparkNoteCard(n));
+      } else {
+        day16NotesSection.classList.add('hidden');
+      }
+    }
+    if (day16FinalVoucher) {
+      day16FinalVoucher.classList.remove('final-voucher-anim');
+      day16FinalVoucher.classList.toggle('hidden', !day16IsCompleted);
+    }
+
+    let savedIndices = [];
+    try {
+      const rawPromises = localStorage.getItem(STORAGE_DAY16_PROMISES_KEY);
+      const parsedPromises = rawPromises ? JSON.parse(rawPromises) : [];
+      if (Array.isArray(parsedPromises)) savedIndices = parsedPromises;
+    } catch { }
+
+    day16PromiseCards.forEach((card, idx) => {
+      const isSealed = savedIndices.includes(idx);
+      card.classList.toggle('sealed', isSealed);
+      const badge = card.querySelector('.day16-promise-seal-badge');
+      if (badge) {
+        badge.innerHTML = isSealed
+          ? `<span>Acepto esta promesa ${DAY16_HEART_EMOJI}</span>`
+          : '<span>Toca para encender sello</span><span>✨</span>';
+      }
+    });
+
+    try {
+      const savedNote = localStorage.getItem(STORAGE_DAY16_NOTE_KEY);
+      if (day16CustomNoteInput) day16CustomNoteInput.value = savedNote || '';
+    } catch { }
+
+    if (day16CopyFeedback) day16CopyFeedback.classList.add('hidden');
+    refreshDay16PromisesUI();
+  }
+
+  function stopDay16Loops() {
+    day16IsActive = false;
+    if (day16BgStarsRafId) {
+      cancelAnimationFrame(day16BgStarsRafId);
+      day16BgStarsRafId = null;
+    }
+    if (day16LanternRafId) {
+      cancelAnimationFrame(day16LanternRafId);
+      day16LanternRafId = null;
+    }
+    if (day16CelebrationRafId) {
+      cancelAnimationFrame(day16CelebrationRafId);
+      day16CelebrationRafId = null;
+    }
+    if (day16ToastTimer) {
+      clearTimeout(day16ToastTimer);
+      day16ToastTimer = null;
+    }
+    if (day16RevealTimer) {
+      clearTimeout(day16RevealTimer);
+      day16RevealTimer = null;
+    }
+    if (day16MagicOverlay) day16MagicOverlay.classList.remove('active');
+    if (day16LanternToast) day16LanternToast.classList.remove('visible');
+  }
+
+  function resetDay16Lantern() {
+    stopDay16Loops();
+    day16UnlockedCount = 0;
+    day16IsCompleted = false;
+    day16FlamePower = 0.08;
+    day16TargetFlamePower = 0.08;
+    day16MainLanternLift = 0;
+    day16TargetLanternLift = 0;
+    day16SkyReleaseProgress = 0;
+    day16SparkParticles = [];
+    day16RisingExtraLanterns = [];
+    try {
+      localStorage.removeItem(STORAGE_DAY16_PROGRESS_KEY);
+      localStorage.removeItem(STORAGE_DAY16_PROMISES_KEY);
+      localStorage.removeItem(STORAGE_DAY16_NOTE_KEY);
+    } catch { }
+    syncDay16UIState();
+    day16IsActive = true;
+    requestAnimationFrame(() => {
+      initDay16BgStars();
+      resizeDay16LanternCanvas();
+      day16BgStarsRafId = requestAnimationFrame(animateDay16BgStars);
+      day16LanternRafId = requestAnimationFrame(renderDay16LanternScene);
+    });
+    const stageEl = day16LanternView ? day16LanternView.querySelector('.day16-stage') : null;
+    if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDay16LanternView() {
+    stopDay16Loops();
+    day16IsActive = true;
+    syncDay16UIState();
+
+    const stageEl = day16LanternView ? day16LanternView.querySelector('.day16-stage') : null;
+    if (stageEl) stageEl.scrollTop = 0;
+
+    requestAnimationFrame(() => {
+      if (!day16IsActive) return;
+      initDay16BgStars();
+      resizeDay16LanternCanvas();
+      day16BgStarsRafId = requestAnimationFrame(animateDay16BgStars);
+      day16LanternRafId = requestAnimationFrame(renderDay16LanternScene);
+    });
+
+    try {
+      playSongForDay(16);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
+  if (day16BtnSound) {
+    day16BtnSound.addEventListener('click', (e) => {
+      e.stopPropagation();
+      day16SoundEnabled = !day16SoundEnabled;
+      day16BtnSound.textContent = day16SoundEnabled ? '🔔' : '🔕';
+    });
+  }
+
+  if (day16BtnSpark) {
+    day16BtnSpark.addEventListener('click', igniteDay16LanternStep);
+  }
+
+  if (day16LanternWrapper) {
+    day16LanternWrapper.addEventListener('click', igniteDay16LanternStep);
+  }
+
+  day16PromiseCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const isSealed = card.classList.toggle('sealed');
+      const badge = card.querySelector('.day16-promise-seal-badge');
+      if (badge) {
+        badge.innerHTML = isSealed
+          ? `<span>Acepto esta promesa ${DAY16_HEART_EMOJI}</span>`
+          : '<span>Toca para encender sello</span><span>✨</span>';
+      }
+
+      const sealedIndices = [];
+      day16PromiseCards.forEach((c, idx) => {
+        if (c.classList.contains('sealed')) sealedIndices.push(idx);
+      });
+      try {
+        localStorage.setItem(STORAGE_DAY16_PROMISES_KEY, JSON.stringify(sealedIndices));
+      } catch { }
+
+      refreshDay16PromisesUI();
+      if (isSealed) {
+        playDay16LanternChime(day16SealedPromises.length === day16PromiseCards.length);
+      }
+    });
+  });
+
+  if (day16CustomNoteInput) {
+    day16CustomNoteInput.addEventListener('input', () => {
+      try {
+        localStorage.setItem(STORAGE_DAY16_NOTE_KEY, day16CustomNoteInput.value);
+      } catch { }
+      updateDay16WhatsappHref();
+    });
+  }
+
+  if (day16BtnWhatsapp) {
+    day16BtnWhatsapp.addEventListener('click', () => {
+      updateDay16WhatsappHref();
+      if (!day16LatestWhatsappMessage) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(day16LatestWhatsappMessage).catch(() => { });
+        }
+      } catch { }
+    });
+  }
+
+  if (day16BtnCopyMsg) {
+    day16BtnCopyMsg.addEventListener('click', async () => {
+      updateDay16WhatsappHref();
+      if (!day16LatestWhatsappMessage) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(day16LatestWhatsappMessage);
+          if (day16CopyFeedback) day16CopyFeedback.classList.remove('hidden');
+          return;
+        }
+      } catch { }
+      const helper = document.createElement('textarea');
+      helper.value = day16LatestWhatsappMessage;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        if (day16CopyFeedback) day16CopyFeedback.classList.remove('hidden');
+      } catch { }
+      document.body.removeChild(helper);
+    });
+  }
+
+  if (day16FsBackBtn) {
+    day16FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
+
+  if (day16ResetBtn) {
+    day16ResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay16Lantern();
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (!day16IsActive) return;
+    initDay16BgStars();
+    resizeDay16LanternCanvas();
+  });
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -11135,6 +12254,7 @@
     const hasDay13Sky = item.tema === 'sky' || item.dia === 13;
     const hasDay14SnowGlobe = item.tema === 'snowglobe' || item.dia === 14;
     const hasDay15AuroraSkate = item.tema === 'aurora-skate' || item.dia === 15;
+    const hasDay16LanternWishes = item.tema === 'lantern-wishes' || item.dia === 16;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -11145,6 +12265,7 @@
     document.body.classList.toggle('modal-day13-open', hasDay13Sky);
     document.body.classList.toggle('modal-day14-open', hasDay14SnowGlobe);
     document.body.classList.toggle('modal-day15-open', hasDay15AuroraSkate);
+    document.body.classList.toggle('modal-day16-open', hasDay16LanternWishes);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -11164,6 +12285,7 @@
       modalCardEl.classList.toggle('theme-day13-sky', hasDay13Sky);
       modalCardEl.classList.toggle('theme-day14-globe', hasDay14SnowGlobe);
       modalCardEl.classList.toggle('theme-day15-skate', hasDay15AuroraSkate);
+      modalCardEl.classList.toggle('theme-day16-lantern', hasDay16LanternWishes);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -11180,10 +12302,31 @@
     if (day13SkyView) day13SkyView.classList.add('hidden');
     if (day14GlobeView) day14GlobeView.classList.add('hidden');
     if (day15SkateView) day15SkateView.classList.add('hidden');
+    if (day16LanternView) day16LanternView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
+    if (!hasDay16LanternWishes) stopDay16Loops();
 
-    if (hasDay15AuroraSkate && day15SkateView) {
+    if (hasDay16LanternWishes && day16LanternView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day16LanternView.classList.remove('hidden');
+      openDay16LanternView();
+    } else if (hasDay15AuroraSkate && day15SkateView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -11516,11 +12659,13 @@
     if (day13SkyView) day13SkyView.classList.add('hidden');
     if (day14GlobeView) day14GlobeView.classList.add('hidden');
     if (day15SkateView) day15SkateView.classList.add('hidden');
+    if (day16LanternView) day16LanternView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
+    stopDay16Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -11561,6 +12706,7 @@
       'modal-day13-open',
       'modal-day14-open',
       'modal-day15-open',
+      'modal-day16-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -11579,6 +12725,7 @@
         'theme-day13-sky',
         'theme-day14-globe',
         'theme-day15-skate',
+        'theme-day16-lantern',
         'is-vinyl-open'
       );
     }
@@ -15196,7 +16343,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261218g', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261218k', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -15528,6 +16675,18 @@
             link: '',
             especial: true,
             etiqueta: 'Aurora ⛸️',
+          };
+        }
+        if (dia === 16) {
+          return {
+            dia: 16,
+            tema: 'lantern-wishes',
+            titulo: 'El Farolillo Flotante de los Deseos',
+            mensaje: '',
+            imagen: 'img/puerta16-farolillo.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Farolillo 🏮',
           };
         }
         return {

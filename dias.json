@@ -306,12 +306,15 @@
   },
   {
     "dia": 16,
-    "titulo": "",
+    "tema": "lantern-wishes",
+    "titulo": "El Farolillo Flotante de los Deseos",
+    "subtitulo": "Enciende las 5 chispas del farolillo, forma nuestro corazón en el cielo y sella El Cofre de Promesas de Luz",
+    "cancion": "Enredados",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta16-farolillo.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Farolillo 🏮"
   },
   {
     "dia": 17,
