@@ -318,12 +318,15 @@
   },
   {
     "dia": 17,
-    "titulo": "",
+    "tema": "erised-mirror",
+    "titulo": "El Espejo de Oesed",
+    "subtitulo": "Enciende Lumos, derrite la escarcha del espejo y abre tu carta mágica de Pinguinavidad",
+    "cancion": "Those Eyes",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta17-oesed.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Oesed 🪞"
   },
   {
     "dia": 18,

@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261218k" />
+  <link rel="stylesheet" href="css/styles.css?v=20261218m" />
 </head>
 
 <body>
@@ -3571,6 +3571,737 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 17: El Espejo de Oesed (100dvh) -->
+      <div id="day17-mirror-view" class="day17-mirror-view day17-fullscreen hidden" aria-live="polite">
+        <div id="day17-scene-backdrop" class="day17-scene-backdrop" aria-hidden="true"></div>
+        <div id="day17-snow-ground" class="day17-snow-ground" aria-hidden="true"></div>
+        <canvas id="day17-snow-canvas" class="day17-snow-canvas" aria-hidden="true"></canvas>
+        <canvas id="day17-magic-canvas" class="day17-magic-canvas" aria-hidden="true"></canvas>
+        <div id="day17-light-wave" class="day17-light-wave" aria-hidden="true"></div>
+
+        <!-- Contenedor dinámico de velitas flotantes en 3 planos -->
+        <div id="day17-candles-container" class="day17-candles-container" aria-hidden="true"></div>
+
+        <!-- Guirnalda navideña iluminada del Gran Comedor -->
+        <div id="day17-christmas-garland" class="day17-christmas-garland" aria-hidden="true">
+          <svg viewBox="0 0 1200 62" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-10 4 Q150 42 300 8 Q450 42 600 8 Q750 42 900 8 Q1050 42 1210 4" fill="none" stroke="#14532d" stroke-width="11" stroke-linecap="round" />
+            <path d="M-10 3 Q150 40 300 6 Q450 40 600 6 Q750 40 900 6 Q1050 40 1210 3" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-dasharray="10 7" stroke-linecap="round" />
+            <path d="M-10 1 Q150 37 300 4 Q450 37 600 4 Q750 37 900 4 Q1050 37 1210 1" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="14 18" opacity="0.65" />
+            <circle class="day17-garland-bulb" cx="75" cy="23" r="4.2" fill="#fde047" color="#fde047" style="--bd:2.1s; --bdel:0.1s;" />
+            <circle class="day17-garland-bulb" cx="150" cy="31" r="4.5" fill="#fb7185" color="#fb7185" style="--bd:2.6s; --bdel:0.5s;" />
+            <circle class="day17-garland-bulb" cx="225" cy="24" r="4.2" fill="#fef08a" color="#fef08a" style="--bd:1.9s; --bdel:0.9s;" />
+            <circle class="day17-garland-bulb" cx="375" cy="24" r="4.2" fill="#fde047" color="#fde047" style="--bd:2.3s; --bdel:0.3s;" />
+            <circle class="day17-garland-bulb" cx="450" cy="31" r="4.5" fill="#34d399" color="#34d399" style="--bd:2.8s; --bdel:0.7s;" />
+            <circle class="day17-garland-bulb" cx="525" cy="24" r="4.2" fill="#fef08a" color="#fef08a" style="--bd:2.0s; --bdel:1.1s;" />
+            <circle class="day17-garland-bulb" cx="675" cy="24" r="4.2" fill="#fb7185" color="#fb7185" style="--bd:2.4s; --bdel:0.2s;" />
+            <circle class="day17-garland-bulb" cx="750" cy="31" r="4.5" fill="#fde047" color="#fde047" style="--bd:2.7s; --bdel:0.6s;" />
+            <circle class="day17-garland-bulb" cx="825" cy="24" r="4.2" fill="#fef08a" color="#fef08a" style="--bd:2.1s; --bdel:1.0s;" />
+            <circle class="day17-garland-bulb" cx="975" cy="24" r="4.2" fill="#34d399" color="#34d399" style="--bd:2.5s; --bdel:0.4s;" />
+            <circle class="day17-garland-bulb" cx="1050" cy="31" r="4.5" fill="#fb7185" color="#fb7185" style="--bd:2.2s; --bdel:0.8s;" />
+            <circle class="day17-garland-bulb" cx="1125" cy="23" r="4.2" fill="#fde047" color="#fde047" style="--bd:2.6s; --bdel:1.2s;" />
+          </svg>
+        </div>
+
+        <!-- Snitch Dorada animada para el clímax -->
+        <svg id="day17-golden-snitch" class="day17-golden-snitch" viewBox="0 0 72 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="day17SnitchBall" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff9d6" />
+              <stop offset="45%" stop-color="#f2c14e" />
+              <stop offset="100%" stop-color="#9e6b16" />
+            </radialGradient>
+          </defs>
+          <g class="day17-snitch-wing-l">
+            <path d="M32 19 C22 8, 8 4, 2 11 C8 14, 15 16, 22 19 C15 21, 10 23, 6 26 C15 26, 24 23, 32 19 Z" fill="rgba(255,250,235,0.92)" stroke="#f5d37b" stroke-width="0.9" />
+          </g>
+          <g class="day17-snitch-wing-r">
+            <path d="M40 19 C50 8, 64 4, 70 11 C64 14, 57 16, 50 19 C57 21, 62 23, 66 26 C57 26, 48 23, 40 19 Z" fill="rgba(255,250,235,0.92)" stroke="#f5d37b" stroke-width="0.9" />
+          </g>
+          <circle cx="36" cy="19" r="7.5" fill="url(#day17SnitchBall)" stroke="#7c4f0d" stroke-width="0.8" />
+          <path d="M31 17 Q36 14 41 17" fill="none" stroke="#fff7d6" stroke-width="0.9" opacity="0.8" />
+        </svg>
+
+        <!-- Barra superior fija con botón para regresar al calendario -->
+        <header class="day17-fs-topbar">
+          <div class="day17-fs-brand">
+            <div class="day17-topbar-badge" aria-hidden="true">🪞</div>
+            <div class="day17-header-copy">
+              <span class="day17-kicker">✦ PINGUINAVIDAD • DÍA 17 ✦</span>
+              <h2 class="day17-topbar-title">El Espejo de Oesed</h2>
+            </div>
+          </div>
+
+          <div class="day17-fs-actions">
+            <button id="day17-fs-reset-btn" class="day17-mini-btn" type="button" title="Reiniciar el espejo">
+              🔄 <span class="day17-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day17-fs-back-btn" class="day17-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <!-- 1. PANTALLA DE INICIO "LUMOS" -->
+        <div id="day17-lumos-overlay" class="day17-lumos-overlay" role="button" tabindex="0"
+          aria-label="Toca para encender la magia con Lumos">
+          <div class="day17-wand-spark"></div>
+          <p class="day17-lumos-title">LUMOS</p>
+          <p class="day17-lumos-sub">
+            Toca la luz para encender la magia de Pinguinavidad ✨
+          </p>
+        </div>
+
+        <!-- 2. EXPERIENCIA PRINCIPAL -->
+        <div id="day17-main-experience" class="day17-main-experience">
+          <header class="day17-hero-header">
+            <p class="day17-hero-kicker">Puerta 17 • Pinguinavidad</p>
+            <h1 class="day17-hero-title">El Espejo de Oesed</h1>
+          </header>
+
+          <main class="day17-stage-main">
+            <div id="day17-mirror-stage" class="day17-mirror-stage">
+              <div id="day17-patronum-ring" class="day17-patronum-ring" aria-hidden="true"></div>
+
+              <!-- CAPA 1: Marco dorado + Inscripción + Pingüinos abrazados -->
+              <svg id="day17-mirror-back-svg" class="day17-mirror-svg-layer day17-mirror-back-svg" viewBox="0 0 380 455" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="day17MirrorGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7c4e10" />
+                    <stop offset="22%" stop-color="#d8a23d" />
+                    <stop offset="48%" stop-color="#fff0b3" />
+                    <stop offset="72%" stop-color="#c48624" />
+                    <stop offset="100%" stop-color="#5e3608" />
+                  </linearGradient>
+                  <linearGradient id="day17MirrorGoldVert" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#6b400b" />
+                    <stop offset="26%" stop-color="#e7ba58" />
+                    <stop offset="50%" stop-color="#fff4c4" />
+                    <stop offset="76%" stop-color="#b97d20" />
+                    <stop offset="100%" stop-color="#5c3508" />
+                  </linearGradient>
+                  <linearGradient id="day17MirrorGoldDark" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a56c1b" />
+                    <stop offset="100%" stop-color="#4e2c06" />
+                  </linearGradient>
+                  <linearGradient id="day17SnowCapGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="70%" stop-color="#e2effa" />
+                    <stop offset="100%" stop-color="#b8d0e8" />
+                  </linearGradient>
+                  <radialGradient id="day17MirrorBackAura" cx="50%" cy="48%" r="52%">
+                    <stop offset="0%" stop-color="#ffcf70" stop-opacity="0.34" />
+                    <stop offset="55%" stop-color="#c68324" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="day17MirrorGlass" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#b8c9ee" />
+                    <stop offset="32%" stop-color="#f6e0c2" />
+                    <stop offset="72%" stop-color="#ffe7a3" />
+                    <stop offset="100%" stop-color="#f2c060" />
+                  </linearGradient>
+                  <radialGradient id="day17MirrorInnerGlow" cx="50%" cy="55%" r="52%">
+                    <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.94" />
+                    <stop offset="58%" stop-color="#ffd970" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#ffd970" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="day17KawaiiNavy" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c374b" />
+                    <stop offset="100%" stop-color="#172030" />
+                  </linearGradient>
+                  <clipPath id="day17MirrorGlassClip">
+                    <path d="M92 382 L92 256 A98 98 0 0 1 288 256 L288 382 Z" />
+                  </clipPath>
+                  <path id="day17OuterErisedArc" d="M 80 256 A 110 110 0 0 1 300 256" />
+                  <path id="day17InnerSubArc" d="M 105 248 A 85 85 0 0 1 275 248" />
+                </defs>
+
+                <ellipse cx="190" cy="235" rx="182" ry="198" fill="url(#day17MirrorBackAura)" />
+                <ellipse cx="190" cy="404" rx="148" ry="20" fill="rgba(255, 206, 98, 0.24)" />
+
+                <g id="day17MirrorFrameGroup">
+                  <rect x="52" y="391" width="276" height="13" rx="4" fill="url(#day17MirrorGold)" stroke="#4c2b06" stroke-width="1.5" />
+                  <rect x="60" y="382" width="260" height="10" rx="2.5" fill="url(#day17MirrorGoldVert)" stroke="#5c3608" stroke-width="1.2" />
+                  <line x1="64" y1="386" x2="316" y2="386" stroke="#fff5cc" stroke-width="1" opacity="0.65" />
+
+                  <rect x="66" y="146" width="26" height="236" rx="2" fill="url(#day17MirrorGoldVert)" stroke="#4c2b06" stroke-width="1.5" />
+                  <line x1="72" y1="154" x2="72" y2="376" stroke="#fff4c4" stroke-width="1.3" opacity="0.62" />
+                  <line x1="79" y1="154" x2="79" y2="376" stroke="#5c3608" stroke-width="1.1" opacity="0.5" />
+                  <line x1="86" y1="154" x2="86" y2="376" stroke="#fff4c4" stroke-width="1" opacity="0.45" />
+                  <rect x="64" y="218" width="30" height="6" rx="2" fill="url(#day17MirrorGold)" stroke="#5c3608" stroke-width="0.9" />
+                  <rect x="64" y="316" width="30" height="6" rx="2" fill="url(#day17MirrorGold)" stroke="#5c3608" stroke-width="0.9" />
+
+                  <rect x="288" y="146" width="26" height="236" rx="2" fill="url(#day17MirrorGoldVert)" stroke="#4c2b06" stroke-width="1.5" />
+                  <line x1="294" y1="154" x2="294" y2="376" stroke="#fff4c4" stroke-width="1" opacity="0.45" />
+                  <line x1="301" y1="154" x2="301" y2="376" stroke="#5c3608" stroke-width="1.1" opacity="0.5" />
+                  <line x1="308" y1="154" x2="308" y2="376" stroke="#fff4c4" stroke-width="1.3" opacity="0.62" />
+                  <rect x="286" y="218" width="30" height="6" rx="2" fill="url(#day17MirrorGold)" stroke="#5c3608" stroke-width="0.9" />
+                  <rect x="286" y="316" width="30" height="6" rx="2" fill="url(#day17MirrorGold)" stroke="#5c3608" stroke-width="0.9" />
+
+                  <rect x="59" y="138" width="40" height="11" rx="3" fill="url(#day17MirrorGold)" stroke="#4c2b06" stroke-width="1.3" />
+                  <rect x="63" y="149" width="32" height="6" rx="1.5" fill="url(#day17MirrorGoldDark)" stroke="#4c2b06" stroke-width="0.9" />
+                  <rect x="281" y="138" width="40" height="11" rx="3" fill="url(#day17MirrorGold)" stroke="#4c2b06" stroke-width="1.3" />
+                  <rect x="285" y="149" width="32" height="6" rx="1.5" fill="url(#day17MirrorGoldDark)" stroke="#4c2b06" stroke-width="0.9" />
+
+                  <g>
+                    <polygon points="79,52 65,138 93,138" fill="url(#day17MirrorGoldVert)" stroke="#4c2b06" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M79 74 L72 132 L86 132 Z" fill="none" stroke="#6b400b" stroke-width="1.1" opacity="0.6" />
+                    <line x1="79" y1="70" x2="79" y2="132" stroke="#fff3c4" stroke-width="1.1" opacity="0.55" />
+                    <circle cx="79" cy="51" r="4" fill="#fff2bc" stroke="#7c4e10" stroke-width="1" />
+                    <path d="M79 49 Q73 60 70 70 Q75 73 79 68 Q83 73 88 70 Q85 60 79 49 Z" fill="url(#day17SnowCapGrad)" />
+                  </g>
+                  <g>
+                    <polygon points="301,52 287,138 315,138" fill="url(#day17MirrorGoldVert)" stroke="#4c2b06" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M301 74 L294 132 L308 132 Z" fill="none" stroke="#6b400b" stroke-width="1.1" opacity="0.6" />
+                    <line x1="301" y1="70" x2="301" y2="132" stroke="#fff3c4" stroke-width="1.1" opacity="0.55" />
+                    <circle cx="301" cy="51" r="4" fill="#fff2bc" stroke="#7c4e10" stroke-width="1" />
+                    <path d="M301 49 Q295 60 292 70 Q297 73 301 68 Q305 73 310 70 Q307 60 301 49 Z" fill="url(#day17SnowCapGrad)" />
+                  </g>
+
+                  <path d="M64 146 L190 18 L316 146 L288 146 L288 256 A98 98 0 0 0 92 256 L92 146 Z" fill="url(#day17MirrorGold)" stroke="#4c2b06" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M78 143 L190 31 L302 143" fill="none" stroke="#fff3c4" stroke-width="2.2" opacity="0.78" />
+                  <path d="M90 144 L190 44 L290 144" fill="none" stroke="#78480d" stroke-width="1.5" opacity="0.6" />
+
+                  <g transform="translate(190, 92)">
+                    <circle cx="0" cy="0" r="24" fill="rgba(110, 66, 12, 0.22)" stroke="#6b400b" stroke-width="2" />
+                    <circle cx="0" cy="0" r="19" fill="none" stroke="#fff3c4" stroke-width="1.2" opacity="0.75" />
+                    <circle cx="0" cy="-9" r="6.5" fill="none" stroke="#6b400b" stroke-width="1.7" />
+                    <circle cx="0" cy="9" r="6.5" fill="none" stroke="#6b400b" stroke-width="1.7" />
+                    <circle cx="-9" cy="0" r="6.5" fill="none" stroke="#6b400b" stroke-width="1.7" />
+                    <circle cx="9" cy="0" r="6.5" fill="none" stroke="#6b400b" stroke-width="1.7" />
+                    <circle cx="0" cy="0" r="4.5" fill="#fff2bc" stroke="#7c4e10" stroke-width="1.2" />
+                    <path d="M-26 6 C-38 2, -46 12, -38 18 C-32 22, -26 16, -30 12" fill="none" stroke="#6b400b" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M26 6 C38 2, 46 12, 38 18 C32 22, 26 16, 30 12" fill="none" stroke="#6b400b" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M-26 5 C-38 1, -46 11, -38 17" fill="none" stroke="#fff2bc" stroke-width="0.9" opacity="0.65" />
+                    <path d="M26 5 C38 1, 46 11, 38 17" fill="none" stroke="#fff2bc" stroke-width="0.9" opacity="0.65" />
+                  </g>
+
+                  <path d="M 74 256 A 116 116 0 0 1 306 256 L 290 256 A 100 100 0 0 0 90 256 Z" fill="rgba(96, 56, 10, 0.26)" stroke="#7c4e10" stroke-width="1.2" />
+                  <path d="M114 96 Q150 56 190 16 Q230 56 266 96 Q256 105 244 96 Q234 102 224 91 Q208 66 190 42 Q172 66 156 91 Q146 102 136 96 Q124 105 114 96 Z" fill="url(#day17SnowCapGrad)" stroke="#b6cde3" stroke-width="1" />
+                  <path d="M58 139 Q74 132 98 139 Q86 144 58 139 Z" fill="url(#day17SnowCapGrad)" opacity="0.9" />
+                  <path d="M282 139 Q306 132 322 139 Q294 144 282 139 Z" fill="url(#day17SnowCapGrad)" opacity="0.9" />
+
+                  <g transform="translate(68, 148) scale(0.75)">
+                    <path d="M0 0 C-12 -10, -22 -4, -20 6 C-12 7, -6 6, 0 0 Z" fill="#15803d" stroke="#052e16" stroke-width="1.1" />
+                    <path d="M0 0 C-4 -14, 8 -18, 14 -8 C10 -2, 6 0, 0 0 Z" fill="#16a34a" stroke="#052e16" stroke-width="1.1" />
+                    <circle cx="0" cy="0" r="3.4" fill="#dc2626" />
+                    <circle cx="5" cy="3" r="3" fill="#ef4444" />
+                    <circle cx="-4" cy="4" r="3" fill="#b91c1c" />
+                  </g>
+                  <g transform="translate(312, 148) scale(-0.75, 0.75)">
+                    <path d="M0 0 C-12 -10, -22 -4, -20 6 C-12 7, -6 6, 0 0 Z" fill="#15803d" stroke="#052e16" stroke-width="1.1" />
+                    <path d="M0 0 C-4 -14, 8 -18, 14 -8 C10 -2, 6 0, 0 0 Z" fill="#16a34a" stroke="#052e16" stroke-width="1.1" />
+                    <circle cx="0" cy="0" r="3.4" fill="#dc2626" />
+                    <circle cx="5" cy="3" r="3" fill="#ef4444" />
+                    <circle cx="-4" cy="4" r="3" fill="#b91c1c" />
+                  </g>
+
+                  <text id="day17-arch-inscription" class="day17-arch-inscription" font-family="Cinzel, serif" font-size="8.6" font-weight="700" letter-spacing="0.95" style="cursor:pointer;">
+                    <textPath id="day17-arch-inscription-path" href="#day17OuterErisedArc" startOffset="50%" text-anchor="middle">
+                      ERISED STRA EHRU OYT UBE CAFRU OYT ON WOHSI
+                    </textPath>
+                  </text>
+                  <path id="day17-arch-hit-area" d="M 74 256 A 116 116 0 0 1 306 256" fill="none" stroke="transparent" stroke-width="24" style="cursor:pointer;" />
+
+                  <text id="day17-arch-sub-inscription" class="day17-arch-sub-inscription" font-family="Cormorant Garamond, serif" font-style="italic" font-size="8.4" font-weight="700">
+                    <textPath id="day17-arch-sub-path" href="#day17InnerSubArc" startOffset="50%" text-anchor="middle">
+                      El deseo más profundo de mi corazón: estar siempre contigo • P + S
+                    </textPath>
+                  </text>
+                </g>
+
+                <g clip-path="url(#day17MirrorGlassClip)">
+                  <rect x="90" y="154" width="200" height="236" fill="url(#day17MirrorGlass)" />
+                  <ellipse cx="190" cy="285" rx="108" ry="120" fill="url(#day17MirrorInnerGlow)" />
+                  <text x="128" y="218" font-size="13" fill="#fff7d6" opacity="0.9">✦</text>
+                  <text x="250" y="214" font-size="12" fill="#fff7d6" opacity="0.9">✦</text>
+                  <g id="day17-inner-penguins-group" class="day17-inner-penguins-group">
+                    <ellipse cx="190" cy="346" rx="56" ry="10.5" fill="#b89843" opacity="0.58" />
+
+                    <g transform="translate(167, 297)">
+                      <ellipse cx="-9" cy="46" rx="9" ry="4.5" fill="#f97316" />
+                      <ellipse cx="8" cy="46" rx="9" ry="4.5" fill="#f97316" />
+                      <ellipse cx="0" cy="14" rx="25" ry="33" fill="url(#day17KawaiiNavy)" />
+                      <ellipse cx="1" cy="18" rx="18" ry="25" fill="#ffffff" />
+                      <circle cx="0" cy="-21" r="22.5" fill="url(#day17KawaiiNavy)" />
+                      <path d="M-17 -19 C-17 -32, -4 -33, 0 -25 C4 -33, 17 -32, 17 -19 C17 -7, 9 -3, 0 -3 C-9 -3, -17 -7, -17 -19 Z" fill="#ffffff" />
+                      <path d="M-12 -19.5 Q-7.5 -25.5 -3 -19.5" fill="none" stroke="#1e293b" stroke-width="3.1" stroke-linecap="round" />
+                      <path d="M3 -19.5 Q7.5 -25.5 12 -19.5" fill="none" stroke="#1e293b" stroke-width="3.1" stroke-linecap="round" />
+                      <ellipse cx="-11.5" cy="-13.5" rx="4.6" ry="2.6" fill="#ff9eb5" />
+                      <ellipse cx="11.5" cy="-13.5" rx="4.6" ry="2.6" fill="#ff9eb5" />
+                      <ellipse cx="0" cy="-12.5" rx="5.8" ry="3.8" fill="#f97316" />
+                      <rect x="-21" y="-4" width="42" height="11.5" rx="5.5" fill="#2563eb" />
+                      <rect x="-15" y="-4" width="7" height="11.5" fill="#dc2626" />
+                      <rect x="0" y="-4" width="7" height="11.5" fill="#dc2626" />
+                      <rect x="14" y="-4" width="5.5" height="11.5" rx="2" fill="#dc2626" />
+                      <rect x="-18.5" y="5" width="10" height="20" rx="3.2" fill="#2563eb" />
+                      <rect x="-18.5" y="10.5" width="10" height="6" fill="#dc2626" />
+                      <circle cx="-13.5" cy="20.2" r="3.4" fill="#facc15" />
+                    </g>
+
+                    <g transform="translate(212, 299)">
+                      <ellipse cx="-8" cy="46" rx="9" ry="4.5" fill="#f97316" />
+                      <ellipse cx="9" cy="46" rx="9" ry="4.5" fill="#f97316" />
+                      <ellipse cx="0" cy="14" rx="25" ry="33" fill="url(#day17KawaiiNavy)" />
+                      <ellipse cx="-1" cy="18" rx="18" ry="25" fill="#ffffff" />
+                      <circle cx="0" cy="-21" r="22.5" fill="url(#day17KawaiiNavy)" />
+                      <path d="M-17 -19 C-17 -32, -4 -33, 0 -25 C4 -33, 17 -32, 17 -19 C17 -7, 9 -3, 0 -3 C-9 -3, -17 -7, -17 -19 Z" fill="#ffffff" />
+                      <g transform="translate(10, -40) rotate(18)">
+                        <ellipse cx="-7.5" cy="0" rx="7.2" ry="4.6" fill="#15803d" />
+                        <ellipse cx="7.5" cy="0" rx="7.2" ry="4.6" fill="#15803d" />
+                        <circle cx="0" cy="0" r="3.8" fill="#4ade80" />
+                      </g>
+                      <path d="M-12 -19.5 Q-7.5 -25.5 -3 -19.5" fill="none" stroke="#1e293b" stroke-width="3.1" stroke-linecap="round" />
+                      <path d="M3 -19.5 Q7.5 -25.5 12 -19.5" fill="none" stroke="#1e293b" stroke-width="3.1" stroke-linecap="round" />
+                      <path d="M-12 -19.5 L-15 -22 M12 -19.5 L15 -22" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round" />
+                      <ellipse cx="-11.5" cy="-13.5" rx="4.6" ry="2.6" fill="#ff9eb5" />
+                      <ellipse cx="11.5" cy="-13.5" rx="4.6" ry="2.6" fill="#ff9eb5" />
+                      <ellipse cx="0" cy="-12.5" rx="5.8" ry="3.8" fill="#f97316" />
+                      <rect x="-21" y="-4" width="42" height="11.5" rx="5.5" fill="#15803d" />
+                      <rect x="-15" y="-4" width="7" height="11.5" fill="#ffffff" />
+                      <rect x="-1" y="-4" width="7" height="11.5" fill="#ffffff" />
+                      <rect x="13" y="-4" width="6.5" height="11.5" rx="2" fill="#ffffff" />
+                      <rect x="9" y="5" width="10" height="20" rx="3.2" fill="#15803d" />
+                      <rect x="9" y="10.5" width="10" height="6" fill="#ffffff" />
+                      <circle cx="14" cy="20.2" r="3.4" fill="#cbd5e1" />
+                    </g>
+
+                    <ellipse cx="182" cy="316" rx="14.5" ry="7" transform="rotate(14 182 316)" fill="#1c2638" />
+                    <ellipse cx="198" cy="316" rx="14.5" ry="7" transform="rotate(-14 198 316)" fill="#1c2638" />
+                    <path d="M126 322 C126 319.5, 122 318, 120.5 320.5 C119 323, 122 326, 126 328.5 C130 326, 133 323, 131.5 320.5 C130 318, 126 319.5, 126 322 Z" fill="#fbbf24" opacity="0.95" />
+                    <path d="M254 276 C254 273.5, 250 272, 248.5 274.5 C247 277, 250 280, 254 282.5 C258 280, 261 277, 259.5 274.5 C258 272, 254 273.5, 254 276 Z" fill="#fbbf24" opacity="0.95" />
+                  </g>
+                </g>
+              </svg>
+
+              <!-- CAPA 2: Escarcha interactiva real dentro del cristal -->
+              <div id="day17-frost-canvas-wrap" class="day17-frost-canvas-wrap" aria-label="Desliza o toca la escarcha del espejo">
+                <canvas id="day17-frost-canvas" class="day17-frost-canvas"></canvas>
+              </div>
+
+              <!-- CAPA 2.5: Borde interno dorado sobre la escarcha -->
+              <svg id="day17-mirror-rim-overlay-svg" class="day17-mirror-svg-layer day17-mirror-rim-overlay-svg" viewBox="0 0 380 455" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M92 382 L92 256 A98 98 0 0 1 288 256 L288 382 Z" fill="none" stroke="#6b400b" stroke-width="4.5" />
+                <path d="M92 382 L92 256 A98 98 0 0 1 288 256 L288 382 Z" fill="none" stroke="#f7dc88" stroke-width="1.6" opacity="0.88" />
+                <path d="M114 202 Q144 188 156 168 Q174 184 190 160 Q206 184 224 168 Q236 188 266 202" fill="none" stroke="#d9a53b" stroke-width="2.2" opacity="0.78" stroke-linecap="round" />
+                <path d="M114 202 Q144 188 156 168 Q174 184 190 160 Q206 184 224 168 Q236 188 266 202" fill="none" stroke="#fff3c4" stroke-width="0.9" opacity="0.7" stroke-linecap="round" />
+              </svg>
+
+              <!-- CAPA 3: Pingüinitos de enfrente SIEMPRE delante de la escarcha -->
+              <svg id="day17-front-penguins-svg" class="day17-mirror-svg-layer day17-front-penguins-svg" viewBox="0 0 380 455" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="day17FPengNavy" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c374b" />
+                    <stop offset="100%" stop-color="#172030" />
+                  </linearGradient>
+                </defs>
+                <path d="M36 286 Q115 370 190 356 T344 292" fill="none" stroke="#ffe58f" stroke-width="2" opacity="0.65" />
+                <ellipse cx="190" cy="438" rx="78" ry="11" fill="rgba(10, 15, 28, 0.58)" />
+
+                <g transform="translate(152, 392)">
+                  <ellipse cx="-7" cy="44" rx="9" ry="4.5" fill="#f97316" />
+                  <ellipse cx="9" cy="44" rx="9" ry="4.5" fill="#f97316" />
+                  <ellipse cx="-24" cy="18" rx="6" ry="15" transform="rotate(14 -24 18)" fill="#141c2b" />
+                  <ellipse cx="0" cy="14" rx="23.5" ry="31" fill="url(#day17FPengNavy)" />
+                  <ellipse cx="8" cy="18" rx="14.5" ry="22.5" fill="#ffffff" />
+                  <circle cx="1" cy="-20" r="21.5" fill="url(#day17FPengNavy)" />
+                  <ellipse cx="11" cy="-16.5" rx="10.5" ry="13" fill="#ffffff" />
+                  <path d="M6.5 -19.5 Q11 -25 15.5 -19.5" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+                  <ellipse cx="9.5" cy="-13.5" rx="4.4" ry="2.5" fill="#ff9eb5" />
+                  <ellipse cx="19.5" cy="-15.5" rx="6" ry="3.8" fill="#f97316" />
+                  <rect x="-18" y="-3" width="38" height="10.5" rx="5" fill="#2563eb" />
+                  <rect x="-12" y="-3" width="6.5" height="10.5" fill="#dc2626" />
+                  <rect x="2" y="-3" width="6.5" height="10.5" fill="#dc2626" />
+                  <rect x="14" y="-3" width="5" height="10.5" rx="2" fill="#dc2626" />
+                  <rect x="-14.5" y="5.5" width="9.5" height="18.5" rx="3" fill="#2563eb" />
+                  <rect x="-14.5" y="10.5" width="9.5" height="5.5" fill="#dc2626" />
+                  <circle cx="-9.8" cy="19.8" r="3.2" fill="#facc15" />
+                </g>
+
+                <g transform="translate(228, 392)">
+                  <ellipse cx="-9" cy="44" rx="9" ry="4.5" fill="#f97316" />
+                  <ellipse cx="7" cy="44" rx="9" ry="4.5" fill="#f97316" />
+                  <ellipse cx="24" cy="18" rx="6" ry="15" transform="rotate(-14 24 18)" fill="#141c2b" />
+                  <ellipse cx="0" cy="14" rx="23.5" ry="31" fill="url(#day17FPengNavy)" />
+                  <ellipse cx="-8" cy="18" rx="14.5" ry="22.5" fill="#ffffff" />
+                  <circle cx="-1" cy="-20" r="21.5" fill="url(#day17FPengNavy)" />
+                  <ellipse cx="-11" cy="-16.5" rx="10.5" ry="13" fill="#ffffff" />
+                  <g transform="translate(3, -39) rotate(14)">
+                    <ellipse cx="-7" cy="0" rx="6.8" ry="4.3" fill="#15803d" />
+                    <ellipse cx="7" cy="0" rx="6.8" ry="4.3" fill="#15803d" />
+                    <circle cx="0" cy="0" r="3.6" fill="#4ade80" />
+                  </g>
+                  <path d="M-15.5 -19.5 Q-11 -25 -6.5 -19.5" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+                  <path d="M-15.5 -19.5 L-18.2 -21.8" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+                  <ellipse cx="-9.5" cy="-13.5" rx="4.4" ry="2.5" fill="#ff9eb5" />
+                  <ellipse cx="-19.5" cy="-15.5" rx="6" ry="3.8" fill="#f97316" />
+                  <rect x="-20" y="-3" width="38" height="10.5" rx="5" fill="#15803d" />
+                  <rect x="-14" y="-3" width="6.5" height="10.5" fill="#ffffff" />
+                  <rect x="0" y="-3" width="6.5" height="10.5" fill="#ffffff" />
+                  <rect x="12" y="-3" width="5.5" height="10.5" rx="2" fill="#ffffff" />
+                  <rect x="5.5" y="5.5" width="9.5" height="18.5" rx="3" fill="#15803d" />
+                  <rect x="5.5" y="10.5" width="9.5" height="5.5" fill="#ffffff" />
+                  <circle cx="10.2" cy="19.8" r="3.2" fill="#cbd5e1" />
+                </g>
+
+                <ellipse cx="177" cy="408" rx="16.5" ry="6.5" transform="rotate(18 177 408)" fill="#1c2638" />
+                <ellipse cx="203" cy="408" rx="16.5" ry="6.5" transform="rotate(-18 203 408)" fill="#1c2638" />
+              </svg>
+            </div>
+
+            <!-- 5 estrellitas de progreso -->
+            <div class="day17-stars-row" id="day17-stars-row" aria-label="Progreso de las 5 pasadas">
+              <span class="day17-star-step">✦</span>
+              <span class="day17-star-step">✦</span>
+              <span class="day17-star-step">✦</span>
+              <span class="day17-star-step">✦</span>
+              <span class="day17-star-step">✦</span>
+            </div>
+
+            <!-- 4. CONTENEDOR DE FRASES ENCANTADAS -->
+            <div id="day17-phrase-container" class="day17-phrase-container">
+              <p id="day17-subtle-hint" class="day17-subtle-hint">
+                Desliza tu dedito o toca la escarcha del espejo para descubrir la magia... ❄️✨
+              </p>
+              <div id="day17-phrase-card" class="day17-phrase-magic-card hidden">
+                <span id="day17-phrase-badge" class="day17-phrase-badge">✨ Destello 1 de 5 ✨</span>
+                <p id="day17-enchanted-phrase" class="day17-enchanted-phrase"></p>
+              </div>
+            </div>
+
+            <!-- 5. SOBRE NAVIDEÑO ENTREGADO POR LOS PINGÜINITOS -->
+            <div id="day17-envelope-section" class="day17-envelope-section hidden">
+              <div id="day17-envelope-wrapper" class="day17-envelope-wrapper" role="button" tabindex="0"
+                aria-label="Abrir Carta del Día 17 entregada por los pingüinitos">
+                <div class="day17-delivery-stage">
+                  <svg class="day17-env-holly-badge" viewBox="0 0 64 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 15 C24 5, 11 5, 5 13 C12 15, 15 21, 24 20 C27 19, 30 17, 32 15 Z" fill="#15803d" stroke="#052e16" stroke-width="1" />
+                    <path d="M32 15 C40 5, 53 5, 59 13 C52 15, 49 21, 40 20 C37 19, 34 17, 32 15 Z" fill="#16a34a" stroke="#052e16" stroke-width="1" />
+                    <path d="M12 13 Q22 14 31 15" stroke="#86efac" stroke-width="0.9" fill="none" opacity="0.7" />
+                    <path d="M52 13 Q42 14 33 15" stroke="#86efac" stroke-width="0.9" fill="none" opacity="0.7" />
+                    <circle cx="29" cy="16" r="3.4" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7" />
+                    <circle cx="35" cy="16" r="3.4" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.7" />
+                    <circle cx="32" cy="12.5" r="3.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7" />
+                    <circle cx="31" cy="11.5" r="1" fill="#fecaca" />
+                  </svg>
+
+                  <div id="day17-hogwarts-envelope" class="day17-hogwarts-envelope">
+                    <div class="day17-env-christmas-ribbon"></div>
+                    <div class="day17-env-fold-left"></div>
+                    <div class="day17-env-fold-right"></div>
+                    <div class="day17-env-fold-bottom"></div>
+                    <div class="day17-env-flap"></div>
+                    <div class="day17-wax-seal-btn">P + S</div>
+                  </div>
+
+                  <svg class="day17-delivery-penguins-svg" viewBox="0 0 264 142" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="day17DelivPengNavy" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2c374b" />
+                        <stop offset="100%" stop-color="#172030" />
+                      </linearGradient>
+                    </defs>
+
+                    <g transform="translate(32, 86)">
+                      <ellipse cx="-6" cy="36" rx="7" ry="3.4" fill="#f97316" />
+                      <ellipse cx="6" cy="36" rx="7" ry="3.4" fill="#f97316" />
+                      <ellipse cx="0" cy="12" rx="18.5" ry="25" fill="url(#day17DelivPengNavy)" />
+                      <ellipse cx="1.5" cy="15" rx="13" ry="18.5" fill="#ffffff" />
+                      <circle cx="0" cy="-15" r="17" fill="url(#day17DelivPengNavy)" />
+                      <path d="M-13 -13 C-13 -23, -3 -24, 0 -18 C3 -24, 13 -23, 13 -13 C13 -4, 6 -1, 0 -1 C-6 -1, -13 -4, -13 -13 Z" fill="#ffffff" />
+                      <path d="M-13 -26 Q-1 -44 14 -30 L11 -23 Q0 -28.5 -11 -23 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.85" />
+                      <rect x="-13.5" y="-27" width="27" height="5" rx="2.5" fill="#ffffff" />
+                      <circle cx="15" cy="-31" r="3.8" fill="#ffffff" />
+                      <path d="M-9 -13.5 Q-5.5 -18.2 -2 -13.5" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                      <path d="M2 -13.5 Q5.5 -18.2 9 -13.5" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                      <ellipse cx="-8.5" cy="-9" rx="3.6" ry="2" fill="#ff9eb5" />
+                      <ellipse cx="8.5" cy="-9" rx="3.6" ry="2" fill="#ff9eb5" />
+                      <ellipse cx="0" cy="-8.2" rx="4.4" ry="2.9" fill="#f97316" />
+                      <rect x="-16" y="-2" width="32" height="8.5" rx="4" fill="#2563eb" />
+                      <rect x="-11" y="-2" width="5.2" height="8.5" fill="#dc2626" />
+                      <rect x="0.5" y="-2" width="5.2" height="8.5" fill="#dc2626" />
+                      <rect x="-13.5" y="5" width="7.8" height="14.5" rx="2.4" fill="#2563eb" />
+                      <rect x="-13.5" y="9" width="7.8" height="4.5" fill="#dc2626" />
+                      <circle cx="-9.6" cy="16.2" r="2.6" fill="#facc15" />
+                      <ellipse cx="18" cy="12" rx="11.5" ry="5.2" transform="rotate(14 18 12)" fill="#1c2638" />
+                    </g>
+
+                    <g transform="translate(232, 86)">
+                      <ellipse cx="-6" cy="36" rx="7" ry="3.4" fill="#f97316" />
+                      <ellipse cx="6" cy="36" rx="7" ry="3.4" fill="#f97316" />
+                      <ellipse cx="0" cy="12" rx="18.5" ry="25" fill="url(#day17DelivPengNavy)" />
+                      <ellipse cx="-1.5" cy="15" rx="13" ry="18.5" fill="#ffffff" />
+                      <circle cx="0" cy="-15" r="17" fill="url(#day17DelivPengNavy)" />
+                      <path d="M-13 -13 C-13 -23, -3 -24, 0 -18 C3 -24, 13 -23, 13 -13 C13 -4, 6 -1, 0 -1 C-6 -1, -13 -4, -13 -13 Z" fill="#ffffff" />
+                      <g transform="translate(7.5, -30) rotate(18)">
+                        <ellipse cx="-5.8" cy="0" rx="5.5" ry="3.5" fill="#15803d" />
+                        <ellipse cx="5.8" cy="0" rx="5.5" ry="3.5" fill="#15803d" />
+                        <circle cx="0" cy="0" r="2.9" fill="#4ade80" />
+                      </g>
+                      <path d="M-9 -13.5 Q-5.5 -18.2 -2 -13.5" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                      <path d="M2 -13.5 Q5.5 -18.2 9 -13.5" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                      <path d="M-9 -13.5 L-11.2 -15.3 M9 -13.5 L11.2 -15.3" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" />
+                      <ellipse cx="-8.5" cy="-9" rx="3.6" ry="2" fill="#ff9eb5" />
+                      <ellipse cx="8.5" cy="-9" rx="3.6" ry="2" fill="#ff9eb5" />
+                      <ellipse cx="0" cy="-8.2" rx="4.4" ry="2.9" fill="#f97316" />
+                      <rect x="-16" y="-2" width="32" height="8.5" rx="4" fill="#15803d" />
+                      <rect x="-11" y="-2" width="5.2" height="8.5" fill="#ffffff" />
+                      <rect x="0.5" y="-2" width="5.2" height="8.5" fill="#ffffff" />
+                      <rect x="5.8" y="5" width="7.8" height="14.5" rx="2.4" fill="#15803d" />
+                      <rect x="5.8" y="9" width="7.8" height="4.5" fill="#ffffff" />
+                      <circle cx="9.7" cy="16.2" r="2.6" fill="#cbd5e1" />
+                      <ellipse cx="-18" cy="12" rx="11.5" ry="5.2" transform="rotate(-14 -18 12)" fill="#1c2638" />
+                    </g>
+
+                    <text x="14" y="34" font-size="11" fill="#fde68a">✦</text>
+                    <text x="242" y="32" font-size="11" fill="#fde68a">✦</text>
+                    <text x="132" y="138" font-size="10" fill="#fca5a5" text-anchor="middle">❄ ✦ ❄</text>
+                  </svg>
+                </div>
+              </div>
+              <p class="day17-envelope-caption">
+                🐧 Los pingüinitos te entregan tu Carta del Día 17 • Toca el sobre ✨
+              </p>
+              <button id="day17-open-wish-btn" type="button" class="day17-btn-wish-pill">
+                🪄 Grabar mi propio deseo en el espejo ✨
+              </button>
+            </div>
+          </main>
+        </div>
+
+        <!-- MINI MODAL: GRABAR SU PROPIO DESEO EN EL ESPEJO -->
+        <div id="day17-wish-modal" class="day17-wish-modal hidden" role="dialog" aria-modal="true" aria-labelledby="day17-wish-title">
+          <div class="day17-wish-card">
+            <p class="day17-wish-kicker">🪄 Hechizo de Oesed</p>
+            <h4 id="day17-wish-title" class="day17-wish-title">Graba tu deseo en el espejo</h4>
+            <p class="day17-wish-sub">
+              Escribe lo que deseas de corazón y aparecerá brillando con tinta dorada dentro del espejo.
+            </p>
+            <input id="day17-custom-wish-input" type="text" maxlength="64" class="day17-wa-textarea day17-wish-input"
+              placeholder="Ej: Pasar todas las navidades abrazados ✨" />
+            <div class="day17-wish-actions">
+              <button id="day17-save-wish-btn" type="button" class="day17-btn-gold-magic day17-btn-wish-save">
+                Iluminar en el espejo ✨
+              </button>
+              <button id="day17-cancel-wish-btn" type="button" class="day17-btn-wish-cancel">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL: CARTA / POSTAL OFICIAL DEL DÍA 17 -->
+        <div id="day17-letter-modal" class="day17-letter-modal hidden" role="dialog" aria-modal="true" aria-labelledby="day17-postal-heading">
+          <div class="day17-letter-scroll-box">
+            <div class="day17-postal-modal-shell">
+              <div class="day17-postal-inner-border">
+                <svg class="day17-postal-corner-filigree" style="top:2px; left:2px;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M4 58 L4 14 Q4 4 14 4 L58 4" stroke="#e5bf69" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M10 42 C10 24, 16 12, 34 10 C22 14, 16 20, 14 32" stroke="#d9a94c" stroke-width="1.4" fill="none" />
+                  <path d="M14 14 C20 6, 30 8, 28 15 C26 20, 18 19, 18 14" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <path d="M14 14 C6 20, 8 30, 15 28 C20 26, 19 18, 14 18" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <circle cx="12" cy="12" r="2.2" fill="#f7dc8d" />
+                </svg>
+                <svg class="day17-postal-corner-filigree" style="top:2px; right:2px; transform:scaleX(-1);" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M4 58 L4 14 Q4 4 14 4 L58 4" stroke="#e5bf69" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M10 42 C10 24, 16 12, 34 10 C22 14, 16 20, 14 32" stroke="#d9a94c" stroke-width="1.4" fill="none" />
+                  <path d="M14 14 C20 6, 30 8, 28 15 C26 20, 18 19, 18 14" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <path d="M14 14 C6 20, 8 30, 15 28 C20 26, 19 18, 14 18" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <circle cx="12" cy="12" r="2.2" fill="#f7dc8d" />
+                </svg>
+                <svg class="day17-postal-corner-filigree" style="bottom:2px; left:2px; transform:scaleY(-1);" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M4 58 L4 14 Q4 4 14 4 L58 4" stroke="#e5bf69" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M10 42 C10 24, 16 12, 34 10 C22 14, 16 20, 14 32" stroke="#d9a94c" stroke-width="1.4" fill="none" />
+                  <path d="M14 14 C20 6, 30 8, 28 15 C26 20, 18 19, 18 14" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <path d="M14 14 C6 20, 8 30, 15 28 C20 26, 19 18, 14 18" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <circle cx="12" cy="12" r="2.2" fill="#f7dc8d" />
+                </svg>
+                <svg class="day17-postal-corner-filigree" style="bottom:2px; right:2px; transform:scale(-1,-1);" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M4 58 L4 14 Q4 4 14 4 L58 4" stroke="#e5bf69" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M10 42 C10 24, 16 12, 34 10 C22 14, 16 20, 14 32" stroke="#d9a94c" stroke-width="1.4" fill="none" />
+                  <path d="M14 14 C20 6, 30 8, 28 15 C26 20, 18 19, 18 14" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <path d="M14 14 C6 20, 8 30, 15 28 C20 26, 19 18, 14 18" stroke="#f5d98c" stroke-width="1.3" fill="none" />
+                  <circle cx="12" cy="12" r="2.2" fill="#f7dc8d" />
+                </svg>
+
+                <svg class="day17-postal-holly-accent" style="top:18px; left:18px; width:42px; height:42px;" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M22 22 C12 10, 6 12, 4 20 C10 22, 13 26, 22 22 Z" fill="#15803d" stroke="#052e16" stroke-width="1" />
+                  <path d="M22 22 C18 8, 28 4, 34 10 C31 16, 28 20, 22 22 Z" fill="#16a34a" stroke="#052e16" stroke-width="1" />
+                  <path d="M22 22 C10 26, 8 36, 16 40 C20 34, 22 30, 22 22 Z" fill="#166534" stroke="#052e16" stroke-width="1" />
+                  <circle cx="24" cy="21" r="3.6" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.6" />
+                  <circle cx="29" cy="24" r="3.4" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.6" />
+                  <circle cx="23" cy="27" r="3.4" fill="#b91c1c" stroke="#7f1d1d" stroke-width="0.6" />
+                  <circle cx="23" cy="20" r="1" fill="#fecaca" />
+                </svg>
+                <svg class="day17-postal-holly-accent" style="top:18px; right:18px; width:42px; height:42px; transform:scaleX(-1);" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M22 22 C12 10, 6 12, 4 20 C10 22, 13 26, 22 22 Z" fill="#15803d" stroke="#052e16" stroke-width="1" />
+                  <path d="M22 22 C18 8, 28 4, 34 10 C31 16, 28 20, 22 22 Z" fill="#16a34a" stroke="#052e16" stroke-width="1" />
+                  <path d="M22 22 C10 26, 8 36, 16 40 C20 34, 22 30, 22 22 Z" fill="#166534" stroke="#052e16" stroke-width="1" />
+                  <circle cx="24" cy="21" r="3.6" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.6" />
+                  <circle cx="29" cy="24" r="3.4" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.6" />
+                  <circle cx="23" cy="27" r="3.4" fill="#b91c1c" stroke="#7f1d1d" stroke-width="0.6" />
+                  <circle cx="23" cy="20" r="1" fill="#fecaca" />
+                </svg>
+                <svg class="day17-postal-holly-accent" style="bottom:32px; left:22px; width:38px; height:38px; transform:scaleY(-1);" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M22 22 C12 10, 6 12, 4 20 C10 22, 13 26, 22 22 Z" fill="#15803d" stroke="#052e16" stroke-width="1" />
+                  <path d="M22 22 C18 8, 28 4, 34 10 C31 16, 28 20, 22 22 Z" fill="#16a34a" stroke="#052e16" stroke-width="1" />
+                  <circle cx="24" cy="21" r="3.5" fill="#dc2626" />
+                  <circle cx="28" cy="25" r="3.2" fill="#ef4444" />
+                  <circle cx="22" cy="26" r="3.2" fill="#b91c1c" />
+                </svg>
+                <svg class="day17-postal-holly-accent" style="bottom:32px; right:22px; width:38px; height:38px; transform:scale(-1,-1);" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M22 22 C12 10, 6 12, 4 20 C10 22, 13 26, 22 22 Z" fill="#15803d" stroke="#052e16" stroke-width="1" />
+                  <path d="M22 22 C18 8, 28 4, 34 10 C31 16, 28 20, 22 22 Z" fill="#16a34a" stroke="#052e16" stroke-width="1" />
+                  <circle cx="24" cy="21" r="3.5" fill="#dc2626" />
+                  <circle cx="28" cy="25" r="3.2" fill="#ef4444" />
+                  <circle cx="22" cy="26" r="3.2" fill="#b91c1c" />
+                </svg>
+
+                <span class="day17-letter-sparkle" style="top:92px; left:14px; font-size:15px; --d:3.2s; --dl:0.1s;">✦</span>
+                <span class="day17-letter-sparkle" style="top:148px; left:19px; font-size:11px; --d:3.9s; --dl:0.8s;">✧</span>
+                <span class="day17-letter-sparkle" style="top:96px; right:14px; font-size:16px; --d:3.6s; --dl:0.4s;">✦</span>
+                <span class="day17-letter-sparkle" style="top:138px; right:20px; font-size:11px; --d:4.1s; --dl:1.1s;">✧</span>
+
+                <svg width="140" height="18" viewBox="0 0 140 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:2px; opacity:0.95;" aria-hidden="true">
+                  <path d="M12 12 C28 12, 34 4, 46 8 C56 11, 64 6, 70 2 C76 6, 84 11, 94 8 C106 4, 112 12, 128 12" stroke="#e9c878" stroke-width="1.4" stroke-linecap="round" />
+                  <circle cx="70" cy="11" r="2.2" fill="#f7dc8d" />
+                  <circle cx="28" cy="11" r="1.4" fill="#e9c878" />
+                  <circle cx="112" cy="11" r="1.4" fill="#e9c878" />
+                </svg>
+
+                <h3 id="day17-postal-heading" class="day17-postal-heading">
+                  PUERTA 17 • EL ESPEJO DE OESED
+                </h3>
+
+                <svg width="116" height="14" viewBox="0 0 116 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:2px; margin-bottom:12px; opacity:0.9;" aria-hidden="true">
+                  <path d="M8 5 C26 5, 38 11, 58 6 C78 11, 90 5, 108 5" stroke="#e9c878" stroke-width="1.2" stroke-linecap="round" />
+                  <circle cx="58" cy="10" r="1.8" fill="#f7dc8d" />
+                </svg>
+
+                <!-- TARJETA POLAROID BLANCA CON LA ILUSTRACIÓN OFICIAL DEL DÍA 17 -->
+                <div class="day17-polaroid-frame">
+                  <svg class="day17-polaroid-corner" style="top:-3px; left:-3px;" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="0,0 30,0 0,30" fill="#d9ab50" stroke="#7c5210" stroke-width="1.2" />
+                    <polygon points="3,3 22,3 3,22" fill="#f6da8b" />
+                  </svg>
+                  <svg class="day17-polaroid-corner" style="top:-3px; right:-3px; transform:scaleX(-1);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="0,0 30,0 0,30" fill="#d9ab50" stroke="#7c5210" stroke-width="1.2" />
+                    <polygon points="3,3 22,3 3,22" fill="#f6da8b" />
+                  </svg>
+                  <svg class="day17-polaroid-corner" style="bottom:-3px; left:-3px; transform:scaleY(-1);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="0,0 30,0 0,30" fill="#d9ab50" stroke="#7c5210" stroke-width="1.2" />
+                    <polygon points="3,3 22,3 3,22" fill="#f6da8b" />
+                  </svg>
+                  <svg class="day17-polaroid-corner" style="bottom:-3px; right:-3px; transform:scale(-1,-1);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="0,0 30,0 0,30" fill="#d9ab50" stroke="#7c5210" stroke-width="1.2" />
+                    <polygon points="3,3 22,3 3,22" fill="#f6da8b" />
+                  </svg>
+
+                  <svg style="position:absolute; bottom:32px; left:6px; width:34px; height:34px; z-index:7; pointer-events:none;" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18 22 C8 16, 4 22, 6 28 C12 28, 15 26, 18 22 Z" fill="#15803d" stroke="#052e16" stroke-width="0.9" />
+                    <path d="M18 22 C14 10, 22 6, 28 12 C25 18, 22 20, 18 22 Z" fill="#16a34a" stroke="#052e16" stroke-width="0.9" />
+                    <path d="M18 22 C24 28, 32 28, 34 22 C28 20, 23 20, 18 22 Z" fill="#166534" stroke="#052e16" stroke-width="0.9" />
+                    <circle cx="18" cy="21" r="2.8" fill="#dc2626" />
+                    <circle cx="22" cy="24" r="2.6" fill="#ef4444" />
+                    <circle cx="16" cy="25" r="2.6" fill="#b91c1c" />
+                  </svg>
+                  <svg style="position:absolute; bottom:32px; right:6px; width:34px; height:34px; z-index:7; pointer-events:none; transform:scaleX(-1);" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18 22 C8 16, 4 22, 6 28 C12 28, 15 26, 18 22 Z" fill="#15803d" stroke="#052e16" stroke-width="0.9" />
+                    <path d="M18 22 C14 10, 22 6, 28 12 C25 18, 22 20, 18 22 Z" fill="#16a34a" stroke="#052e16" stroke-width="0.9" />
+                    <path d="M18 22 C24 28, 32 28, 34 22 C28 20, 23 20, 18 22 Z" fill="#166534" stroke="#052e16" stroke-width="0.9" />
+                    <circle cx="18" cy="21" r="2.8" fill="#dc2626" />
+                    <circle cx="22" cy="24" r="2.6" fill="#ef4444" />
+                    <circle cx="16" cy="25" r="2.6" fill="#b91c1c" />
+                  </svg>
+
+                  <div class="day17-polaroid-art-box">
+                    <img id="day17-polaroid-img" class="day17-polaroid-img" src="img/puerta17-oesed.jpg"
+                      alt="Puerta 17 • El Espejo de Oesed con dos pingüinitos frente al espejo" />
+                  </div>
+                  <p class="day17-polaroid-caption">
+                    17 de diciembre • P + S por siempre ❤️
+                  </p>
+                </div>
+
+                <div class="day17-postal-quote-row">
+                  <span class="day17-postal-quote-star" aria-hidden="true">✦</span>
+                  <p class="day17-postal-quote">
+                    “No reflejo tu rostro, sino el deseo más profundo de mi corazón: estar siempre contigo”
+                  </p>
+                  <span class="day17-postal-quote-star" aria-hidden="true">✦</span>
+                </div>
+
+                <p class="day17-postal-dedication">
+                  Gracias por ser la mujer tan noble, hermosa y real que ilumina mis días y me devuelve la paz.<br />
+                  ¡Te pinguiamo muchísimo mi amor! 🐧🪞❤️✨
+                </p>
+
+                <div id="day17-postal-custom-wish-wrap" class="day17-postal-custom-wish hidden">
+                  <p id="day17-postal-custom-wish-text" class="day17-postal-custom-wish-text"></p>
+                </div>
+
+                <div class="day17-postal-footer-ornament">
+                  <svg width="78" height="20" viewBox="0 0 78 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M4 10 C18 10, 24 4, 38 10 C50 15, 62 11, 74 10" stroke="#e5bf69" stroke-width="1.3" stroke-linecap="round" />
+                    <path d="M44 10 C50 4, 58 4, 62 9 C56 12, 50 12, 44 10 Z" fill="#c99a3c" opacity="0.85" />
+                    <circle cx="14" cy="10" r="1.6" fill="#f7dc8d" />
+                  </svg>
+                  <div class="day17-heart-medallion">
+                    <svg viewBox="0 0 40 36" width="36" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="day17HeartGoldMed" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#fae49c" />
+                          <stop offset="55%" stop-color="#d9a53b" />
+                          <stop offset="100%" stop-color="#9e6d18" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M20 33 C20 33, 3 22, 3 11.5 C3 5.5, 8 2, 13 2 C16.5 2, 19 4, 20 6.5 C21 4, 23.5 2, 27 2 C32 2, 37 5.5, 37 11.5 C37 22, 20 33, 20 33 Z" fill="url(#day17HeartGoldMed)" stroke="#fff3c4" stroke-width="1" />
+                    </svg>
+                    <span class="day17-heart-medallion-text">P+S</span>
+                  </div>
+                  <svg width="78" height="20" viewBox="0 0 78 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform:scaleX(-1);" aria-hidden="true">
+                    <path d="M4 10 C18 10, 24 4, 38 10 C50 15, 62 11, 74 10" stroke="#e5bf69" stroke-width="1.3" stroke-linecap="round" />
+                    <path d="M44 10 C50 4, 58 4, 62 9 C56 12, 50 12, 44 10 Z" fill="#c99a3c" opacity="0.85" />
+                    <circle cx="14" cy="10" r="1.6" fill="#f7dc8d" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div id="day17-download-toast" class="day17-download-toast hidden">
+              ¡Carta guardada con magia! ✨
+            </div>
+
+            <!-- CAJA PARA ENVIAR MENSAJITO POR WHATSAPP -->
+            <div class="day17-wa-magic-box">
+              <label for="day17-wa-message-input" class="day17-wa-label">
+                🎄 Envíame un mensajito mágico por WhatsApp 💌
+              </label>
+              <textarea id="day17-wa-message-input" rows="2" class="day17-wa-textarea"
+                placeholder="Escríbeme aquí lo que sentiste o lo que quieras decirme... 🐧💛"></textarea>
+              <a id="day17-send-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="day17-btn-whatsapp-magic">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+                </svg>
+                <span>Mandar mensaje por WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="day17-modal-actions">
+              <button id="day17-download-postal-btn" type="button" class="day17-btn-gold-magic day17-btn-download-postal">
+                Descargar Carta / Postal Oficial ✨
+              </button>
+              <button id="day17-close-modal-btn" type="button" class="day17-btn-close-modal">
+                Volver al Espejo
+              </button>
+            </div>
+            <button id="day17-replay-btn" type="button" class="day17-btn-replay">
+              Reiniciar la magia del espejo
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -3646,8 +4377,8 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261218k"></script>
-  <script src="js/app.js?v=20261218k"></script>
+  <script src="js/day8-assets.js?v=20261218m"></script>
+  <script src="js/app.js?v=20261218m"></script>
 </body>
 
 </html>
