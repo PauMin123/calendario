@@ -342,33 +342,26 @@
   },
   {
     "dia": 19,
-    "titulo": "",
     "tema": "felix-felicis",
     "titulo": "Felix Felicis: Nuestra Suerte Líquida",
     "subtitulo": "3 gotas mías + 3 gotas que tú elijas para cargar nuestra cena de hoy",
     "cancion": "stupid song.mp3",
     "mensaje": "",
-    "imagen": "",
     "imagen": "img/puerta19-felix.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
     "especial": true,
     "etiqueta": "Felix 🧪"
   },
   {
     "dia": 20,
-    "titulo": "",
     "tema": "shared-scarf-dawn",
     "titulo": "La Bufanda Compartida en el Amanecer",
     "subtitulo": "Después del sábado, toca encender juntos la calma de lo que viene",
     "cancion": "Enseñame a bailar.mp3",
     "mensaje": "",
-    "imagen": "",
     "imagen": "img/puerta20-amanecer.jpg",
     "link": "",
     "especial": true,
-    "etiqueta": ""
     "etiqueta": "Amanecer 🌅"
   },
   {
