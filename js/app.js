@@ -15249,29 +15249,33 @@
   const DAY19_DINNER_TARGET_ISO = '2026-12-19T19:30:00-06:00';
   const DAY19_HIS_DROPS = [
     {
-      title: '1. Primera Cita',
-      desc: 'Desde nuestra primera salida supe que contigo el tiempo pasa distinto y todo brilla más.',
+      title: 'Gota 1 (Mía) • Nuestra primera cita',
+      desc: 'El nervio bonito de verte por primera vez y saber, casi sin pensarlo, que contigo quería repetirlo todo.',
       isHers: false,
     },
     {
-      title: '2. Primer Cine',
-      desc: 'Entre risas bajitas y manos juntas, esa noche se quedó guardada como magia pura.',
+      title: 'Gota 2 (Mía) • Nuestra primera vez en el cine',
+      desc: 'Más que la película, recuerdo lo bonito que fue tenerte cerquita y compartir ese ratito tan nuestro.',
       isHers: false,
     },
     {
-      title: '3. Cuando Fuimos Novios',
-      desc: 'Desde el 04 de septiembre de 2026 somos un equipo inseparable, mi sí favorito.',
+      title: 'Gota 3 (Mía) • El viaje a Quiché para pedirte que fueras mi novia',
+      desc: 'El día que crucé el camino con el corazón lleno de ilusión para preguntarte si querías caminar conmigo.',
       isHers: false,
     },
   ];
-  const DAY19_DEFAULT_HER_DROPS = [
-    'Viaje a Antigua juntos',
-    'Viaje en carretera contigo',
-    'Nuestro encuentro de Pinguinavidad',
+  const DAY19_DROP_LABELS_DEFAULT = [
+    '1 · Primera Cita',
+    '2 · Primer Cine',
+    '3 · Cuando Novios',
+    '4 · Tu gota 1',
+    '5 · Tu gota 2',
+    '6 · Tu gota 3',
   ];
 
   let day19IsActive = false;
   let day19Drops = [];
+  let day19DropLabels = DAY19_DROP_LABELS_DEFAULT.slice();
   let day19FillProgress = 0;
   let day19TargetFillProgress = 0;
   let day19IsCompleted = false;
@@ -15281,11 +15285,20 @@
 
   let day19BgStars = [];
   let day19Sparkles = [];
-  let day19Bubbles = Array.from({ length: 24 }, (_, i) => ({
-    xOff: ((i * 37) % 100) / 100 - 0.5,
+  let day19FloatingHearts = [];
+  let day19SnowFlakes = Array.from({ length: 34 }, () => ({
+    x: Math.random(),
     y: Math.random(),
-    r: 1.5 + (i % 4) * 1.1,
-    speed: 0.004 + (i % 5) * 0.0014,
+    r: 1 + Math.random() * 1.9,
+    vy: 0.001 + Math.random() * 0.0022,
+    drift: Math.random() * Math.PI * 2,
+  }));
+  let day19Bubbles = Array.from({ length: 18 }, () => ({
+    xOff: (Math.random() - 0.5) * 0.72,
+    y: Math.random(),
+    r: 1.6 + Math.random() * 2.8,
+    speed: 0.004 + Math.random() * 0.006,
+    phase: Math.random() * Math.PI * 2,
   }));
 
   let day19CountdownInterval = null;
@@ -15326,9 +15339,9 @@
       day19CdHours.textContent = '00';
       day19CdMins.textContent = '00';
       day19CdSecs.textContent = '00';
-      if (day19CdHeadline) day19CdHeadline.textContent = 'Poción cargada • Sábado 19 de Diciembre';
+      if (day19CdHeadline) day19CdHeadline.textContent = '¡Llegó la hora de nuestra cena! 🍽️💛';
       if (day19CdSubtext) {
-        day19CdSubtext.textContent = `¡Nuestra suerte líquida ya está lista, equipo P + S! ${DAY18_HEART_EMOJI}🐧`;
+        day19CdSubtext.textContent = `Respira hondo, mi amor. Vamos en equipo ${DAY18_HEART_EMOJI}🐧`;
       }
       return;
     }
@@ -15345,7 +15358,10 @@
     day19CdMins.textContent = day18Pad2(mins);
     day19CdSecs.textContent = day18Pad2(secs);
     if (day19CdSubtext) {
-      day19CdSubtext.textContent = 'Cada segundo nos acerca más a abrazarnos ✨';
+      day19CdSubtext.textContent =
+        days === 0
+          ? `¡Es hoy! Solo ${hours}h ${day18Pad2(mins)}m para abrazarnos ✨`
+          : `Faltan ${days}d ${day18Pad2(hours)}h ${day18Pad2(mins)}m para vernos en persona ✨`;
     }
   }
 
@@ -15399,18 +15415,37 @@
     day19PotionCanvas.height = Math.round(h * dpr);
   }
 
-  function spawnDay19Sparkles(cx, cy, count = 18) {
+  function spawnDay19Sparkles(cx, cy, count = 20) {
+    const colors = ['#fef08a', '#fde047', '#f59e0b', '#4ade80', '#ffffff'];
     for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 1 + Math.random() * 2.8;
+      const ang = (Math.PI * 2 * i) / count;
+      const spd = 1.2 + Math.random() * 2.5;
       day19Sparkles.push({
         x: cx,
         y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.1,
-        r: 2 + Math.random() * 3.5,
-        life: 1,
-        decay: 0.018 + Math.random() * 0.015,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.5,
+        r: 2 + Math.random() * 2,
+        color: colors[i % colors.length],
+        alpha: 1,
+      });
+    }
+  }
+
+  function spawnDay19Hearts(count = 12) {
+    const rect = day19StageCard ? day19StageCard.getBoundingClientRect() : null;
+    const w = (rect && rect.width) || 340;
+    const h = (rect && rect.height) || 360;
+    const glyphs = ['💛', '✨', '💧', '🐧', DAY18_HEART_EMOJI];
+    for (let i = 0; i < count; i++) {
+      day19FloatingHearts.push({
+        x: w * 0.5 + (Math.random() - 0.5) * 140,
+        y: h * 0.55 + (Math.random() - 0.5) * 50,
+        vy: -(1.2 + Math.random() * 1.8),
+        phase: Math.random() * Math.PI * 2,
+        size: 16 + Math.random() * 10,
+        glyph: glyphs[i % glyphs.length],
+        alpha: 1,
       });
     }
   }
@@ -15422,19 +15457,21 @@
     try {
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
-      const notes = finalStep ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 783.99, 987.77];
+      const notes = finalStep
+        ? [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98]
+        : [659.25, 880, 1174.66];
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-        gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.08 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.45);
+        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.1 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.1 + 0.78);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + 0.48);
+        osc.start(now + idx * 0.1);
+        osc.stop(now + idx * 0.1 + 0.82);
       });
     } catch { }
   }
@@ -15449,276 +15486,507 @@
     clearTimeout(day19ToastTimer);
     day19ToastTimer = setTimeout(() => {
       if (day19StageToast) day19StageToast.classList.remove('visible');
-    }, 3400);
+    }, 4200);
   }
 
-  function drawDay19PenguinPair(c, flaskCx, flaskBaseY, scale, breathe) {
-    const drawMiniPenguin = (cx, isFemale) => {
+  function drawDay19FloatingDrop(c, x, y, r, label, lit, nowMs, idx) {
+    c.save();
+    const bob = Math.sin(nowMs * 0.0028 + idx * 1.1) * 3;
+    c.translate(x, y + bob);
+
+    if (lit) {
+      const glow = c.createRadialGradient(0, 0, 2, 0, 0, r * 2.1);
+      glow.addColorStop(0, 'rgba(254, 240, 138, 0.6)');
+      glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      c.fillStyle = glow;
+      c.beginPath();
+      c.arc(0, 0, r * 2.1, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    c.beginPath();
+    c.moveTo(0, -r * 1.45);
+    c.bezierCurveTo(r * 0.95, -r * 0.35, r * 1.1, r * 0.85, 0, r * 1.05);
+    c.bezierCurveTo(-r * 1.1, r * 0.85, -r * 0.95, -r * 0.35, 0, -r * 1.45);
+    c.closePath();
+
+    if (lit) {
+      const g = c.createRadialGradient(-r * 0.25, -r * 0.2, 1, 0, r * 0.1, r * 1.25);
+      g.addColorStop(0, '#fffbeb');
+      g.addColorStop(0.55, '#fde047');
+      g.addColorStop(1, '#d97706');
+      c.fillStyle = g;
+      c.strokeStyle = '#fef9c3';
+    } else {
+      c.fillStyle = 'rgba(15, 23, 42, 0.62)';
+      c.strokeStyle = 'rgba(254, 240, 138, 0.32)';
+    }
+    c.lineWidth = 1.4;
+    c.fill();
+    c.stroke();
+
+    c.font = `700 ${Math.round(Math.max(8.5, r * 0.68))}px "Plus Jakarta Sans", sans-serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = lit ? '#fef9c3' : 'rgba(226, 232, 240, 0.45)';
+    c.fillText(label, 0, r * 1.65);
+
+    c.restore();
+  }
+
+  function drawDay19Penguin(c, x, y, scale, house) {
+    const s = day18SafePositive(scale, 0.72, 0.3);
+    const isBarca = house === 'barca';
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+
+    c.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    c.beginPath();
+    c.ellipse(0, 29, 17, 4.8, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#f97316';
+    c.beginPath();
+    c.ellipse(-8, 27, 7, 3.6, -0.15, 0, Math.PI * 2);
+    c.ellipse(8, 27, 7, 3.6, 0.15, 0, Math.PI * 2);
+    c.fill();
+
+    const bGrad = c.createRadialGradient(-5, -16, 4, 0, 4, 32);
+    bGrad.addColorStop(0, '#334155');
+    bGrad.addColorStop(0.65, '#1e293b');
+    bGrad.addColorStop(1, '#0f172a');
+    c.fillStyle = bGrad;
+    c.beginPath();
+    c.ellipse(0, 10, 18.5, 19.5, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#f8fafc';
+    c.beginPath();
+    c.ellipse(0, 12, 12.2, 14, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = bGrad;
+    c.beginPath();
+    c.arc(0, -18, 16, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#ffffff';
+    c.beginPath();
+    c.ellipse(-4.6, -18, 6.8, 8.2, -0.08, 0, Math.PI * 2);
+    c.ellipse(4.6, -18, 6.8, 8.2, 0.08, 0, Math.PI * 2);
+    c.fill();
+
+    if (!isBarca) {
       c.save();
-      c.translate(cx, flaskBaseY - 4 * scale + breathe);
-      c.scale(scale, scale);
-
-      c.fillStyle = '#1f2937';
+      c.translate(7.5, -32.5);
+      c.rotate(0.24);
+      c.fillStyle = '#15803d';
       c.beginPath();
-      c.ellipse(0, -34, 24, 32, 0, 0, Math.PI * 2);
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(-8, -6, -9.5, -1);
+      c.quadraticCurveTo(-8, 4, 0, 0);
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(8, -6, 9.5, -1);
+      c.quadraticCurveTo(8, 4, 0, 0);
       c.fill();
-
-      c.fillStyle = '#fff9f0';
+      c.fillStyle = '#4ade80';
       c.beginPath();
-      c.ellipse(isFemale ? -2 : 2, -30, 16, 22, 0, 0, Math.PI * 2);
+      c.arc(0, 0, 2.2, 0, Math.PI * 2);
       c.fill();
+      c.restore();
+    }
 
-      c.fillStyle = '#1f2937';
-      c.beginPath();
-      c.arc(0, -68, 19, 0, Math.PI * 2);
-      c.fill();
-      c.fillStyle = '#fff9f0';
-      c.beginPath();
-      c.ellipse(isFemale ? -2 : 2, -65, 13, 12, 0, 0, Math.PI * 2);
-      c.fill();
+    c.strokeStyle = '#0f172a';
+    c.lineWidth = 2;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(-5.2, -19, 2.8, Math.PI * 1.1, Math.PI * 1.9);
+    c.stroke();
+    c.beginPath();
+    c.arc(5.2, -19, 2.8, Math.PI * 1.1, Math.PI * 1.9);
+    c.stroke();
 
-      c.strokeStyle = '#111827';
-      c.lineWidth = 2.2;
-      c.lineCap = 'round';
-      [-6, 6].forEach((ox) => {
+    c.fillStyle = 'rgba(251, 113, 133, 0.65)';
+    c.beginPath();
+    c.ellipse(-8.5, -15, 3.2, 2, 0, 0, Math.PI * 2);
+    c.ellipse(8.5, -15, 3.2, 2, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#fb923c';
+    c.beginPath();
+    c.ellipse(0, -14.5, 4.4, 2.8, 0, 0, Math.PI * 2);
+    c.fill();
+
+    const pColor = isBarca ? '#1d4ed8' : '#15803d';
+    const sColor = isBarca ? '#dc2626' : '#f8fafc';
+    c.save();
+    drawDay18RoundRect(c, -16.5, -5.5, 33, 7.8, 3.8);
+    c.clip();
+    for (let bx = -18; bx < 18; bx += 6) {
+      c.fillStyle = Math.floor((bx + 18) / 6) % 2 === 0 ? pColor : sColor;
+      c.fillRect(bx, -6, 6.2, 9);
+    }
+    c.restore();
+
+    const tailX = isBarca ? -13.5 : 6.5;
+    c.save();
+    drawDay18RoundRect(c, tailX, 2, 6.8, 13, 2.4);
+    c.clip();
+    for (let sy = 2; sy < 15.5; sy += 4.3) {
+      c.fillStyle = Math.floor((sy - 2) / 4.3) % 2 === 0 ? pColor : sColor;
+      c.fillRect(tailX, sy, 7.5, 4.6);
+    }
+    c.restore();
+
+    c.fillStyle = '#1e293b';
+    c.save();
+    c.translate(isBarca ? -17 : 17, 9);
+    c.rotate(isBarca ? 0.28 : -0.28);
+    c.beginPath();
+    c.ellipse(0, 0, 4.4, 10, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    c.save();
+    c.translate(isBarca ? 14 : -14, 11);
+    c.rotate(isBarca ? -1.05 : 1.05);
+    c.beginPath();
+    c.ellipse(0, 0, 4.4, 11.5, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    c.restore();
+  }
+
+  function drawDay19PotionFlask(c, cx, cy, scale, nowMs) {
+    const s = day18SafePositive(scale, 1, 0.5);
+    const bulbR = 46 * s;
+    const neckW = 24 * s;
+    const neckH = 42 * s;
+    const neckTop = cy - bulbR - neckH + 10 * s;
+
+    c.save();
+
+    const auraR = bulbR * (1.7 + day19FillProgress * 1.15);
+    const aura = c.createRadialGradient(cx, cy, bulbR * 0.2, cx, cy, auraR);
+    aura.addColorStop(0, `rgba(254, 240, 138, ${0.18 + day19FillProgress * 0.44})`);
+    aura.addColorStop(0.55, `rgba(245, 158, 11, ${0.08 + day19FillProgress * 0.2})`);
+    aura.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    c.fillStyle = aura;
+    c.beginPath();
+    c.arc(cx, cy, auraR, 0, Math.PI * 2);
+    c.fill();
+
+    if (day19IsCompleted || day19FillProgress > 0.92) {
+      c.save();
+      c.translate(cx, cy);
+      c.rotate(nowMs * 0.00035);
+      for (let i = 0; i < 12; i++) {
+        c.rotate((Math.PI * 2) / 12);
+        const rGrad = c.createLinearGradient(0, 0, 0, -bulbR * 2.5);
+        rGrad.addColorStop(0, 'rgba(254, 240, 138, 0.32)');
+        rGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        c.fillStyle = rGrad;
         c.beginPath();
-        c.arc(ox + (isFemale ? -2 : 2), -68, 3.2, Math.PI * 1.1, Math.PI * 1.9);
-        c.stroke();
-      });
+        c.moveTo(-5 * s, -bulbR * 0.8);
+        c.lineTo(0, -bulbR * 2.4);
+        c.lineTo(5 * s, -bulbR * 0.8);
+        c.closePath();
+        c.fill();
+      }
+      c.restore();
+    }
 
-      c.fillStyle = 'rgba(251, 113, 133, 0.52)';
-      c.beginPath();
-      c.arc(-9 + (isFemale ? -2 : 2), -62, 3.5, 0, Math.PI * 2);
-      c.arc(9 + (isFemale ? -2 : 2), -62, 3.5, 0, Math.PI * 2);
-      c.fill();
+    c.save();
+    c.beginPath();
+    c.ellipse(cx, cy + 4 * s, bulbR * 0.86, bulbR * 1.02, 0, 0, Math.PI * 2);
+    c.clip();
 
-      c.fillStyle = '#fb923c';
+    if (day19FillProgress > 0.005) {
+      const bottomY = cy + bulbR * 1.06;
+      const fillTopY = bottomY - day19FillProgress * (bulbR * 2.02);
+      const liqGrad = c.createLinearGradient(cx, fillTopY, cx, bottomY);
+      liqGrad.addColorStop(0, '#fef9c3');
+      liqGrad.addColorStop(0.28, '#facc15');
+      liqGrad.addColorStop(0.7, '#f59e0b');
+      liqGrad.addColorStop(1, '#b45309');
+
+      c.fillStyle = liqGrad;
       c.beginPath();
-      c.moveTo(-4 + (isFemale ? -2 : 2), -63);
-      c.lineTo(4 + (isFemale ? -2 : 2), -63);
-      c.lineTo(0 + (isFemale ? -2 : 2), -58);
+      c.moveTo(cx - bulbR - 10, bottomY + 10);
+      for (let px = -bulbR - 4; px <= bulbR + 4; px += 4) {
+        const wave = Math.sin(px * 0.065 + nowMs * 0.0045) * (3 * s);
+        c.lineTo(cx + px, fillTopY + wave);
+      }
+      c.lineTo(cx + bulbR + 10, bottomY + 10);
       c.closePath();
       c.fill();
 
-      c.fillStyle = isFemale ? '#15803d' : '#1d4ed8';
-      drawDay18RoundRect(c, -16, -54, 32, 9, 4);
-      c.fill();
-      c.fillStyle = isFemale ? '#e2e8f0' : '#b91c1c';
-      c.fillRect(-9, -54, 6, 9);
-      c.fillRect(3, -54, 6, 9);
-      c.fillStyle = isFemale ? '#166534' : '#1e3a8a';
-      drawDay18RoundRect(c, isFemale ? 4 : -11, -48, 8, 18, 3);
-      c.fill();
+      day19Bubbles.forEach((b) => {
+        b.y -= b.speed;
+        if (b.y < 0) {
+          b.y = 1;
+          b.xOff = (Math.random() - 0.5) * 0.65;
+        }
+        const bx = cx + b.xOff * bulbR * 1.3 + Math.sin(nowMs * 0.003 + b.phase) * 2.5 * s;
+        const by = bottomY - b.y * (day19FillProgress * bulbR * 1.85);
+        if (by > fillTopY + 3 * s) {
+          c.fillStyle = 'rgba(255, 251, 235, 0.82)';
+          c.beginPath();
+          c.arc(bx, by, b.r * s, 0, Math.PI * 2);
+          c.fill();
+        }
+      });
+    }
+    c.restore();
 
-      if (isFemale) {
-        c.fillStyle = '#10b981';
-        c.beginPath();
-        c.ellipse(6, -86, 6, 4, -0.3, 0, Math.PI * 2);
-        c.ellipse(15, -84, 6, 4, 0.3, 0, Math.PI * 2);
-        c.fill();
-        c.fillStyle = '#34d399';
-        c.beginPath();
-        c.arc(10.5, -85, 2.5, 0, Math.PI * 2);
-        c.fill();
-      }
+    const glassStroke = 'rgba(226, 232, 240, 0.82)';
+    c.fillStyle = 'rgba(255, 255, 255, 0.06)';
+    c.strokeStyle = glassStroke;
+    c.lineWidth = 2.2 * s;
+    drawDay18RoundRect(c, cx - neckW / 2, neckTop, neckW, neckH, 4 * s);
+    c.fill();
+    c.stroke();
 
-      c.fillStyle = '#334155';
-      c.beginPath();
-      c.ellipse(isFemale ? -20 : 20, -35, 11, 6, isFemale ? -0.35 : 0.35, 0, Math.PI * 2);
-      c.fill();
+    c.strokeStyle = day19IsCompleted ? '#fef08a' : glassStroke;
+    c.lineWidth = 2.4 * s;
+    c.beginPath();
+    c.ellipse(cx, cy + 4 * s, bulbR * 0.86, bulbR * 1.02, 0, 0, Math.PI * 2);
+    c.stroke();
 
-      c.fillStyle = '#f59e0b';
-      c.beginPath();
-      c.ellipse(-8, -2, 7, 3.5, 0, 0, Math.PI * 2);
-      c.ellipse(8, -2, 7, 3.5, 0, 0, Math.PI * 2);
-      c.fill();
+    c.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+    c.lineWidth = 3 * s;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(cx, cy + 4 * s, bulbR * 0.72, Math.PI * 1.12, Math.PI * 1.42);
+    c.stroke();
 
-      c.restore();
-    };
+    c.fillStyle = 'rgba(241, 245, 249, 0.25)';
+    c.strokeStyle = glassStroke;
+    c.lineWidth = 2 * s;
+    drawDay18RoundRect(c, cx - neckW * 0.7, neckTop - 5 * s, neckW * 1.4, 8 * s, 4 * s);
+    c.fill();
+    c.stroke();
 
-    drawMiniPenguin(flaskCx - 54 * scale, false);
-    drawMiniPenguin(flaskCx + 54 * scale, true);
+    const corkGrad = c.createLinearGradient(cx - 10 * s, neckTop - 20 * s, cx + 10 * s, neckTop - 4 * s);
+    corkGrad.addColorStop(0, '#d6a16b');
+    corkGrad.addColorStop(1, '#855830');
+    c.fillStyle = corkGrad;
+    drawDay18RoundRect(c, cx - neckW * 0.45, neckTop - 20 * s, neckW * 0.9, 17 * s, 3.5 * s);
+    c.fill();
+    c.strokeStyle = '#5c3a1e';
+    c.lineWidth = 1.2 * s;
+    c.stroke();
+
+    c.strokeStyle = '#eab308';
+    c.lineWidth = 2.4 * s;
+    c.beginPath();
+    c.moveTo(cx - neckW * 0.58, neckTop + 12 * s);
+    c.quadraticCurveTo(cx, neckTop + 18 * s, cx + neckW * 0.58, neckTop + 12 * s);
+    c.stroke();
+    c.font = `${Math.round(13 * s)}px serif`;
+    c.textAlign = 'center';
+    c.fillText('⭐', cx + neckW * 0.55, neckTop + 26 * s);
+
+    c.fillStyle = '#fef3c7';
+    c.strokeStyle = '#b45309';
+    c.lineWidth = 1.2 * s;
+    drawDay18RoundRect(c, cx - 26 * s, cy - 11 * s, 52 * s, 26 * s, 5 * s);
+    c.fill();
+    c.stroke();
+
+    c.fillStyle = '#451a03';
+    c.font = `700 ${Math.round(8.2 * s)}px "Cinzel", Georgia, serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('FELIX', cx, cy - 3 * s);
+    c.fillText('FELICIS', cx, cy + 6.5 * s);
+
+    c.restore();
   }
 
   function drawDay19PotionScene(c, w, h, timeMs) {
-    const skyGrad = c.createLinearGradient(0, 0, 0, h);
-    skyGrad.addColorStop(0, '#070c22');
-    skyGrad.addColorStop(0.56, '#141d46');
-    skyGrad.addColorStop(1, '#091026');
-    c.fillStyle = skyGrad;
+    const bg = c.createRadialGradient(w * 0.5, h * 0.34, 10, w * 0.5, h * 0.5, h * 0.85);
+    bg.addColorStop(0, `rgba(48, 62, 120, ${0.75 + day19FillProgress * 0.2})`);
+    bg.addColorStop(0.55, '#111738');
+    bg.addColorStop(1, '#050714');
+    c.fillStyle = bg;
     c.fillRect(0, 0, w, h);
 
-    day18SceneStars.forEach((st, idx) => {
-      const a = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(timeMs * 0.002 + st.phase + idx));
-      c.fillStyle = idx % 3 === 0 ? `rgba(254, 240, 138, ${a})` : `rgba(255, 250, 240, ${a})`;
-      c.beginPath();
-      c.arc(st.x * w, st.y * h * 0.68, st.r, 0, Math.PI * 2);
-      c.fill();
-    });
-
-    drawDay18SkyConstellationHeart(c, w * 0.5, h * 0.16, Math.min(w, h) / 420, 0.55 + day19FillProgress * 0.45);
-
-    const groundY = h * 0.84;
-    const snowGrad = c.createLinearGradient(0, groundY - 12, 0, h);
-    snowGrad.addColorStop(0, '#e2e8f0');
-    snowGrad.addColorStop(1, '#94a3b8');
-    c.fillStyle = snowGrad;
+    // Luna creciente arriba a la derecha
+    c.save();
+    const mx = w * 0.83;
+    const my = h * 0.14;
+    const mAura = c.createRadialGradient(mx, my, 3, mx, my, 34);
+    mAura.addColorStop(0, 'rgba(254, 240, 138, 0.36)');
+    mAura.addColorStop(1, 'rgba(254, 240, 138, 0)');
+    c.fillStyle = mAura;
     c.beginPath();
-    c.moveTo(0, groundY);
-    c.quadraticCurveTo(w * 0.5, groundY - 16, w, groundY);
+    c.arc(mx, my, 34, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#fef9c3';
+    c.beginPath();
+    c.arc(mx, my, 12, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#141b40';
+    c.beginPath();
+    c.arc(mx - 5, my - 2.5, 10.5, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    drawDay18SkyConstellationHeart(c, w * 0.5, h * 0.2, w * 0.135, 0.45 + day19FillProgress * 0.55);
+
+    const mtnGrad = c.createLinearGradient(0, h * 0.46, 0, h * 0.72);
+    mtnGrad.addColorStop(0, '#334155');
+    mtnGrad.addColorStop(1, '#0f172a');
+    c.fillStyle = mtnGrad;
+    c.beginPath();
+    c.moveTo(0, h * 0.7);
+    c.lineTo(w * 0.2, h * 0.49);
+    c.lineTo(w * 0.42, h * 0.62);
+    c.lineTo(w * 0.66, h * 0.52);
+    c.lineTo(w * 0.88, h * 0.47);
+    c.lineTo(w, h * 0.6);
     c.lineTo(w, h);
     c.lineTo(0, h);
     c.closePath();
     c.fill();
 
-    const flaskCx = w * 0.5;
-    const flaskBottomY = groundY + 4;
-    const scale = Math.min(w, h) / 360;
-    const flaskW = 68 * scale;
-    const flaskH = 148 * scale;
-    const flaskTopY = flaskBottomY - flaskH;
-
-    const glowR = (80 + day19FillProgress * 85) * scale;
-    const halo = c.createRadialGradient(flaskCx, flaskBottomY - flaskH * 0.42, 8, flaskCx, flaskBottomY - flaskH * 0.42, glowR);
-    halo.addColorStop(0, `rgba(254, 240, 138, ${0.24 + day19FillProgress * 0.45})`);
-    halo.addColorStop(0.6, `rgba(245, 158, 11, ${0.08 + day19FillProgress * 0.2})`);
-    halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
-    c.fillStyle = halo;
-    c.beginPath();
-    c.arc(flaskCx, flaskBottomY - flaskH * 0.42, glowR, 0, Math.PI * 2);
-    c.fill();
-
-    const traceBottlePath = () => {
-      c.beginPath();
-      c.moveTo(flaskCx - flaskW * 0.26, flaskTopY);
-      c.lineTo(flaskCx + flaskW * 0.26, flaskTopY);
-      c.lineTo(flaskCx + flaskW * 0.26, flaskTopY + flaskH * 0.22);
-      c.bezierCurveTo(
-        flaskCx + flaskW * 0.65,
-        flaskTopY + flaskH * 0.38,
-        flaskCx + flaskW * 0.62,
-        flaskBottomY - flaskH * 0.08,
-        flaskCx + flaskW * 0.4,
-        flaskBottomY
-      );
-      c.lineTo(flaskCx - flaskW * 0.4, flaskBottomY);
-      c.bezierCurveTo(
-        flaskCx - flaskW * 0.62,
-        flaskBottomY - flaskH * 0.08,
-        flaskCx - flaskW * 0.65,
-        flaskTopY + flaskH * 0.38,
-        flaskCx - flaskW * 0.26,
-        flaskTopY + flaskH * 0.22
-      );
-      c.closePath();
-    };
+    drawDay18SnowPine(c, w * 0.06, h * 0.68, 0.78);
+    drawDay18SnowPine(c, w * 0.94, h * 0.68, 0.78);
 
     c.save();
-    traceBottlePath();
-    c.fillStyle = 'rgba(255, 250, 240, 0.12)';
-    c.fill();
-    c.clip();
-
-    const fillRatio = Math.max(0.02, day19FillProgress);
-    const liquidTop = flaskBottomY - (flaskH * 0.78) * fillRatio;
-    const waveAmp = day19FillProgress > 0.02 ? 3.5 * scale : 1;
-    const liqGrad = c.createLinearGradient(flaskCx, liquidTop, flaskCx, flaskBottomY);
-    liqGrad.addColorStop(0, '#fef08a');
-    liqGrad.addColorStop(0.55, '#f59e0b');
-    liqGrad.addColorStop(1, '#b45309');
-    c.fillStyle = liqGrad;
+    c.fillStyle = '#e2e8f0';
     c.beginPath();
-    c.moveTo(flaskCx - flaskW, flaskBottomY + 10);
-    c.lineTo(flaskCx - flaskW, liquidTop);
-    for (let x = -flaskW; x <= flaskW; x += 6) {
-      const waveY = liquidTop + Math.sin(timeMs * 0.005 + x * 0.09) * waveAmp;
-      c.lineTo(flaskCx + x, waveY);
-    }
-    c.lineTo(flaskCx + flaskW, flaskBottomY + 10);
-    c.closePath();
+    c.ellipse(w * 0.5, h * 0.86, w * 0.68, h * 0.16, 0, 0, Math.PI * 2);
     c.fill();
 
-    if (day19FillProgress > 0.05) {
-      day19Bubbles.forEach((b) => {
-        b.y -= b.speed;
-        if (b.y < 0) b.y = 1;
-        const by = liquidTop + (flaskBottomY - liquidTop) * b.y;
-        const bx = flaskCx + b.xOff * flaskW * 0.65;
-        c.fillStyle = 'rgba(255, 251, 235, 0.7)';
+    c.strokeStyle = '#5c3d28';
+    c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(0, h * 0.62);
+    c.lineTo(w * 0.26, h * 0.74);
+    c.moveTo(w, h * 0.62);
+    c.lineTo(w * 0.74, h * 0.74);
+    c.stroke();
+
+    c.strokeStyle = '#f8fafc';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(0, h * 0.61);
+    c.lineTo(w * 0.26, h * 0.73);
+    c.moveTo(w, h * 0.61);
+    c.lineTo(w * 0.74, h * 0.73);
+    c.stroke();
+
+    for (let i = 0; i < 6; i++) {
+      const t = i / 5;
+      const lx1 = t * (w * 0.25);
+      const ly1 = h * 0.62 + t * (h * 0.12) + Math.sin(t * Math.PI) * 5;
+      const lx2 = w - t * (w * 0.25);
+      const ly2 = h * 0.62 + t * (h * 0.12) + Math.sin(t * Math.PI) * 5;
+      const pulse = 0.6 + 0.4 * Math.sin(timeMs * 0.004 + i);
+      [
+        { x: lx1, y: ly1 },
+        { x: lx2, y: ly2 },
+      ].forEach((pt) => {
+        const g = c.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 10);
+        g.addColorStop(0, `rgba(254, 240, 138, ${0.9 * pulse})`);
+        g.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        c.fillStyle = g;
         c.beginPath();
-        c.arc(bx, by, b.r * scale * 0.75, 0, Math.PI * 2);
+        c.arc(pt.x, pt.y, 10, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fef9c3';
+        c.beginPath();
+        c.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
         c.fill();
       });
     }
     c.restore();
 
-    traceBottlePath();
-    c.strokeStyle = 'rgba(254, 240, 138, 0.88)';
-    c.lineWidth = 2.4;
-    c.stroke();
-
-    c.fillStyle = '#a16207';
-    drawDay18RoundRect(c, flaskCx - flaskW * 0.23, flaskTopY - 14 * scale, flaskW * 0.46, 16 * scale, 4);
-    c.fill();
-    c.strokeStyle = '#fde68a';
-    c.lineWidth = 1.4;
-    c.stroke();
-
-    c.fillStyle = '#fef3c7';
-    drawDay18RoundRect(c, flaskCx - flaskW * 0.34, flaskBottomY - flaskH * 0.38, flaskW * 0.68, 28 * scale, 6);
-    c.fill();
-    c.strokeStyle = '#d97706';
-    c.lineWidth = 1.4;
-    c.stroke();
-    c.fillStyle = '#78350f';
-    c.font = `bold ${Math.round(8.5 * scale)}px "Cinzel", Georgia, serif`;
-    c.textAlign = 'center';
-    c.fillText('FELIX', flaskCx, flaskBottomY - flaskH * 0.38 + 12 * scale);
-    c.fillText('FELICIS', flaskCx, flaskBottomY - flaskH * 0.38 + 22 * scale);
-
-    const dropPositions = [
-      { dx: -95, dy: -96 },
-      { dx: -68, dy: -138 },
-      { dx: 68, dy: -138 },
-      { dx: 95, dy: -96 },
-      { dx: 105, dy: -50 },
-      { dx: -105, dy: -50 },
+    const dropCoords = [
+      { x: w * 0.16, y: h * 0.31 },
+      { x: w * 0.28, y: h * 0.19 },
+      { x: w * 0.72, y: h * 0.19 },
+      { x: w * 0.84, y: h * 0.31 },
+      { x: w * 0.85, y: h * 0.48 },
+      { x: w * 0.15, y: h * 0.48 },
     ];
-    dropPositions.forEach((pos, idx) => {
-      const lit = idx < day19Drops.length;
-      const px = flaskCx + pos.dx * scale;
-      const py = flaskBottomY + pos.dy * scale + Math.sin(timeMs * 0.0025 + idx) * 3;
-      c.save();
-      c.translate(px, py);
-      c.fillStyle = lit ? '#fde047' : 'rgba(255, 255, 255, 0.14)';
-      c.strokeStyle = lit ? '#fef9c3' : 'rgba(246, 207, 110, 0.45)';
-      c.lineWidth = 1.5;
-      c.beginPath();
-      c.moveTo(0, -11 * scale);
-      c.quadraticCurveTo(9 * scale, 2 * scale, 0, 10 * scale);
-      c.quadraticCurveTo(-9 * scale, 2 * scale, 0, -11 * scale);
-      c.closePath();
-      c.fill();
-      c.stroke();
-      c.restore();
+    dropCoords.forEach((dc, idx) => {
+      drawDay19FloatingDrop(
+        c,
+        dc.x,
+        dc.y,
+        11,
+        day19DropLabels[idx] || `${idx + 1}`,
+        day19Drops.length >= idx + 1,
+        timeMs,
+        idx
+      );
     });
 
-    const breathe = Math.sin(timeMs * 0.003) * 2.2;
-    drawDay19PenguinPair(c, flaskCx, flaskBottomY, scale, breathe);
+    const flaskScale = day18SafePositive(w / 370, 0.92, 0.65);
+    drawDay19PotionFlask(c, w * 0.5, h * 0.56, flaskScale, timeMs);
 
-    day19Sparkles = day19Sparkles.filter((sp) => sp.life > 0);
+    const penScale = day18SafePositive(w / 435, 0.78, 0.5);
+    drawDay19Penguin(c, w * 0.33, h * 0.69, penScale, 'barca');
+    drawDay19Penguin(c, w * 0.67, h * 0.69, penScale, 'slytherin');
+
+    for (const sf of day19SnowFlakes) {
+      sf.y += sf.vy;
+      sf.drift += 0.02;
+      if (sf.y > 1) {
+        sf.y = -0.02;
+        sf.x = Math.random();
+      }
+      c.fillStyle = 'rgba(255, 255, 255, 0.74)';
+      c.beginPath();
+      c.arc(sf.x * w + Math.sin(sf.drift) * 5, sf.y * h, sf.r, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    day19Sparkles = day19Sparkles.filter((sp) => sp.alpha > 0.04);
     for (const sp of day19Sparkles) {
       sp.x += sp.vx;
       sp.y += sp.vy;
-      sp.life -= sp.decay;
+      sp.alpha *= 0.93;
       c.save();
-      c.globalAlpha = Math.max(0, sp.life);
-      c.fillStyle = '#fef08a';
+      c.globalAlpha = sp.alpha;
+      c.fillStyle = sp.color;
       c.beginPath();
       c.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
       c.fill();
       c.restore();
     }
+
+    day19FloatingHearts = day19FloatingHearts.filter((fh) => fh.alpha > 0.03);
+    for (const fh of day19FloatingHearts) {
+      fh.y += fh.vy;
+      fh.x += Math.sin(timeMs * 0.005 + fh.phase) * 0.8;
+      fh.alpha *= 0.975;
+      c.save();
+      c.globalAlpha = fh.alpha;
+      c.font = `${fh.size}px serif`;
+      c.textAlign = 'center';
+      c.fillText(fh.glyph, fh.x, fh.y);
+      c.restore();
+    }
+
+    c.save();
+    c.textAlign = 'center';
+    c.fillStyle = 'rgba(254, 240, 138, 0.88)';
+    c.font = `italic 700 ${Math.round(w * 0.046)}px "Cormorant Garamond", Georgia, serif`;
+    c.shadowBlur = 10;
+    c.shadowColor = '#f59e0b';
+    c.fillText(
+      day19IsCompleted ? '¡Hoy somos un equipo! • P + S' : 'Toca el frasquito para llenar nuestra poción ✨',
+      w * 0.5,
+      h * 0.93
+    );
+    c.restore();
   }
 
   function day19Loop(timeMs) {
@@ -15739,21 +16007,15 @@
   }
 
   function updateDay19WhatsappLink() {
-    const herDropsText = day19Drops
-      .filter((d) => d.isHers)
-      .map((d) => `“${d.desc}”`)
-      .join(', ');
+    const herDropsList = day19Drops.filter((d) => d.isHers).map((d) => d.desc);
     const lines = [
-      `🧪✨ Puerta 19 • Felix Felicis (${day19Drops.length}/6 gotas) 🐧${DAY18_HEART_EMOJI}`,
-      `¡Ya llené nuestra suerte líquida con ${day19Drops.length} gotitas de nuestra historia!`,
+      '🧪✨ ¡Ya cargué mi Felix Felicis del Día 19! (P + S) 💛',
+      `${day19SelectedWaReply}`,
     ];
-    if (herDropsText) {
-      lines.push(`Mis gotitas elegidas: ${herDropsText}`);
+    if (herDropsList.length > 0) {
+      lines.push('Mis 3 gotas para la poción:');
+      herDropsList.forEach((m, i) => lines.push(`${i + 1}. ${m}`));
     }
-    if (day19SelectedWaReply) {
-      lines.push(day19SelectedWaReply);
-    }
-    lines.push(`Hoy somos un equipo, mi amor ${DAY18_HEART_EMOJI}`);
     day19ShareText = lines.join('\n');
 
     if (day19BtnWhatsapp) {
@@ -15779,6 +16041,10 @@
       day19ProgressDots[count - 1].classList.add('lit');
     }
 
+    if (dropObj.isHers) {
+      day19DropLabels[count - 1] = `${count} · ${dropObj.desc.slice(0, 14)}${dropObj.desc.length > 14 ? '…' : ''}`;
+    }
+
     if (day19MemoriesSection && day19MemoriesList) {
       day19MemoriesSection.classList.remove('hidden');
       const card = document.createElement('div');
@@ -15796,8 +16062,9 @@
 
     if (day19StageCard) {
       const rect = day19StageCard.getBoundingClientRect();
-      spawnDay19Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.48, count === 6 ? 34 : 18);
+      spawnDay19Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.48, count === 6 ? 24 : 22);
     }
+    spawnDay19Hearts(count === 6 ? 28 : 10);
     showDay19Toast(dropObj.title, dropObj.desc);
     playDay19PotionChime(count === 6);
 
@@ -15808,21 +16075,28 @@
       }
       if (day19HerDropsPanel) day19HerDropsPanel.classList.add('hidden');
     } else if (count < 6) {
-      if (day19BtnCharge) day19BtnCharge.classList.add('hidden');
+      if (day19BtnCharge) {
+        day19BtnCharge.classList.remove('hidden');
+        day19BtnCharge.textContent = 'Ahora escribe tus 3 gotas 👇💛';
+      }
       if (day19HerDropsPanel) day19HerDropsPanel.classList.remove('hidden');
       if (day19HerDropCountLabel) {
         day19HerDropCountLabel.textContent = `Gota ${count + 1} de 6`;
       }
       if (day19HerDropInput) {
         day19HerDropInput.value = '';
-        day19HerDropInput.placeholder = DAY19_DEFAULT_HER_DROPS[count - 3] || 'Escribe tu recuerdo favorito...';
+        if (count === 3) {
+          setTimeout(() => {
+            if (day19IsActive && day19HerDropInput) day19HerDropInput.focus();
+          }, 200);
+        }
       }
     } else {
       day19IsCompleted = true;
       if (day19HerDropsPanel) day19HerDropsPanel.classList.add('hidden');
       if (day19BtnCharge) {
         day19BtnCharge.classList.remove('hidden');
-        day19BtnCharge.textContent = `¡Felix Felicis Completa! ${DAY18_HEART_EMOJI}✨`;
+        day19BtnCharge.textContent = '¡Poción cargada al 100%! ✨';
       }
       if (day19StageCard) day19StageCard.classList.add('charged');
       updateDay19WhatsappLink();
@@ -15832,33 +16106,47 @@
         day19FinalCard.classList.remove('hidden', 'final-card-anim');
         void day19FinalCard.offsetWidth;
         day19FinalCard.classList.add('final-card-anim');
-        day19FinalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 450);
+        day19FinalCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 350);
     }
     updateDay19WhatsappLink();
   }
 
   function advanceDay19Drop() {
     if (!day19IsActive) return;
+    const rect = day19StageCard ? day19StageCard.getBoundingClientRect() : null;
+    const w = (rect && rect.width) || 340;
+    const h = (rect && rect.height) || 360;
+
     if (day19Drops.length < 3) {
       appendDay19Drop(DAY19_HIS_DROPS[day19Drops.length]);
     } else if (day19Drops.length < 6) {
-      const idx = day19Drops.length - 3;
-      const customVal = day19HerDropInput ? day19HerDropInput.value.trim() : '';
-      const chosenDesc = customVal || DAY19_DEFAULT_HER_DROPS[idx] || 'Un recuerdo bonito juntos';
-      appendDay19Drop({
-        title: `${day19Drops.length + 1}. Tu Gota Especial`,
-        desc: chosenDesc,
-        isHers: true,
-      });
-    } else {
-      if (day19StageCard) {
-        const rect = day19StageCard.getBoundingClientRect();
-        spawnDay19Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.48, 22);
+      if (day19HerDropsPanel) {
+        day19HerDropsPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      showDay19Toast('Poción Lista ✨', `Hoy somos un equipo, mi amor ${DAY18_HEART_EMOJI}`);
+      if (day19HerDropInput) day19HerDropInput.focus();
+      showDay19Toast('¡Ahora te toca a ti!', 'Escribe tu gota abajo para seguir llenando el frasco 💛');
+    } else {
+      spawnDay19Sparkles(w * 0.5, h * 0.48, 24);
+      spawnDay19Hearts(14);
       playDay19PotionChime(false);
+      showDay19Toast('Felix Felicis 100%', 'Hoy todo va a salir increíble, mi amor. 💛');
     }
+  }
+
+  function addDay19HerDrop() {
+    if (!day19IsActive || day19Drops.length < 3 || day19Drops.length >= 6) return;
+    const text = day19HerDropInput ? day19HerDropInput.value.trim() : '';
+    if (!text) {
+      if (day19HerDropInput) day19HerDropInput.focus();
+      showDay19Toast('Escribe un mensajito', 'Pon una palabrita o recuerdo para tu gota 💧');
+      return;
+    }
+    appendDay19Drop({
+      title: `Gota ${day19Drops.length + 1} (Tuya) • Elegida por ti`,
+      desc: text,
+      isHers: true,
+    });
   }
 
   async function downloadDay19OfficialPostal() {
@@ -15866,20 +16154,117 @@
       playDay19PotionChime(false);
       const photoImg = await loadSafeCanvasImage('img/puerta19-felix.jpg', 'img/puerta19-felix.jpg');
       const post = document.createElement('canvas');
-      post.width = 864;
-      post.height = 1152;
+      post.width = 900;
+      post.height = 1380;
       const pCtx = post.getContext('2d');
       if (!pCtx) return;
 
+      const bg = pCtx.createLinearGradient(0, 0, 0, 1380);
+      bg.addColorStop(0, '#0b102d');
+      bg.addColorStop(1, '#050714');
+      pCtx.fillStyle = bg;
+      pCtx.fillRect(0, 0, 900, 1380);
+
+      pCtx.strokeStyle = 'rgba(246, 207, 110, 0.85)';
+      pCtx.lineWidth = 4;
+      drawDay18RoundRect(pCtx, 26, 26, 848, 1328, 36);
+      pCtx.stroke();
+
+      pCtx.fillStyle = '#fef08a';
+      pCtx.font = 'bold 30px "Cinzel", Georgia, serif';
+      pCtx.textAlign = 'center';
+      pCtx.fillText('PUERTA 19 • FELIX FELICIS', 450, 88);
+
+      pCtx.fillStyle = 'rgba(246, 207, 110, 0.9)';
+      pCtx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      pCtx.fillText('NUESTRA SUERTE LÍQUIDA • P + S', 450, 118);
+
+      // Marco con la foto enviada para Puerta 19 (3:4 sin deformar)
+      const photoX = 210;
+      const photoY = 148;
+      const photoW = 480;
+      const photoH = 640;
+      pCtx.save();
+      drawDay18RoundRect(pCtx, photoX, photoY, photoW, photoH, 26);
+      pCtx.clip();
       if (photoImg && photoImg.naturalWidth > 0) {
-        pCtx.drawImage(photoImg, 0, 0, 864, 1152);
+        const imgAspect = photoImg.naturalWidth / Math.max(1, photoImg.naturalHeight);
+        const boxAspect = photoW / photoH;
+        let sx = 0;
+        let sy = 0;
+        let sw = photoImg.naturalWidth;
+        let sh = photoImg.naturalHeight;
+        if (imgAspect > boxAspect) {
+          sw = sh * boxAspect;
+          sx = (photoImg.naturalWidth - sw) / 2;
+        } else {
+          sh = sw / boxAspect;
+          sy = (photoImg.naturalHeight - sh) / 2;
+        }
+        pCtx.drawImage(photoImg, sx, sy, sw, sh, photoX, photoY, photoW, photoH);
       } else {
-        drawDay19PotionScene(pCtx, 864, 1152, 0);
+        const fallbackCanvas = document.createElement('canvas');
+        fallbackCanvas.width = photoW;
+        fallbackCanvas.height = photoH;
+        const fCtx = fallbackCanvas.getContext('2d');
+        if (fCtx) drawDay19PotionScene(fCtx, photoW, photoH, 0);
+        pCtx.drawImage(fallbackCanvas, photoX, photoY, photoW, photoH);
       }
+      pCtx.restore();
+
+      pCtx.strokeStyle = 'rgba(246, 207, 110, 0.72)';
+      pCtx.lineWidth = 3;
+      drawDay18RoundRect(pCtx, photoX, photoY, photoW, photoH, 26);
+      pCtx.stroke();
+
+      pCtx.fillStyle = '#fef08a';
+      pCtx.font = 'italic bold 34px "Cormorant Garamond", Georgia, serif';
+      pCtx.fillText('Hoy somos un equipo • 19 de Diciembre', 450, 846);
+
+      pCtx.fillStyle = '#fffaf0';
+      pCtx.font = 'italic 27px "Cormorant Garamond", Georgia, serif';
+      pCtx.fillText('“Respira hondo, mi amor. Hoy todo va a salir increíble.', 450, 898);
+      pCtx.fillText('Nos vemos en unas horitas.”', 450, 934);
+
+      pCtx.textAlign = 'left';
+      pCtx.fillStyle = '#fde047';
+      pCtx.font = 'bold 20px "Cinzel", Georgia, serif';
+      pCtx.fillText('MIS 3 GOTAS:', 90, 996);
+      pCtx.fillStyle = '#e2e8f0';
+      pCtx.font = 'italic 24px "Cormorant Garamond", Georgia, serif';
+      pCtx.fillText('1. Nuestra primera cita', 90, 1030);
+      pCtx.fillText('2. Nuestra primera vez en el cine', 90, 1064);
+      pCtx.fillText('3. El viaje a Quiché para pedirte que fueras mi novia', 90, 1098);
+
+      const herList = day19Drops.filter((d) => d.isHers).map((d) => d.desc);
+      pCtx.fillStyle = '#86efac';
+      pCtx.font = 'bold 20px "Cinzel", Georgia, serif';
+      pCtx.fillText('TUS 3 GOTAS:', 90, 1152);
+      pCtx.fillStyle = '#fffaf0';
+      pCtx.font = 'italic 24px "Cormorant Garamond", Georgia, serif';
+      herList.slice(0, 3).forEach((m, idx) => {
+        pCtx.fillText(`${idx + 4}. ${m}`, 90, 1186 + idx * 34, 610);
+      });
+
+      pCtx.save();
+      pCtx.translate(765, 1230);
+      pCtx.fillStyle = '#991b1b';
+      pCtx.strokeStyle = '#fef08a';
+      pCtx.lineWidth = 4;
+      pCtx.beginPath();
+      pCtx.arc(0, 0, 44, 0, Math.PI * 2);
+      pCtx.fill();
+      pCtx.stroke();
+      pCtx.fillStyle = '#fef9c3';
+      pCtx.font = 'bold 26px "Cinzel", Georgia, serif';
+      pCtx.textAlign = 'center';
+      pCtx.textBaseline = 'middle';
+      pCtx.fillText('P+S', 0, 2);
+      pCtx.restore();
 
       const exported = await exportDay18PostalCanvasToPng(post);
       const link = document.createElement('a');
-      link.download = 'Postal_Oficial_Dia19_Felix_Felicis_PS.png';
+      link.download = 'Postal_Puerta19_Felix_Felicis_PS.png';
       link.href = exported.url;
       link.style.display = 'none';
       document.body.appendChild(link);
@@ -15889,7 +16274,7 @@
         setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
       }
       if (day19StatusFeedback) {
-        day19StatusFeedback.textContent = `¡Postal Día 19 descargada! ${DAY18_HEART_EMOJI}🖼️`;
+        day19StatusFeedback.textContent = `¡Postal de la Puerta 19 descargada! ${DAY18_HEART_EMOJI}🖼️✨`;
         day19StatusFeedback.classList.remove('hidden');
       }
     } catch {
@@ -15902,10 +16287,12 @@
 
   function resetDay19FelixState() {
     day19Drops = [];
+    day19DropLabels = DAY19_DROP_LABELS_DEFAULT.slice();
     day19FillProgress = 0;
     day19TargetFillProgress = 0;
     day19IsCompleted = false;
     day19Sparkles = [];
+    day19FloatingHearts = [];
     clearTimeout(day19ToastTimer);
     clearTimeout(day19RevealTimer);
 
@@ -15918,6 +16305,7 @@
       day19BtnCharge.classList.remove('hidden');
       day19BtnCharge.textContent = 'Agregar mi gota 1/3 ✨';
     }
+    if (day19HerDropCountLabel) day19HerDropCountLabel.textContent = 'Gota 4 de 6';
     if (day19HerDropsPanel) day19HerDropsPanel.classList.add('hidden');
     if (day19HerDropInput) day19HerDropInput.value = '';
     if (day19MemoriesList) day19MemoriesList.innerHTML = '';
@@ -15955,13 +16343,13 @@
   }
 
   if (day19BtnCharge) day19BtnCharge.addEventListener('click', advanceDay19Drop);
-  if (day19BtnAddHerDrop) day19BtnAddHerDrop.addEventListener('click', advanceDay19Drop);
+  if (day19BtnAddHerDrop) day19BtnAddHerDrop.addEventListener('click', addDay19HerDrop);
   if (day19StageCard) day19StageCard.addEventListener('click', advanceDay19Drop);
   if (day19HerDropInput) {
     day19HerDropInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        advanceDay19Drop();
+        addDay19HerDrop();
       }
     });
   }
@@ -16006,24 +16394,24 @@
   // ===================== PUERTA 20: LA BUFANDA COMPARTIDA EN EL AMANECER =====================
   const DAY20_PROMISES = [
     {
-      title: '🌅 1. La calma después del vernos',
-      desc: 'Después de los nervios y el encuentro de ayer, hoy toca respirar en paz y guardar ese abrazo en el alma.',
+      title: 'Destello 1 • Seguir cuidándote',
+      desc: 'Prometo seguir cuidando tu corazón con calma, con paciencia y con hechos, cada día.',
     },
     {
-      title: '✨ 2. Luz suave sobre nuestro camino',
-      desc: 'Cada rayo de este amanecer recuerda que incluso los días largos se vuelven cálidos cuando los compartimos.',
+      title: 'Destello 2 • Hacer las cosas bien',
+      desc: 'Ir paso a paso, con respeto y con ganas sinceras de construir algo bonito y firme contigo.',
     },
     {
-      title: '🧣 3. Nuestra bufanda compartida',
-      desc: 'Un pedacito tuyo y un pedacito mío entrelazados: si hace frío afuera, yo soy tu abrigo y tú eres mi paz.',
+      title: 'Destello 3 • No soltarte la mano',
+      desc: 'Que en los días tranquilos y en los días movidos siempre sientas que vamos en equipo.',
     },
     {
-      title: '💛 4. Equipo en lo simple y en lo grande',
-      desc: 'No necesito días perfectos para amarte mejor: quiero cuidarte bonito cada mañana que venga.',
+      title: 'Destello 4 • Reír mucho contigo',
+      desc: 'Seguir coleccionando tus risas, nuestras tonterías y ese calor bonito de estar cerca.',
     },
     {
-      title: '🌹 5. No soltarte la mano, P + S',
-      desc: 'Seguir cuidándote, no soltarte la mano y seguir eligiéndote hoy y todas las mañanas que faltan.',
+      title: 'Destello 5 • Seguir eligiéndote',
+      desc: 'Porque entre todos los amaneceres posibles, mi lugar favorito siempre es el que tiene tu nombre.',
     },
   ];
 
@@ -16036,6 +16424,20 @@
   let day20ShareText = '';
   let day20BgStars = [];
   let day20Sparkles = [];
+  let day20SteamParticles = Array.from({ length: 16 }, () => ({
+    x: (Math.random() - 0.5) * 44,
+    y: Math.random() * 48,
+    vy: 0.25 + Math.random() * 0.35,
+    r: 4 + Math.random() * 6,
+    alpha: 0.1 + Math.random() * 0.28,
+    drift: Math.random() * Math.PI * 2,
+  }));
+  const day20SceneStars = Array.from({ length: 38 }, (_, i) => ({
+    x: ((i * 73 + 17) % 98) / 100,
+    y: ((i * 41 + 9) % 44) / 100,
+    r: 0.7 + (i % 3) * 0.55,
+    phase: i * 0.9,
+  }));
   let day20ToastTimer = null;
   let day20RevealTimer = null;
   let day20BgStarsRafId = null;
@@ -16111,18 +16513,184 @@
     day20DawnCanvas.height = Math.round(h * dpr);
   }
 
-  function spawnDay20Sparkles(cx, cy, count = 18) {
+  function playDay20Chime(isFinal = false) {
+    if (!day20SoundEnabled) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const aCtx = new AudioCtx();
+      const notes = isFinal
+        ? [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51]
+        : [587.33, 739.99, 880];
+      notes.forEach((f, idx) => {
+        const osc = aCtx.createOscillator();
+        const gain = aCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, aCtx.currentTime + idx * 0.11);
+        gain.gain.setValueAtTime(0.001, aCtx.currentTime + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.075, aCtx.currentTime + idx * 0.11 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, aCtx.currentTime + idx * 0.11 + 0.85);
+        osc.connect(gain);
+        gain.connect(aCtx.destination);
+        osc.start(aCtx.currentTime + idx * 0.11);
+        osc.stop(aCtx.currentTime + idx * 0.11 + 0.9);
+      });
+    } catch { }
+  }
+
+  function day20Lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function day20LerpColor(c1, c2, t) {
+    const r = Math.round(day20Lerp(c1[0], c2[0], t));
+    const g = Math.round(day20Lerp(c1[1], c2[1], t));
+    const b = Math.round(day20Lerp(c1[2], c2[2], t));
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  function drawDay20PenguinBack(c, x, y, scale, house) {
+    const s = day18SafePositive(scale, 0.85, 0.3);
+    const isBarca = house === 'barca';
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+
+    c.fillStyle = 'rgba(30, 18, 36, 0.32)';
+    c.beginPath();
+    c.ellipse(0, 29, 19, 5, 0, 0, Math.PI * 2);
+    c.fill();
+
+    const bGrad = c.createRadialGradient(-4, -14, 4, 0, 8, 34);
+    bGrad.addColorStop(0, '#334155');
+    bGrad.addColorStop(0.6, '#1e293b');
+    bGrad.addColorStop(1, '#0f172a');
+    c.fillStyle = bGrad;
+    c.beginPath();
+    c.ellipse(0, 10, 19.5, 20.5, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.strokeStyle = `rgba(254, 215, 170, ${0.15 + day20DawnProgress * 0.55})`;
+    c.lineWidth = 1.6;
+    c.beginPath();
+    c.ellipse(0, 10, 19.5, 20.5, 0, Math.PI * 1.1, Math.PI * 1.9);
+    c.stroke();
+
+    c.fillStyle = bGrad;
+    c.beginPath();
+    c.arc(0, -17, 16, 0, Math.PI * 2);
+    c.fill();
+
+    const faceDir = isBarca ? 1 : -1;
+    c.fillStyle = '#ffffff';
+    c.beginPath();
+    c.ellipse(faceDir * 9.5, -17, 5.5, 7, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#fb923c';
+    c.beginPath();
+    c.ellipse(faceDir * 14.5, -15, 4.2, 2.5, faceDir * 0.1, 0, Math.PI * 2);
+    c.fill();
+
+    c.strokeStyle = '#0f172a';
+    c.lineWidth = 1.9;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(faceDir * 9.8, -18, 2.5, Math.PI * 1.15, Math.PI * 1.85);
+    c.stroke();
+
+    if (!isBarca) {
+      c.save();
+      c.translate(-6, -32);
+      c.rotate(-0.22);
+      c.fillStyle = '#15803d';
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(-8, -6, -9.5, -1);
+      c.quadraticCurveTo(-8, 4, 0, 0);
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(8, -6, 9.5, -1);
+      c.quadraticCurveTo(8, 4, 0, 0);
+      c.fill();
+      c.fillStyle = '#4ade80';
+      c.beginPath();
+      c.arc(0, 0, 2.2, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
+    const pColor = isBarca ? '#1d4ed8' : '#15803d';
+    const sColor = isBarca ? '#dc2626' : '#f8fafc';
+    c.save();
+    drawDay18RoundRect(c, -16.5, -6, 33, 8, 4);
+    c.clip();
+    for (let bx = -18; bx < 18; bx += 6) {
+      c.fillStyle = Math.floor((bx + 18) / 6) % 2 === 0 ? pColor : sColor;
+      c.fillRect(bx, -6.5, 6.2, 9);
+    }
+    c.restore();
+
+    c.fillStyle = '#1e293b';
+    c.save();
+    c.translate(isBarca ? -18 : 18, 10);
+    c.rotate(isBarca ? 0.25 : -0.25);
+    c.beginPath();
+    c.ellipse(0, 0, 4.4, 10.5, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    c.restore();
+  }
+
+  function drawDay20SharedScarfBridge(c, cx, cy, scale) {
+    c.save();
+    c.translate(cx, cy);
+    c.scale(scale, scale);
+
+    c.save();
+    drawDay18RoundRect(c, -22, -4, 44, 9.5, 4.5);
+    c.clip();
+    const stripes = ['#1d4ed8', '#dc2626', '#1d4ed8', '#15803d', '#f8fafc', '#15803d', '#f8fafc'];
+    stripes.forEach((col, i) => {
+      c.fillStyle = col;
+      c.fillRect(-22 + i * 6.5, -5, 7, 12);
+    });
+    c.restore();
+
+    c.save();
+    drawDay18RoundRect(c, -7, 2, 7.2, 16, 2.5);
+    c.clip();
+    for (let y = 2; y < 18; y += 4) {
+      c.fillStyle = Math.floor((y - 2) / 4) % 2 === 0 ? '#1d4ed8' : '#dc2626';
+      c.fillRect(-7, y, 8, 4.2);
+    }
+    c.restore();
+
+    c.save();
+    drawDay18RoundRect(c, 0.5, 2, 7.2, 16, 2.5);
+    c.clip();
+    for (let y = 2; y < 18; y += 4) {
+      c.fillStyle = Math.floor((y - 2) / 4) % 2 === 0 ? '#15803d' : '#f8fafc';
+      c.fillRect(0.5, y, 8, 4.2);
+    }
+    c.restore();
+
+    c.restore();
+  }
+
+  function spawnDay20Sparkles(cx, cy, count = 20) {
+    const colors = ['#fef08a', '#fdba74', '#fda4af', '#ffffff'];
     for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 0.9 + Math.random() * 2.5;
+      const ang = (Math.PI * 2 * i) / count;
+      const spd = 1.1 + Math.random() * 2.4;
       day20Sparkles.push({
         x: cx,
         y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 0.9,
-        r: 2 + Math.random() * 3.2,
-        life: 1,
-        decay: 0.017 + Math.random() * 0.015,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.5,
+        r: 1.8 + Math.random() * 2.2,
+        color: colors[i % colors.length],
+        alpha: 1,
       });
     }
   }
@@ -16137,192 +16705,172 @@
     clearTimeout(day20ToastTimer);
     day20ToastTimer = setTimeout(() => {
       if (day20StageToast) day20StageToast.classList.remove('visible');
-    }, 3400);
+    }, 4400);
   }
 
   function drawDay20DawnScene(c, w, h, timeMs) {
     const p = day20DawnProgress;
-    const lerp = (a, b) => Math.round(a + (b - a) * p);
-    const topRgb = `rgb(${lerp(13, 74)}, ${lerp(18, 61)}, ${lerp(43, 122)})`;
-    const midRgb = `rgb(${lerp(42, 194)}, ${lerp(29, 108)}, ${lerp(61, 126)})`;
-    const horRgb = `rgb(${lerp(59, 253)}, ${lerp(30, 186)}, ${lerp(46, 116)})`;
 
-    const skyGrad = c.createLinearGradient(0, 0, 0, h * 0.72);
-    skyGrad.addColorStop(0, topRgb);
-    skyGrad.addColorStop(0.58, midRgb);
-    skyGrad.addColorStop(1, horRgb);
+    const skyTop = day20LerpColor([15, 23, 56], [88, 44, 78], p);
+    const skyMid = day20LerpColor([46, 32, 72], [198, 102, 114], p);
+    const skyBot = day20LerpColor([92, 54, 74], [254, 215, 140], p);
+
+    const skyGrad = c.createLinearGradient(0, 0, 0, h * 0.76);
+    skyGrad.addColorStop(0, skyTop);
+    skyGrad.addColorStop(0.55, skyMid);
+    skyGrad.addColorStop(1, skyBot);
     c.fillStyle = skyGrad;
     c.fillRect(0, 0, w, h);
 
-    const sunX = w * 0.66;
-    const sunY = h * (0.64 - p * 0.16);
-    const sunR = Math.min(w, h) * (0.08 + p * 0.04);
-    const sunGlow = c.createRadialGradient(sunX, sunY, 4, sunX, sunY, sunR * 4.2);
-    sunGlow.addColorStop(0, `rgba(254, 249, 195, ${0.25 + p * 0.7})`);
-    sunGlow.addColorStop(0.35, `rgba(253, 186, 116, ${0.15 + p * 0.45})`);
-    sunGlow.addColorStop(1, 'rgba(251, 113, 133, 0)');
-    c.fillStyle = sunGlow;
-    c.beginPath();
-    c.arc(sunX, sunY, sunR * 4.2, 0, Math.PI * 2);
-    c.fill();
-
-    if (p > 0.05) {
-      c.fillStyle = `rgba(254, 240, 138, ${Math.min(1, p * 1.15)})`;
+    const starFade = Math.max(0.12, 1 - p * 0.85);
+    day20SceneStars.forEach((st) => {
+      const a = (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(timeMs * 0.003 + st.phase))) * starFade;
+      c.fillStyle = `rgba(255, 247, 237, ${a})`;
       c.beginPath();
-      c.arc(sunX, sunY, sunR, 0, Math.PI * 2);
-      c.fill();
-    }
-
-    drawDay18SkyConstellationHeart(c, w * 0.5, h * 0.2, Math.min(w, h) / 430, 0.35 + p * 0.6);
-
-    const mtnY = h * 0.62;
-    c.fillStyle = p > 0.5 ? '#5b5675' : '#26294a';
-    c.beginPath();
-    c.moveTo(0, mtnY);
-    c.lineTo(w * 0.2, mtnY - h * 0.16);
-    c.lineTo(w * 0.42, mtnY - h * 0.04);
-    c.lineTo(w * 0.68, mtnY - h * 0.19);
-    c.lineTo(w * 0.88, mtnY - h * 0.07);
-    c.lineTo(w, mtnY - h * 0.14);
-    c.lineTo(w, h);
-    c.lineTo(0, h);
-    c.closePath();
-    c.fill();
-
-    const groundY = h * 0.68;
-    const snowGrad = c.createLinearGradient(0, groundY, 0, h);
-    snowGrad.addColorStop(0, p > 0.5 ? '#fff1f2' : '#dbeafe');
-    snowGrad.addColorStop(1, p > 0.5 ? '#e2d5dc' : '#94a3b8');
-    c.fillStyle = snowGrad;
-    c.beginPath();
-    c.moveTo(0, groundY);
-    c.quadraticCurveTo(w * 0.5, groundY - 12, w, groundY);
-    c.lineTo(w, h);
-    c.lineTo(0, h);
-    c.closePath();
-    c.fill();
-
-    drawDay18SnowPine(c, w * 0.1, groundY + 6, w / 390);
-    drawDay18SnowPine(c, w * 0.9, groundY + 8, w / 390);
-
-    const scale = Math.min(w, h) / 360;
-    const benchCx = w * 0.5;
-    const benchY = h * 0.8;
-    c.fillStyle = '#7c4a2d';
-    drawDay18RoundRect(c, benchCx - 115 * scale, benchY, 230 * scale, 12 * scale, 4);
-    c.fill();
-    c.fillStyle = '#5c341d';
-    c.fillRect(benchCx - 92 * scale, benchY + 12 * scale, 14 * scale, 22 * scale);
-    c.fillRect(benchCx + 78 * scale, benchY + 12 * scale, 14 * scale, 22 * scale);
-
-    const sway = Math.sin(timeMs * 0.0024) * 1.8;
-    const drawBenchPenguin = (cx, isFemale) => {
-      c.save();
-      c.translate(cx, benchY + 2 * scale);
-      c.rotate((isFemale ? -0.04 : 0.04) + sway * 0.004);
-      c.scale(scale, scale);
-
-      c.fillStyle = '#1f2937';
-      c.beginPath();
-      c.ellipse(0, -34, 24, 34, 0, 0, Math.PI * 2);
-      c.fill();
-      c.fillStyle = '#fff9f0';
-      c.beginPath();
-      c.ellipse(isFemale ? -3 : 3, -30, 16, 23, 0, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = '#1f2937';
-      c.beginPath();
-      c.arc(isFemale ? -2 : 2, -68, 19, 0, Math.PI * 2);
-      c.fill();
-      c.fillStyle = '#fff9f0';
-      c.beginPath();
-      c.ellipse(isFemale ? -4 : 4, -66, 13, 12, 0, 0, Math.PI * 2);
-      c.fill();
-
-      c.strokeStyle = '#111827';
-      c.lineWidth = 2.2;
-      c.lineCap = 'round';
-      [-5, 5].forEach((ox) => {
-        c.beginPath();
-        c.arc(ox + (isFemale ? -4 : 4), -68, 3, Math.PI * 1.1, Math.PI * 1.9);
-        c.stroke();
-      });
-
-      c.fillStyle = 'rgba(251, 113, 133, 0.56)';
-      c.beginPath();
-      c.arc((isFemale ? -4 : 4) - 8, -62, 3.2, 0, Math.PI * 2);
-      c.arc((isFemale ? -4 : 4) + 8, -62, 3.2, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = '#fb923c';
-      c.beginPath();
-      c.moveTo((isFemale ? -4 : 4) - 4, -63);
-      c.lineTo((isFemale ? -4 : 4) + 4, -63);
-      c.lineTo(isFemale ? -4 : 4, -58);
-      c.closePath();
-      c.fill();
-
-      if (isFemale) {
-        c.fillStyle = '#10b981';
-        c.beginPath();
-        c.ellipse(2, -86, 6, 4, -0.3, 0, Math.PI * 2);
-        c.ellipse(11, -84, 6, 4, 0.3, 0, Math.PI * 2);
-        c.fill();
-      }
-      c.restore();
-    };
-
-    const leftX = benchCx - 24 * scale;
-    const rightX = benchCx + 24 * scale;
-    drawBenchPenguin(leftX, false);
-    drawBenchPenguin(rightX, true);
-
-    c.save();
-    const scarfY = benchY - 49 * scale;
-    const scarfGrad = c.createLinearGradient(leftX - 18 * scale, scarfY, rightX + 18 * scale, scarfY);
-    scarfGrad.addColorStop(0, '#1d4ed8');
-    scarfGrad.addColorStop(0.28, '#b91c1c');
-    scarfGrad.addColorStop(0.5, '#f6cf6e');
-    scarfGrad.addColorStop(0.72, '#15803d');
-    scarfGrad.addColorStop(1, '#e2e8f0');
-    c.fillStyle = scarfGrad;
-    drawDay18RoundRect(c, leftX - 19 * scale, scarfY, (rightX - leftX) + 38 * scale, 10 * scale, 5);
-    c.fill();
-    c.fillStyle = '#1d4ed8';
-    drawDay18RoundRect(c, leftX - 12 * scale, scarfY + 8 * scale, 9 * scale, 18 * scale, 3);
-    c.fill();
-    c.fillStyle = '#15803d';
-    drawDay18RoundRect(c, rightX + 4 * scale, scarfY + 8 * scale, 9 * scale, 18 * scale, 3);
-    c.fill();
-    c.restore();
-
-    const lanX = benchCx - 86 * scale;
-    c.fillStyle = '#f59e0b';
-    drawDay18RoundRect(c, lanX - 9 * scale, benchY - 22 * scale, 18 * scale, 22 * scale, 3);
-    c.fill();
-    c.fillStyle = '#451a03';
-    c.fillRect(lanX - 11 * scale, benchY - 24 * scale, 22 * scale, 3 * scale);
-
-    [benchCx + 76 * scale, benchCx + 94 * scale].forEach((tx) => {
-      c.fillStyle = '#fffaf0';
-      drawDay18RoundRect(c, tx - 6 * scale, benchY - 12 * scale, 12 * scale, 12 * scale, 3);
+      c.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
       c.fill();
     });
 
-    day20Sparkles = day20Sparkles.filter((sp) => sp.life > 0);
+    const sunX = w * 0.5;
+    const sunY = day20Lerp(h * 0.68, h * 0.44, p);
+    const sunR = w * (0.11 + p * 0.045);
+
+    const halo = c.createRadialGradient(sunX, sunY, sunR * 0.25, sunX, sunY, sunR * (2.6 + p * 1.4));
+    halo.addColorStop(0, `rgba(254, 249, 195, ${0.42 + p * 0.5})`);
+    halo.addColorStop(0.35, `rgba(253, 186, 116, ${0.28 + p * 0.35})`);
+    halo.addColorStop(0.7, `rgba(251, 113, 133, ${0.12 + p * 0.18})`);
+    halo.addColorStop(1, 'rgba(251, 113, 133, 0)');
+    c.fillStyle = halo;
+    c.beginPath();
+    c.arc(sunX, sunY, sunR * (2.6 + p * 1.4), 0, Math.PI * 2);
+    c.fill();
+
+    const sunGrad = c.createRadialGradient(sunX, sunY, 4, sunX, sunY, sunR);
+    sunGrad.addColorStop(0, '#fffbeb');
+    sunGrad.addColorStop(0.7, '#fde047');
+    sunGrad.addColorStop(1, '#fb923c');
+    c.fillStyle = sunGrad;
+    c.beginPath();
+    c.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = day20LerpColor([48, 38, 72], [148, 86, 108], p);
+    c.beginPath();
+    c.moveTo(0, h * 0.72);
+    c.lineTo(w * 0.18, h * 0.48);
+    c.lineTo(w * 0.36, h * 0.62);
+    c.lineTo(w * 0.52, h * 0.46);
+    c.lineTo(w * 0.72, h * 0.6);
+    c.lineTo(w * 0.88, h * 0.49);
+    c.lineTo(w, h * 0.64);
+    c.lineTo(w, h);
+    c.lineTo(0, h);
+    c.closePath();
+    c.fill();
+
+    c.fillStyle = day20LerpColor([28, 24, 52], [94, 52, 74], p);
+    c.beginPath();
+    c.moveTo(0, h * 0.76);
+    c.lineTo(w * 0.24, h * 0.56);
+    c.lineTo(w * 0.46, h * 0.68);
+    c.lineTo(w * 0.68, h * 0.55);
+    c.lineTo(w * 0.9, h * 0.66);
+    c.lineTo(w, h * 0.58);
+    c.lineTo(w, h);
+    c.lineTo(0, h);
+    c.closePath();
+    c.fill();
+
+    const snowGrad = c.createLinearGradient(0, h * 0.72, 0, h);
+    snowGrad.addColorStop(0, day20LerpColor([180, 175, 200], [255, 228, 220], p));
+    snowGrad.addColorStop(1, day20LerpColor([90, 82, 118], [186, 128, 138], p));
+    c.fillStyle = snowGrad;
+    c.beginPath();
+    c.ellipse(w * 0.5, h * 0.92, w * 0.74, h * 0.24, 0, 0, Math.PI * 2);
+    c.fill();
+
+    const penScale = day18SafePositive(w / 390, 0.92, 0.55);
+    const penY = h * 0.73;
+    drawDay20PenguinBack(c, w * 0.5 - 22 * penScale, penY, penScale, 'barca');
+    drawDay20PenguinBack(c, w * 0.5 + 22 * penScale, penY, penScale, 'slytherin');
+    drawDay20SharedScarfBridge(c, w * 0.5, penY - 2 * penScale, penScale);
+
+    day20SteamParticles.forEach((sp) => {
+      sp.y -= sp.vy;
+      sp.drift += 0.025;
+      if (sp.y < -62) {
+        sp.y = 12;
+        sp.x = (Math.random() - 0.5) * 44;
+      }
+      const sx = w * 0.5 + sp.x + Math.sin(sp.drift) * 6;
+      const sy = penY - 34 * penScale + sp.y;
+      c.fillStyle = `rgba(255, 247, 237, ${sp.alpha * (0.4 + p * 0.6)})`;
+      c.beginPath();
+      c.arc(sx, sy, sp.r, 0, Math.PI * 2);
+      c.fill();
+    });
+
+    const rayPositions = [
+      { x: w * 0.18, y: h * 0.34 },
+      { x: w * 0.32, y: h * 0.21 },
+      { x: w * 0.5, y: h * 0.15 },
+      { x: w * 0.68, y: h * 0.21 },
+      { x: w * 0.82, y: h * 0.34 },
+    ];
+    rayPositions.forEach((rp, idx) => {
+      const lit = day20StepCount >= idx + 1;
+      const pulse = !lit && day20StepCount === idx ? 1 + Math.sin(timeMs * 0.008) * 0.22 : 1;
+      c.save();
+      c.translate(rp.x, rp.y);
+      c.scale(pulse, pulse);
+      if (lit) {
+        const rg = c.createRadialGradient(0, 0, 1, 0, 0, 18);
+        rg.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
+        rg.addColorStop(1, 'rgba(251, 113, 133, 0)');
+        c.fillStyle = rg;
+        c.beginPath();
+        c.arc(0, 0, 18, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.fillStyle = lit ? '#fef9c3' : 'rgba(255, 250, 240, 0.35)';
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? (lit ? 9 : 6) : 2.6;
+        const ang = (Math.PI * i) / 4;
+        if (i === 0) c.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+        else c.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      }
+      c.closePath();
+      c.fill();
+      c.restore();
+    });
+
+    day20Sparkles = day20Sparkles.filter((sp) => sp.alpha > 0.04);
     for (const sp of day20Sparkles) {
       sp.x += sp.vx;
       sp.y += sp.vy;
-      sp.life -= sp.decay;
+      sp.alpha *= 0.94;
       c.save();
-      c.globalAlpha = Math.max(0, sp.life);
-      c.fillStyle = '#fef08a';
+      c.globalAlpha = sp.alpha;
+      c.fillStyle = sp.color;
       c.beginPath();
       c.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
       c.fill();
       c.restore();
     }
+
+    c.save();
+    c.textAlign = 'center';
+    c.fillStyle = day20IsCompleted ? '#fff7ed' : 'rgba(255, 247, 237, 0.85)';
+    c.font = `italic 700 ${Math.round(w * 0.046)}px "Cormorant Garamond", Georgia, serif`;
+    c.shadowBlur = 10;
+    c.shadowColor = 'rgba(136, 19, 55, 0.7)';
+    c.fillText(
+      day20IsCompleted ? 'Nuestro primer amanecer juntos • P + S' : 'Toca para encender la mañana ✨',
+      w * 0.5,
+      h * 0.93
+    );
+    c.restore();
   }
 
   function day20Loop(timeMs) {
@@ -16333,7 +16881,7 @@
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = day20DawnCanvas.width / dpr;
         const h = day20DawnCanvas.height / dpr;
-        day20DawnProgress += (day20TargetDawnProgress - day20DawnProgress) * 0.08;
+        day20DawnProgress += (day20TargetDawnProgress - day20DawnProgress) * 0.065;
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         c.clearRect(0, 0, w, h);
         drawDay20DawnScene(c, w, h, timeMs || 0);
@@ -16343,13 +16891,8 @@
   }
 
   function updateDay20WhatsappLink() {
-    const lines = [
-      `🌅🧣 Puerta 20 • La Bufanda Compartida en el Amanecer (P + S) 🐧${DAY18_HEART_EMOJI}`,
-      '¡Encendí todo el amanecer del Domingo 20 de diciembre y leí nuestras 5 promesas suaves!',
-      'Hoy y cada mañana, somos un equipo: seguir cuidándote, no soltarte la mano y seguir eligiéndote.',
-      `¡Te pingui-amo muchísimo! ${DAY18_HEART_EMOJI}`,
-    ];
-    day20ShareText = lines.join('\n');
+    day20ShareText =
+      '🌅🧣 ¡Ya encendí nuestro amanecer del Domingo 20! (P + S) Gracias por esas 5 promesas tan bonitas. ¡Te pingui-amo! 💛';
     if (day20BtnWhatsapp) {
       const encoded = encodeDay18WhatsappTextWithEmojis(day20ShareText);
       const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
@@ -16389,17 +16932,17 @@
 
       if (day20StageCard) {
         const rect = day20StageCard.getBoundingClientRect();
-        spawnDay20Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.45, day20StepCount === 5 ? 32 : 16);
+        spawnDay20Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.35, 22);
       }
       showDay20Toast(promise.title, promise.desc);
-      if (day20SoundEnabled) playDay19PotionChime(day20StepCount === 5);
+      playDay20Chime(day20StepCount === DAY20_PROMISES.length);
 
       if (day20StepCount === DAY20_PROMISES.length) {
         day20IsCompleted = true;
         if (day20StageCard) day20StageCard.classList.add('completed');
         const modalCardEl = dayModal ? dayModal.querySelector('.modal-card') : null;
         if (modalCardEl) modalCardEl.classList.add('dawn-complete');
-        if (day20BtnNextRay) day20BtnNextRay.textContent = `¡Amanecer Completo! ${DAY18_HEART_EMOJI}🌅`;
+        if (day20BtnNextRay) day20BtnNextRay.textContent = `¡Amanecer completo! 🌅${DAY18_HEART_EMOJI}`;
         updateDay20WhatsappLink();
         clearTimeout(day20RevealTimer);
         day20RevealTimer = setTimeout(() => {
@@ -16408,37 +16951,120 @@
           void day20FinalSection.offsetWidth;
           day20FinalSection.classList.add('final-reveal-anim');
           day20FinalSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 450);
+        }, 550);
       }
     } else {
       if (day20StageCard) {
         const rect = day20StageCard.getBoundingClientRect();
-        spawnDay20Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.45, 22);
+        spawnDay20Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.38, 18);
       }
-      showDay20Toast('P + S • Domingo 20 🌅', `Hoy y cada mañana somos un equipo ${DAY18_HEART_EMOJI}`);
-      if (day20SoundEnabled) playDay19PotionChime(false);
+      showDay20Toast('Domingo 20 • P + S', 'Gracias por existir y compartir tu calor conmigo. 🧣💛');
+      playDay20Chime(false);
     }
   }
 
   async function downloadDay20OfficialPostal() {
     try {
-      if (day20SoundEnabled) playDay19PotionChime(false);
+      playDay20Chime(false);
       const photoImg = await loadSafeCanvasImage('img/puerta20-amanecer.jpg', 'img/puerta20-amanecer.jpg');
       const post = document.createElement('canvas');
-      post.width = 864;
-      post.height = 1152;
+      post.width = 900;
+      post.height = 1360;
       const pCtx = post.getContext('2d');
       if (!pCtx) return;
 
+      const bg = pCtx.createLinearGradient(0, 0, 0, 1360);
+      bg.addColorStop(0, '#241838');
+      bg.addColorStop(0.55, '#4c243d');
+      bg.addColorStop(1, '#1c1229');
+      pCtx.fillStyle = bg;
+      pCtx.fillRect(0, 0, 900, 1360);
+
+      pCtx.strokeStyle = 'rgba(254, 215, 170, 0.88)';
+      pCtx.lineWidth = 4;
+      drawDay18RoundRect(pCtx, 26, 26, 848, 1308, 36);
+      pCtx.stroke();
+
+      pCtx.fillStyle = '#fde68a';
+      pCtx.font = 'bold 28px "Cinzel", Georgia, serif';
+      pCtx.textAlign = 'center';
+      pCtx.fillText('POSTAL OFICIAL • DOMINGO 20', 450, 88);
+
+      pCtx.fillStyle = '#fda4af';
+      pCtx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      pCtx.fillText('LA BUFANDA COMPARTIDA EN EL AMANECER • P + S', 450, 118);
+
+      const photoX = 210;
+      const photoY = 148;
+      const photoW = 480;
+      const photoH = 640;
+      pCtx.save();
+      drawDay18RoundRect(pCtx, photoX, photoY, photoW, photoH, 26);
+      pCtx.clip();
       if (photoImg && photoImg.naturalWidth > 0) {
-        pCtx.drawImage(photoImg, 0, 0, 864, 1152);
+        const imgAspect = photoImg.naturalWidth / Math.max(1, photoImg.naturalHeight);
+        const boxAspect = photoW / photoH;
+        let sx = 0;
+        let sy = 0;
+        let sw = photoImg.naturalWidth;
+        let sh = photoImg.naturalHeight;
+        if (imgAspect > boxAspect) {
+          sw = sh * boxAspect;
+          sx = (photoImg.naturalWidth - sw) / 2;
+        } else {
+          sh = sw / boxAspect;
+          sy = (photoImg.naturalHeight - sh) / 2;
+        }
+        pCtx.drawImage(photoImg, sx, sy, sw, sh, photoX, photoY, photoW, photoH);
       } else {
-        drawDay20DawnScene(pCtx, 864, 1152, 0);
+        const fallbackCanvas = document.createElement('canvas');
+        fallbackCanvas.width = photoW;
+        fallbackCanvas.height = photoH;
+        const fCtx = fallbackCanvas.getContext('2d');
+        if (fCtx) drawDay20DawnScene(fCtx, photoW, photoH, 0);
+        pCtx.drawImage(fallbackCanvas, photoX, photoY, photoW, photoH);
       }
+      pCtx.restore();
+
+      pCtx.strokeStyle = 'rgba(254, 215, 170, 0.72)';
+      pCtx.lineWidth = 3;
+      drawDay18RoundRect(pCtx, photoX, photoY, photoW, photoH, 26);
+      pCtx.stroke();
+
+      pCtx.fillStyle = '#fff7ed';
+      pCtx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
+      pCtx.fillText('“Después de cada nervio, de cada distancia y de cada', 450, 858);
+      pCtx.fillText('espera, lo más bonito es amanecer en paz contigo.', 450, 896);
+      pCtx.fillText('Mi promesa sigue siendo cuidarte bonito y no', 450, 934);
+      pCtx.fillText('soltarte la mano.”', 450, 972);
+
+      pCtx.fillStyle = '#fde68a';
+      pCtx.font = 'italic bold 32px "Cormorant Garamond", Georgia, serif';
+      pCtx.fillText('¡Te pingui-amo muchísimo!', 450, 1066);
+
+      pCtx.fillStyle = '#fda4af';
+      pCtx.font = 'italic bold 22px "Cormorant Garamond", Georgia, serif';
+      pCtx.fillText('• P + S • Domingo 20 de Diciembre', 450, 1106);
+
+      pCtx.save();
+      pCtx.translate(755, 1185);
+      pCtx.fillStyle = '#be123c';
+      pCtx.strokeStyle = '#fde68a';
+      pCtx.lineWidth = 4;
+      pCtx.beginPath();
+      pCtx.arc(0, 0, 44, 0, Math.PI * 2);
+      pCtx.fill();
+      pCtx.stroke();
+      pCtx.fillStyle = '#fef9c3';
+      pCtx.font = 'bold 26px "Cinzel", Georgia, serif';
+      pCtx.textAlign = 'center';
+      pCtx.textBaseline = 'middle';
+      pCtx.fillText('P+S', 0, 2);
+      pCtx.restore();
 
       const exported = await exportDay18PostalCanvasToPng(post);
       const link = document.createElement('a');
-      link.download = 'Postal_Oficial_Dia20_Amanecer_PS.png';
+      link.download = 'Postal_Domingo20_Amanecer_PS.png';
       link.href = exported.url;
       link.style.display = 'none';
       document.body.appendChild(link);
@@ -16448,7 +17074,7 @@
         setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
       }
       if (day20StatusFeedback) {
-        day20StatusFeedback.textContent = `¡Postal Domingo 20 descargada! ${DAY18_HEART_EMOJI}🖼️`;
+        day20StatusFeedback.textContent = `¡Postal del Domingo 20 descargada! ${DAY18_HEART_EMOJI}🖼️✨`;
         day20StatusFeedback.classList.remove('hidden');
       }
     } catch {
@@ -20769,7 +21395,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261220b', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261220d', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
