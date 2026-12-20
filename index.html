@@ -24,7 +24,7 @@
     rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261218m" />
+  <link rel="stylesheet" href="css/styles.css?v=20261218r" />
 </head>
 
 <body>
@@ -4302,6 +4302,288 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 18: El Mapa Estelar del Reencuentro (100dvh) -->
+      <div id="day18-map-view" class="day18-map-view day18-fullscreen hidden" aria-live="polite">
+        <canvas id="day18-bg-stars" class="day18-bg-stars" aria-hidden="true"></canvas>
+
+        <!-- Celebración de lluvia de corazones al encontrarse en el centro -->
+        <div id="day18-celebration-overlay" class="day18-celebration-overlay" aria-hidden="true">
+          <canvas id="day18-celebration-canvas" class="day18-celebration-canvas"></canvas>
+          <div class="day18-celebration-banner">
+            🗺️❤️ ¡Por fin juntos en el centro! Mañana nos vemos 🐧✨
+          </div>
+        </div>
+
+        <!-- Barra superior fija con botón para regresar al calendario -->
+        <header class="day18-fs-topbar">
+          <div class="day18-fs-brand">
+            <div class="day18-topbar-badge" aria-hidden="true">🗺️</div>
+            <div class="day18-header-copy">
+              <span class="day18-kicker">✦ PINGUINAVIDAD • DÍA 18 (P + S) ✦</span>
+              <h2 class="day18-topbar-title">El Mapa Estelar del Reencuentro</h2>
+            </div>
+          </div>
+
+          <div class="day18-fs-actions">
+            <button id="day18-fs-reset-btn" class="day18-mini-btn" type="button" title="Reiniciar el mapa estelar">
+              🔄 <span class="day18-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day18-fs-back-btn" class="day18-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <!-- Modal Refugio de Calma para respirar antes de la cena -->
+        <div id="day18-calm-modal" class="day18-calm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="day18-calm-heading">
+          <div class="day18-calm-card">
+            <div id="day18-calm-heading" class="day18-calm-kicker">
+              🫁 Refugio de Calma • Equipo P + S
+            </div>
+
+            <div class="day18-breath-wrap">
+              <div class="day18-breath-orb"></div>
+              <span class="day18-breath-emoji" aria-hidden="true">🐧💛🐧</span>
+            </div>
+
+            <p id="day18-breath-cue-text" class="day18-breath-cue">
+              Respira suave conmigo…
+            </p>
+
+            <p class="day18-calm-quote">
+              “Tranquila mi amor, no tienes nada que cargar sola. Yo voy con el corazón sincero, con mucho respeto por tu papá y con la certeza de que te amo bonito. Mañana somos un equipo.”
+            </p>
+
+            <button id="day18-btn-close-calm" type="button" class="day18-btn-close-calm">
+              Ya estoy más tranquila ❤️
+            </button>
+          </div>
+        </div>
+
+        <div class="day18-stage">
+          <main class="day18-main">
+            <!-- Encabezado principal -->
+            <header class="day18-hero-header">
+              <div class="day18-date-badge">
+                <span>🗺️</span> Pinguinavidad • Día 18 (P + S)
+              </div>
+              <h1 class="day18-hero-title">
+                El Mapa Estelar del Reencuentro
+              </h1>
+              <p class="day18-hero-subtitle">
+                Cada estrella que tocas acorta la distancia entre Xela y Quiché hasta abrazarnos
+              </p>
+            </header>
+
+            <!-- Cuenta Regresiva en Vivo -->
+            <section aria-label="Cuenta regresiva hasta la cena del sábado" class="day18-countdown-pill">
+              <div class="day18-cd-headline">
+                <span>⏳</span>
+                <span id="day18-cd-headline">Cuenta regresiva • Nuestro Encuentro del Sábado</span>
+                <span>🍽️</span>
+              </div>
+
+              <div class="day18-cd-grid">
+                <div class="day18-cd-unit">
+                  <div id="day18-cd-days" class="day18-cd-num">00</div>
+                  <div class="day18-cd-lbl">Días</div>
+                </div>
+                <span class="day18-cd-sep">:</span>
+                <div class="day18-cd-unit">
+                  <div id="day18-cd-hours" class="day18-cd-num">00</div>
+                  <div class="day18-cd-lbl">Horas</div>
+                </div>
+                <span class="day18-cd-sep">:</span>
+                <div class="day18-cd-unit">
+                  <div id="day18-cd-mins" class="day18-cd-num">00</div>
+                  <div class="day18-cd-lbl">Min</div>
+                </div>
+                <span class="day18-cd-sep">:</span>
+                <div class="day18-cd-unit">
+                  <div id="day18-cd-secs" class="day18-cd-num">00</div>
+                  <div class="day18-cd-lbl">Seg</div>
+                </div>
+              </div>
+
+              <p id="day18-cd-subtext" class="day18-cd-subtext">
+                Cada segundo nos acerca más a vernos en persona ✨
+              </p>
+            </section>
+
+            <!-- Progreso 0/5 -> 5/5 -->
+            <div class="day18-progress-pill">
+              <div class="day18-star-track" id="day18-star-track">
+                <span class="day18-star-dot">⭐</span>
+                <span class="day18-star-dot">⭐</span>
+                <span class="day18-star-dot">⭐</span>
+                <span class="day18-star-dot">⭐</span>
+                <span class="day18-star-dot">⭐</span>
+              </div>
+              <span id="day18-counter-text">0/5</span>
+            </div>
+
+            <!-- Escenario Interactivo del Mapa Estelar -->
+            <section class="day18-map-stage">
+              <div id="day18-map-wrapper" class="day18-map-wrapper"
+                title="Toca para iluminar la siguiente estrellita del camino">
+                <canvas id="day18-star-map-canvas" class="day18-star-map-canvas"></canvas>
+                <div id="day18-map-toast" class="day18-map-toast"></div>
+              </div>
+            </section>
+
+            <!-- Controles principales -->
+            <div class="day18-controls">
+              <button id="day18-btn-next-star" type="button" class="day18-btn-next-star">
+                Acercar un paso más ⭐✨
+              </button>
+              <button id="day18-btn-sound" type="button" title="Activar o silenciar sonido"
+                class="day18-btn-sound" aria-label="Activar o silenciar sonido">
+                🔔
+              </button>
+            </div>
+
+            <!-- Mensajes desbloqueados en el puente -->
+            <section id="day18-notes-section" class="day18-notes-section hidden">
+              <div class="day18-notes-kicker">
+                ✨ Pasos iluminados en nuestro camino
+              </div>
+              <div id="day18-notes-list" class="day18-notes-list"></div>
+            </section>
+
+            <!-- Momento Mágico Final -->
+            <section id="day18-final-card-section" class="day18-final-card-section hidden" aria-live="polite">
+              <div class="day18-final-badge">
+                ⭐ Puerta 18 Desbloqueada • Equipo P + S
+              </div>
+
+              <h2 class="day18-final-title">
+                “Mañana nos vemos, y vamos en equipo” ❤️
+              </h2>
+
+              <div class="day18-final-summary-bar">
+                <span>
+                  ⏳ Faltan <strong id="day18-final-cd-summary">--</strong> para nuestra cena del sábado
+                </span>
+              </div>
+
+              <!-- CARTA ILUSTRADA ESTILO PERGAMINO CON LA FOTO DEL DÍA 18 -->
+              <article class="day18-love-letter-paper">
+                <div class="day18-letter-header">
+                  <div class="day18-letter-main-title">PUERTA 18 • EL MAPA ESTELAR</div>
+                  <div class="day18-letter-sub-title">XELA ⟷ QUICHÉ • P + S</div>
+                </div>
+
+                <div id="day18-letter-mini-wrapper" class="day18-letter-mini-wrapper">
+                  <img id="day18-letter-photo" class="day18-letter-photo" src="img/puerta18-mapa.jpg"
+                    alt="Puerta 18 • El Mapa Estelar del Reencuentro entre Xela y Quiché" />
+                </div>
+
+                <div class="day18-letter-date-caption">
+                  Mañana somos un equipo • 19 de Diciembre
+                </div>
+
+                <div class="day18-letter-divider">✦</div>
+
+                <div class="day18-letter-body">
+                  <p class="day18-letter-salutation">Mi amorcito,</p>
+                  <p class="day18-letter-paragraph">
+                    Cada estrella que iluminamos hoy acortó la distancia entre nosotros. Mañana el camino termina en tu abrazo. No vas sola; voy contigo, con toda la ilusión del mundo y el corazón listo para cuidarte. Mañana somos un equipo, hoy y siempre.
+                  </p>
+                </div>
+
+                <div class="day18-letter-divider">💛</div>
+
+                <footer class="day18-letter-footer">
+                  <p class="day18-letter-closing">¡Te pingui-amo muchísimo!</p>
+                  <span class="day18-letter-sig">• P + S •</span>
+                  <span class="day18-letter-day">18 de Diciembre</span>
+                  <div class="day18-wax-seal" aria-hidden="true">P+S</div>
+                </footer>
+              </article>
+
+              <!-- Selector romántico: Cómo late su corazón rumbo a mañana -->
+              <div class="day18-mood-wrap">
+                <div class="day18-sub-kicker">
+                  💌 ¿Cómo late tu corazón hoy rumbo a mañana?
+                </div>
+                <div class="day18-mood-grid" id="day18-mood-selector">
+                  <button type="button" data-mood="Contando las horas para abrazarte 🥹❤️" class="day18-mood-btn">
+                    Contando horas 🥹
+                  </button>
+                  <button type="button" data-mood="Emocionada y en paz porque vamos en equipo 💛" class="day18-mood-btn">
+                    En paz contigo 💛
+                  </button>
+                  <button type="button" data-mood="Un poquito nerviosa, pero lista para tu abrazo 🐧✨" class="day18-mood-btn">
+                    Nervios bonitos 🐧
+                  </button>
+                </div>
+              </div>
+
+              <!-- Amuleto de Equipo P + S -->
+              <div class="day18-amulet-wrap">
+                <div class="day18-sub-kicker">
+                  🛡️ Toca para activar nuestro Amuleto de Equipo para mañana
+                </div>
+
+                <button type="button" class="day18-amulet-pill" data-amulet="Calma en el corazón">
+                  <span class="day18-amulet-text">
+                    <strong class="day18-amulet-strong">1. Calma:</strong> “Si nos dan nervios, nos miramos y recordamos que estamos juntos.”
+                  </span>
+                  <span class="day18-amulet-badge">Activar ✨</span>
+                </button>
+
+                <button type="button" class="day18-amulet-pill" data-amulet="Respeto y paso firme">
+                  <span class="day18-amulet-text">
+                    <strong class="day18-amulet-strong">2. Respeto:</strong> “Hacer las cosas por la derecha, con humildad y cariño por tu familia.”
+                  </span>
+                  <span class="day18-amulet-badge">Activar ✨</span>
+                </button>
+
+                <button type="button" class="day18-amulet-pill" data-amulet="Ilusión de abrazarnos">
+                  <span class="day18-amulet-text">
+                    <strong class="day18-amulet-strong">3. Ilusión:</strong> “Disfrutar cada minuto de volver a vernos después de esperar tanto.”
+                  </span>
+                  <span class="day18-amulet-badge">Activar ✨</span>
+                </button>
+              </div>
+
+              <!-- Botón Refugio de Calma -->
+              <button id="day18-btn-open-calm" type="button" class="day18-btn-open-calm">
+                🫁 Si te dan nervios para mañana, toca aquí para respirar conmigo
+              </button>
+
+              <!-- Mensajito opcional -->
+              <div class="day18-note-input-wrap">
+                <label for="day18-custom-note-input" class="day18-note-label">
+                  ¿Qué le quieres decir a tu pingüinito antes de vernos mañana? (opcional)
+                </label>
+                <input id="day18-custom-note-input" type="text" maxlength="180"
+                  placeholder="Ej. Ya quiero abrazarte mañana amor, vamos en equipo..."
+                  class="day18-custom-note-input" />
+              </div>
+
+              <!-- Descarga PNG + WhatsApp -->
+              <div class="day18-action-grid">
+                <button id="day18-btn-download-card" type="button" class="day18-btn-download-card">
+                  Descargar Postal Día 18 🖼️
+                </button>
+
+                <a id="day18-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                  class="day18-btn-whatsapp">
+                  Enviar por WhatsApp 💬❤️
+                </a>
+              </div>
+
+              <button id="day18-btn-copy-msg" type="button" class="day18-btn-copy-msg">
+                Copiar carta de la Puerta 18 📋✨
+              </button>
+
+              <p id="day18-status-feedback" class="day18-status-feedback hidden"></p>
+            </section>
+          </main>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -4377,8 +4659,8 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261218m"></script>
-  <script src="js/app.js?v=20261218m"></script>
+  <script src="js/day8-assets.js?v=20261218r"></script>
+  <script src="js/app.js?v=20261218r"></script>
 </body>
 
 </html>

@@ -330,12 +330,15 @@
   },
   {
     "dia": 18,
-    "titulo": "",
+    "tema": "star-map",
+    "titulo": "El Mapa Estelar del Reencuentro",
+    "subtitulo": "Cada estrella que tocas acorta la distancia entre Xela y Quiché hasta abrazarnos",
+    "cancion": "",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta18-mapa.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Mapa ⭐"
   },
   {
     "dia": 19,

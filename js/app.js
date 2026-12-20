@@ -494,6 +494,41 @@
   const day17CancelWishBtn = document.getElementById('day17-cancel-wish-btn');
   const day17PostalCustomWishWrap = document.getElementById('day17-postal-custom-wish-wrap');
   const day17PostalCustomWishText = document.getElementById('day17-postal-custom-wish-text');
+  const day18MapView = document.getElementById('day18-map-view');
+  const day18FsBackBtn = document.getElementById('day18-fs-back-btn');
+  const day18FsResetBtn = document.getElementById('day18-fs-reset-btn');
+  const day18BgStarsCanvas = document.getElementById('day18-bg-stars');
+  const day18CelebrationOverlay = document.getElementById('day18-celebration-overlay');
+  const day18CelebrationCanvas = document.getElementById('day18-celebration-canvas');
+  const day18CalmModal = document.getElementById('day18-calm-modal');
+  const day18BreathCueText = document.getElementById('day18-breath-cue-text');
+  const day18BtnCloseCalm = document.getElementById('day18-btn-close-calm');
+  const day18CdHeadline = document.getElementById('day18-cd-headline');
+  const day18CdDays = document.getElementById('day18-cd-days');
+  const day18CdHours = document.getElementById('day18-cd-hours');
+  const day18CdMins = document.getElementById('day18-cd-mins');
+  const day18CdSecs = document.getElementById('day18-cd-secs');
+  const day18CdSubtext = document.getElementById('day18-cd-subtext');
+  const day18StarDots = document.querySelectorAll('#day18-star-track .day18-star-dot');
+  const day18CounterText = document.getElementById('day18-counter-text');
+  const day18MapWrapper = document.getElementById('day18-map-wrapper');
+  const day18StarMapCanvas = document.getElementById('day18-star-map-canvas');
+  const day18MapToast = document.getElementById('day18-map-toast');
+  const day18BtnNextStar = document.getElementById('day18-btn-next-star');
+  const day18BtnSound = document.getElementById('day18-btn-sound');
+  const day18NotesSection = document.getElementById('day18-notes-section');
+  const day18NotesList = document.getElementById('day18-notes-list');
+  const day18FinalCardSection = document.getElementById('day18-final-card-section');
+  const day18FinalCdSummary = document.getElementById('day18-final-cd-summary');
+  const day18LetterPhoto = document.getElementById('day18-letter-photo');
+  const day18MoodBtns = document.querySelectorAll('#day18-mood-selector .day18-mood-btn');
+  const day18AmuletPills = document.querySelectorAll('#day18-final-card-section .day18-amulet-pill');
+  const day18BtnOpenCalm = document.getElementById('day18-btn-open-calm');
+  const day18CustomNoteInput = document.getElementById('day18-custom-note-input');
+  const day18BtnDownloadCard = document.getElementById('day18-btn-download-card');
+  const day18BtnWhatsapp = document.getElementById('day18-btn-whatsapp');
+  const day18BtnCopyMsg = document.getElementById('day18-btn-copy-msg');
+  const day18StatusFeedback = document.getElementById('day18-status-feedback');
   const day9DecorDrawer = document.getElementById('day9-decor-drawer');
   const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
   const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
@@ -681,6 +716,12 @@
       src: 'musica/Those%20eyes.mp3',
       startAt: 0,
     },
+    door18: {
+      titulo: 'Die For You',
+      title: 'Die For You',
+      src: 'musica/Die%20For%20You.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -702,6 +743,7 @@
     15: doorTracks.door15,
     16: doorTracks.door16,
     17: doorTracks.door17,
+    18: doorTracks.door18,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -13673,6 +13715,1460 @@
     resizeDay17Canvases();
   });
 
+  // =====================================================
+  //  PUERTA 18 · EL MAPA ESTELAR DEL REENCUENTRO (P + S)
+  // =====================================================
+  const DAY18_HEART_EMOJI = String.fromCodePoint(0x2764, 0xFE0F);
+  const DAY18_DINNER_TARGET_ISO = '2026-12-19T19:30:00-06:00';
+  const DAY18_STEP_MESSAGES = [
+    'Estrella 1 • Hoy el cielo entre Xela y Quiché brilla distinto, porque en cada kilómetro pienso en tu sonrisa.',
+    'Estrella 2 • No hay distancia que pese cuando sé que al final del camino me espera el abrazo más bonito del mundo.',
+    'Estrella 3 • Muero por tomar tu manita, mirarte despacito a los ojos y recordarte en persona cuánto te amo.',
+    'Estrella 4 • Voy a sentarme frente a tu papá con calma y respeto, orgulloso de que sepa que quiero cuidar tu corazón.',
+    `Estrella 5 • Mi lugar favorito no está en ningún mapa: eres tú. Mañana somos un equipo, amor mío ${DAY18_HEART_EMOJI}`,
+  ];
+
+  let day18IsActive = false;
+  let day18StepCount = 0;
+  let day18MeetProgress = 0;
+  let day18TargetMeetProgress = 0;
+  let day18IsCompleted = false;
+  let day18SoundEnabled = true;
+  let day18ShareText = '';
+  let day18ActiveAmulets = [];
+  let day18SelectedMood = '';
+
+  let day18Sparkles = [];
+  let day18FloatingHearts = [];
+  let day18ShootingStars = [];
+  let day18BgStars = [];
+
+  let day18CountdownInterval = null;
+  let day18BreathInterval = null;
+  let day18ToastTimer = null;
+  let day18RevealCardTimer = null;
+  let day18BgStarsRafId = null;
+  let day18MapRafId = null;
+  let day18CelRafId = null;
+
+  const day18SceneStars = Array.from({ length: 48 }, (_, i) => ({
+    x: ((i * 79 + 13) % 98) / 100,
+    y: ((i * 53 + 7) % 86) / 100,
+    r: 0.9 + (i % 3) * 0.65,
+    phase: i * 0.7,
+  }));
+
+  const day18SnowFlakes = Array.from({ length: 40 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1 + Math.random() * 1.9,
+    vy: 0.001 + Math.random() * 0.0022,
+    drift: Math.random() * Math.PI * 2,
+  }));
+
+  function day18SafePositive(v, fallback = 1, minVal = 0.5) {
+    if (typeof v !== 'number' || !Number.isFinite(v)) return Math.max(minVal, fallback);
+    return v < minVal ? Math.max(minVal, fallback) : v;
+  }
+
+  function day18Pad2(num) {
+    return String(Math.max(0, Math.floor(num))).padStart(2, '0');
+  }
+
+  function drawDay18RoundRect(c, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + radius, y);
+    c.lineTo(x + w - radius, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + radius);
+    c.lineTo(x + w, y + h - radius);
+    c.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+    c.lineTo(x + radius, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - radius);
+    c.lineTo(x, y + radius);
+    c.quadraticCurveTo(x, y, x + radius, y);
+    c.closePath();
+  }
+
+  function encodeDay18WhatsappTextWithEmojis(rawText) {
+    const cleanWithHearts = String(rawText)
+      .replace(/\uFFFD/g, DAY18_HEART_EMOJI)
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, DAY18_HEART_EMOJI)
+      .replace(/[\uD800-\uDFFF]/g, DAY18_HEART_EMOJI);
+    return encodeURIComponent(cleanWithHearts);
+  }
+
+  function updateDay18DinnerCountdown() {
+    if (!day18CdDays || !day18CdHours || !day18CdMins || !day18CdSecs) return;
+    const targetMs = new Date(DAY18_DINNER_TARGET_ISO).getTime();
+    const diff = targetMs - Date.now();
+
+    if (diff <= 0) {
+      day18CdDays.textContent = '00';
+      day18CdHours.textContent = '00';
+      day18CdMins.textContent = '00';
+      day18CdSecs.textContent = '00';
+      if (day18CdHeadline) day18CdHeadline.textContent = '¡Llegó la hora de vernos! 🍽️💛';
+      if (day18CdSubtext) day18CdSubtext.textContent = `Respira profundo amor, vamos en equipo ${DAY18_HEART_EMOJI}🐧`;
+      if (day18FinalCdSummary) day18FinalCdSummary.textContent = '¡0 horas! Ya estamos juntos';
+      return;
+    }
+
+    if (day18CdHeadline) day18CdHeadline.textContent = 'Cuenta regresiva • Nuestro Encuentro del Sábado';
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+
+    day18CdDays.textContent = day18Pad2(days);
+    day18CdHours.textContent = day18Pad2(hours);
+    day18CdMins.textContent = day18Pad2(mins);
+    day18CdSecs.textContent = day18Pad2(secs);
+
+    const totalHours = days * 24 + hours;
+    if (day18CdSubtext) {
+      if (days === 0) {
+        day18CdSubtext.textContent = `¡Hoy nos vemos! Solo ${hours}h ${day18Pad2(mins)}m para abrazarte ✨`;
+      } else if (days === 1) {
+        day18CdSubtext.textContent = `Mañana nos vemos • Solo ${totalHours} horas y ${day18Pad2(mins)} min ✨`;
+      } else {
+        day18CdSubtext.textContent = `Faltan ${days}d ${day18Pad2(hours)}h ${day18Pad2(mins)}m para nuestro encuentro ✨`;
+      }
+    }
+
+    if (day18FinalCdSummary) {
+      day18FinalCdSummary.textContent = `${totalHours} horas y ${day18Pad2(mins)} minutos`;
+    }
+  }
+
+  function initDay18BgStars() {
+    if (!day18BgStarsCanvas) return;
+    day18BgStarsCanvas.width = window.innerWidth;
+    day18BgStarsCanvas.height = window.innerHeight;
+    day18BgStars = Array.from({ length: 82 }, () => ({
+      x: Math.random() * day18BgStarsCanvas.width,
+      y: Math.random() * day18BgStarsCanvas.height,
+      r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.014 + Math.random() * 0.025,
+      gold: Math.random() > 0.6,
+    }));
+  }
+
+  function animateDay18BgStars() {
+    if (!day18IsActive || !day18BgStarsCanvas) return;
+    const bgCtx = day18BgStarsCanvas.getContext('2d');
+    if (!bgCtx) return;
+    bgCtx.clearRect(0, 0, day18BgStarsCanvas.width, day18BgStarsCanvas.height);
+    for (const s of day18BgStars) {
+      s.phase += s.speed;
+      const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+      bgCtx.beginPath();
+      bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      bgCtx.fillStyle = s.gold ? `rgba(246, 207, 110, ${a})` : `rgba(255, 255, 255, ${a})`;
+      bgCtx.fill();
+    }
+    day18BgStarsRafId = requestAnimationFrame(animateDay18BgStars);
+  }
+
+  function playDay18StarChime(isFinal = false) {
+    if (!day18SoundEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const aCtx = new AC();
+      const notes = isFinal
+        ? [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98]
+        : [659.25, 880, 1174.66];
+      notes.forEach((f, idx) => {
+        const osc = aCtx.createOscillator();
+        const gain = aCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, aCtx.currentTime + idx * 0.1);
+        gain.gain.setValueAtTime(0.001, aCtx.currentTime + idx * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.08, aCtx.currentTime + idx * 0.1 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, aCtx.currentTime + idx * 0.1 + 0.78);
+        osc.connect(gain);
+        gain.connect(aCtx.destination);
+        osc.start(aCtx.currentTime + idx * 0.1);
+        osc.stop(aCtx.currentTime + idx * 0.1 + 0.82);
+      });
+    } catch { }
+  }
+
+  function getDay18BridgePoint(t, w, h) {
+    const x0 = w * 0.14;
+    const y0 = h * 0.67;
+    const cx = w * 0.50;
+    const cy = h * 0.41;
+    const x1 = w * 0.86;
+    const y1 = h * 0.67;
+    const inv = 1 - t;
+    return {
+      x: inv * inv * x0 + 2 * inv * t * cx + t * t * x1,
+      y: inv * inv * y0 + 2 * inv * t * cy + t * t * y1,
+    };
+  }
+
+  function drawDay18SkyConstellationHeart(c, cx, cy, scale, alpha) {
+    c.save();
+    c.globalAlpha = Math.max(0, Math.min(1, alpha));
+    const pts = [];
+    const total = 18;
+    for (let i = 0; i < total; i++) {
+      const t = (i / total) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      pts.push({
+        x: cx + (hx / 16) * scale,
+        y: cy + (hy / 16) * scale,
+      });
+    }
+
+    c.strokeStyle = 'rgba(254, 240, 138, 0.58)';
+    c.lineWidth = 1.4;
+    c.shadowBlur = 10;
+    c.shadowColor = '#f59e0b';
+    c.beginPath();
+    pts.forEach((p, idx) => {
+      if (idx === 0) c.moveTo(p.x, p.y);
+      else c.lineTo(p.x, p.y);
+    });
+    c.closePath();
+    c.stroke();
+
+    pts.forEach((p, idx) => {
+      const r = idx % 3 === 0 ? 2.6 : 1.7;
+      c.fillStyle = idx % 2 === 0 ? '#fef9c3' : '#fde047';
+      c.beginPath();
+      c.arc(p.x, p.y, r, 0, Math.PI * 2);
+      c.fill();
+    });
+
+    c.font = `700 ${Math.round(scale * 0.42)}px "Cinzel", Georgia, serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = '#fef9c3';
+    c.shadowBlur = 14;
+    c.shadowColor = '#f59e0b';
+    c.fillText('P + S', cx, cy + scale * 0.04);
+    c.restore();
+  }
+
+  function drawDay18StarShape(c, x, y, outerR, innerR, color, glow = false) {
+    c.save();
+    c.translate(x, y);
+    if (glow) {
+      c.shadowBlur = 16;
+      c.shadowColor = '#fef08a';
+    }
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const a = (Math.PI * i) / 5 - Math.PI / 2;
+      const px = Math.cos(a) * r;
+      const py = Math.sin(a) * r;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  function drawDay18CozyVillage(c, baseX, baseY, alignRight) {
+    c.save();
+    c.translate(baseX, baseY);
+    const dir = alignRight ? -1 : 1;
+    const houses = [
+      { dx: 0, width: 18, height: 14 },
+      { dx: 18 * dir, width: 14, height: 11 },
+      { dx: 32 * dir, width: 16, height: 13 },
+    ];
+    houses.forEach((hs) => {
+      const x = Math.min(hs.dx, hs.dx + hs.width * dir);
+      c.fillStyle = '#141c3d';
+      c.fillRect(x, -hs.height, hs.width, hs.height);
+
+      c.fillStyle = '#e2e8f0';
+      c.beginPath();
+      c.moveTo(x - 2, -hs.height);
+      c.lineTo(x + hs.width * 0.5, -hs.height - 7);
+      c.lineTo(x + hs.width + 2, -hs.height);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#fde047';
+      c.shadowBlur = 8;
+      c.shadowColor = '#f59e0b';
+      c.fillRect(x + hs.width * 0.36, -hs.height + 4, 4.5, 4.5);
+      c.shadowBlur = 0;
+    });
+    c.restore();
+  }
+
+  function drawDay18SnowPine(c, x, y, scale) {
+    c.save();
+    c.translate(x, y);
+    c.scale(scale, scale);
+
+    c.fillStyle = '#2b1810';
+    c.fillRect(-3.5, 10, 7, 12);
+
+    const tiers = [
+      { top: -38, bot: -12, w: 14 },
+      { top: -24, bot: 0, w: 19 },
+      { top: -10, bot: 12, w: 25 },
+    ];
+    tiers.forEach((tr) => {
+      const g = c.createLinearGradient(-tr.w, tr.top, tr.w, tr.bot);
+      g.addColorStop(0, '#14532d');
+      g.addColorStop(1, '#092a17');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(0, tr.top);
+      c.lineTo(-tr.w, tr.bot);
+      c.lineTo(tr.w, tr.bot);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#f1f5f9';
+      c.beginPath();
+      c.moveTo(0, tr.top);
+      c.lineTo(-tr.w * 0.48, tr.top + (tr.bot - tr.top) * 0.48);
+      c.lineTo(tr.w * 0.48, tr.top + (tr.bot - tr.top) * 0.48);
+      c.closePath();
+      c.fill();
+    });
+    c.restore();
+  }
+
+  function drawDay18Penguin(c, x, y, scale, opts = {}) {
+    const s = day18SafePositive(scale, 0.82, 0.25);
+    const isBarca = opts.house === 'barca';
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+
+    c.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    c.beginPath();
+    c.ellipse(0, 29, 18, 5, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#f97316';
+    c.beginPath();
+    c.ellipse(-8.5, 27, 7.5, 3.8, -0.15, 0, Math.PI * 2);
+    c.ellipse(8.5, 27, 7.5, 3.8, 0.15, 0, Math.PI * 2);
+    c.fill();
+
+    const bGrad = c.createRadialGradient(-5, -16, 4, 0, 4, 34);
+    bGrad.addColorStop(0, '#334155');
+    bGrad.addColorStop(0.65, '#1e293b');
+    bGrad.addColorStop(1, '#0f172a');
+    c.fillStyle = bGrad;
+    c.beginPath();
+    c.ellipse(0, 10, 20, 19, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#f8fafc';
+    c.beginPath();
+    c.ellipse(0, 12, 13.5, 14, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = bGrad;
+    c.beginPath();
+    c.arc(0, -18, 17, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#ffffff';
+    c.beginPath();
+    c.ellipse(-5, -18, 7.2, 8.8, -0.08, 0, Math.PI * 2);
+    c.ellipse(5, -18, 7.2, 8.8, 0.08, 0, Math.PI * 2);
+    c.fill();
+
+    if (!isBarca) {
+      c.save();
+      c.translate(8, -33.5);
+      c.rotate(0.26);
+      c.fillStyle = '#15803d';
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(-8.5, -6.5, -10, -1);
+      c.quadraticCurveTo(-8.5, 4.5, 0, 0);
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(8.5, -6.5, 10, -1);
+      c.quadraticCurveTo(8.5, 4.5, 0, 0);
+      c.fill();
+      c.fillStyle = '#4ade80';
+      c.beginPath();
+      c.arc(0, 0, 2.4, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
+    c.strokeStyle = '#0f172a';
+    c.lineWidth = 2.1;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(-5.6, -19, 3, Math.PI * 1.1, Math.PI * 1.9);
+    c.stroke();
+    c.beginPath();
+    c.arc(5.6, -19, 3, Math.PI * 1.1, Math.PI * 1.9);
+    c.stroke();
+
+    c.fillStyle = 'rgba(251, 113, 133, 0.65)';
+    c.beginPath();
+    c.ellipse(-9, -15, 3.5, 2.1, 0, 0, Math.PI * 2);
+    c.ellipse(9, -15, 3.5, 2.1, 0, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#fb923c';
+    c.beginPath();
+    c.ellipse(0, -14.5, 4.6, 3, 0, 0, Math.PI * 2);
+    c.fill();
+
+    const pColor = isBarca ? '#1d4ed8' : '#15803d';
+    const sColor = isBarca ? '#dc2626' : '#f8fafc';
+    c.save();
+    drawDay18RoundRect(c, -17.5, -5.5, 35, 8.2, 4);
+    c.clip();
+    for (let bx = -19; bx < 19; bx += 6) {
+      c.fillStyle = Math.floor((bx + 19) / 6) % 2 === 0 ? pColor : sColor;
+      c.fillRect(bx, -6, 6.2, 9.5);
+    }
+    c.restore();
+
+    const tailX = isBarca ? -14.5 : 7.2;
+    c.save();
+    drawDay18RoundRect(c, tailX, 2, 7.2, 13.5, 2.5);
+    c.clip();
+    for (let sy = 2; sy < 16; sy += 4.5) {
+      c.fillStyle = Math.floor((sy - 2) / 4.5) % 2 === 0 ? pColor : sColor;
+      c.fillRect(tailX, sy, 8, 4.8);
+    }
+    c.restore();
+
+    c.fillStyle = '#1e293b';
+    const hugOffset = opts.hugging ? (isBarca ? 0.55 : -0.55) : 0;
+    c.save();
+    c.translate(isBarca ? -18 : 18, 9);
+    c.rotate(isBarca ? 0.25 : -0.25);
+    c.beginPath();
+    c.ellipse(0, 0, 4.8, 10.5, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    c.save();
+    c.translate(isBarca ? 14 : -14, 10);
+    c.rotate((isBarca ? -0.9 : 0.9) - hugOffset);
+    c.beginPath();
+    c.ellipse(0, 0, 4.8, 11.5, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    c.restore();
+  }
+
+  function drawDay18MapScene(c, rawW, rawH, nowMs) {
+    const w = day18SafePositive(rawW, 340, 40);
+    const h = day18SafePositive(rawH, 380, 40);
+    const doneState = day18IsCompleted;
+    const progState = day18MeetProgress;
+
+    c.clearRect(0, 0, w, h);
+
+    const skyGrad = c.createRadialGradient(w * 0.5, h * 0.32, 12, w * 0.5, h * 0.5, h * 0.82);
+    skyGrad.addColorStop(0, doneState ? '#2c316e' : '#18204d');
+    skyGrad.addColorStop(0.55, '#0d122e');
+    skyGrad.addColorStop(1, '#050714');
+    c.fillStyle = skyGrad;
+    c.fillRect(0, 0, w, h);
+
+    day18SceneStars.forEach((st) => {
+      const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(nowMs * 0.003 + st.phase));
+      c.fillStyle = `rgba(255, 250, 235, ${a})`;
+      c.beginPath();
+      c.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+      c.fill();
+    });
+
+    c.save();
+    const moonX = w * 0.16;
+    const moonY = h * 0.14;
+    const moonAura = c.createRadialGradient(moonX, moonY, 4, moonX, moonY, 42);
+    moonAura.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
+    moonAura.addColorStop(1, 'rgba(254, 240, 138, 0)');
+    c.fillStyle = moonAura;
+    c.beginPath();
+    c.arc(moonX, moonY, 42, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = '#fef9c3';
+    c.beginPath();
+    c.arc(moonX, moonY, 13, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = doneState ? '#252b63' : '#151c45';
+    c.beginPath();
+    c.arc(moonX + 5.5, moonY - 3, 11.5, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    day18ShootingStars = day18ShootingStars.filter((ss) => ss.alpha > 0.03);
+    for (const ss of day18ShootingStars) {
+      ss.x += ss.vx;
+      ss.y += ss.vy;
+      ss.alpha *= 0.96;
+      c.save();
+      c.globalAlpha = ss.alpha;
+      const tailGrad = c.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+      tailGrad.addColorStop(0, '#fffbeb');
+      tailGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      c.strokeStyle = tailGrad;
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(ss.x, ss.y);
+      c.lineTo(ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+      c.stroke();
+      c.restore();
+    }
+
+    drawDay18SkyConstellationHeart(c, w * 0.5, h * 0.21, w * 0.16, 0.15 + progState * 0.85);
+
+    const mtnGrad = c.createLinearGradient(0, h * 0.62, 0, h * 0.84);
+    mtnGrad.addColorStop(0, '#1e2f5e');
+    mtnGrad.addColorStop(1, '#090f24');
+    c.fillStyle = mtnGrad;
+    c.beginPath();
+    c.moveTo(0, h * 0.81);
+    c.lineTo(w * 0.16, h * 0.62);
+    c.lineTo(w * 0.34, h * 0.74);
+    c.lineTo(w * 0.52, h * 0.60);
+    c.lineTo(w * 0.72, h * 0.73);
+    c.lineTo(w * 0.87, h * 0.61);
+    c.lineTo(w, h * 0.71);
+    c.lineTo(w, h);
+    c.lineTo(0, h);
+    c.closePath();
+    c.fill();
+
+    const riverGrad = c.createLinearGradient(0, h * 0.76, 0, h);
+    riverGrad.addColorStop(0, '#0b1a3a');
+    riverGrad.addColorStop(0.55, '#112852');
+    riverGrad.addColorStop(1, '#060b1d');
+    c.fillStyle = riverGrad;
+    c.fillRect(0, h * 0.78, w, h * 0.22);
+
+    const waterGlow = c.createRadialGradient(w * 0.5, h * 0.83, 8, w * 0.5, h * 0.83, w * 0.42);
+    waterGlow.addColorStop(0, `rgba(254, 240, 138, ${0.14 + progState * 0.26})`);
+    waterGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+    c.fillStyle = waterGlow;
+    c.fillRect(0, h * 0.78, w, h * 0.22);
+
+    for (let r = 0; r < 9; r++) {
+      const ry = h * 0.80 + r * (h * 0.02);
+      const rw = 26 + (r % 4) * 16;
+      const rx = w * 0.5 + Math.sin(nowMs * 0.002 + r) * 26;
+      c.strokeStyle = `rgba(254, 240, 138, ${0.1 + progState * 0.18})`;
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.moveTo(rx - rw * 0.5, ry);
+      c.lineTo(rx + rw * 0.5, ry);
+      c.stroke();
+    }
+
+    drawDay18SnowPine(c, w * 0.06, h * 0.74, 0.78);
+    drawDay18SnowPine(c, w * 0.14, h * 0.77, 0.62);
+    drawDay18SnowPine(c, w * 0.86, h * 0.77, 0.62);
+    drawDay18SnowPine(c, w * 0.94, h * 0.74, 0.78);
+
+    drawDay18CozyVillage(c, w * 0.04, h * 0.81, false);
+    drawDay18CozyVillage(c, w * 0.96, h * 0.81, true);
+
+    c.save();
+    const bLeft = w * 0.14;
+    const bRight = w * 0.86;
+    const bTopMid = h * 0.54;
+    const bSideY = h * 0.69;
+    const bBottomY = h * 0.82;
+
+    c.beginPath();
+    c.moveTo(bLeft, bSideY);
+    c.quadraticCurveTo(w * 0.5, bTopMid, bRight, bSideY);
+    c.lineTo(bRight, bBottomY);
+    c.lineTo(w * 0.72, bBottomY);
+    c.quadraticCurveTo(w * 0.5, h * 0.64, w * 0.28, bBottomY);
+    c.lineTo(bLeft, bBottomY);
+    c.closePath();
+
+    const stoneGrad = c.createLinearGradient(bLeft, bTopMid, bRight, bBottomY);
+    stoneGrad.addColorStop(0, '#7c6858');
+    stoneGrad.addColorStop(0.5, '#9c8572');
+    stoneGrad.addColorStop(1, '#6b594b');
+    c.fillStyle = stoneGrad;
+    c.fill();
+
+    c.strokeStyle = '#d6c5b3';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.moveTo(w * 0.28, bBottomY);
+    c.quadraticCurveTo(w * 0.5, h * 0.64, w * 0.72, bBottomY);
+    c.stroke();
+
+    c.strokeStyle = 'rgba(45, 34, 26, 0.38)';
+    c.lineWidth = 1.2;
+    for (let i = 1; i < 16; i++) {
+      const t = i / 16;
+      const bx = bLeft + (bRight - bLeft) * t;
+      const by = (1 - t) * (1 - t) * bSideY + 2 * (1 - t) * t * bTopMid + t * t * bSideY;
+      c.beginPath();
+      c.moveTo(bx, by + 6);
+      c.lineTo(bx, Math.min(bBottomY, by + 28));
+      c.stroke();
+    }
+
+    c.strokeStyle = '#cbd5e1';
+    c.lineWidth = 12;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(bLeft, bSideY - 4);
+    c.quadraticCurveTo(w * 0.5, bTopMid - 4, bRight, bSideY - 4);
+    c.stroke();
+
+    c.strokeStyle = '#f8fafc';
+    c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(bLeft, bSideY - 7);
+    c.quadraticCurveTo(w * 0.5, bTopMid - 7, bRight, bSideY - 7);
+    c.stroke();
+
+    for (let i = 0; i <= 10; i++) {
+      const pt = getDay18BridgePoint(i / 10, w, h);
+      c.fillStyle = '#8c7a6b';
+      c.fillRect(pt.x - 2.5, pt.y - 16, 5, 16);
+    }
+
+    const litT = Math.max(0.02, progState * 0.5);
+    c.strokeStyle = 'rgba(253, 224, 71, 0.92)';
+    c.shadowBlur = 16;
+    c.shadowColor = '#f59e0b';
+    c.lineWidth = 4;
+    c.beginPath();
+    for (let i = 0; i <= 30; i++) {
+      const pt = getDay18BridgePoint((i / 30) * litT, w, h);
+      if (i === 0) c.moveTo(pt.x, pt.y - 2);
+      else c.lineTo(pt.x, pt.y - 2);
+    }
+    c.stroke();
+    c.beginPath();
+    for (let i = 0; i <= 30; i++) {
+      const pt = getDay18BridgePoint(1 - (i / 30) * litT, w, h);
+      if (i === 0) c.moveTo(pt.x, pt.y - 2);
+      else c.lineTo(pt.x, pt.y - 2);
+    }
+    c.stroke();
+    c.shadowBlur = 0;
+
+    [0.06, 0.22, 0.78, 0.94].forEach((lt, idx) => {
+      const pt = getDay18BridgePoint(lt, w, h);
+      const lx = pt.x;
+      const ly = pt.y - 28;
+      const pulse = 0.85 + 0.15 * Math.sin(nowMs * 0.005 + idx);
+
+      c.fillStyle = '#1e293b';
+      c.fillRect(lx - 1.8, ly, 3.6, 28);
+
+      const aura = c.createRadialGradient(lx, ly - 2, 1, lx, ly - 2, 26);
+      aura.addColorStop(0, `rgba(254, 240, 138, ${0.85 * pulse})`);
+      aura.addColorStop(0.45, `rgba(245, 158, 11, ${0.28 * pulse})`);
+      aura.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      c.fillStyle = aura;
+      c.beginPath();
+      c.arc(lx, ly - 2, 26, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#fef9c3';
+      c.fillRect(lx - 3.5, ly - 7, 7, 9);
+      c.fillStyle = '#0f172a';
+      c.beginPath();
+      c.moveTo(lx - 5.5, ly - 7);
+      c.lineTo(lx, ly - 12);
+      c.lineTo(lx + 5.5, ly - 7);
+      c.closePath();
+      c.fill();
+    });
+    c.restore();
+
+    for (const sf of day18SnowFlakes) {
+      sf.y += sf.vy;
+      sf.drift += 0.022;
+      if (sf.y > 1) {
+        sf.y = -0.02;
+        sf.x = Math.random();
+      }
+      const sx = sf.x * w + Math.sin(sf.drift) * 6;
+      const sy = sf.y * h;
+      c.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      c.beginPath();
+      c.arc(sx, sy, sf.r, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    const pLeftCity = getDay18BridgePoint(0, w, h);
+    const pRightCity = getDay18BridgePoint(1, w, h);
+    [
+      { pt: pLeftCity, label: 'Xela', color: '#60a5fa' },
+      { pt: pRightCity, label: 'Quiché', color: '#4ade80' },
+    ].forEach((city) => {
+      const glow = c.createRadialGradient(city.pt.x, city.pt.y, 2, city.pt.x, city.pt.y, 28);
+      glow.addColorStop(0, 'rgba(255, 250, 220, 0.95)');
+      glow.addColorStop(0.5, 'rgba(250, 204, 21, 0.28)');
+      glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      c.fillStyle = glow;
+      c.beginPath();
+      c.arc(city.pt.x, city.pt.y, 28, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = city.color;
+      c.beginPath();
+      c.arc(city.pt.x, city.pt.y, 5.5, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = 'rgba(10, 15, 38, 0.85)';
+      c.strokeStyle = 'rgba(254, 240, 138, 0.65)';
+      c.lineWidth = 1;
+      drawDay18RoundRect(c, city.pt.x - 28, city.pt.y + 14, 56, 20, 10);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#fef9c3';
+      c.font = `700 ${Math.round(w * 0.032)}px "Plus Jakarta Sans", sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(city.label, city.pt.x, city.pt.y + 24);
+    });
+
+    [0.16, 0.33, 0.50, 0.67, 0.84].forEach((t, idx) => {
+      const pt = getDay18BridgePoint(t, w, h);
+      const lit = doneState || day18StepCount >= idx + 1;
+      const isNext = !doneState && day18StepCount === idx;
+      const pulse = isNext ? 1 + Math.sin(nowMs * 0.008) * 0.16 : 1;
+      drawDay18StarShape(
+        c,
+        pt.x,
+        pt.y - (idx === 2 ? 2 : 0),
+        (lit ? 11.5 : 8.5) * pulse,
+        (lit ? 5 : 3.8) * pulse,
+        lit ? '#fef08a' : isNext ? '#fcd34d' : 'rgba(255, 255, 255, 0.35)',
+        lit || isNext
+      );
+    });
+
+    const tBarca = 0.06 + progState * 0.39;
+    const tSlyth = 0.94 - progState * 0.39;
+    const pBarca = getDay18BridgePoint(tBarca, w, h);
+    const pSlyth = getDay18BridgePoint(tSlyth, w, h);
+    const penScale = day18SafePositive(w / 415, 0.84, 0.5);
+
+    drawDay18Penguin(c, pBarca.x, pBarca.y - 26 * penScale, penScale, {
+      house: 'barca',
+      hugging: doneState,
+    });
+    drawDay18Penguin(c, pSlyth.x, pSlyth.y - 26 * penScale, penScale, {
+      house: 'slytherin',
+      hugging: doneState,
+    });
+
+    if (doneState) {
+      const midPt = getDay18BridgePoint(0.5, w, h);
+      const pulse = Math.sin(nowMs * 0.006) * 3;
+      c.save();
+      c.font = `${Math.round(w * 0.082)}px serif`;
+      c.textAlign = 'center';
+      c.fillText(DAY18_HEART_EMOJI, midPt.x, midPt.y - 68 * penScale + pulse);
+      c.font = `italic 700 ${Math.round(w * 0.05)}px "Cormorant Garamond", Georgia, serif`;
+      c.fillStyle = '#fef08a';
+      c.shadowBlur = 12;
+      c.shadowColor = '#f59e0b';
+      c.fillText('Mañana somos un equipo • P + S', midPt.x, h * 0.91);
+      c.restore();
+    } else {
+      c.fillStyle = 'rgba(254, 240, 138, 0.78)';
+      c.font = `italic 600 ${Math.round(w * 0.042)}px "Cormorant Garamond", Georgia, serif`;
+      c.textAlign = 'center';
+      c.fillText('Mañana nos vemos en persona ✨', w * 0.5, h * 0.91);
+    }
+
+    day18Sparkles = day18Sparkles.filter((sp) => sp.alpha > 0.04);
+    for (const sp of day18Sparkles) {
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.alpha *= 0.93;
+      c.save();
+      c.globalAlpha = sp.alpha;
+      c.fillStyle = sp.color;
+      c.beginPath();
+      c.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
+    day18FloatingHearts = day18FloatingHearts.filter((fh) => fh.alpha > 0.03);
+    for (const fh of day18FloatingHearts) {
+      fh.y += fh.vy;
+      fh.x += Math.sin(nowMs * 0.005 + fh.phase) * 0.8;
+      fh.alpha *= 0.975;
+      c.save();
+      c.globalAlpha = fh.alpha;
+      c.font = `${fh.size}px serif`;
+      c.textAlign = 'center';
+      c.fillText(fh.glyph, fh.x, fh.y);
+      c.restore();
+    }
+  }
+
+  function syncDay18CanvasSize() {
+    if (!day18MapWrapper || !day18StarMapCanvas) return;
+    const ctx = day18StarMapCanvas.getContext('2d');
+    if (!ctx) return;
+    const rect = day18MapWrapper.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(day18SafePositive(rect.width, 340, 40));
+    const h = Math.round(day18SafePositive(rect.height, 380, 40));
+    day18StarMapCanvas.width = Math.round(w * dpr);
+    day18StarMapCanvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function day18Loop(nowMs) {
+    if (!day18IsActive) return;
+    day18MeetProgress += (day18TargetMeetProgress - day18MeetProgress) * 0.075;
+    if (day18MapWrapper && day18StarMapCanvas) {
+      const ctx = day18StarMapCanvas.getContext('2d');
+      if (ctx) {
+        const rect = day18MapWrapper.getBoundingClientRect();
+        drawDay18MapScene(ctx, rect.width || 340, rect.height || 380, nowMs);
+      }
+    }
+    day18MapRafId = requestAnimationFrame(day18Loop);
+  }
+
+  function showDay18Toast(text) {
+    if (!day18MapToast) return;
+    day18MapToast.textContent = text;
+    day18MapToast.classList.remove('visible');
+    void day18MapToast.offsetWidth;
+    day18MapToast.classList.add('visible');
+    clearTimeout(day18ToastTimer);
+    day18ToastTimer = setTimeout(() => {
+      if (day18MapToast) day18MapToast.classList.remove('visible');
+    }, 4600);
+  }
+
+  function spawnDay18ShootingStar(w, h) {
+    day18ShootingStars.push({
+      x: w * (0.2 + Math.random() * 0.5),
+      y: h * (0.08 + Math.random() * 0.14),
+      vx: 3.4 + Math.random() * 2,
+      vy: 1.5 + Math.random() * 1.2,
+      alpha: 1,
+    });
+  }
+
+  function spawnDay18SparkleBurst(x, y, count = 18) {
+    const colors = ['#fef08a', '#fde047', '#60a5fa', '#4ade80', '#ffffff'];
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count;
+      const spd = 1.2 + Math.random() * 2.5;
+      day18Sparkles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.5,
+        r: 2 + Math.random() * 2,
+        color: colors[i % colors.length],
+        alpha: 1,
+      });
+    }
+  }
+
+  function spawnDay18HeartRain(count = 22) {
+    const rect = day18MapWrapper ? day18MapWrapper.getBoundingClientRect() : null;
+    const w = (rect && rect.width) || 340;
+    const h = (rect && rect.height) || 380;
+    const glyphs = [DAY18_HEART_EMOJI, '💛', '🐧', '✨'];
+    for (let i = 0; i < count; i++) {
+      day18FloatingHearts.push({
+        x: w * 0.5 + (Math.random() - 0.5) * 145,
+        y: h * 0.5 + (Math.random() - 0.5) * 50,
+        vy: -(1.2 + Math.random() * 1.8),
+        phase: Math.random() * Math.PI * 2,
+        size: 16 + Math.random() * 10,
+        glyph: glyphs[i % glyphs.length],
+        alpha: 1,
+      });
+    }
+  }
+
+  function day18LaunchCelebration() {
+    if (!day18CelebrationOverlay || !day18CelebrationCanvas) return;
+    if (day18CelRafId) {
+      cancelAnimationFrame(day18CelRafId);
+      day18CelRafId = null;
+    }
+    day18CelebrationOverlay.classList.add('active');
+    const cCtx = day18CelebrationCanvas.getContext('2d');
+    if (!cCtx) return;
+    day18CelebrationCanvas.width = window.innerWidth;
+    day18CelebrationCanvas.height = window.innerHeight;
+
+    const items = Array.from({ length: 44 }, () => ({
+      x: Math.random() * day18CelebrationCanvas.width,
+      y: day18CelebrationCanvas.height + 20 + Math.random() * 220,
+      vx: (Math.random() - 0.5) * 2.4,
+      vy: -(180 + Math.random() * 220),
+      glyph: [DAY18_HEART_EMOJI, '⭐', '🐧', '💛'][Math.floor(Math.random() * 4)],
+      size: 20 + Math.random() * 14,
+    }));
+
+    const startMs = performance.now();
+    let prevMs = startMs;
+    function step(nowMs) {
+      if (!day18IsActive) return;
+      const dt = Math.min(0.05, Math.max(0.008, (nowMs - prevMs) / 1000));
+      prevMs = nowMs;
+      cCtx.clearRect(0, 0, day18CelebrationCanvas.width, day18CelebrationCanvas.height);
+      for (const it of items) {
+        it.x += it.vx * dt * 60;
+        it.y += it.vy * dt;
+        cCtx.font = `${it.size}px serif`;
+        cCtx.textAlign = 'center';
+        cCtx.fillText(it.glyph, it.x, it.y);
+      }
+      if (nowMs - startMs < 2000) {
+        day18CelRafId = requestAnimationFrame(step);
+      } else {
+        day18CelebrationOverlay.classList.remove('active');
+        day18CelRafId = null;
+      }
+    }
+    day18CelRafId = requestAnimationFrame(step);
+  }
+
+  function updateDay18ShareText() {
+    const extra = day18CustomNoteInput ? day18CustomNoteInput.value.trim() : '';
+    const lines = [
+      `🗺️✨ Puerta 18 • El Mapa Estelar del Reencuentro (P + S) 🐧${DAY18_HEART_EMOJI}`,
+      '¡Nuestros pingüinitos ya se abrazaron en el centro del puente dorado entre Xela y Quiché!',
+      'Mañana vamos en equipo para la cena y todo nos va a salir súper bien.',
+    ];
+    if (day18ActiveAmulets.length > 0) {
+      lines.push(`Amuleto activo: ${day18ActiveAmulets.join(' • ')} 🛡️`);
+    }
+    if (day18SelectedMood) {
+      lines.push(`Mi corazón hoy: ${day18SelectedMood}`);
+    }
+    if (extra) {
+      lines.push(`Mi mensajito para ti: “${extra}”`);
+    }
+    lines.push('¡Te pingui-amo muchísimo, ya casi nos vemos! 💛');
+    day18ShareText = lines.join('\n');
+
+    if (day18BtnWhatsapp) {
+      const encoded = encodeDay18WhatsappTextWithEmojis(day18ShareText);
+      const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+      const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+      day18BtnWhatsapp.href = phoneClean
+        ? `${base}?phone=${phoneClean}&text=${encoded}`
+        : `${base}?text=${encoded}`;
+    }
+  }
+
+  function advanceDay18Star() {
+    if (!day18IsActive || !day18MapWrapper) return;
+    const rect = day18MapWrapper.getBoundingClientRect();
+    const w = rect.width || 340;
+    const h = rect.height || 380;
+
+    if (day18StepCount < DAY18_STEP_MESSAGES.length) {
+      const msg = DAY18_STEP_MESSAGES[day18StepCount];
+      day18StepCount++;
+      day18TargetMeetProgress = day18StepCount / DAY18_STEP_MESSAGES.length;
+      if (day18CounterText) day18CounterText.textContent = `${day18StepCount}/5`;
+      if (day18StarDots[day18StepCount - 1]) {
+        day18StarDots[day18StepCount - 1].classList.add('lit');
+      }
+
+      const starPt = getDay18BridgePoint([0.16, 0.33, 0.50, 0.67, 0.84][day18StepCount - 1], w, h);
+      spawnDay18SparkleBurst(starPt.x, starPt.y, 18);
+      spawnDay18ShootingStar(w, h);
+      showDay18Toast(msg);
+
+      if (day18NotesSection && day18NotesList) {
+        day18NotesSection.classList.remove('hidden');
+        const card = document.createElement('div');
+        card.className = 'day18-step-note-card';
+        card.textContent = `⭐ ${msg}`;
+        day18NotesList.appendChild(card);
+      }
+
+      const finished = day18StepCount === DAY18_STEP_MESSAGES.length;
+      playDay18StarChime(finished);
+
+      if (finished) {
+        day18IsCompleted = true;
+        day18MapWrapper.classList.add('completed');
+        if (day18BtnNextStar) {
+          day18BtnNextStar.textContent = `¡Juntos en el centro! ${DAY18_HEART_EMOJI}⭐`;
+        }
+        spawnDay18HeartRain(30);
+        day18LaunchCelebration();
+
+        clearTimeout(day18RevealCardTimer);
+        day18RevealCardTimer = setTimeout(() => {
+          if (!day18IsActive || !day18FinalCardSection) return;
+          day18FinalCardSection.classList.remove('hidden', 'final-card-anim');
+          void day18FinalCardSection.offsetWidth;
+          day18FinalCardSection.classList.add('final-card-anim');
+          day18FinalCardSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 650);
+      }
+    } else {
+      spawnDay18HeartRain(20);
+      spawnDay18ShootingStar(w, h);
+      showDay18Toast(`Mañana todo saldrá bonito, amor. ¡Somos un equipo! ${DAY18_HEART_EMOJI}🐧`);
+      playDay18StarChime(false);
+    }
+  }
+
+  async function loadDay18PhotoForPostal() {
+    if (typeof loadSafeCanvasImage === 'function') {
+      const safeImg = await loadSafeCanvasImage('img/puerta18-mapa.jpg', 'img/puerta18-mapa.jpg');
+      if (safeImg && safeImg.naturalWidth > 0) return safeImg;
+    }
+    if (
+      window.location.protocol !== 'file:' &&
+      day18LetterPhoto &&
+      day18LetterPhoto.complete &&
+      day18LetterPhoto.naturalWidth > 0
+    ) {
+      return day18LetterPhoto;
+    }
+    return null;
+  }
+
+  function renderDay18PostalCanvas(photoImg) {
+    const post = document.createElement('canvas');
+    post.width = 900;
+    post.height = 1360;
+    const pCtx = post.getContext('2d');
+    if (!pCtx) return null;
+
+    const bg = pCtx.createLinearGradient(0, 0, 0, 1360);
+    bg.addColorStop(0, '#0b102d');
+    bg.addColorStop(1, '#050714');
+    pCtx.fillStyle = bg;
+    pCtx.fillRect(0, 0, 900, 1360);
+
+    pCtx.strokeStyle = 'rgba(246, 207, 110, 0.85)';
+    pCtx.lineWidth = 4;
+    drawDay18RoundRect(pCtx, 26, 26, 848, 1308, 36);
+    pCtx.stroke();
+
+    pCtx.fillStyle = '#f6cf6e';
+    pCtx.font = 'bold 28px "Cinzel", Georgia, serif';
+    pCtx.textAlign = 'center';
+    pCtx.fillText('PUERTA 18 • EL MAPA ESTELAR', 450, 84);
+
+    pCtx.fillStyle = 'rgba(246, 207, 110, 0.9)';
+    pCtx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+    pCtx.fillText('XELA ⟷ QUICHÉ • P + S', 450, 114);
+
+    const photoX = 217;
+    const photoY = 136;
+    const photoW = 466;
+    const photoH = 620;
+
+    pCtx.save();
+    drawDay18RoundRect(pCtx, photoX, photoY, photoW, photoH, 26);
+    pCtx.clip();
+    if (photoImg && photoImg.naturalWidth > 0) {
+      const imgAspect = photoImg.naturalWidth / Math.max(1, photoImg.naturalHeight);
+      const boxAspect = photoW / photoH;
+      let sx = 0;
+      let sy = 0;
+      let sw = photoImg.naturalWidth;
+      let sh = photoImg.naturalHeight;
+      if (imgAspect > boxAspect) {
+        sw = sh * boxAspect;
+        sx = (photoImg.naturalWidth - sw) / 2;
+      } else {
+        sh = sw / boxAspect;
+        sy = (photoImg.naturalHeight - sh) / 2;
+      }
+      pCtx.drawImage(photoImg, sx, sy, sw, sh, photoX, photoY, photoW, photoH);
+    } else {
+      const fallbackCanvas = document.createElement('canvas');
+      fallbackCanvas.width = photoW;
+      fallbackCanvas.height = photoH;
+      const fCtx = fallbackCanvas.getContext('2d');
+      if (fCtx) drawDay18MapScene(fCtx, photoW, photoH, 0);
+      pCtx.drawImage(fallbackCanvas, photoX, photoY, photoW, photoH);
+    }
+    pCtx.restore();
+
+    pCtx.strokeStyle = 'rgba(246, 207, 110, 0.72)';
+    pCtx.lineWidth = 3;
+    drawDay18RoundRect(pCtx, photoX, photoY, photoW, photoH, 26);
+    pCtx.stroke();
+
+    pCtx.fillStyle = '#fef08a';
+    pCtx.font = 'italic bold 36px "Cormorant Garamond", Georgia, serif';
+    pCtx.fillText('Mañana somos un equipo • 19 de Diciembre', 450, 814);
+
+    pCtx.fillStyle = '#fffaf0';
+    pCtx.font = 'italic bold 32px "Cormorant Garamond", Georgia, serif';
+    pCtx.fillText('Mi amorcito,', 450, 876);
+
+    pCtx.font = 'italic 29px "Cormorant Garamond", Georgia, serif';
+    pCtx.fillText('Cada estrella que iluminamos hoy acortó la distancia', 450, 922);
+    pCtx.fillText('entre nosotros. Mañana el camino termina en tu abrazo.', 450, 962);
+    pCtx.fillText('No vas sola; voy contigo, con toda la ilusión del mundo', 450, 1002);
+    pCtx.fillText('y el corazón listo para cuidarte. Mañana somos un', 450, 1042);
+    pCtx.fillText('equipo, hoy y siempre.', 450, 1082);
+
+    pCtx.fillStyle = '#fef08a';
+    pCtx.font = 'italic bold 34px "Cormorant Garamond", Georgia, serif';
+    pCtx.fillText('¡Te pingui-amo muchísimo!', 450, 1148);
+    pCtx.font = 'italic bold 26px "Cormorant Garamond", Georgia, serif';
+    pCtx.fillText('• P + S •', 450, 1186);
+
+    const extra = day18CustomNoteInput ? day18CustomNoteInput.value.trim() : '';
+    if (extra) {
+      pCtx.fillStyle = '#f6cf6e';
+      pCtx.font = 'italic bold 23px "Cormorant Garamond", Georgia, serif';
+      pCtx.fillText(`“${extra}”`, 450, 1230);
+    }
+
+    pCtx.save();
+    pCtx.translate(765, 1235);
+    pCtx.fillStyle = '#991b1b';
+    pCtx.strokeStyle = '#fef08a';
+    pCtx.lineWidth = 4;
+    pCtx.beginPath();
+    pCtx.arc(0, 0, 44, 0, Math.PI * 2);
+    pCtx.fill();
+    pCtx.stroke();
+    pCtx.fillStyle = '#fef9c3';
+    pCtx.font = 'bold 26px "Cinzel", Georgia, serif';
+    pCtx.textAlign = 'center';
+    pCtx.textBaseline = 'middle';
+    pCtx.fillText('P+S', 0, 2);
+    pCtx.restore();
+
+    pCtx.fillStyle = 'rgba(255, 250, 240, 0.78)';
+    pCtx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+    pCtx.fillText('18 de Diciembre • Pinguinavidad • Xela ⟷ Quiché • P + S', 450, 1288);
+
+    return post;
+  }
+
+  async function exportDay18PostalCanvasToPng(postCanvas) {
+    if (typeof postCanvas.toBlob === 'function') {
+      const blob = await new Promise((resolve) => {
+        let settled = false;
+        const finish = (b) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(b || null);
+        };
+        const timer = setTimeout(() => finish(null), 1800);
+        try {
+          postCanvas.toBlob((b) => finish(b), 'image/png');
+        } catch {
+          finish(null);
+        }
+      });
+      if (blob) {
+        return { url: URL.createObjectURL(blob), isObjectUrl: true };
+      }
+    }
+    const dataUrl = postCanvas.toDataURL('image/png');
+    return { url: dataUrl, isObjectUrl: false };
+  }
+
+  async function downloadDay18OfficialPostal() {
+    try {
+      playDay18StarChime(false);
+      const photoImg = await loadDay18PhotoForPostal();
+      let post = renderDay18PostalCanvas(photoImg);
+      if (!post) return;
+
+      let exported;
+      try {
+        exported = await exportDay18PostalCanvasToPng(post);
+      } catch {
+        // Si el navegador bloquea la exportación por canvas contaminado, re-renderiza con ilustración limpia
+        post = renderDay18PostalCanvas(null);
+        exported = await exportDay18PostalCanvasToPng(post);
+      }
+
+      const link = document.createElement('a');
+      link.download = 'Postal_Oficial_Dia18_Mapa_Estelar_PS.png';
+      link.href = exported.url;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (exported.isObjectUrl) {
+        setTimeout(() => URL.revokeObjectURL(exported.url), 2500);
+      }
+
+      if (day18StatusFeedback) {
+        day18StatusFeedback.textContent = '¡Postal Oficial del Día 18 descargada! 🖼️✨';
+        day18StatusFeedback.classList.remove('hidden');
+      }
+    } catch {
+      if (day18StatusFeedback) {
+        day18StatusFeedback.textContent = 'No se pudo descargar el PNG en este entorno.';
+        day18StatusFeedback.classList.remove('hidden');
+      }
+    }
+  }
+
+  function closeDay18CalmModal() {
+    if (day18CalmModal) day18CalmModal.classList.add('hidden');
+    clearInterval(day18BreathInterval);
+    day18BreathInterval = null;
+  }
+
+  function stopDay18Loops() {
+    day18IsActive = false;
+    if (day18BgStarsRafId) {
+      cancelAnimationFrame(day18BgStarsRafId);
+      day18BgStarsRafId = null;
+    }
+    if (day18MapRafId) {
+      cancelAnimationFrame(day18MapRafId);
+      day18MapRafId = null;
+    }
+    if (day18CelRafId) {
+      cancelAnimationFrame(day18CelRafId);
+      day18CelRafId = null;
+    }
+    clearInterval(day18CountdownInterval);
+    day18CountdownInterval = null;
+    clearInterval(day18BreathInterval);
+    day18BreathInterval = null;
+    clearTimeout(day18ToastTimer);
+    day18ToastTimer = null;
+    clearTimeout(day18RevealCardTimer);
+    day18RevealCardTimer = null;
+    if (day18CelebrationOverlay) day18CelebrationOverlay.classList.remove('active');
+    closeDay18CalmModal();
+  }
+
+  function resetDay18MapState() {
+    day18StepCount = 0;
+    day18MeetProgress = 0;
+    day18TargetMeetProgress = 0;
+    day18IsCompleted = false;
+    day18ActiveAmulets = [];
+    day18SelectedMood = '';
+    day18Sparkles = [];
+    day18FloatingHearts = [];
+    day18ShootingStars = [];
+
+    clearTimeout(day18ToastTimer);
+    clearTimeout(day18RevealCardTimer);
+    if (day18MapToast) day18MapToast.classList.remove('visible');
+    if (day18CelebrationOverlay) day18CelebrationOverlay.classList.remove('active');
+    if (day18CounterText) day18CounterText.textContent = '0/5';
+    day18StarDots.forEach((dot) => dot.classList.remove('lit'));
+    if (day18MapWrapper) day18MapWrapper.classList.remove('completed');
+    if (day18BtnNextStar) day18BtnNextStar.textContent = 'Acercar un paso más ⭐✨';
+    if (day18NotesList) day18NotesList.innerHTML = '';
+    if (day18NotesSection) day18NotesSection.classList.add('hidden');
+    if (day18FinalCardSection) {
+      day18FinalCardSection.classList.add('hidden');
+      day18FinalCardSection.classList.remove('final-card-anim');
+    }
+
+    day18AmuletPills.forEach((pill) => {
+      pill.classList.remove('activated');
+      const badge = pill.querySelector('.day18-amulet-badge');
+      if (badge) badge.textContent = 'Activar ✨';
+    });
+    day18MoodBtns.forEach((btn) => btn.classList.remove('is-selected'));
+
+    if (day18CustomNoteInput) day18CustomNoteInput.value = '';
+    if (day18StatusFeedback) {
+      day18StatusFeedback.textContent = '';
+      day18StatusFeedback.classList.add('hidden');
+    }
+    closeDay18CalmModal();
+    updateDay18ShareText();
+  }
+
+  function openDay18MapView() {
+    stopDay18Loops();
+    day18IsActive = true;
+    resetDay18MapState();
+
+    try {
+      playSongForDay(18);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+
+    updateDay18DinnerCountdown();
+    day18CountdownInterval = setInterval(updateDay18DinnerCountdown, 1000);
+
+    requestAnimationFrame(() => {
+      if (!day18IsActive) return;
+      initDay18BgStars();
+      syncDay18CanvasSize();
+      day18BgStarsRafId = requestAnimationFrame(animateDay18BgStars);
+      day18MapRafId = requestAnimationFrame(day18Loop);
+    });
+  }
+
+  if (day18BtnNextStar) day18BtnNextStar.addEventListener('click', advanceDay18Star);
+  if (day18MapWrapper) day18MapWrapper.addEventListener('click', advanceDay18Star);
+
+  if (day18BtnSound) {
+    day18BtnSound.addEventListener('click', (e) => {
+      e.stopPropagation();
+      day18SoundEnabled = !day18SoundEnabled;
+      day18BtnSound.textContent = day18SoundEnabled ? '🔔' : '🔕';
+    });
+  }
+
+  day18AmuletPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const isOn = pill.classList.toggle('activated');
+      const badge = pill.querySelector('.day18-amulet-badge');
+      if (badge) badge.textContent = isOn ? `Activado ${DAY18_HEART_EMOJI}` : 'Activar ✨';
+      if (isOn) playDay18StarChime(false);
+      day18ActiveAmulets = Array.from(day18AmuletPills)
+        .filter((p) => p.classList.contains('activated'))
+        .map((p) => p.dataset.amulet)
+        .filter(Boolean);
+      updateDay18ShareText();
+    });
+  });
+
+  day18MoodBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      day18MoodBtns.forEach((b) => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      day18SelectedMood = btn.dataset.mood || '';
+      playDay18StarChime(false);
+      updateDay18ShareText();
+    });
+  });
+
+  if (day18BtnOpenCalm && day18CalmModal) {
+    day18BtnOpenCalm.addEventListener('click', () => {
+      day18CalmModal.classList.remove('hidden');
+      const cues = [
+        'Inhala profundo 4 segundos… ✨',
+        'Sostén la calma en tu corazón… 💛',
+        `Exhala despacio, vamos en equipo… 🐧${DAY18_HEART_EMOJI}`,
+      ];
+      let cIdx = 0;
+      if (day18BreathCueText) day18BreathCueText.textContent = cues[0];
+      clearInterval(day18BreathInterval);
+      day18BreathInterval = setInterval(() => {
+        cIdx = (cIdx + 1) % cues.length;
+        if (day18BreathCueText) day18BreathCueText.textContent = cues[cIdx];
+      }, 2400);
+    });
+  }
+
+  if (day18BtnCloseCalm) {
+    day18BtnCloseCalm.addEventListener('click', closeDay18CalmModal);
+  }
+
+  if (day18CalmModal) {
+    day18CalmModal.addEventListener('click', (e) => {
+      if (e.target === day18CalmModal) closeDay18CalmModal();
+    });
+  }
+
+  if (day18CustomNoteInput) {
+    day18CustomNoteInput.addEventListener('input', updateDay18ShareText);
+  }
+
+  if (day18BtnWhatsapp) {
+    day18BtnWhatsapp.addEventListener('click', () => {
+      updateDay18ShareText();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(day18ShareText).catch(() => { });
+        }
+      } catch { }
+    });
+  }
+
+  if (day18BtnCopyMsg) {
+    day18BtnCopyMsg.addEventListener('click', async () => {
+      updateDay18ShareText();
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(day18ShareText);
+          copied = true;
+        }
+      } catch { }
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = day18ShareText;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch { }
+        document.body.removeChild(helper);
+      }
+      if (day18StatusFeedback) {
+        day18StatusFeedback.textContent = copied
+          ? `¡Carta copiada! Solo pégala en WhatsApp ${DAY18_HEART_EMOJI}`
+          : 'No se pudo copiar automáticamente.';
+        day18StatusFeedback.classList.remove('hidden');
+      }
+    });
+  }
+
+  if (day18BtnDownloadCard) {
+    day18BtnDownloadCard.addEventListener('click', downloadDay18OfficialPostal);
+  }
+
+  if (day18FsBackBtn) {
+    day18FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
+
+  if (day18FsResetBtn) {
+    day18FsResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay18MapState();
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (!day18IsActive) return;
+    initDay18BgStars();
+    syncDay18CanvasSize();
+  });
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -13696,6 +15192,7 @@
     const hasDay15AuroraSkate = item.tema === 'aurora-skate' || item.dia === 15;
     const hasDay16LanternWishes = item.tema === 'lantern-wishes' || item.dia === 16;
     const hasDay17ErisedMirror = item.tema === 'erised-mirror' || item.dia === 17;
+    const hasDay18StarMap = item.tema === 'star-map' || item.dia === 18;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -13708,6 +15205,7 @@
     document.body.classList.toggle('modal-day15-open', hasDay15AuroraSkate);
     document.body.classList.toggle('modal-day16-open', hasDay16LanternWishes);
     document.body.classList.toggle('modal-day17-open', hasDay17ErisedMirror);
+    document.body.classList.toggle('modal-day18-open', hasDay18StarMap);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -13729,6 +15227,7 @@
       modalCardEl.classList.toggle('theme-day15-skate', hasDay15AuroraSkate);
       modalCardEl.classList.toggle('theme-day16-lantern', hasDay16LanternWishes);
       modalCardEl.classList.toggle('theme-day17-mirror', hasDay17ErisedMirror);
+      modalCardEl.classList.toggle('theme-day18-map', hasDay18StarMap);
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -13747,12 +15246,33 @@
     if (day15SkateView) day15SkateView.classList.add('hidden');
     if (day16LanternView) day16LanternView.classList.add('hidden');
     if (day17MirrorView) day17MirrorView.classList.add('hidden');
+    if (day18MapView) day18MapView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
     if (!hasDay17ErisedMirror) stopDay17Loops();
+    if (!hasDay18StarMap) stopDay18Loops();
 
-    if (hasDay17ErisedMirror && day17MirrorView) {
+    if (hasDay18StarMap && day18MapView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day18MapView.classList.remove('hidden');
+      openDay18MapView();
+    } else if (hasDay17ErisedMirror && day17MirrorView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -14125,13 +15645,15 @@
     if (day15SkateView) day15SkateView.classList.add('hidden');
     if (day16LanternView) day16LanternView.classList.add('hidden');
     if (day17MirrorView) day17MirrorView.classList.add('hidden');
+    if (day18MapView) day18MapView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
     stopDay17Loops();
+    stopDay18Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -14174,6 +15696,7 @@
       'modal-day15-open',
       'modal-day16-open',
       'modal-day17-open',
+      'modal-day18-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -14194,6 +15717,7 @@
         'theme-day15-skate',
         'theme-day16-lantern',
         'theme-day17-mirror',
+        'theme-day18-map',
         'is-vinyl-open'
       );
     }
@@ -17811,7 +19335,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261218m', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261218r', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -18167,6 +19691,18 @@
             link: '',
             especial: true,
             etiqueta: 'Oesed 🪞',
+          };
+        }
+        if (dia === 18) {
+          return {
+            dia: 18,
+            tema: 'star-map',
+            titulo: 'El Mapa Estelar del Reencuentro',
+            mensaje: '',
+            imagen: 'img/puerta18-mapa.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Mapa ⭐',
           };
         }
         return {
