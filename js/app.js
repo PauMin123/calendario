@@ -529,6 +529,59 @@
   const day18BtnWhatsapp = document.getElementById('day18-btn-whatsapp');
   const day18BtnCopyMsg = document.getElementById('day18-btn-copy-msg');
   const day18StatusFeedback = document.getElementById('day18-status-feedback');
+  const day19FelixView = document.getElementById('day19-felix-view');
+  const day19FsBackBtn = document.getElementById('day19-fs-back-btn');
+  const day19FsResetBtn = document.getElementById('day19-fs-reset-btn');
+  const day19BgStarsCanvas = document.getElementById('day19-bg-stars');
+  const day19CdHeadline = document.getElementById('day19-cd-headline');
+  const day19CdDays = document.getElementById('day19-cd-days');
+  const day19CdHours = document.getElementById('day19-cd-hours');
+  const day19CdMins = document.getElementById('day19-cd-mins');
+  const day19CdSecs = document.getElementById('day19-cd-secs');
+  const day19CdSubtext = document.getElementById('day19-cd-subtext');
+  const day19ProgressDots = document.querySelectorAll('#day19-progress-track .day19-progress-dot');
+  const day19CounterText = document.getElementById('day19-counter-text');
+  const day19PercentText = document.getElementById('day19-percent-text');
+  const day19StageCard = document.getElementById('day19-stage-card');
+  const day19PotionCanvas = document.getElementById('day19-potion-canvas');
+  const day19StageToast = document.getElementById('day19-stage-toast');
+  const day19ToastTitle = document.getElementById('day19-toast-title');
+  const day19ToastDesc = document.getElementById('day19-toast-desc');
+  const day19BtnCharge = document.getElementById('day19-btn-charge');
+  const day19BtnSound = document.getElementById('day19-btn-sound');
+  const day19HerDropsPanel = document.getElementById('day19-her-drops-panel');
+  const day19HerDropCountLabel = document.getElementById('day19-her-drop-count-label');
+  const day19HerDropInput = document.getElementById('day19-her-drop-input');
+  const day19BtnAddHerDrop = document.getElementById('day19-btn-add-her-drop');
+  const day19MemoriesSection = document.getElementById('day19-memories-section');
+  const day19MemoriesList = document.getElementById('day19-memories-list');
+  const day19FinalCard = document.getElementById('day19-final-card');
+  const day19WaChips = document.querySelectorAll('#day19-wa-quick-replies .day19-wa-chip');
+  const day19BtnWhatsapp = document.getElementById('day19-btn-whatsapp');
+  const day19BtnDownloadPostcard = document.getElementById('day19-btn-download-postcard');
+  const day19BtnReplay = document.getElementById('day19-btn-replay');
+  const day19StatusFeedback = document.getElementById('day19-status-feedback');
+  const day20DawnView = document.getElementById('day20-dawn-view');
+  const day20FsBackBtn = document.getElementById('day20-fs-back-btn');
+  const day20FsResetBtn = document.getElementById('day20-fs-reset-btn');
+  const day20BgStarsCanvas = document.getElementById('day20-bg-stars');
+  const day20DawnDots = document.querySelectorAll('#day20-dawn-track .day20-dawn-dot');
+  const day20CounterText = document.getElementById('day20-counter-text');
+  const day20StageCard = document.getElementById('day20-stage-card');
+  const day20DawnCanvas = document.getElementById('day20-dawn-canvas');
+  const day20StageToast = document.getElementById('day20-stage-toast');
+  const day20ToastTitle = document.getElementById('day20-toast-title');
+  const day20ToastDesc = document.getElementById('day20-toast-desc');
+  const day20BtnNextRay = document.getElementById('day20-btn-next-ray');
+  const day20BtnSound = document.getElementById('day20-btn-sound');
+  const day20PromisesSection = document.getElementById('day20-promises-section');
+  const day20PromisesList = document.getElementById('day20-promises-list');
+  const day20FinalSection = document.getElementById('day20-final-section');
+  const day20PostcardImg = document.getElementById('day20-postcard-img');
+  const day20BtnDownloadPostcard = document.getElementById('day20-btn-download-postcard');
+  const day20BtnWhatsapp = document.getElementById('day20-btn-whatsapp');
+  const day20BtnReplay = document.getElementById('day20-btn-replay');
+  const day20StatusFeedback = document.getElementById('day20-status-feedback');
   const day9DecorDrawer = document.getElementById('day9-decor-drawer');
   const day9DrawerCloseBtn = document.getElementById('day9-drawer-close-btn');
   const day9SpotCloseBtn = document.getElementById('day9-spot-close-btn');
@@ -722,6 +775,18 @@
       src: 'musica/Die%20For%20You.mp3',
       startAt: 0,
     },
+    door19: {
+      titulo: 'Stupid Song',
+      title: 'Stupid Song',
+      src: 'musica/stupid%20song.mp3',
+      startAt: 0,
+    },
+    door20: {
+      titulo: 'Enséñame a Bailar',
+      title: 'Enséñame a Bailar',
+      src: 'musica/Ense%C3%B1ame%20a%20bailar.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -744,6 +809,8 @@
     16: doorTracks.door16,
     17: doorTracks.door17,
     18: doorTracks.door18,
+    19: doorTracks.door19,
+    20: doorTracks.door20,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -15164,10 +15231,1319 @@
   }
 
   window.addEventListener('resize', () => {
-    if (!day18IsActive) return;
-    initDay18BgStars();
-    syncDay18CanvasSize();
+    if (day18IsActive) {
+      initDay18BgStars();
+      syncDay18CanvasSize();
+    }
+    if (day19IsActive) {
+      initDay19BgStars();
+      syncDay19CanvasSize();
+    }
+    if (day20IsActive) {
+      initDay20BgStars();
+      syncDay20CanvasSize();
+    }
   });
+
+  // ===================== PUERTA 19: FELIX FELICIS (NUESTRA SUERTE LIQUIDA) =====================
+  const DAY19_DINNER_TARGET_ISO = '2026-12-19T19:30:00-06:00';
+  const DAY19_HIS_DROPS = [
+    {
+      title: '1. Primera Cita',
+      desc: 'Desde nuestra primera salida supe que contigo el tiempo pasa distinto y todo brilla más.',
+      isHers: false,
+    },
+    {
+      title: '2. Primer Cine',
+      desc: 'Entre risas bajitas y manos juntas, esa noche se quedó guardada como magia pura.',
+      isHers: false,
+    },
+    {
+      title: '3. Cuando Fuimos Novios',
+      desc: 'Desde el 04 de septiembre de 2026 somos un equipo inseparable, mi sí favorito.',
+      isHers: false,
+    },
+  ];
+  const DAY19_DEFAULT_HER_DROPS = [
+    'Viaje a Antigua juntos',
+    'Viaje en carretera contigo',
+    'Nuestro encuentro de Pinguinavidad',
+  ];
+
+  let day19IsActive = false;
+  let day19Drops = [];
+  let day19FillProgress = 0;
+  let day19TargetFillProgress = 0;
+  let day19IsCompleted = false;
+  let day19SoundEnabled = true;
+  let day19SelectedWaReply = '¡Lista para hoy, te pingui-amo! 💛';
+  let day19ShareText = '';
+
+  let day19BgStars = [];
+  let day19Sparkles = [];
+  let day19Bubbles = Array.from({ length: 24 }, (_, i) => ({
+    xOff: ((i * 37) % 100) / 100 - 0.5,
+    y: Math.random(),
+    r: 1.5 + (i % 4) * 1.1,
+    speed: 0.004 + (i % 5) * 0.0014,
+  }));
+
+  let day19CountdownInterval = null;
+  let day19ToastTimer = null;
+  let day19RevealTimer = null;
+  let day19BgStarsRafId = null;
+  let day19PotionRafId = null;
+
+  function stopDay19Loops() {
+    day19IsActive = false;
+    if (day19CountdownInterval) {
+      clearInterval(day19CountdownInterval);
+      day19CountdownInterval = null;
+    }
+    if (day19BgStarsRafId) {
+      cancelAnimationFrame(day19BgStarsRafId);
+      day19BgStarsRafId = null;
+    }
+    if (day19PotionRafId) {
+      cancelAnimationFrame(day19PotionRafId);
+      day19PotionRafId = null;
+    }
+    if (day19ToastTimer) {
+      clearTimeout(day19ToastTimer);
+      day19ToastTimer = null;
+    }
+    if (day19RevealTimer) {
+      clearTimeout(day19RevealTimer);
+      day19RevealTimer = null;
+    }
+  }
+
+  function updateDay19Countdown() {
+    if (!day19CdDays || !day19CdHours || !day19CdMins || !day19CdSecs) return;
+    const diff = new Date(DAY19_DINNER_TARGET_ISO).getTime() - Date.now();
+    if (diff <= 0) {
+      day19CdDays.textContent = '00';
+      day19CdHours.textContent = '00';
+      day19CdMins.textContent = '00';
+      day19CdSecs.textContent = '00';
+      if (day19CdHeadline) day19CdHeadline.textContent = 'Poción cargada • Sábado 19 de Diciembre';
+      if (day19CdSubtext) {
+        day19CdSubtext.textContent = `¡Nuestra suerte líquida ya está lista, equipo P + S! ${DAY18_HEART_EMOJI}🐧`;
+      }
+      return;
+    }
+
+    if (day19CdHeadline) day19CdHeadline.textContent = 'Cuenta regresiva • Sábado 19 de Diciembre';
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+
+    day19CdDays.textContent = day18Pad2(days);
+    day19CdHours.textContent = day18Pad2(hours);
+    day19CdMins.textContent = day18Pad2(mins);
+    day19CdSecs.textContent = day18Pad2(secs);
+    if (day19CdSubtext) {
+      day19CdSubtext.textContent = 'Cada segundo nos acerca más a abrazarnos ✨';
+    }
+  }
+
+  function initDay19BgStars() {
+    if (!day19BgStarsCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth || 360;
+    const h = window.innerHeight || 640;
+    day19BgStarsCanvas.width = w * dpr;
+    day19BgStarsCanvas.height = h * dpr;
+    day19BgStarsCanvas.style.width = `${w}px`;
+    day19BgStarsCanvas.style.height = `${h}px`;
+    day19BgStars = Array.from({ length: 64 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.8 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.03,
+      gold: Math.random() < 0.35,
+    }));
+  }
+
+  function animateDay19BgStars() {
+    if (!day19IsActive || !day19BgStarsCanvas) return;
+    const c = day19BgStarsCanvas.getContext('2d');
+    if (c) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth || 360;
+      const h = window.innerHeight || 640;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      for (const s of day19BgStars) {
+        s.phase += s.speed;
+        const a = 0.22 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        c.fillStyle = s.gold ? `rgba(254, 240, 138, ${a})` : `rgba(255, 250, 240, ${a})`;
+        c.beginPath();
+        c.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    day19BgStarsRafId = requestAnimationFrame(animateDay19BgStars);
+  }
+
+  function syncDay19CanvasSize() {
+    if (!day19StageCard || !day19PotionCanvas) return;
+    const rect = day19StageCard.getBoundingClientRect();
+    const w = Math.max(240, rect.width || 340);
+    const h = Math.max(260, rect.height || 360);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    day19PotionCanvas.width = Math.round(w * dpr);
+    day19PotionCanvas.height = Math.round(h * dpr);
+  }
+
+  function spawnDay19Sparkles(cx, cy, count = 18) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1 + Math.random() * 2.8;
+      day19Sparkles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.1,
+        r: 2 + Math.random() * 3.5,
+        life: 1,
+        decay: 0.018 + Math.random() * 0.015,
+      });
+    }
+  }
+
+  function playDay19PotionChime(finalStep = false) {
+    if (!day19SoundEnabled) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const notes = finalStep ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 783.99, 987.77];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.08 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + 0.48);
+      });
+    } catch { }
+  }
+
+  function showDay19Toast(title, desc) {
+    if (!day19StageToast || !day19ToastTitle || !day19ToastDesc) return;
+    day19ToastTitle.textContent = title;
+    day19ToastDesc.textContent = desc;
+    day19StageToast.classList.remove('visible');
+    void day19StageToast.offsetWidth;
+    day19StageToast.classList.add('visible');
+    clearTimeout(day19ToastTimer);
+    day19ToastTimer = setTimeout(() => {
+      if (day19StageToast) day19StageToast.classList.remove('visible');
+    }, 3400);
+  }
+
+  function drawDay19PenguinPair(c, flaskCx, flaskBaseY, scale, breathe) {
+    const drawMiniPenguin = (cx, isFemale) => {
+      c.save();
+      c.translate(cx, flaskBaseY - 4 * scale + breathe);
+      c.scale(scale, scale);
+
+      c.fillStyle = '#1f2937';
+      c.beginPath();
+      c.ellipse(0, -34, 24, 32, 0, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#fff9f0';
+      c.beginPath();
+      c.ellipse(isFemale ? -2 : 2, -30, 16, 22, 0, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#1f2937';
+      c.beginPath();
+      c.arc(0, -68, 19, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#fff9f0';
+      c.beginPath();
+      c.ellipse(isFemale ? -2 : 2, -65, 13, 12, 0, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = '#111827';
+      c.lineWidth = 2.2;
+      c.lineCap = 'round';
+      [-6, 6].forEach((ox) => {
+        c.beginPath();
+        c.arc(ox + (isFemale ? -2 : 2), -68, 3.2, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+      });
+
+      c.fillStyle = 'rgba(251, 113, 133, 0.52)';
+      c.beginPath();
+      c.arc(-9 + (isFemale ? -2 : 2), -62, 3.5, 0, Math.PI * 2);
+      c.arc(9 + (isFemale ? -2 : 2), -62, 3.5, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#fb923c';
+      c.beginPath();
+      c.moveTo(-4 + (isFemale ? -2 : 2), -63);
+      c.lineTo(4 + (isFemale ? -2 : 2), -63);
+      c.lineTo(0 + (isFemale ? -2 : 2), -58);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = isFemale ? '#15803d' : '#1d4ed8';
+      drawDay18RoundRect(c, -16, -54, 32, 9, 4);
+      c.fill();
+      c.fillStyle = isFemale ? '#e2e8f0' : '#b91c1c';
+      c.fillRect(-9, -54, 6, 9);
+      c.fillRect(3, -54, 6, 9);
+      c.fillStyle = isFemale ? '#166534' : '#1e3a8a';
+      drawDay18RoundRect(c, isFemale ? 4 : -11, -48, 8, 18, 3);
+      c.fill();
+
+      if (isFemale) {
+        c.fillStyle = '#10b981';
+        c.beginPath();
+        c.ellipse(6, -86, 6, 4, -0.3, 0, Math.PI * 2);
+        c.ellipse(15, -84, 6, 4, 0.3, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#34d399';
+        c.beginPath();
+        c.arc(10.5, -85, 2.5, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      c.fillStyle = '#334155';
+      c.beginPath();
+      c.ellipse(isFemale ? -20 : 20, -35, 11, 6, isFemale ? -0.35 : 0.35, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#f59e0b';
+      c.beginPath();
+      c.ellipse(-8, -2, 7, 3.5, 0, 0, Math.PI * 2);
+      c.ellipse(8, -2, 7, 3.5, 0, 0, Math.PI * 2);
+      c.fill();
+
+      c.restore();
+    };
+
+    drawMiniPenguin(flaskCx - 54 * scale, false);
+    drawMiniPenguin(flaskCx + 54 * scale, true);
+  }
+
+  function drawDay19PotionScene(c, w, h, timeMs) {
+    const skyGrad = c.createLinearGradient(0, 0, 0, h);
+    skyGrad.addColorStop(0, '#070c22');
+    skyGrad.addColorStop(0.56, '#141d46');
+    skyGrad.addColorStop(1, '#091026');
+    c.fillStyle = skyGrad;
+    c.fillRect(0, 0, w, h);
+
+    day18SceneStars.forEach((st, idx) => {
+      const a = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(timeMs * 0.002 + st.phase + idx));
+      c.fillStyle = idx % 3 === 0 ? `rgba(254, 240, 138, ${a})` : `rgba(255, 250, 240, ${a})`;
+      c.beginPath();
+      c.arc(st.x * w, st.y * h * 0.68, st.r, 0, Math.PI * 2);
+      c.fill();
+    });
+
+    drawDay18SkyConstellationHeart(c, w * 0.5, h * 0.16, Math.min(w, h) / 420, 0.55 + day19FillProgress * 0.45);
+
+    const groundY = h * 0.84;
+    const snowGrad = c.createLinearGradient(0, groundY - 12, 0, h);
+    snowGrad.addColorStop(0, '#e2e8f0');
+    snowGrad.addColorStop(1, '#94a3b8');
+    c.fillStyle = snowGrad;
+    c.beginPath();
+    c.moveTo(0, groundY);
+    c.quadraticCurveTo(w * 0.5, groundY - 16, w, groundY);
+    c.lineTo(w, h);
+    c.lineTo(0, h);
+    c.closePath();
+    c.fill();
+
+    const flaskCx = w * 0.5;
+    const flaskBottomY = groundY + 4;
+    const scale = Math.min(w, h) / 360;
+    const flaskW = 68 * scale;
+    const flaskH = 148 * scale;
+    const flaskTopY = flaskBottomY - flaskH;
+
+    const glowR = (80 + day19FillProgress * 85) * scale;
+    const halo = c.createRadialGradient(flaskCx, flaskBottomY - flaskH * 0.42, 8, flaskCx, flaskBottomY - flaskH * 0.42, glowR);
+    halo.addColorStop(0, `rgba(254, 240, 138, ${0.24 + day19FillProgress * 0.45})`);
+    halo.addColorStop(0.6, `rgba(245, 158, 11, ${0.08 + day19FillProgress * 0.2})`);
+    halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    c.fillStyle = halo;
+    c.beginPath();
+    c.arc(flaskCx, flaskBottomY - flaskH * 0.42, glowR, 0, Math.PI * 2);
+    c.fill();
+
+    const traceBottlePath = () => {
+      c.beginPath();
+      c.moveTo(flaskCx - flaskW * 0.26, flaskTopY);
+      c.lineTo(flaskCx + flaskW * 0.26, flaskTopY);
+      c.lineTo(flaskCx + flaskW * 0.26, flaskTopY + flaskH * 0.22);
+      c.bezierCurveTo(
+        flaskCx + flaskW * 0.65,
+        flaskTopY + flaskH * 0.38,
+        flaskCx + flaskW * 0.62,
+        flaskBottomY - flaskH * 0.08,
+        flaskCx + flaskW * 0.4,
+        flaskBottomY
+      );
+      c.lineTo(flaskCx - flaskW * 0.4, flaskBottomY);
+      c.bezierCurveTo(
+        flaskCx - flaskW * 0.62,
+        flaskBottomY - flaskH * 0.08,
+        flaskCx - flaskW * 0.65,
+        flaskTopY + flaskH * 0.38,
+        flaskCx - flaskW * 0.26,
+        flaskTopY + flaskH * 0.22
+      );
+      c.closePath();
+    };
+
+    c.save();
+    traceBottlePath();
+    c.fillStyle = 'rgba(255, 250, 240, 0.12)';
+    c.fill();
+    c.clip();
+
+    const fillRatio = Math.max(0.02, day19FillProgress);
+    const liquidTop = flaskBottomY - (flaskH * 0.78) * fillRatio;
+    const waveAmp = day19FillProgress > 0.02 ? 3.5 * scale : 1;
+    const liqGrad = c.createLinearGradient(flaskCx, liquidTop, flaskCx, flaskBottomY);
+    liqGrad.addColorStop(0, '#fef08a');
+    liqGrad.addColorStop(0.55, '#f59e0b');
+    liqGrad.addColorStop(1, '#b45309');
+    c.fillStyle = liqGrad;
+    c.beginPath();
+    c.moveTo(flaskCx - flaskW, flaskBottomY + 10);
+    c.lineTo(flaskCx - flaskW, liquidTop);
+    for (let x = -flaskW; x <= flaskW; x += 6) {
+      const waveY = liquidTop + Math.sin(timeMs * 0.005 + x * 0.09) * waveAmp;
+      c.lineTo(flaskCx + x, waveY);
+    }
+    c.lineTo(flaskCx + flaskW, flaskBottomY + 10);
+    c.closePath();
+    c.fill();
+
+    if (day19FillProgress > 0.05) {
+      day19Bubbles.forEach((b) => {
+        b.y -= b.speed;
+        if (b.y < 0) b.y = 1;
+        const by = liquidTop + (flaskBottomY - liquidTop) * b.y;
+        const bx = flaskCx + b.xOff * flaskW * 0.65;
+        c.fillStyle = 'rgba(255, 251, 235, 0.7)';
+        c.beginPath();
+        c.arc(bx, by, b.r * scale * 0.75, 0, Math.PI * 2);
+        c.fill();
+      });
+    }
+    c.restore();
+
+    traceBottlePath();
+    c.strokeStyle = 'rgba(254, 240, 138, 0.88)';
+    c.lineWidth = 2.4;
+    c.stroke();
+
+    c.fillStyle = '#a16207';
+    drawDay18RoundRect(c, flaskCx - flaskW * 0.23, flaskTopY - 14 * scale, flaskW * 0.46, 16 * scale, 4);
+    c.fill();
+    c.strokeStyle = '#fde68a';
+    c.lineWidth = 1.4;
+    c.stroke();
+
+    c.fillStyle = '#fef3c7';
+    drawDay18RoundRect(c, flaskCx - flaskW * 0.34, flaskBottomY - flaskH * 0.38, flaskW * 0.68, 28 * scale, 6);
+    c.fill();
+    c.strokeStyle = '#d97706';
+    c.lineWidth = 1.4;
+    c.stroke();
+    c.fillStyle = '#78350f';
+    c.font = `bold ${Math.round(8.5 * scale)}px "Cinzel", Georgia, serif`;
+    c.textAlign = 'center';
+    c.fillText('FELIX', flaskCx, flaskBottomY - flaskH * 0.38 + 12 * scale);
+    c.fillText('FELICIS', flaskCx, flaskBottomY - flaskH * 0.38 + 22 * scale);
+
+    const dropPositions = [
+      { dx: -95, dy: -96 },
+      { dx: -68, dy: -138 },
+      { dx: 68, dy: -138 },
+      { dx: 95, dy: -96 },
+      { dx: 105, dy: -50 },
+      { dx: -105, dy: -50 },
+    ];
+    dropPositions.forEach((pos, idx) => {
+      const lit = idx < day19Drops.length;
+      const px = flaskCx + pos.dx * scale;
+      const py = flaskBottomY + pos.dy * scale + Math.sin(timeMs * 0.0025 + idx) * 3;
+      c.save();
+      c.translate(px, py);
+      c.fillStyle = lit ? '#fde047' : 'rgba(255, 255, 255, 0.14)';
+      c.strokeStyle = lit ? '#fef9c3' : 'rgba(246, 207, 110, 0.45)';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(0, -11 * scale);
+      c.quadraticCurveTo(9 * scale, 2 * scale, 0, 10 * scale);
+      c.quadraticCurveTo(-9 * scale, 2 * scale, 0, -11 * scale);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.restore();
+    });
+
+    const breathe = Math.sin(timeMs * 0.003) * 2.2;
+    drawDay19PenguinPair(c, flaskCx, flaskBottomY, scale, breathe);
+
+    day19Sparkles = day19Sparkles.filter((sp) => sp.life > 0);
+    for (const sp of day19Sparkles) {
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= sp.decay;
+      c.save();
+      c.globalAlpha = Math.max(0, sp.life);
+      c.fillStyle = '#fef08a';
+      c.beginPath();
+      c.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+  }
+
+  function day19Loop(timeMs) {
+    if (!day19IsActive) return;
+    if (day19PotionCanvas) {
+      const c = day19PotionCanvas.getContext('2d');
+      if (c) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = day19PotionCanvas.width / dpr;
+        const h = day19PotionCanvas.height / dpr;
+        day19FillProgress += (day19TargetFillProgress - day19FillProgress) * 0.08;
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.clearRect(0, 0, w, h);
+        drawDay19PotionScene(c, w, h, timeMs || 0);
+      }
+    }
+    day19PotionRafId = requestAnimationFrame(day19Loop);
+  }
+
+  function updateDay19WhatsappLink() {
+    const herDropsText = day19Drops
+      .filter((d) => d.isHers)
+      .map((d) => `“${d.desc}”`)
+      .join(', ');
+    const lines = [
+      `🧪✨ Puerta 19 • Felix Felicis (${day19Drops.length}/6 gotas) 🐧${DAY18_HEART_EMOJI}`,
+      `¡Ya llené nuestra suerte líquida con ${day19Drops.length} gotitas de nuestra historia!`,
+    ];
+    if (herDropsText) {
+      lines.push(`Mis gotitas elegidas: ${herDropsText}`);
+    }
+    if (day19SelectedWaReply) {
+      lines.push(day19SelectedWaReply);
+    }
+    lines.push(`Hoy somos un equipo, mi amor ${DAY18_HEART_EMOJI}`);
+    day19ShareText = lines.join('\n');
+
+    if (day19BtnWhatsapp) {
+      const encoded = encodeDay18WhatsappTextWithEmojis(day19ShareText);
+      const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+      const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+      day19BtnWhatsapp.href = phoneClean
+        ? `${base}?phone=${phoneClean}&text=${encoded}`
+        : `${base}?text=${encoded}`;
+    }
+  }
+
+  function appendDay19Drop(dropObj) {
+    day19Drops.push(dropObj);
+    const count = day19Drops.length;
+    const pct = Math.round((count / 6) * 100);
+    day19TargetFillProgress = count / 6;
+
+    if (day19CounterText) day19CounterText.textContent = `${count}/6`;
+    if (day19PercentText) day19PercentText.textContent = `${pct}%`;
+    if (day19ProgressDots[count - 1]) {
+      day19ProgressDots[count - 1].classList.add('lit');
+    }
+
+    if (day19MemoriesSection && day19MemoriesList) {
+      day19MemoriesSection.classList.remove('hidden');
+      const card = document.createElement('div');
+      card.className = `day19-memory-card${dropObj.isHers ? ' is-hers' : ''}`;
+      const titleEl = document.createElement('div');
+      titleEl.className = 'day19-memory-title';
+      titleEl.textContent = dropObj.title;
+      const descEl = document.createElement('div');
+      descEl.className = 'day19-memory-desc';
+      descEl.textContent = dropObj.desc;
+      card.appendChild(titleEl);
+      card.appendChild(descEl);
+      day19MemoriesList.appendChild(card);
+    }
+
+    if (day19StageCard) {
+      const rect = day19StageCard.getBoundingClientRect();
+      spawnDay19Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.48, count === 6 ? 34 : 18);
+    }
+    showDay19Toast(dropObj.title, dropObj.desc);
+    playDay19PotionChime(count === 6);
+
+    if (count < 3) {
+      if (day19BtnCharge) {
+        day19BtnCharge.classList.remove('hidden');
+        day19BtnCharge.textContent = `Agregar mi gota ${count + 1}/3 ✨`;
+      }
+      if (day19HerDropsPanel) day19HerDropsPanel.classList.add('hidden');
+    } else if (count < 6) {
+      if (day19BtnCharge) day19BtnCharge.classList.add('hidden');
+      if (day19HerDropsPanel) day19HerDropsPanel.classList.remove('hidden');
+      if (day19HerDropCountLabel) {
+        day19HerDropCountLabel.textContent = `Gota ${count + 1} de 6`;
+      }
+      if (day19HerDropInput) {
+        day19HerDropInput.value = '';
+        day19HerDropInput.placeholder = DAY19_DEFAULT_HER_DROPS[count - 3] || 'Escribe tu recuerdo favorito...';
+      }
+    } else {
+      day19IsCompleted = true;
+      if (day19HerDropsPanel) day19HerDropsPanel.classList.add('hidden');
+      if (day19BtnCharge) {
+        day19BtnCharge.classList.remove('hidden');
+        day19BtnCharge.textContent = `¡Felix Felicis Completa! ${DAY18_HEART_EMOJI}✨`;
+      }
+      if (day19StageCard) day19StageCard.classList.add('charged');
+      updateDay19WhatsappLink();
+      clearTimeout(day19RevealTimer);
+      day19RevealTimer = setTimeout(() => {
+        if (!day19IsActive || !day19FinalCard) return;
+        day19FinalCard.classList.remove('hidden', 'final-card-anim');
+        void day19FinalCard.offsetWidth;
+        day19FinalCard.classList.add('final-card-anim');
+        day19FinalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 450);
+    }
+    updateDay19WhatsappLink();
+  }
+
+  function advanceDay19Drop() {
+    if (!day19IsActive) return;
+    if (day19Drops.length < 3) {
+      appendDay19Drop(DAY19_HIS_DROPS[day19Drops.length]);
+    } else if (day19Drops.length < 6) {
+      const idx = day19Drops.length - 3;
+      const customVal = day19HerDropInput ? day19HerDropInput.value.trim() : '';
+      const chosenDesc = customVal || DAY19_DEFAULT_HER_DROPS[idx] || 'Un recuerdo bonito juntos';
+      appendDay19Drop({
+        title: `${day19Drops.length + 1}. Tu Gota Especial`,
+        desc: chosenDesc,
+        isHers: true,
+      });
+    } else {
+      if (day19StageCard) {
+        const rect = day19StageCard.getBoundingClientRect();
+        spawnDay19Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.48, 22);
+      }
+      showDay19Toast('Poción Lista ✨', `Hoy somos un equipo, mi amor ${DAY18_HEART_EMOJI}`);
+      playDay19PotionChime(false);
+    }
+  }
+
+  async function downloadDay19OfficialPostal() {
+    try {
+      playDay19PotionChime(false);
+      const photoImg = await loadSafeCanvasImage('img/puerta19-felix.jpg', 'img/puerta19-felix.jpg');
+      const post = document.createElement('canvas');
+      post.width = 864;
+      post.height = 1152;
+      const pCtx = post.getContext('2d');
+      if (!pCtx) return;
+
+      if (photoImg && photoImg.naturalWidth > 0) {
+        pCtx.drawImage(photoImg, 0, 0, 864, 1152);
+      } else {
+        drawDay19PotionScene(pCtx, 864, 1152, 0);
+      }
+
+      const exported = await exportDay18PostalCanvasToPng(post);
+      const link = document.createElement('a');
+      link.download = 'Postal_Oficial_Dia19_Felix_Felicis_PS.png';
+      link.href = exported.url;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (exported.isObjectUrl) {
+        setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+      }
+      if (day19StatusFeedback) {
+        day19StatusFeedback.textContent = `¡Postal Día 19 descargada! ${DAY18_HEART_EMOJI}🖼️`;
+        day19StatusFeedback.classList.remove('hidden');
+      }
+    } catch {
+      if (day19StatusFeedback) {
+        day19StatusFeedback.textContent = 'No se pudo descargar el PNG en este entorno.';
+        day19StatusFeedback.classList.remove('hidden');
+      }
+    }
+  }
+
+  function resetDay19FelixState() {
+    day19Drops = [];
+    day19FillProgress = 0;
+    day19TargetFillProgress = 0;
+    day19IsCompleted = false;
+    day19Sparkles = [];
+    clearTimeout(day19ToastTimer);
+    clearTimeout(day19RevealTimer);
+
+    if (day19StageToast) day19StageToast.classList.remove('visible');
+    if (day19CounterText) day19CounterText.textContent = '0/6';
+    if (day19PercentText) day19PercentText.textContent = '0%';
+    day19ProgressDots.forEach((d) => d.classList.remove('lit'));
+    if (day19StageCard) day19StageCard.classList.remove('charged');
+    if (day19BtnCharge) {
+      day19BtnCharge.classList.remove('hidden');
+      day19BtnCharge.textContent = 'Agregar mi gota 1/3 ✨';
+    }
+    if (day19HerDropsPanel) day19HerDropsPanel.classList.add('hidden');
+    if (day19HerDropInput) day19HerDropInput.value = '';
+    if (day19MemoriesList) day19MemoriesList.innerHTML = '';
+    if (day19MemoriesSection) day19MemoriesSection.classList.add('hidden');
+    if (day19FinalCard) {
+      day19FinalCard.classList.add('hidden');
+      day19FinalCard.classList.remove('final-card-anim');
+    }
+    if (day19StatusFeedback) {
+      day19StatusFeedback.textContent = '';
+      day19StatusFeedback.classList.add('hidden');
+    }
+    updateDay19WhatsappLink();
+  }
+
+  function openDay19FelixView() {
+    stopDay19Loops();
+    day19IsActive = true;
+    resetDay19FelixState();
+    try {
+      playSongForDay(19);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+
+    updateDay19Countdown();
+    day19CountdownInterval = setInterval(updateDay19Countdown, 1000);
+
+    requestAnimationFrame(() => {
+      if (!day19IsActive) return;
+      initDay19BgStars();
+      syncDay19CanvasSize();
+      day19BgStarsRafId = requestAnimationFrame(animateDay19BgStars);
+      day19PotionRafId = requestAnimationFrame(day19Loop);
+    });
+  }
+
+  if (day19BtnCharge) day19BtnCharge.addEventListener('click', advanceDay19Drop);
+  if (day19BtnAddHerDrop) day19BtnAddHerDrop.addEventListener('click', advanceDay19Drop);
+  if (day19StageCard) day19StageCard.addEventListener('click', advanceDay19Drop);
+  if (day19HerDropInput) {
+    day19HerDropInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        advanceDay19Drop();
+      }
+    });
+  }
+  if (day19BtnSound) {
+    day19BtnSound.addEventListener('click', (e) => {
+      e.stopPropagation();
+      day19SoundEnabled = !day19SoundEnabled;
+      day19BtnSound.textContent = day19SoundEnabled ? '🔔' : '🔕';
+    });
+  }
+  day19WaChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      day19WaChips.forEach((c) => c.classList.remove('is-selected'));
+      chip.classList.add('is-selected');
+      day19SelectedWaReply = chip.dataset.msg || '';
+      playDay19PotionChime(false);
+      updateDay19WhatsappLink();
+    });
+  });
+  if (day19BtnDownloadPostcard) {
+    day19BtnDownloadPostcard.addEventListener('click', downloadDay19OfficialPostal);
+  }
+  if (day19BtnReplay) {
+    day19BtnReplay.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay19FelixState();
+    });
+  }
+  if (day19FsResetBtn) {
+    day19FsResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay19FelixState();
+    });
+  }
+  if (day19FsBackBtn) {
+    day19FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
+
+  // ===================== PUERTA 20: LA BUFANDA COMPARTIDA EN EL AMANECER =====================
+  const DAY20_PROMISES = [
+    {
+      title: '🌅 1. La calma después del vernos',
+      desc: 'Después de los nervios y el encuentro de ayer, hoy toca respirar en paz y guardar ese abrazo en el alma.',
+    },
+    {
+      title: '✨ 2. Luz suave sobre nuestro camino',
+      desc: 'Cada rayo de este amanecer recuerda que incluso los días largos se vuelven cálidos cuando los compartimos.',
+    },
+    {
+      title: '🧣 3. Nuestra bufanda compartida',
+      desc: 'Un pedacito tuyo y un pedacito mío entrelazados: si hace frío afuera, yo soy tu abrigo y tú eres mi paz.',
+    },
+    {
+      title: '💛 4. Equipo en lo simple y en lo grande',
+      desc: 'No necesito días perfectos para amarte mejor: quiero cuidarte bonito cada mañana que venga.',
+    },
+    {
+      title: '🌹 5. No soltarte la mano, P + S',
+      desc: 'Seguir cuidándote, no soltarte la mano y seguir eligiéndote hoy y todas las mañanas que faltan.',
+    },
+  ];
+
+  let day20IsActive = false;
+  let day20StepCount = 0;
+  let day20DawnProgress = 0;
+  let day20TargetDawnProgress = 0;
+  let day20IsCompleted = false;
+  let day20SoundEnabled = true;
+  let day20ShareText = '';
+  let day20BgStars = [];
+  let day20Sparkles = [];
+  let day20ToastTimer = null;
+  let day20RevealTimer = null;
+  let day20BgStarsRafId = null;
+  let day20DawnRafId = null;
+
+  function stopDay20Loops() {
+    day20IsActive = false;
+    if (day20BgStarsRafId) {
+      cancelAnimationFrame(day20BgStarsRafId);
+      day20BgStarsRafId = null;
+    }
+    if (day20DawnRafId) {
+      cancelAnimationFrame(day20DawnRafId);
+      day20DawnRafId = null;
+    }
+    if (day20ToastTimer) {
+      clearTimeout(day20ToastTimer);
+      day20ToastTimer = null;
+    }
+    if (day20RevealTimer) {
+      clearTimeout(day20RevealTimer);
+      day20RevealTimer = null;
+    }
+  }
+
+  function initDay20BgStars() {
+    if (!day20BgStarsCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth || 360;
+    const h = window.innerHeight || 640;
+    day20BgStarsCanvas.width = w * dpr;
+    day20BgStarsCanvas.height = h * dpr;
+    day20BgStarsCanvas.style.width = `${w}px`;
+    day20BgStarsCanvas.style.height = `${h}px`;
+    day20BgStars = Array.from({ length: 54 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.8 + Math.random() * 1.5,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.014 + Math.random() * 0.025,
+    }));
+  }
+
+  function animateDay20BgStars() {
+    if (!day20IsActive || !day20BgStarsCanvas) return;
+    const c = day20BgStarsCanvas.getContext('2d');
+    if (c) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth || 360;
+      const h = window.innerHeight || 640;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      const fade = Math.max(0.25, 1 - day20DawnProgress * 0.55);
+      for (const s of day20BgStars) {
+        s.phase += s.speed;
+        const a = fade * (0.2 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase)));
+        c.fillStyle = `rgba(255, 245, 224, ${a})`;
+        c.beginPath();
+        c.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    day20BgStarsRafId = requestAnimationFrame(animateDay20BgStars);
+  }
+
+  function syncDay20CanvasSize() {
+    if (!day20StageCard || !day20DawnCanvas) return;
+    const rect = day20StageCard.getBoundingClientRect();
+    const w = Math.max(240, rect.width || 340);
+    const h = Math.max(260, rect.height || 360);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    day20DawnCanvas.width = Math.round(w * dpr);
+    day20DawnCanvas.height = Math.round(h * dpr);
+  }
+
+  function spawnDay20Sparkles(cx, cy, count = 18) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.9 + Math.random() * 2.5;
+      day20Sparkles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.9,
+        r: 2 + Math.random() * 3.2,
+        life: 1,
+        decay: 0.017 + Math.random() * 0.015,
+      });
+    }
+  }
+
+  function showDay20Toast(title, desc) {
+    if (!day20StageToast || !day20ToastTitle || !day20ToastDesc) return;
+    day20ToastTitle.textContent = title;
+    day20ToastDesc.textContent = desc;
+    day20StageToast.classList.remove('visible');
+    void day20StageToast.offsetWidth;
+    day20StageToast.classList.add('visible');
+    clearTimeout(day20ToastTimer);
+    day20ToastTimer = setTimeout(() => {
+      if (day20StageToast) day20StageToast.classList.remove('visible');
+    }, 3400);
+  }
+
+  function drawDay20DawnScene(c, w, h, timeMs) {
+    const p = day20DawnProgress;
+    const lerp = (a, b) => Math.round(a + (b - a) * p);
+    const topRgb = `rgb(${lerp(13, 74)}, ${lerp(18, 61)}, ${lerp(43, 122)})`;
+    const midRgb = `rgb(${lerp(42, 194)}, ${lerp(29, 108)}, ${lerp(61, 126)})`;
+    const horRgb = `rgb(${lerp(59, 253)}, ${lerp(30, 186)}, ${lerp(46, 116)})`;
+
+    const skyGrad = c.createLinearGradient(0, 0, 0, h * 0.72);
+    skyGrad.addColorStop(0, topRgb);
+    skyGrad.addColorStop(0.58, midRgb);
+    skyGrad.addColorStop(1, horRgb);
+    c.fillStyle = skyGrad;
+    c.fillRect(0, 0, w, h);
+
+    const sunX = w * 0.66;
+    const sunY = h * (0.64 - p * 0.16);
+    const sunR = Math.min(w, h) * (0.08 + p * 0.04);
+    const sunGlow = c.createRadialGradient(sunX, sunY, 4, sunX, sunY, sunR * 4.2);
+    sunGlow.addColorStop(0, `rgba(254, 249, 195, ${0.25 + p * 0.7})`);
+    sunGlow.addColorStop(0.35, `rgba(253, 186, 116, ${0.15 + p * 0.45})`);
+    sunGlow.addColorStop(1, 'rgba(251, 113, 133, 0)');
+    c.fillStyle = sunGlow;
+    c.beginPath();
+    c.arc(sunX, sunY, sunR * 4.2, 0, Math.PI * 2);
+    c.fill();
+
+    if (p > 0.05) {
+      c.fillStyle = `rgba(254, 240, 138, ${Math.min(1, p * 1.15)})`;
+      c.beginPath();
+      c.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    drawDay18SkyConstellationHeart(c, w * 0.5, h * 0.2, Math.min(w, h) / 430, 0.35 + p * 0.6);
+
+    const mtnY = h * 0.62;
+    c.fillStyle = p > 0.5 ? '#5b5675' : '#26294a';
+    c.beginPath();
+    c.moveTo(0, mtnY);
+    c.lineTo(w * 0.2, mtnY - h * 0.16);
+    c.lineTo(w * 0.42, mtnY - h * 0.04);
+    c.lineTo(w * 0.68, mtnY - h * 0.19);
+    c.lineTo(w * 0.88, mtnY - h * 0.07);
+    c.lineTo(w, mtnY - h * 0.14);
+    c.lineTo(w, h);
+    c.lineTo(0, h);
+    c.closePath();
+    c.fill();
+
+    const groundY = h * 0.68;
+    const snowGrad = c.createLinearGradient(0, groundY, 0, h);
+    snowGrad.addColorStop(0, p > 0.5 ? '#fff1f2' : '#dbeafe');
+    snowGrad.addColorStop(1, p > 0.5 ? '#e2d5dc' : '#94a3b8');
+    c.fillStyle = snowGrad;
+    c.beginPath();
+    c.moveTo(0, groundY);
+    c.quadraticCurveTo(w * 0.5, groundY - 12, w, groundY);
+    c.lineTo(w, h);
+    c.lineTo(0, h);
+    c.closePath();
+    c.fill();
+
+    drawDay18SnowPine(c, w * 0.1, groundY + 6, w / 390);
+    drawDay18SnowPine(c, w * 0.9, groundY + 8, w / 390);
+
+    const scale = Math.min(w, h) / 360;
+    const benchCx = w * 0.5;
+    const benchY = h * 0.8;
+    c.fillStyle = '#7c4a2d';
+    drawDay18RoundRect(c, benchCx - 115 * scale, benchY, 230 * scale, 12 * scale, 4);
+    c.fill();
+    c.fillStyle = '#5c341d';
+    c.fillRect(benchCx - 92 * scale, benchY + 12 * scale, 14 * scale, 22 * scale);
+    c.fillRect(benchCx + 78 * scale, benchY + 12 * scale, 14 * scale, 22 * scale);
+
+    const sway = Math.sin(timeMs * 0.0024) * 1.8;
+    const drawBenchPenguin = (cx, isFemale) => {
+      c.save();
+      c.translate(cx, benchY + 2 * scale);
+      c.rotate((isFemale ? -0.04 : 0.04) + sway * 0.004);
+      c.scale(scale, scale);
+
+      c.fillStyle = '#1f2937';
+      c.beginPath();
+      c.ellipse(0, -34, 24, 34, 0, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#fff9f0';
+      c.beginPath();
+      c.ellipse(isFemale ? -3 : 3, -30, 16, 23, 0, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#1f2937';
+      c.beginPath();
+      c.arc(isFemale ? -2 : 2, -68, 19, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#fff9f0';
+      c.beginPath();
+      c.ellipse(isFemale ? -4 : 4, -66, 13, 12, 0, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = '#111827';
+      c.lineWidth = 2.2;
+      c.lineCap = 'round';
+      [-5, 5].forEach((ox) => {
+        c.beginPath();
+        c.arc(ox + (isFemale ? -4 : 4), -68, 3, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+      });
+
+      c.fillStyle = 'rgba(251, 113, 133, 0.56)';
+      c.beginPath();
+      c.arc((isFemale ? -4 : 4) - 8, -62, 3.2, 0, Math.PI * 2);
+      c.arc((isFemale ? -4 : 4) + 8, -62, 3.2, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#fb923c';
+      c.beginPath();
+      c.moveTo((isFemale ? -4 : 4) - 4, -63);
+      c.lineTo((isFemale ? -4 : 4) + 4, -63);
+      c.lineTo(isFemale ? -4 : 4, -58);
+      c.closePath();
+      c.fill();
+
+      if (isFemale) {
+        c.fillStyle = '#10b981';
+        c.beginPath();
+        c.ellipse(2, -86, 6, 4, -0.3, 0, Math.PI * 2);
+        c.ellipse(11, -84, 6, 4, 0.3, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    };
+
+    const leftX = benchCx - 24 * scale;
+    const rightX = benchCx + 24 * scale;
+    drawBenchPenguin(leftX, false);
+    drawBenchPenguin(rightX, true);
+
+    c.save();
+    const scarfY = benchY - 49 * scale;
+    const scarfGrad = c.createLinearGradient(leftX - 18 * scale, scarfY, rightX + 18 * scale, scarfY);
+    scarfGrad.addColorStop(0, '#1d4ed8');
+    scarfGrad.addColorStop(0.28, '#b91c1c');
+    scarfGrad.addColorStop(0.5, '#f6cf6e');
+    scarfGrad.addColorStop(0.72, '#15803d');
+    scarfGrad.addColorStop(1, '#e2e8f0');
+    c.fillStyle = scarfGrad;
+    drawDay18RoundRect(c, leftX - 19 * scale, scarfY, (rightX - leftX) + 38 * scale, 10 * scale, 5);
+    c.fill();
+    c.fillStyle = '#1d4ed8';
+    drawDay18RoundRect(c, leftX - 12 * scale, scarfY + 8 * scale, 9 * scale, 18 * scale, 3);
+    c.fill();
+    c.fillStyle = '#15803d';
+    drawDay18RoundRect(c, rightX + 4 * scale, scarfY + 8 * scale, 9 * scale, 18 * scale, 3);
+    c.fill();
+    c.restore();
+
+    const lanX = benchCx - 86 * scale;
+    c.fillStyle = '#f59e0b';
+    drawDay18RoundRect(c, lanX - 9 * scale, benchY - 22 * scale, 18 * scale, 22 * scale, 3);
+    c.fill();
+    c.fillStyle = '#451a03';
+    c.fillRect(lanX - 11 * scale, benchY - 24 * scale, 22 * scale, 3 * scale);
+
+    [benchCx + 76 * scale, benchCx + 94 * scale].forEach((tx) => {
+      c.fillStyle = '#fffaf0';
+      drawDay18RoundRect(c, tx - 6 * scale, benchY - 12 * scale, 12 * scale, 12 * scale, 3);
+      c.fill();
+    });
+
+    day20Sparkles = day20Sparkles.filter((sp) => sp.life > 0);
+    for (const sp of day20Sparkles) {
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= sp.decay;
+      c.save();
+      c.globalAlpha = Math.max(0, sp.life);
+      c.fillStyle = '#fef08a';
+      c.beginPath();
+      c.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+  }
+
+  function day20Loop(timeMs) {
+    if (!day20IsActive) return;
+    if (day20DawnCanvas) {
+      const c = day20DawnCanvas.getContext('2d');
+      if (c) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = day20DawnCanvas.width / dpr;
+        const h = day20DawnCanvas.height / dpr;
+        day20DawnProgress += (day20TargetDawnProgress - day20DawnProgress) * 0.08;
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.clearRect(0, 0, w, h);
+        drawDay20DawnScene(c, w, h, timeMs || 0);
+      }
+    }
+    day20DawnRafId = requestAnimationFrame(day20Loop);
+  }
+
+  function updateDay20WhatsappLink() {
+    const lines = [
+      `🌅🧣 Puerta 20 • La Bufanda Compartida en el Amanecer (P + S) 🐧${DAY18_HEART_EMOJI}`,
+      '¡Encendí todo el amanecer del Domingo 20 de diciembre y leí nuestras 5 promesas suaves!',
+      'Hoy y cada mañana, somos un equipo: seguir cuidándote, no soltarte la mano y seguir eligiéndote.',
+      `¡Te pingui-amo muchísimo! ${DAY18_HEART_EMOJI}`,
+    ];
+    day20ShareText = lines.join('\n');
+    if (day20BtnWhatsapp) {
+      const encoded = encodeDay18WhatsappTextWithEmojis(day20ShareText);
+      const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+      const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+      day20BtnWhatsapp.href = phoneClean
+        ? `${base}?phone=${phoneClean}&text=${encoded}`
+        : `${base}?text=${encoded}`;
+    }
+  }
+
+  function advanceDay20Ray() {
+    if (!day20IsActive) return;
+    if (day20StepCount < DAY20_PROMISES.length) {
+      const promise = DAY20_PROMISES[day20StepCount];
+      day20StepCount++;
+      day20TargetDawnProgress = day20StepCount / DAY20_PROMISES.length;
+      if (day20CounterText) day20CounterText.textContent = `${day20StepCount}/5`;
+      if (day20DawnDots[day20StepCount - 1]) {
+        day20DawnDots[day20StepCount - 1].classList.add('lit');
+      }
+
+      if (day20PromisesSection && day20PromisesList) {
+        day20PromisesSection.classList.remove('hidden');
+        const card = document.createElement('div');
+        card.className = 'day20-promise-card';
+        const titleEl = document.createElement('div');
+        titleEl.className = 'day20-promise-title';
+        titleEl.textContent = promise.title;
+        const descEl = document.createElement('div');
+        descEl.className = 'day20-promise-desc';
+        descEl.textContent = promise.desc;
+        card.appendChild(titleEl);
+        card.appendChild(descEl);
+        day20PromisesList.appendChild(card);
+      }
+
+      if (day20StageCard) {
+        const rect = day20StageCard.getBoundingClientRect();
+        spawnDay20Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.45, day20StepCount === 5 ? 32 : 16);
+      }
+      showDay20Toast(promise.title, promise.desc);
+      if (day20SoundEnabled) playDay19PotionChime(day20StepCount === 5);
+
+      if (day20StepCount === DAY20_PROMISES.length) {
+        day20IsCompleted = true;
+        if (day20StageCard) day20StageCard.classList.add('completed');
+        const modalCardEl = dayModal ? dayModal.querySelector('.modal-card') : null;
+        if (modalCardEl) modalCardEl.classList.add('dawn-complete');
+        if (day20BtnNextRay) day20BtnNextRay.textContent = `¡Amanecer Completo! ${DAY18_HEART_EMOJI}🌅`;
+        updateDay20WhatsappLink();
+        clearTimeout(day20RevealTimer);
+        day20RevealTimer = setTimeout(() => {
+          if (!day20IsActive || !day20FinalSection) return;
+          day20FinalSection.classList.remove('hidden', 'final-reveal-anim');
+          void day20FinalSection.offsetWidth;
+          day20FinalSection.classList.add('final-reveal-anim');
+          day20FinalSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 450);
+      }
+    } else {
+      if (day20StageCard) {
+        const rect = day20StageCard.getBoundingClientRect();
+        spawnDay20Sparkles((rect.width || 320) * 0.5, (rect.height || 340) * 0.45, 22);
+      }
+      showDay20Toast('P + S • Domingo 20 🌅', `Hoy y cada mañana somos un equipo ${DAY18_HEART_EMOJI}`);
+      if (day20SoundEnabled) playDay19PotionChime(false);
+    }
+  }
+
+  async function downloadDay20OfficialPostal() {
+    try {
+      if (day20SoundEnabled) playDay19PotionChime(false);
+      const photoImg = await loadSafeCanvasImage('img/puerta20-amanecer.jpg', 'img/puerta20-amanecer.jpg');
+      const post = document.createElement('canvas');
+      post.width = 864;
+      post.height = 1152;
+      const pCtx = post.getContext('2d');
+      if (!pCtx) return;
+
+      if (photoImg && photoImg.naturalWidth > 0) {
+        pCtx.drawImage(photoImg, 0, 0, 864, 1152);
+      } else {
+        drawDay20DawnScene(pCtx, 864, 1152, 0);
+      }
+
+      const exported = await exportDay18PostalCanvasToPng(post);
+      const link = document.createElement('a');
+      link.download = 'Postal_Oficial_Dia20_Amanecer_PS.png';
+      link.href = exported.url;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (exported.isObjectUrl) {
+        setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+      }
+      if (day20StatusFeedback) {
+        day20StatusFeedback.textContent = `¡Postal Domingo 20 descargada! ${DAY18_HEART_EMOJI}🖼️`;
+        day20StatusFeedback.classList.remove('hidden');
+      }
+    } catch {
+      if (day20StatusFeedback) {
+        day20StatusFeedback.textContent = 'No se pudo descargar el PNG en este entorno.';
+        day20StatusFeedback.classList.remove('hidden');
+      }
+    }
+  }
+
+  function resetDay20DawnState() {
+    day20StepCount = 0;
+    day20DawnProgress = 0;
+    day20TargetDawnProgress = 0;
+    day20IsCompleted = false;
+    day20Sparkles = [];
+    clearTimeout(day20ToastTimer);
+    clearTimeout(day20RevealTimer);
+
+    const modalCardEl = dayModal ? dayModal.querySelector('.modal-card') : null;
+    if (modalCardEl) modalCardEl.classList.remove('dawn-complete');
+    if (day20StageToast) day20StageToast.classList.remove('visible');
+    if (day20CounterText) day20CounterText.textContent = '0/5';
+    day20DawnDots.forEach((d) => d.classList.remove('lit'));
+    if (day20StageCard) day20StageCard.classList.remove('completed');
+    if (day20BtnNextRay) day20BtnNextRay.textContent = 'Encender el amanecer 🌅✨';
+    if (day20PromisesList) day20PromisesList.innerHTML = '';
+    if (day20PromisesSection) day20PromisesSection.classList.add('hidden');
+    if (day20FinalSection) {
+      day20FinalSection.classList.add('hidden');
+      day20FinalSection.classList.remove('final-reveal-anim');
+    }
+    if (day20StatusFeedback) {
+      day20StatusFeedback.textContent = '';
+      day20StatusFeedback.classList.add('hidden');
+    }
+    if (
+      day20PostcardImg &&
+      window.DAY8_INLINE_ASSETS &&
+      window.DAY8_INLINE_ASSETS['img/puerta20-amanecer.jpg'] &&
+      window.location.protocol === 'file:'
+    ) {
+      day20PostcardImg.src = window.DAY8_INLINE_ASSETS['img/puerta20-amanecer.jpg'];
+    }
+    updateDay20WhatsappLink();
+  }
+
+  function openDay20DawnView() {
+    stopDay20Loops();
+    day20IsActive = true;
+    resetDay20DawnState();
+    try {
+      playSongForDay(20);
+    } catch { }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+
+    requestAnimationFrame(() => {
+      if (!day20IsActive) return;
+      initDay20BgStars();
+      syncDay20CanvasSize();
+      day20BgStarsRafId = requestAnimationFrame(animateDay20BgStars);
+      day20DawnRafId = requestAnimationFrame(day20Loop);
+    });
+  }
+
+  if (day20BtnNextRay) day20BtnNextRay.addEventListener('click', advanceDay20Ray);
+  if (day20StageCard) day20StageCard.addEventListener('click', advanceDay20Ray);
+  if (day20BtnSound) {
+    day20BtnSound.addEventListener('click', (e) => {
+      e.stopPropagation();
+      day20SoundEnabled = !day20SoundEnabled;
+      day20BtnSound.textContent = day20SoundEnabled ? '🔔' : '🔕';
+    });
+  }
+  if (day20BtnDownloadPostcard) {
+    day20BtnDownloadPostcard.addEventListener('click', downloadDay20OfficialPostal);
+  }
+  if (day20BtnReplay) {
+    day20BtnReplay.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay20DawnState();
+    });
+  }
+  if (day20FsResetBtn) {
+    day20FsResetBtn.addEventListener('click', () => {
+      playSparkleTap();
+      resetDay20DawnState();
+    });
+  }
+  if (day20FsBackBtn) {
+    day20FsBackBtn.addEventListener('click', () => {
+      playSparkleTap();
+      closeModal();
+    });
+  }
 
   function openDayModal(item) {
     activeModalDay = item.dia;
@@ -15193,6 +16569,8 @@
     const hasDay16LanternWishes = item.tema === 'lantern-wishes' || item.dia === 16;
     const hasDay17ErisedMirror = item.tema === 'erised-mirror' || item.dia === 17;
     const hasDay18StarMap = item.tema === 'star-map' || item.dia === 18;
+    const hasDay19Felix = item.tema === 'felix-felicis' || item.dia === 19;
+    const hasDay20Dawn = item.tema === 'shared-scarf-dawn' || item.dia === 20;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -15206,6 +16584,8 @@
     document.body.classList.toggle('modal-day16-open', hasDay16LanternWishes);
     document.body.classList.toggle('modal-day17-open', hasDay17ErisedMirror);
     document.body.classList.toggle('modal-day18-open', hasDay18StarMap);
+    document.body.classList.toggle('modal-day19-open', hasDay19Felix);
+    document.body.classList.toggle('modal-day20-open', hasDay20Dawn);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -15228,6 +16608,9 @@
       modalCardEl.classList.toggle('theme-day16-lantern', hasDay16LanternWishes);
       modalCardEl.classList.toggle('theme-day17-mirror', hasDay17ErisedMirror);
       modalCardEl.classList.toggle('theme-day18-map', hasDay18StarMap);
+      modalCardEl.classList.toggle('theme-day19-felix', hasDay19Felix);
+      modalCardEl.classList.toggle('theme-day20-dawn', hasDay20Dawn);
+      if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
     modalDayBadge.textContent = hasScrapbook
@@ -15247,13 +16630,55 @@
     if (day16LanternView) day16LanternView.classList.add('hidden');
     if (day17MirrorView) day17MirrorView.classList.add('hidden');
     if (day18MapView) day18MapView.classList.add('hidden');
+    if (day19FelixView) day19FelixView.classList.add('hidden');
+    if (day20DawnView) day20DawnView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
     if (!hasDay17ErisedMirror) stopDay17Loops();
     if (!hasDay18StarMap) stopDay18Loops();
+    if (!hasDay19Felix) stopDay19Loops();
+    if (!hasDay20Dawn) stopDay20Loops();
 
-    if (hasDay18StarMap && day18MapView) {
+    if (hasDay20Dawn && day20DawnView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day20DawnView.classList.remove('hidden');
+      openDay20DawnView();
+    } else if (hasDay19Felix && day19FelixView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day19FelixView.classList.remove('hidden');
+      openDay19FelixView();
+    } else if (hasDay18StarMap && day18MapView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -15646,14 +17071,18 @@
     if (day16LanternView) day16LanternView.classList.add('hidden');
     if (day17MirrorView) day17MirrorView.classList.add('hidden');
     if (day18MapView) day18MapView.classList.add('hidden');
+    if (day19FelixView) day19FelixView.classList.add('hidden');
+    if (day20DawnView) day20DawnView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
     stopDay17Loops();
     stopDay18Loops();
+    stopDay19Loops();
+    stopDay20Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -15697,6 +17126,8 @@
       'modal-day16-open',
       'modal-day17-open',
       'modal-day18-open',
+      'modal-day19-open',
+      'modal-day20-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -15718,6 +17149,9 @@
         'theme-day16-lantern',
         'theme-day17-mirror',
         'theme-day18-map',
+        'theme-day19-felix',
+        'theme-day20-dawn',
+        'dawn-complete',
         'is-vinyl-open'
       );
     }
@@ -19335,7 +20769,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261218r', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261220b', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -19703,6 +21137,30 @@
             link: '',
             especial: true,
             etiqueta: 'Mapa ⭐',
+          };
+        }
+        if (dia === 19) {
+          return {
+            dia: 19,
+            tema: 'felix-felicis',
+            titulo: 'Felix Felicis: Nuestra Suerte Líquida',
+            mensaje: '',
+            imagen: 'img/puerta19-felix.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Felix 🧪',
+          };
+        }
+        if (dia === 20) {
+          return {
+            dia: 20,
+            tema: 'shared-scarf-dawn',
+            titulo: 'La Bufanda Compartida en el Amanecer',
+            mensaje: '',
+            imagen: 'img/puerta20-amanecer.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Amanecer 🌅',
           };
         }
         return {
