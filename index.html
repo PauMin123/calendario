@@ -25,6 +25,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link rel="stylesheet" href="css/styles.css?v=20261218r" />
+  <link rel="stylesheet" href="css/styles.css?v=20261219a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261220a" />
 </head>
 
 <body>
@@ -4584,6 +4586,350 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 19: Felix Felicis: Nuestra Suerte Líquida (100dvh) -->
+      <div id="day19-felix-view" class="day19-felix-view day19-fullscreen hidden" aria-live="polite">
+        <canvas id="day19-bg-stars" class="day19-bg-stars" aria-hidden="true"></canvas>
+
+        <!-- Barra superior fija con botón para regresar al calendario -->
+        <header class="day19-fs-topbar">
+          <div class="day19-fs-brand">
+            <div class="day19-topbar-badge" aria-hidden="true">🧪</div>
+            <div class="day19-header-copy">
+              <span class="day19-kicker">✦ PINGUINAVIDAD • DÍA 19 (P + S) ✦</span>
+              <h2 class="day19-topbar-title">Felix Felicis: Nuestra Suerte Líquida</h2>
+            </div>
+          </div>
+
+          <div class="day19-fs-actions">
+            <button id="day19-fs-reset-btn" class="day19-mini-btn" type="button" title="Volver a llenar el frasco">
+              🔄 <span class="day19-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day19-fs-back-btn" class="day19-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day19-stage">
+          <main class="day19-main">
+            <!-- Encabezado principal -->
+            <header class="day19-hero-header">
+              <div class="day19-date-badge">
+                <span>🧪</span> Pinguinavidad • Día 19 (P + S)
+              </div>
+              <h1 class="day19-hero-title">
+                Felix Felicis: Nuestra Suerte Líquida
+              </h1>
+              <p class="day19-hero-subtitle">
+                3 gotas mías + 3 gotas que tú elijas para cargar nuestra cena de hoy
+              </p>
+            </header>
+
+            <!-- Cuenta Regresiva en Vivo hasta el Sábado 19 Dic 2026, 19:30 CST -->
+            <section aria-label="Cuenta regresiva hasta la cena de hoy" class="day19-countdown-pill">
+              <div class="day19-cd-headline">
+                <span>⏳</span>
+                <span id="day19-cd-headline">Cuenta regresiva • Sábado 19 de Diciembre</span>
+                <span>💛</span>
+              </div>
+
+              <div class="day19-cd-grid">
+                <div class="day19-cd-unit">
+                  <div id="day19-cd-days" class="day19-cd-num">00</div>
+                  <div class="day19-cd-lbl">Días</div>
+                </div>
+                <span class="day19-cd-sep">:</span>
+                <div class="day19-cd-unit">
+                  <div id="day19-cd-hours" class="day19-cd-num">00</div>
+                  <div class="day19-cd-lbl">Horas</div>
+                </div>
+                <span class="day19-cd-sep">:</span>
+                <div class="day19-cd-unit">
+                  <div id="day19-cd-mins" class="day19-cd-num">00</div>
+                  <div class="day19-cd-lbl">Min</div>
+                </div>
+                <span class="day19-cd-sep">:</span>
+                <div class="day19-cd-unit">
+                  <div id="day19-cd-secs" class="day19-cd-num">00</div>
+                  <div class="day19-cd-lbl">Seg</div>
+                </div>
+              </div>
+
+              <p id="day19-cd-subtext" class="day19-cd-subtext">
+                Cada segundo nos acerca más a abrazarnos ✨
+              </p>
+            </section>
+
+            <!-- Indicador de progreso (0/6 -> 6/6) -->
+            <div class="day19-progress-pill">
+              <div class="day19-progress-track" id="day19-progress-track">
+                <span class="day19-progress-dot">💧</span>
+                <span class="day19-progress-dot">💧</span>
+                <span class="day19-progress-dot">💧</span>
+                <span class="day19-progress-dot">💧</span>
+                <span class="day19-progress-dot">💧</span>
+                <span class="day19-progress-dot">💧</span>
+              </div>
+              <span id="day19-counter-text" class="day19-counter-text">0/6</span>
+              <span id="day19-percent-text" class="day19-percent-text">0%</span>
+            </div>
+
+            <!-- Escenario Interactivo del Frasquito y los Pingüinitos -->
+            <section class="day19-flask-stage">
+              <div id="day19-stage-card" class="day19-stage-card"
+                title="Toca el frasquito para agregar la siguiente gota">
+                <canvas id="day19-potion-canvas" class="day19-potion-canvas"></canvas>
+                <div id="day19-stage-toast" class="day19-stage-toast">
+                  <div id="day19-toast-title" class="day19-toast-title"></div>
+                  <p id="day19-toast-desc" class="day19-toast-desc"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Controles principales -->
+            <div class="day19-controls">
+              <button id="day19-btn-charge" type="button" class="day19-btn-charge">
+                Agregar mi gota 1/3 ✨
+              </button>
+              <button id="day19-btn-sound" type="button" title="Activar o silenciar sonido"
+                class="day19-btn-sound" aria-label="Activar o silenciar sonido">
+                🔔
+              </button>
+            </div>
+
+            <!-- Panel para que ELLA agregue sus 3 gotas -->
+            <section id="day19-her-drops-panel" class="day19-her-drops-panel hidden">
+              <div class="day19-her-drops-head">
+                <div class="day19-her-drops-kicker">
+                  💛 Ahora te toca a ti (<span id="day19-her-drop-count-label">Gota 4 de 6</span>)
+                </div>
+                <p class="day19-her-drops-desc">
+                  Escribe un recuerdo, un deseo o algo bonito para llenar nuestra poción de hoy:
+                </p>
+              </div>
+
+              <input id="day19-her-drop-input" type="text" maxlength="90"
+                placeholder="Ej. Nuestras risas hasta tarde / El abrazo de hoy..."
+                class="day19-her-drop-input" />
+
+              <button id="day19-btn-add-her-drop" type="button" class="day19-btn-add-her-drop">
+                Dejar caer mi gota 💧✨
+              </button>
+            </section>
+
+            <!-- Lista de recuerdos desbloqueados -->
+            <section id="day19-memories-section" class="day19-memories-section hidden"
+              aria-label="Recuerdos desbloqueados">
+              <div class="day19-memories-kicker">
+                Gotas de nuestra historia
+              </div>
+              <div id="day19-memories-list" class="day19-memories-list"></div>
+            </section>
+
+            <!-- Tarjeta Final Desbloqueada (6/6) -->
+            <section id="day19-final-card" class="day19-final-card hidden" aria-live="polite">
+              <div class="day19-final-badge">
+                Poción Completa • 100% Felix Felicis ✨
+              </div>
+
+              <p class="day19-final-quote">
+                “Esta poción no trae suerte prestada: está hecha de todo lo que ya somos. Respira hondo, mi amor. Hoy todo va a salir increíble. Nos vemos en unas horitas.”
+              </p>
+
+              <div class="day19-final-team-row">
+                <p class="day19-final-team-text">
+                  Equipo P + S • Hoy sumamos un recuerdo más 🐧💛
+                </p>
+                <div class="day19-wax-seal" aria-hidden="true">P+S</div>
+              </div>
+
+              <!-- Mensajitos rápidos de WhatsApp -->
+              <div class="day19-wa-wrap">
+                <div class="day19-wa-kicker">
+                  💌 Elige un mensajito rápido para enviarme:
+                </div>
+                <div class="day19-wa-grid" id="day19-wa-quick-replies">
+                  <button type="button" data-msg="Ya casi me alisto amor ✨" class="day19-wa-chip">
+                    “Ya casi me alisto amor ✨”
+                  </button>
+                  <button type="button" data-msg="Un poquito nerviosa pero feliz de verte 🐧"
+                    class="day19-wa-chip">
+                    “Un poquito nerviosa pero feliz de verte 🐧”
+                  </button>
+                  <button type="button" data-msg="¡Lista para hoy, te pingui-amo! 💛"
+                    class="day19-wa-chip is-selected">
+                    “¡Lista para hoy, te pingui-amo! 💛”
+                  </button>
+                </div>
+              </div>
+
+              <div class="day19-final-actions">
+                <a id="day19-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                  class="day19-btn-whatsapp">
+                  Enviar por WhatsApp 💬❤️
+                </a>
+
+                <button id="day19-btn-download-postcard" type="button" class="day19-btn-download-postcard">
+                  Descargar Postal Día 19 🖼️
+                </button>
+
+                <button id="day19-btn-replay" type="button" class="day19-btn-replay">
+                  Volver a llenar el frasco ✨
+                </button>
+              </div>
+
+              <p id="day19-status-feedback" class="day19-status-feedback hidden"></p>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <!-- Vista especial Puerta 20: La Bufanda Compartida en el Amanecer (100dvh) -->
+      <div id="day20-dawn-view" class="day20-dawn-view day20-fullscreen hidden" aria-live="polite">
+        <canvas id="day20-bg-stars" class="day20-bg-stars" aria-hidden="true"></canvas>
+
+        <!-- Barra superior fija con botón para regresar al calendario -->
+        <header class="day20-fs-topbar">
+          <div class="day20-fs-brand">
+            <div class="day20-topbar-badge" aria-hidden="true">🧣</div>
+            <div class="day20-header-copy">
+              <span class="day20-kicker">✦ PINGUINAVIDAD • DÍA 20 (P + S) ✦</span>
+              <h2 class="day20-topbar-title">La Bufanda Compartida en el Amanecer</h2>
+            </div>
+          </div>
+
+          <div class="day20-fs-actions">
+            <button id="day20-fs-reset-btn" class="day20-mini-btn" type="button" title="Volver a ver el amanecer">
+              🔄 <span class="day20-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day20-fs-back-btn" class="day20-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day20-stage">
+          <main class="day20-main">
+            <!-- Encabezado principal -->
+            <header class="day20-hero-header">
+              <div class="day20-date-badge">
+                <span>🧣</span> Pinguinavidad • Día 20 (P + S)
+              </div>
+              <h1 class="day20-hero-title">
+                La Bufanda Compartida en el Amanecer
+              </h1>
+              <p class="day20-hero-subtitle">
+                Después del sábado, toca encender juntos la calma de lo que viene
+              </p>
+            </header>
+
+            <!-- Progreso 0/5 -> 5/5 -->
+            <div class="day20-progress-pill">
+              <div class="day20-dawn-track" id="day20-dawn-track">
+                <span class="day20-dawn-dot">🌅</span>
+                <span class="day20-dawn-dot">✨</span>
+                <span class="day20-dawn-dot">🧣</span>
+                <span class="day20-dawn-dot">💛</span>
+                <span class="day20-dawn-dot">🌹</span>
+              </div>
+              <span id="day20-counter-text" class="day20-counter-text">0/5</span>
+            </div>
+
+            <!-- Escenario Interactivo del Amanecer -->
+            <section class="day20-dawn-stage">
+              <div id="day20-stage-card" class="day20-stage-card"
+                title="Toca para encender el siguiente destello del amanecer">
+                <canvas id="day20-dawn-canvas" class="day20-dawn-canvas"></canvas>
+                <div id="day20-stage-toast" class="day20-stage-toast">
+                  <div id="day20-toast-title" class="day20-toast-title"></div>
+                  <p id="day20-toast-desc" class="day20-toast-desc"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Botones de control -->
+            <div class="day20-controls">
+              <button id="day20-btn-next-ray" type="button" class="day20-btn-next-ray">
+                Encender el amanecer 🌅✨
+              </button>
+              <button id="day20-btn-sound" type="button" title="Activar o silenciar sonido"
+                class="day20-btn-sound" aria-label="Activar o silenciar sonido">
+                🔔
+              </button>
+            </div>
+
+            <!-- Lista de las 5 promesas desbloqueadas -->
+            <section id="day20-promises-section" class="day20-promises-section hidden"
+              aria-label="Promesas suaves para lo que viene">
+              <div class="day20-promises-kicker">
+                Promesas suaves para lo que viene
+              </div>
+              <div id="day20-promises-list" class="day20-promises-list"></div>
+            </section>
+
+            <!-- Postal Oficial del Domingo 20 (Se desbloquea al 5/5) -->
+            <section id="day20-final-section" class="day20-final-section hidden" aria-live="polite">
+              <div class="day20-final-badge">
+                🌅 Puerta 20 Desbloqueada • Domingo 20 de Diciembre
+              </div>
+
+              <article class="day20-postcard-rose-gold">
+                <div class="day20-postcard-head">
+                  <div class="day20-postcard-title">
+                    POSTAL OFICIAL • DOMINGO 20
+                  </div>
+                  <div class="day20-postcard-subtitle">
+                    La Bufanda Compartida • P + S
+                  </div>
+                </div>
+
+                <!-- Imagen ilustrada de la Puerta 20 -->
+                <div class="day20-postcard-img-wrap">
+                  <img id="day20-postcard-img" src="img/puerta20-amanecer.jpg"
+                    alt="Puerta 20 • El Amanecer - La Bufanda Compartida P + S" class="day20-postcard-img" />
+                </div>
+
+                <div class="day20-letter-divider">✦</div>
+
+                <p class="day20-postcard-quote">
+                  “Después de cada nervio, de cada distancia y de cada espera, lo más bonito es amanecer en paz contigo. No importa qué venga en los días que siguen: mi promesa sigue siendo la misma, cuidarte bonito y no soltarte la mano.”
+                </p>
+
+                <div class="day20-letter-divider">🧣</div>
+
+                <footer class="day20-postcard-footer">
+                  <p class="day20-postcard-closing">
+                    ¡Te pingui-amo muchísimo!
+                  </p>
+                  <span class="day20-postcard-sig">
+                    • P + S • Domingo 20 de Diciembre
+                  </span>
+                  <div class="day20-wax-seal" aria-hidden="true">P+S</div>
+                </footer>
+              </article>
+
+              <!-- Botones de acción -->
+              <div class="day20-final-actions">
+                <button id="day20-btn-download-postcard" type="button" class="day20-btn-download-postcard">
+                  Descargar Postal Domingo 20 🖼️
+                </button>
+
+                <a id="day20-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                  class="day20-btn-whatsapp">
+                  Enviar un abrazo por WhatsApp 💬❤️
+                </a>
+
+                <button id="day20-btn-replay" type="button" class="day20-btn-replay">
+                  Volver a ver el amanecer 🌅
+                </button>
+              </div>
+
+              <p id="day20-status-feedback" class="day20-status-feedback hidden"></p>
+            </section>
+          </main>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -4661,6 +5007,10 @@
   <script src="js/snow.js"></script>
   <script src="js/day8-assets.js?v=20261218r"></script>
   <script src="js/app.js?v=20261218r"></script>
+  <script src="js/day8-assets.js?v=20261219a"></script>
+  <script src="js/app.js?v=20261219a"></script>
+  <script src="js/day8-assets.js?v=20261220a"></script>
+  <script src="js/app.js?v=20261220a"></script>
 </body>
 
 </html>
