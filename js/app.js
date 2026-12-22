@@ -793,6 +793,12 @@
       src: 'musica/Chocolate.mp3',
       startAt: 0,
     },
+    door22: {
+      titulo: 'Cleveland',
+      title: 'Cleveland',
+      src: 'musica/Cleveland.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -818,6 +824,7 @@
     19: doorTracks.door19,
     20: doorTracks.door20,
     21: doorTracks.door21,
+    22: doorTracks.door22,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -12963,11 +12970,6 @@
         day17SnitchAnimId = null;
       }
     }
-    day17SnitchAnimId = requestAnimationFrame(stepSnitch);
-  }
-
-  function showDay17SnitchPrize() {
-    if (!day17MirrorView) return;
     toast.className = 'day17-snitch-prize-toast';
     toast.innerHTML = `
       <p class="day17-snitch-prize-kicker">🏆 ¡Atrapaste la Snitch Dorada! 🏆</p>
@@ -17202,6 +17204,7 @@
     const hasDay19Felix = item.tema === 'felix-felicis' || item.dia === 19;
     const hasDay20Dawn = item.tema === 'shared-scarf-dawn' || item.dia === 20;
     const hasDay21Kitchen = item.tema === 'kitchen-cookies' || item.dia === 21;
+    const hasDay22Rx = item.tema === 'dr-pinguibaby' || item.dia === 22;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17218,6 +17221,7 @@
     document.body.classList.toggle('modal-day19-open', hasDay19Felix);
     document.body.classList.toggle('modal-day20-open', hasDay20Dawn);
     document.body.classList.toggle('modal-day21-open', hasDay21Kitchen);
+    document.body.classList.toggle('modal-day22-open', hasDay22Rx);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -17243,6 +17247,7 @@
       modalCardEl.classList.toggle('theme-day19-felix', hasDay19Felix);
       modalCardEl.classList.toggle('theme-day20-dawn', hasDay20Dawn);
       modalCardEl.classList.toggle('theme-day21-kitchen', hasDay21Kitchen);
+      modalCardEl.classList.toggle('theme-day22-rx', hasDay22Rx);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17265,8 +17270,10 @@
     if (day18MapView) day18MapView.classList.add('hidden');
     if (day19FelixView) day19FelixView.classList.add('hidden');
     const day21KitchenView = document.getElementById('day21-kitchen-view');
+    const day22RxView = document.getElementById('day22-rx-view');
     if (day20DawnView) day20DawnView.classList.add('hidden');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
+    if (day22RxView) day22RxView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
@@ -17275,8 +17282,28 @@
     if (!hasDay19Felix) stopDay19Loops();
     if (!hasDay20Dawn) stopDay20Loops();
     if (!hasDay21Kitchen) stopDay21Loops();
+    if (!hasDay22Rx) stopDay22Loops();
 
-    if (hasDay21Kitchen && day21KitchenView) {
+    if (hasDay22Rx && day22RxView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day22RxView.classList.remove('hidden');
+      openDay22RxView();
+    } else if (hasDay21Kitchen && day21KitchenView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -17730,6 +17757,8 @@
     if (day20DawnView) day20DawnView.classList.add('hidden');
     const day21KitchenView = document.getElementById('day21-kitchen-view');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
+    const day22RxView = document.getElementById('day22-rx-view');
+    if (day22RxView) day22RxView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
@@ -17738,6 +17767,7 @@
     stopDay19Loops();
     stopDay20Loops();
     stopDay21Loops();
+    stopDay22Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
     if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].includes(prevModalDay) && bgMusic) {
@@ -17787,6 +17817,7 @@
       'modal-day19-open',
       'modal-day20-open',
       'modal-day21-open',
+      'modal-day22-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -17811,6 +17842,7 @@
         'theme-day19-felix',
         'theme-day20-dawn',
         'theme-day21-kitchen',
+        'theme-day22-rx',
         'dawn-complete',
         'is-vinyl-open'
       );
@@ -21429,7 +21461,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261220d', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261222g', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -21833,6 +21865,18 @@
             link: '',
             especial: true,
             etiqueta: 'Cocina 🍪',
+          };
+        }
+        if (dia === 22) {
+          return {
+            dia: 22,
+            tema: 'dr-pinguibaby',
+            titulo: 'La Receta Mágica del Dr. Pinguibaby',
+            mensaje: '',
+            imagen: 'img/puerta22-receta.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Dr. Pinguibaby 🍵',
           };
         }
         return {
@@ -22671,6 +22715,670 @@
       day21SceneRaf = requestAnimationFrame(loop);
     }
     day21SceneRaf = requestAnimationFrame(loop);
+  }
+
+  let day22Initialized = false;
+  let day22SceneRaf = null;
+
+  function stopDay22Loops() {
+    if (day22SceneRaf) {
+      cancelAnimationFrame(day22SceneRaf);
+      day22SceneRaf = null;
+    }
+  }
+
+  function openDay22RxView() {
+    const stageCard = document.getElementById('day22-stage-card');
+    const canvas = document.getElementById('day22-tea-canvas');
+    if (!stageCard || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    const bgCanvas = document.getElementById('day22-bg-sparkles');
+    const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
+
+    if (!day22Initialized) {
+      day22Initialized = true;
+      const INGREDIENTS = [
+        { icon: '🍯', title: 'Ingrediente 1 • Una cucharadita de miel', desc: 'Para consentirte y endulzar cada sorbito con mucho cariño.' },
+        { icon: '☀️', title: 'Ingrediente 2 • Un rayito de calor', desc: 'Para quitarte el frío y abrazarte por dentro.' },
+        { icon: '🕊️', title: 'Ingrediente 3 • Mucha paciencia', desc: 'Para que descanses tranquila y sin ninguna culpa.' },
+        { icon: '🛏️', title: 'Ingrediente 4 • Una frazada suavecita', desc: 'Para envolverte en paz mientras te recuperas.' },
+        { icon: '💋', title: 'Ingrediente 5 • Muchos pinguibesitos y un abrazo', desc: 'El ingrediente secreto de tu Dr. Pinguibaby para sanarte rápido.' }
+      ];
+
+      const stageToast = document.getElementById('day22-stage-toast');
+      const toastTitle = document.getElementById('day22-toast-title');
+      const toastDesc = document.getElementById('day22-toast-desc');
+      const teaDots = document.querySelectorAll('#day22-tea-track .tea-dot');
+      const counterText = document.getElementById('day22-counter-text');
+      const btnAddIngredient = document.getElementById('day22-btn-add-ingredient');
+      const btnSound = document.getElementById('day22-btn-sound');
+      const ingredientsSection = document.getElementById('day22-ingredients-section');
+      const ingredientsList = document.getElementById('day22-ingredients-list');
+      const finalSection = document.getElementById('day22-final-section');
+      const btnWhatsapp = document.getElementById('day22-btn-whatsapp');
+      const btnDownloadRx = document.getElementById('day22-btn-download-rx');
+      const btnReplay = document.getElementById('day22-btn-replay');
+      const statusFeedback = document.getElementById('day22-status-feedback');
+      const backBtn = document.getElementById('day22-fs-back-btn');
+      const resetBtn = document.getElementById('day22-fs-reset-btn');
+
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+
+      let step = 0;
+      let isCompleted = false;
+      let soundEnabled = true;
+      let toastTimer = null;
+      let sparkles = [];
+      let kisses = [];
+      let careProgress = 0;
+      let penguinBounce = 0;
+
+      const waMsg = '🍵💛 ¡Ya recibí mi té mágico, mis pinguibesitos y las órdenes médicas del Dr. Pinguibaby! Prometo tomar agüita, descansar mucho y dejarme querer. ¡Te pinguiamo! 🐧✨';
+      if (btnWhatsapp) {
+        const encoded = encodeDay18WhatsappTextWithEmojis(waMsg);
+        const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+        const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+        btnWhatsapp.href = phoneClean
+          ? `${base}?phone=${phoneClean}&text=${encoded}`
+          : `${base}?text=${encoded}`;
+      }
+
+      function playChime(isFinal = false) {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const aCtx = new AudioCtx();
+          const notes = isFinal ? [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51] : [659.25, 880, 1174.66];
+          notes.forEach((f, idx) => {
+            const osc = aCtx.createOscillator();
+            const gain = aCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, aCtx.currentTime + idx * 0.09);
+            gain.gain.setValueAtTime(0.001, aCtx.currentTime + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.075, aCtx.currentTime + idx * 0.09 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, aCtx.currentTime + idx * 0.09 + 0.78);
+            osc.connect(gain);
+            gain.connect(aCtx.destination);
+            osc.start(aCtx.currentTime + idx * 0.09);
+            osc.stop(aCtx.currentTime + idx * 0.09 + 0.82);
+          });
+        } catch { }
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener('click', (e) => {
+          e.stopPropagation();
+          soundEnabled = !soundEnabled;
+          btnSound.textContent = soundEnabled ? '🔔' : '🔕';
+        });
+      }
+
+      function safePos(v, fallback = 1, minVal = 0.4) {
+        if (typeof v !== 'number' || !Number.isFinite(v)) return Math.max(minVal, fallback);
+        return v < minVal ? Math.max(minVal, fallback) : v;
+      }
+
+      const windowSnow = Array.from({ length: 18 }, () => ({
+        x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 1.4,
+        vy: 0.004 + Math.random() * 0.006, drift: Math.random() * Math.PI * 2
+      }));
+
+      const teaSteam = Array.from({ length: 12 }, () => ({
+        x: (Math.random() - 0.5) * 26, y: Math.random() * 36,
+        vy: 0.3 + Math.random() * 0.35, r: 4 + Math.random() * 5, alpha: 0.14 + Math.random() * 0.24
+      }));
+
+      function drawDoctorPenguin(c, x, y, scale, reachAmount) {
+        const s = safePos(scale, 0.85, 0.3);
+        c.save();
+        c.translate(x, y);
+        c.scale(s, s);
+
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        c.beginPath();
+        c.ellipse(0, 29, 18, 5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        const bGrad = c.createRadialGradient(-5, -16, 4, 0, 4, 32);
+        bGrad.addColorStop(0, '#334155');
+        bGrad.addColorStop(0.65, '#1e293b');
+        bGrad.addColorStop(1, '#0f172a');
+        c.fillStyle = bGrad;
+        c.beginPath();
+        c.ellipse(0, 10, 19, 19.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.ellipse(0, 12, 12.8, 13.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = bGrad;
+        c.beginPath();
+        c.arc(0, -18, 16.5, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.ellipse(-5, -18, 7, 8.5, -0.08, 0, Math.PI * 2);
+        c.ellipse(5, -18, 7, 8.5, 0.08, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fffaf2';
+        c.beginPath();
+        c.arc(-6, -37, 7, 0, Math.PI * 2);
+        c.arc(0, -40, 8, 0, Math.PI * 2);
+        c.arc(6, -37, 7, 0, Math.PI * 2);
+        c.fill();
+        c.fillRect(-10, -34, 20, 6);
+        c.fillStyle = '#e11d48';
+        c.fillRect(-1.4, -39.5, 2.8, 6.2);
+        c.fillRect(-3.1, -37.8, 6.2, 2.8);
+
+        c.strokeStyle = '#0f172a';
+        c.lineWidth = 2;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(-5.4, -19, 2.9, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+        c.beginPath();
+        c.arc(5.4, -19, 2.9, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+
+        c.fillStyle = 'rgba(251, 113, 133, 0.65)';
+        c.beginPath();
+        c.ellipse(-8.8, -15, 3.3, 2, 0, 0, Math.PI * 2);
+        c.ellipse(8.8, -15, 3.3, 2, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fb923c';
+        c.beginPath();
+        c.ellipse(0, -14.5, 4.5, 2.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.save();
+        c.beginPath();
+        c.roundRect(-16.5, -5.5, 33, 7.8, 4);
+        c.clip();
+        for (let bx = -18; bx < 18; bx += 6) {
+          c.fillStyle = Math.floor((bx + 18) / 6) % 2 === 0 ? '#1d4ed8' : '#dc2626';
+          c.fillRect(bx, -6, 6.2, 9);
+        }
+        c.restore();
+
+        c.save();
+        c.translate(14 + reachAmount * 14, 5 - reachAmount * 6);
+        c.rotate(-0.35 - reachAmount * 0.15);
+        c.strokeStyle = '#b45309';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(24, 0);
+        c.stroke();
+        c.fillStyle = '#fde047';
+        c.shadowBlur = 10;
+        c.shadowColor = '#f59e0b';
+        c.beginPath();
+        c.ellipse(27, 0, 6.2, 3.8, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        c.restore();
+      }
+
+      function drawSickSlytherinPenguin(c, x, y, scale, healed) {
+        const s = safePos(scale, 0.85, 0.3);
+        c.save();
+        c.translate(x, y);
+        c.scale(s, s);
+
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        c.beginPath();
+        c.ellipse(0, 29, 16.5, 4.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fda4af';
+        c.beginPath();
+        c.ellipse(0, 11.5, 17.5, 20, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = '#fff1f2';
+        c.lineWidth = 1.8;
+        c.setLineDash([4, 3]);
+        c.beginPath();
+        c.ellipse(0, 11.5, 14, 16, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.setLineDash([]);
+
+        c.save();
+        c.beginPath();
+        c.roundRect(-13.5, -5.5, 27, 7.5, 3.8);
+        c.clip();
+        for (let bx = -16; bx < 16; bx += 5.5) {
+          c.fillStyle = Math.floor((bx + 16) / 5.5) % 2 === 0 ? '#15803d' : '#f8fafc';
+          c.fillRect(bx, -6, 5.8, 8.5);
+        }
+        c.restore();
+
+        c.fillStyle = '#1e293b';
+        c.beginPath();
+        c.arc(0, -18, 14.2, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.ellipse(-4.3, -18, 6, 7.4, -0.08, 0, Math.PI * 2);
+        c.ellipse(4.3, -18, 6, 7.4, 0.08, 0, Math.PI * 2);
+        c.fill();
+
+        c.save();
+        c.translate(7, -30.5);
+        c.rotate(0.24);
+        c.fillStyle = '#15803d';
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(-7.2, -5.5, -8.5, -1);
+        c.quadraticCurveTo(-7.2, 4, 0, 0);
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(7.2, -5.5, 8.5, -1);
+        c.quadraticCurveTo(7.2, 4, 0, 0);
+        c.fill();
+        c.fillStyle = '#4ade80';
+        c.beginPath();
+        c.arc(0, 0, 2, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        if (!healed) {
+          c.fillStyle = '#fffaf2';
+          c.strokeStyle = '#e2e8f0';
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.roundRect(-8.5, -31, 17, 6.2, 3);
+          c.fill();
+          c.stroke();
+        }
+
+        c.strokeStyle = '#0f172a';
+        c.lineWidth = 1.9;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(-4.6, -18.8, 2.4, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+        c.beginPath();
+        c.arc(4.6, -18.8, 2.4, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+
+        c.fillStyle = 'rgba(251, 113, 133, 0.72)';
+        c.beginPath();
+        c.ellipse(-7.8, -15, 3, 1.9, 0, 0, Math.PI * 2);
+        c.ellipse(7.8, -15, 3, 1.9, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fb923c';
+        c.beginPath();
+        c.ellipse(0, -14.5, 3.9, 2.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.restore();
+      }
+
+      function drawKawaiiTeaCup(c, cx, cy, scale, nowMs) {
+        const s = safePos(scale, 1, 0.5);
+        c.save();
+        c.translate(cx, cy);
+        c.scale(s, s);
+
+        if (isCompleted || step > 0) {
+          const glow = c.createRadialGradient(0, -4, 6, 0, -4, 52 + step * 6);
+          glow.addColorStop(0, `rgba(254, 240, 138, ${0.18 + (step / 5) * 0.45})`);
+          glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          c.fillStyle = glow;
+          c.beginPath();
+          c.arc(0, -4, 52 + step * 6, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        c.fillStyle = '#fef3c7';
+        c.strokeStyle = '#d97706';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.ellipse(0, 18, 34, 7.5, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        c.strokeStyle = '#fffaf2';
+        c.lineWidth = 4.5;
+        c.beginPath();
+        c.arc(23, 0, 9, -Math.PI * 0.5, Math.PI * 0.5);
+        c.stroke();
+
+        c.fillStyle = '#fffaf2';
+        c.strokeStyle = '#fde68a';
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.roundRect(-24, -14, 48, 32, [6, 6, 18, 18]);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = isCompleted ? '#facc15' : '#d97706';
+        c.beginPath();
+        c.ellipse(0, -13, 21, 5.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fef08a';
+        c.strokeStyle = '#eab308';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.arc(16, -15, 7, Math.PI * 0.9, Math.PI * 2.1);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = '#451a03';
+        c.beginPath();
+        c.arc(-7, 2, 2.2, 0, Math.PI * 2);
+        c.arc(7, 2, 2.2, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = 'rgba(251, 113, 133, 0.7)';
+        c.beginPath();
+        c.ellipse(-11.5, 5, 3, 1.8, 0, 0, Math.PI * 2);
+        c.ellipse(11.5, 5, 3, 1.8, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = '#451a03';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.arc(0, 4, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+        c.stroke();
+
+        teaSteam.forEach((st, idx) => {
+          st.y -= st.vy;
+          if (st.y < -38) { st.y = 0; st.x = (Math.random() - 0.5) * 26; }
+          if (idx % 3 === 0) {
+            c.save();
+            c.globalAlpha = Math.min(0.8, st.alpha * 2.4);
+            c.font = `${Math.round(st.r * 1.4)}px serif`;
+            c.textAlign = 'center';
+            c.fillText(isCompleted ? '💋' : '♡', st.x + Math.sin(nowMs * 0.004 + idx) * 3, -18 + st.y);
+            c.restore();
+          } else {
+            c.fillStyle = `rgba(255, 250, 240, ${st.alpha})`;
+            c.beginPath();
+            c.arc(st.x, -18 + st.y, st.r, 0, Math.PI * 2);
+            c.fill();
+          }
+        });
+
+        c.restore();
+      }
+
+      function spawnSparkles(x, y, count = 20) {
+        const colors = ['#fffaf2', '#fef08a', '#fb7185', '#f59e0b'];
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count;
+          const spd = 1.2 + Math.random() * 2.4;
+          sparkles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.6, r: 2 + Math.random() * 2.2, color: colors[i % colors.length], alpha: 1 });
+        }
+      }
+
+      function spawnKisses(count = 10) {
+        const rect = stageCard.getBoundingClientRect();
+        const w = rect.width || 340;
+        const h = rect.height || 360;
+        const glyphs = ['💋', '💛', '❤️', '✨'];
+        for (let i = 0; i < count; i++) {
+          kisses.push({ x: w * 0.5 + (Math.random() - 0.5) * 140, y: h * 0.5 + (Math.random() - 0.5) * 40, vy: -(1 + Math.random() * 1.4), size: 16 + Math.random() * 8, glyph: glyphs[i % glyphs.length], alpha: 1 });
+        }
+      }
+
+      function showToast(title, desc) {
+        if (toastTitle) toastTitle.textContent = title;
+        if (toastDesc) toastDesc.textContent = desc;
+        if (stageToast) {
+          stageToast.classList.remove('visible');
+          void stageToast.offsetWidth;
+          stageToast.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => stageToast.classList.remove('visible'), 4000);
+        }
+      }
+
+      function addNextIngredient() {
+        const rect = stageCard.getBoundingClientRect();
+        const w = rect.width || 340;
+        const h = rect.height || 360;
+
+        if (step < INGREDIENTS.length) {
+          const item = INGREDIENTS[step];
+          step++;
+          penguinBounce = 1.0;
+          if (counterText) counterText.textContent = `${step}/5`;
+          if (teaDots[step - 1]) teaDots[step - 1].classList.add('lit');
+
+          spawnSparkles(w * 0.5, h * 0.68, 22);
+          if (step === 5) spawnKisses(16);
+          showToast(item.title, item.desc);
+
+          if (ingredientsSection) { ingredientsSection.classList.remove('hidden'); ingredientsSection.style.display = 'flex'; }
+          if (ingredientsList) {
+            const card = document.createElement('div');
+            card.style.cssText = 'border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(253,230,138,0.35);padding:10px 16px;text-align:left;';
+            card.innerHTML = `<div class="font-cinzel" style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#fed7aa;">${item.icon} ${item.title}</div><p class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fffaf2;margin:2px 0 0;">${item.desc}</p>`;
+            ingredientsList.appendChild(card);
+          }
+
+          const finished = step === INGREDIENTS.length;
+          playChime(finished);
+
+          if (!finished) {
+            if (btnAddIngredient) btnAddIngredient.textContent = `Añadir ingrediente ${step + 1}/5 🍵✨`;
+          } else {
+            isCompleted = true;
+            stageCard.classList.add('completed');
+            if (btnAddIngredient) btnAddIngredient.textContent = '¡Receta lista y pinguibesitos enviados! 💋💛';
+            setTimeout(() => {
+              if (finalSection) {
+                finalSection.classList.remove('hidden');
+                finalSection.style.display = 'flex';
+                finalSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }, 550);
+          }
+        } else {
+          penguinBounce = 1.0;
+          spawnKisses(10);
+          playChime(false);
+          showToast('¡Muchos pinguibesitos!', 'Toma agüita, descansa y déjate querer. 💛');
+        }
+      }
+
+      function resetTea() {
+        step = 0;
+        isCompleted = false;
+        careProgress = 0;
+        kisses = [];
+        stageCard.classList.remove('completed');
+        if (counterText) counterText.textContent = '0/5';
+        if (btnAddIngredient) btnAddIngredient.textContent = 'Añadir ingrediente 1/5 🍯✨';
+        teaDots.forEach((d) => d.classList.remove('lit'));
+        if (ingredientsList) ingredientsList.innerHTML = '';
+        if (ingredientsSection) { ingredientsSection.classList.add('hidden'); ingredientsSection.style.display = 'none'; }
+        if (finalSection) { finalSection.classList.add('hidden'); finalSection.style.display = 'none'; }
+        if (stageToast) stageToast.classList.remove('visible');
+        if (statusFeedback) statusFeedback.classList.add('hidden');
+      }
+
+      if (btnDownloadRx) {
+        btnDownloadRx.addEventListener('click', async () => {
+          try {
+            playChime(false);
+            const rxImg = await loadSafeCanvasImage('img/puerta22-receta.jpg', 'img/puerta22-receta.jpg');
+            const post = document.createElement('canvas');
+            if (rxImg && rxImg.naturalWidth > 0) {
+              post.width = rxImg.naturalWidth;
+              post.height = rxImg.naturalHeight;
+              const pCtx = post.getContext('2d');
+              if (pCtx) pCtx.drawImage(rxImg, 0, 0);
+            } else {
+              post.width = 900;
+              post.height = 1140;
+              const pCtx = post.getContext('2d');
+              if (pCtx) pCtx.drawImage(canvas, 0, 0, 900, 1140);
+            }
+            const exported = await exportDay18PostalCanvasToPng(post);
+            const link = document.createElement('a');
+            link.download = 'Receta_Dr_Pinguibaby_PS.png';
+            link.href = exported.url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (exported.isObjectUrl) {
+              setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+            }
+            if (statusFeedback) {
+              statusFeedback.textContent = '¡Receta descargada! 🖼️✨';
+              statusFeedback.classList.remove('hidden');
+            }
+          } catch {
+            if (statusFeedback) {
+              statusFeedback.textContent = 'No se pudo descargar el PNG en este entorno.';
+              statusFeedback.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      if (btnAddIngredient) btnAddIngredient.addEventListener('click', addNextIngredient);
+      stageCard.addEventListener('click', addNextIngredient);
+      if (btnReplay) btnReplay.addEventListener('click', resetTea);
+      if (resetBtn) resetBtn.addEventListener('click', resetTea);
+
+      stageCard._day22Render = function (nowMs) {
+        const targetCare = step / INGREDIENTS.length;
+        careProgress += (targetCare - careProgress) * 0.07;
+        penguinBounce *= 0.88;
+
+        const rect = stageCard.getBoundingClientRect();
+        const w = safePos(rect.width, 340, 40);
+        const h = safePos(rect.height, 360, 40);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.3, 10, w * 0.5, h * 0.5, h * 0.9);
+        bg.addColorStop(0, '#6b371b');
+        bg.addColorStop(0.55, '#3a1b0e');
+        bg.addColorStop(1, '#1a0b06');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const winX = w * 0.36;
+        const winY = h * 0.12;
+        const winW = w * 0.28;
+        const winH = h * 0.24;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(winX, winY, winW, winH, 10);
+        ctx.fillStyle = '#0b142c';
+        ctx.fill();
+        ctx.clip();
+        windowSnow.forEach((sf) => {
+          sf.y += sf.vy;
+          sf.drift += 0.03;
+          if (sf.y > 1) { sf.y = 0; sf.x = Math.random(); }
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.beginPath();
+          ctx.arc(winX + sf.x * winW + Math.sin(sf.drift) * 2.5, winY + sf.y * winH, sf.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+        ctx.strokeStyle = '#8c5332';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(winX, winY, winW, winH, 10);
+        ctx.stroke();
+
+        const tableGrad = ctx.createLinearGradient(0, h * 0.62, 0, h);
+        tableGrad.addColorStop(0, '#6e3f23');
+        tableGrad.addColorStop(0.35, '#4d2a16');
+        tableGrad.addColorStop(1, '#261209');
+        ctx.fillStyle = tableGrad;
+        ctx.fillRect(0, h * 0.62, w, h * 0.38);
+
+        const penScale = safePos(w / 400, 0.86, 0.52);
+        const bob = Math.sin(nowMs * 0.0045) * 2.5 - penguinBounce * 8;
+        const barcaX = w * (0.28 + careProgress * 0.08);
+        const slythX = w * 0.72;
+        drawDoctorPenguin(ctx, barcaX, h * 0.54 + bob, penScale, careProgress);
+        drawSickSlytherinPenguin(ctx, slythX, h * 0.54 + Math.sin(nowMs * 0.0045 + 1.2) * 2, penScale, isCompleted);
+
+        if (isCompleted || penguinBounce > 0.05) {
+          ctx.save();
+          ctx.globalAlpha = isCompleted ? 0.95 : Math.min(1, penguinBounce * 1.4);
+          ctx.font = `${Math.round(w * 0.068)}px serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(isCompleted ? '💋💛💋' : '💛', w * 0.5, h * 0.43 + Math.sin(nowMs * 0.005) * 4);
+          ctx.restore();
+        }
+
+        drawKawaiiTeaCup(ctx, w * 0.5, h * 0.76, safePos(w / 380, 0.95, 0.6), nowMs);
+
+        sparkles = sparkles.filter((sp) => sp.alpha > 0.04);
+        for (const sp of sparkles) {
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha *= 0.93;
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        kisses = kisses.filter((k) => k.alpha > 0.03);
+        for (const k of kisses) {
+          k.y += k.vy;
+          k.alpha *= 0.975;
+          ctx.save();
+          ctx.globalAlpha = k.alpha;
+          ctx.font = `${k.size}px serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(k.glyph, k.x, k.y);
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.font = `italic 700 ${Math.round(w * 0.045)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.fillText(
+          isCompleted ? '¡Tómate tu té y recibe tus pinguibesitos! 💋' : 'Toca para añadir el siguiente ingrediente ✨',
+          w * 0.5,
+          h * 0.94
+        );
+        ctx.restore();
+      };
+    }
+
+    stopDay22Loops();
+    if (bgCanvas && bgCtx) {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    function loop(nowMs) {
+      if (stageCard._day22Render) stageCard._day22Render(nowMs);
+      day22SceneRaf = requestAnimationFrame(loop);
+    }
+    day22SceneRaf = requestAnimationFrame(loop);
   }
 
   init();

@@ -25,7 +25,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link rel="stylesheet" href="css/styles.css?v=20261222b" />
-  <link rel="stylesheet" href="css/styles.css?v=20261222c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261222g" />
 </head>
 
 <body>
@@ -5492,6 +5492,218 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 22: La Receta Mágica del Dr. Pinguibaby (100dvh) -->
+      <div id="day22-rx-view" class="day22-rx-view day22-fullscreen hidden" aria-live="polite">
+        <style>
+          #day22-rx-view .font-serif-romantic { font-family: 'Cormorant Garamond', Georgia, serif; }
+          #day22-rx-view .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+          #day22-bg-sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+          #day22-rx-view .stage-card {
+            position: relative;
+            width: min(94vw, 415px);
+            aspect-ratio: 4 / 4.35;
+            border-radius: 30px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1.5px solid rgba(253, 215, 140, 0.65);
+            background: #24130c;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), 0 0 38px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 250, 240, 0.18);
+            transition: box-shadow 0.7s ease, border-color 0.7s ease;
+            margin: 0 auto;
+          }
+          #day22-rx-view .stage-card.completed {
+            border-color: rgba(254, 240, 138, 0.96);
+            box-shadow: 0 28px 62px rgba(0, 0, 0, 0.78), 0 0 58px rgba(251, 191, 36, 0.48), 0 0 30px rgba(244, 114, 182, 0.28);
+          }
+          #day22-tea-canvas { width: 100%; height: 100%; display: block; }
+          #day22-rx-view .tea-dot { font-size: 1rem; opacity: 0.28; transform: scale(0.86); transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+          #day22-rx-view .tea-dot.lit { opacity: 1; transform: scale(1.26); filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.92)); }
+          #day22-rx-view .stage-toast {
+            position: absolute; left: 50%; top: 12px; transform: translate(-50%, 0); width: 92%;
+            padding: 10px 14px; border-radius: 16px;
+            background: linear-gradient(155deg, rgba(44, 21, 12, 0.95), rgba(74, 32, 18, 0.96));
+            border: 1px solid rgba(254, 215, 140, 0.88); text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62), 0 0 22px rgba(245, 158, 11, 0.28);
+            opacity: 0; pointer-events: none; z-index: 20; transition: opacity 0.3s ease;
+          }
+          #day22-rx-view .stage-toast.visible { opacity: 1; }
+          #day22-rx-view .rx-card {
+            position: relative;
+            background:
+              radial-gradient(circle at 50% 0%, rgba(254, 240, 138, 0.26) 0%, transparent 56%),
+              radial-gradient(circle at 18% 88%, rgba(251, 113, 133, 0.14) 0%, transparent 45%),
+              linear-gradient(155deg, #4b2717 0%, #2f160d 52%, #1c0c07 100%);
+            border: 2px solid rgba(254, 215, 140, 0.96);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 12px; overflow: hidden; width: 100%;
+            box-shadow: 0 24px 52px rgba(0, 0, 0, 0.74), 0 0 42px rgba(245, 158, 11, 0.28), inset 0 0 0 6px rgba(254, 215, 140, 0.08);
+          }
+          #day22-rx-view .wax-seal {
+            width: 54px; height: 54px; border-radius: 999px;
+            background: radial-gradient(circle at 35% 30%, #fb7185 0%, #be123c 56%, #881337 100%);
+            border: 2px solid #fde68a; display: flex; align-items: center; justify-content: center;
+            font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.78rem; color: #fef9c3; flex-shrink: 0;
+          }
+          #day22-rx-view .rx-divider {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            color: rgba(254, 240, 138, 0.85); font-size: 0.85rem; width: 176px;
+          }
+          #day22-rx-view .rx-divider::before,
+          #day22-rx-view .rx-divider::after {
+            content: ""; flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(254, 215, 140, 0.7), transparent);
+          }
+        </style>
+
+        <canvas id="day22-bg-sparkles"></canvas>
+
+        <!-- Barra superior fija con botón para regresar al calendario -->
+        <header class="day20-fs-topbar">
+          <div class="day20-fs-brand">
+            <div class="day20-topbar-badge" aria-hidden="true">🍵</div>
+            <div class="day20-header-copy">
+              <span class="day20-kicker">✦ CONSULTA ESPECIAL • DÍA 22 (P + S) ✦</span>
+              <h2 class="day20-topbar-title">La Receta Mágica del Dr. Pinguibaby</h2>
+            </div>
+          </div>
+
+          <div class="day20-fs-actions">
+            <button id="day22-fs-reset-btn" class="day20-mini-btn" type="button" title="Volver a preparar el té">
+              🔄 <span class="day20-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day22-fs-back-btn" class="day20-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day20-stage">
+          <main class="day20-main">
+            <!-- Encabezado principal -->
+            <header class="day20-hero-header">
+              <div class="day20-date-badge">
+                <span>🍵</span> Consulta Especial • Día 22 (P + S)
+              </div>
+              <h1 class="day20-hero-title font-cinzel">
+                La Receta Mágica del Dr. Pinguibaby
+              </h1>
+              <p class="day20-hero-subtitle font-serif-romantic">
+                Té de manzanilla con miel, limón y muchos pinguibesitos para consentirte
+              </p>
+            </header>
+
+            <!-- Progreso 0/5 -> 5/5 -->
+            <div id="day22-tea-track" style="display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;background:rgba(36,18,11,0.85);border:1px solid rgba(253,215,140,0.35);font-size:12px;font-weight:700;color:#fde68a;">
+              <div style="display:flex;gap:4px;">
+                <span class="tea-dot">🍯</span>
+                <span class="tea-dot">☀️</span>
+                <span class="tea-dot">🕊️</span>
+                <span class="tea-dot">🛏️</span>
+                <span class="tea-dot">💋</span>
+              </div>
+              <span id="day22-counter-text" class="font-cinzel" style="font-size:11px;">0/5</span>
+            </div>
+
+            <!-- Escenario Interactivo -->
+            <section style="width:100%;display:flex;justify-content:center;">
+              <div id="day22-stage-card" class="stage-card" title="Toca para añadir el siguiente ingrediente mágico">
+                <canvas id="day22-tea-canvas"></canvas>
+                <div id="day22-stage-toast" class="stage-toast">
+                  <div id="day22-toast-title" class="font-cinzel" style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fde047;"></div>
+                  <p id="day22-toast-desc" class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fffaf2;margin:2px 0 0;"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Botones de control -->
+            <div style="display:flex;gap:10px;width:100%;max-width:415px;justify-content:center;align-items:center;">
+              <button id="day22-btn-add-ingredient" type="button" style="flex:1;padding:12px 18px;border-radius:999px;border:1px solid rgba(254,243,199,0.75);background:linear-gradient(to right,#fef08a,#f59e0b,#c2410c);color:#261006;font-weight:700;font-size:14px;cursor:pointer;">
+                Añadir ingrediente 1/5 🍯✨
+              </button>
+              <button id="day22-btn-sound" type="button" title="Activar o silenciar sonido" style="width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fde68a;font-size:18px;cursor:pointer;display:grid;place-items:center;">
+                🔔
+              </button>
+            </div>
+
+            <!-- Ingredientes revelados -->
+            <section id="day22-ingredients-section" class="hidden" style="width:100%;max-width:415px;flex-direction:column;gap:8px;">
+              <div class="font-cinzel" style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(254,215,170,0.85);text-align:center;">
+                Ingredientes mágicos en tu taza
+              </div>
+              <div id="day22-ingredients-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </section>
+
+            <!-- Receta Oficial del Dr. Pinguibaby (Se desbloquea al 5/5) -->
+            <section id="day22-final-section" class="hidden" style="width:100%;max-width:415px;flex-direction:column;align-items:center;gap:14px;margin-top:8px;">
+              <div class="font-cinzel" style="padding:4px 14px;border-radius:999px;background:rgba(244,63,94,0.2);border:1px solid rgba(253,230,138,0.5);font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#fde68a;">
+                🍵 Receta Oficial Desbloqueada • ¡Salud y muchos pinguibesitos!
+              </div>
+
+              <article class="rx-card">
+                <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;background:rgba(252,211,77,0.15);border:1px solid rgba(253,230,138,0.4);font-size:9.5px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#fde68a;">
+                  <span>🩺</span> Clínica del Corazón • P + S
+                </div>
+
+                <h2 class="font-cinzel" style="font-size:1.15rem;font-weight:700;letter-spacing:0.08em;color:#fef08a;margin:0;">
+                  RECETA OFICIAL DEL DR. PINGUIBABY
+                </h2>
+
+                <p class="font-serif-romantic" style="font-style:italic;font-size:16px;color:rgba(255,250,242,0.95);margin:0;">
+                  “Para mi pingüinita hermosa de Slytherin, con dosis ilimitada de cariño.”
+                </p>
+
+                <!-- Imagen oficial de la receta (Puerta 22) -->
+                <div style="width:100%;border-radius:16px;overflow:hidden;border:2px solid rgba(253,230,138,0.85);box-shadow:0 14px 32px rgba(0,0,0,0.58);background:#fffaf2;">
+                  <img id="day22-carta-img" src="img/puerta22-receta.jpg" alt="Receta Oficial del Dr. Pinguibaby • P + S" style="width:100%;height:auto;display:block;object-fit:cover;" />
+                </div>
+
+                <div class="rx-divider">✦</div>
+
+                <div style="width:100%;text-align:left;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(253,230,138,0.35);padding:12px 16px;">
+                  <div class="font-cinzel" style="font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#fef08a;margin-bottom:8px;">
+                    📋 Órdenes Médicas Obligatorias:
+                  </div>
+                  <ul class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fffaf2;margin:0;padding-left:4px;list-style:none;display:flex;flex-direction:column;gap:4px;">
+                    <li>💧 <strong>1.</strong> Tomar bastante agüita tibia.</li>
+                    <li>🛏️ <strong>2.</strong> Descansar mucho y sin culpas.</li>
+                    <li>💋 <strong>3.</strong> Recibir <strong>muchos pinguibesitos</strong> (dosis ilimitada).</li>
+                    <li>💛 <strong>4.</strong> Dejarse querer por tu Dr. Pinguibaby.</li>
+                  </ul>
+                </div>
+
+                <div class="rx-divider">💛</div>
+
+                <footer style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="text-align:left;">
+                    <div class="font-serif-romantic" style="font-style:italic;font-size:18px;font-weight:700;color:#fde68a;">¡Recupérate pronto, mi amor!</div>
+                    <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(254,215,170,0.85);margin-top:2px;">
+                      • Dr. Pinguibaby • P + S •
+                    </div>
+                  </div>
+                  <div class="wax-seal" aria-hidden="true">P+S</div>
+                </footer>
+              </article>
+
+              <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+                <a id="day22-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;padding:12px 16px;border-radius:12px;background:#059669;color:#fff;font-weight:700;font-size:14px;text-align:center;text-decoration:none;display:block;">
+                  Recibir mis pinguibesitos por WhatsApp 💬💋
+                </a>
+                <button id="day22-btn-download-rx" type="button" style="width:100%;padding:12px 16px;border-radius:12px;background:linear-gradient(to right,#fef08a,#f59e0b,#c2410c);color:#261006;font-weight:700;font-size:14px;border:none;cursor:pointer;">
+                  Descargar Receta en PNG 🖼️
+                </button>
+                <button id="day22-btn-replay" type="button" style="width:100%;padding:10px 16px;border-radius:12px;border:1px solid rgba(253,230,138,0.35);background:rgba(255,255,255,0.05);color:#fde68a;font-size:12px;font-weight:600;cursor:pointer;">
+                  Volver a preparar el té 🍵
+                </button>
+              </div>
+
+              <p id="day22-status-feedback" class="hidden" style="font-size:12px;color:#6ee7b7;text-align:center;font-weight:500;margin:0;"></p>
+            </section>
+          </main>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -5567,9 +5779,8 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261222f"></script>
-  <script src="js/app.js?v=20261222b"></script>
-  <script src="js/app.js?v=20261222f"></script>
+  <script src="js/day8-assets.js?v=20261222g"></script>
+  <script src="js/app.js?v=20261222h"></script>
 </body>
 
 </html>

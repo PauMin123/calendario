@@ -378,12 +378,15 @@
   },
   {
     "dia": 22,
-    "titulo": "",
+    "tema": "dr-pinguibaby",
+    "titulo": "La Receta Mágica del Dr. Pinguibaby",
+    "subtitulo": "Té de manzanilla con miel, limón y muchos pinguibesitos para consentirte",
+    "cancion": "Cleveland.mp3",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta22-receta.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Dr. Pinguibaby 🍵"
   },
   {
     "dia": 23,
