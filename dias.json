@@ -366,12 +366,15 @@
   },
   {
     "dia": 21,
-    "titulo": "",
+    "tema": "kitchen-cookies",
+    "titulo": "Los 2 Pingüinitos en la Cocina Navideña",
+    "subtitulo": "Huele a canela, hay 5 galletitas recién horneadas y un brindis con leche tibia",
+    "cancion": "Chocolate.mp3",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta21-cocina.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Cocina 🍪"
   },
   {
     "dia": 22,
