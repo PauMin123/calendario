@@ -26,6 +26,7 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link rel="stylesheet" href="css/styles.css?v=20261222b" />
   <link rel="stylesheet" href="css/styles.css?v=20261222g" />
+  <link rel="stylesheet" href="css/styles.css?v=20261223a" />
 </head>
 
 <body>
@@ -5704,6 +5705,297 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 23: El Giratiempo Fotográfico (100dvh) -->
+      <div id="day23-camera-view" class="day23-camera-view day23-fullscreen hidden" aria-live="polite">
+        <style>
+          #day23-camera-view .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+          #day23-camera-view .font-romantic { font-family: 'Cormorant Garamond', Georgia, serif; }
+          #day23-ambient-dust { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+          #day23-flash-overlay {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle, #fffef0 0%, #fde047 55%, rgba(255, 255, 255, 0.9) 100%);
+            opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.12s ease-out;
+          }
+          #day23-flash-overlay.active { opacity: 0.92; }
+          #day23-camera-view .camera-card {
+            position: relative;
+            width: min(92vw, 420px);
+            margin: 0 auto;
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            background:
+              radial-gradient(rgba(230, 190, 90, 0.045) 1px, transparent 0),
+              linear-gradient(180deg, rgba(48, 22, 20, 0.96) 0%, rgba(24, 9, 13, 0.98) 100%);
+            background-size: 6px 6px, 100% 100%;
+            border: 2.5px solid rgba(230, 190, 90, 0.75);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 42px rgba(230, 190, 90, 0.16), inset 0 2px 0 rgba(254, 240, 138, 0.35);
+          }
+          #day23-camera-view .camera-top-plate {
+            background: linear-gradient(180deg, #d6d3d1 0%, #a8a29e 45%, #78716c 100%);
+            border-bottom: 2px solid #44403c;
+            padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
+          }
+          #day23-camera-view .vintage-flash-box {
+            width: 40px; height: 20px; border-radius: 6px;
+            background: linear-gradient(145deg, #fef9c3 0%, #f59e0b 55%, #b45309 100%);
+            border: 1.5px solid #451a03; box-shadow: inset 0 0 8px rgba(255,255,255,0.8), 0 0 10px rgba(254,240,138,0.45);
+          }
+          #day23-camera-view .vintage-viewfinder {
+            width: 32px; height: 20px; border-radius: 6px;
+            background: radial-gradient(circle at 35% 35%, #60a5fa 0%, #1e3a8a 45%, #020617 100%);
+            border: 2.5px solid #d6d3d1;
+          }
+          #day23-camera-view .viewfinder-shell {
+            position: relative; width: 100%; aspect-ratio: 4 / 3.2; border-radius: 18px; overflow: hidden;
+            background: #0d0507; border: 2px solid rgba(254, 240, 138, 0.7);
+            box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85), 0 10px 26px rgba(0, 0, 0, 0.55); touch-action: none;
+          }
+          #day23-photo-canvas { width: 100%; height: 100%; display: block; }
+          @keyframes day23LensSheen {
+            0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+            35% { opacity: 0.78; }
+            100% { transform: translateX(180%) skewX(-22deg); opacity: 0; }
+          }
+          #day23-camera-view .lens-flare {
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(254, 240, 138, 0.48) 50%, transparent 100%);
+            transform: translateX(-140%) skewX(-22deg); opacity: 0; pointer-events: none; z-index: 15;
+          }
+          #day23-camera-view .lens-flare.active { animation: day23LensSheen 0.65s ease-out forwards; }
+          @keyframes day23Shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-7px) rotate(-1.6deg); }
+            40% { transform: translateX(7px) rotate(1.6deg); }
+            60% { transform: translateX(-5px) rotate(-1deg); }
+            80% { transform: translateX(5px) rotate(1deg); }
+          }
+          #day23-camera-view .shaking { animation: day23Shake 0.36s ease-in-out; }
+          @keyframes day23Bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+          #day23-camera-view .penguin-bounce { animation: day23Bounce 0.45s ease-in-out; }
+          #day23-camera-view .shutter-btn {
+            width: 100%; padding: 14px 20px; border-radius: 999px;
+            background: linear-gradient(145deg, #fef08a 0%, #e6be5a 50%, #b45309 100%);
+            border: 2px solid #fef9c3; color: #261204; font-weight: 700; font-size: 13px;
+            letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 10px 26px rgba(230, 190, 90, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.65);
+          }
+          #day23-camera-view .roll-dot {
+            width: 11px; height: 11px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(254, 240, 138, 0.45);
+            transition: all 0.3s ease; display: inline-block;
+          }
+          #day23-camera-view .roll-dot.done {
+            background: #fef08a; box-shadow: 0 0 10px rgba(254, 240, 138, 0.9); transform: scale(1.2);
+          }
+          #day23-camera-view .memory-card {
+            background: linear-gradient(145deg, rgba(46, 20, 22, 0.85), rgba(26, 11, 14, 0.92));
+            border: 1px solid rgba(230, 190, 90, 0.45); border-radius: 16px; padding: 12px;
+            display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+          }
+          #day23-camera-view .thumb-polaroid {
+            background: #fbf3e0; padding: 4px 4px 10px 4px; border-radius: 6px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55); transform: rotate(-3deg); flex-shrink: 0; width: 86px;
+          }
+          @keyframes day23SecretUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.8); }
+            100% { opacity: 0; transform: translateY(-65px) scale(1.25); }
+          }
+          .day23-secret-heart {
+            position: fixed; pointer-events: none; z-index: 210; font-size: 1.2rem;
+            animation: day23SecretUp 1.15s ease-out forwards;
+          }
+        </style>
+
+        <canvas id="day23-ambient-dust"></canvas>
+        <div id="day23-flash-overlay"></div>
+
+        <!-- Barra superior fija con botón para regresar al calendario -->
+        <header class="day20-fs-topbar">
+          <div class="day20-fs-brand">
+            <div class="day20-topbar-badge" aria-hidden="true">📸</div>
+            <div class="day20-header-copy">
+              <span class="day20-kicker">✦ PINGUINAVIDAD • PUERTA 23 (P + S) ✦</span>
+              <h2 class="day20-topbar-title">El Giratiempo Fotográfico</h2>
+            </div>
+          </div>
+
+          <div class="day20-fs-actions">
+            <button id="day23-fs-reset-btn" class="day20-mini-btn" type="button" title="Reiniciar rollo">
+              🔄 <span class="day20-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day23-fs-back-btn" class="day20-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day20-stage">
+          <main class="day20-main">
+            <!-- Encabezado principal -->
+            <header class="day20-hero-header">
+              <div class="day20-date-badge">
+                <span>⏳</span> Pinguinavidad • Puerta 23 (P + S)
+              </div>
+              <h1 class="day20-hero-title font-cinzel">
+                El Giratiempo Fotográfico
+              </h1>
+              <p class="day20-hero-subtitle font-romantic">
+                Una cámara mágica de Hogwarts operada por nuestros pingüinitos 🐧
+              </p>
+            </header>
+
+            <!-- Progreso del Rollo (0/5 -> 5/5) -->
+            <div style="width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-radius:999px;background:rgba(30,11,14,0.85);border:1px solid rgba(253,215,140,0.35);">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(253,230,138,0.9);">Rollo:</span>
+                <div id="day23-roll-dots" style="display:flex;align-items:center;gap:6px;">
+                  <span class="roll-dot"></span>
+                  <span class="roll-dot"></span>
+                  <span class="roll-dot"></span>
+                  <span class="roll-dot"></span>
+                  <span class="roll-dot"></span>
+                </div>
+                <span id="day23-roll-counter" style="font-size:12px;font-weight:700;color:#fef08a;margin-left:4px;">0/5</span>
+              </div>
+              <button id="day23-btn-sound" type="button" title="Activar o silenciar sonido" style="width:32px;height:32px;border-radius:999px;background:rgba(251,191,36,0.15);border:1px solid rgba(253,215,140,0.4);color:#fde68a;font-size:14px;cursor:pointer;display:grid;place-items:center;">
+                🔔
+              </button>
+            </div>
+
+            <!-- CÁMARA VINTAGE DE HOGWARTS -->
+            <section class="camera-card">
+              <div class="camera-top-plate">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="vintage-flash-box"></div>
+                  <span class="font-cinzel" style="font-size:10px;font-weight:800;letter-spacing:0.12em;color:#292524;">LUMOS FLASH</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:999px;background:#dc2626;border:1px solid #7f1d1d;box-shadow:0 0 8px rgba(220,38,38,0.85);"></span>
+                  <div class="vintage-viewfinder"></div>
+                </div>
+              </div>
+
+              <div style="padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+                <!-- Cabina de los Pingüinitos Fotógrafos -->
+                <div style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 6px;">
+                  <div id="day23-penguin-left">
+                    <svg width="58" height="68" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <ellipse cx="32" cy="70" rx="18" ry="4.5" fill="rgba(0,0,0,0.45)" />
+                      <ellipse cx="24" cy="67" rx="7" ry="3.6" fill="#f97316" />
+                      <ellipse cx="40" cy="67" rx="7" ry="3.6" fill="#f97316" />
+                      <ellipse cx="32" cy="49" rx="18" ry="18" fill="#1e293b" />
+                      <ellipse cx="32" cy="51" rx="12" ry="13" fill="#f8fafc" />
+                      <circle cx="32" cy="24" r="15" fill="#1e293b" />
+                      <ellipse cx="27" cy="24" rx="6.2" ry="7.6" fill="#ffffff" />
+                      <ellipse cx="37" cy="24" rx="6.2" ry="7.6" fill="#ffffff" />
+                      <path d="M24 23.5C25.5 21 28.5 21 30 23.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                      <path d="M34 23.5C35.5 21 38.5 21 40 23.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                      <ellipse cx="23.5" cy="27.5" rx="3" ry="1.8" fill="rgba(251,113,133,0.75)" />
+                      <ellipse cx="40.5" cy="27.5" rx="3" ry="1.8" fill="rgba(251,113,133,0.75)" />
+                      <ellipse cx="32" cy="27.5" rx="4" ry="2.6" fill="#fb923c" />
+                      <rect x="17" y="34.5" width="30" height="7" rx="3.5" fill="#1d4ed8" />
+                      <rect x="22" y="34.5" width="5" height="7" fill="#dc2626" />
+                      <rect x="32" y="34.5" width="5" height="7" fill="#dc2626" />
+                      <rect x="42" y="34.5" width="5" height="7" fill="#dc2626" rx="2" />
+                    </svg>
+                  </div>
+
+                  <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 4px;">
+                    <span id="day23-era-dial" style="padding:2px 10px;border-radius:999px;background:rgba(251,191,36,0.2);border:1px solid rgba(253,215,140,0.5);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fef08a;">
+                      GIRATIEMPO • P + S
+                    </span>
+                    <p id="day23-penguin-speech" class="font-romantic" style="font-style:italic;font-size:15px;color:#fff8ee;margin:0;line-height:1.3;">
+                      “¡Presiona el botón dorado para viajar en el tiempo!”
+                    </p>
+                  </div>
+
+                  <div id="day23-penguin-right">
+                    <svg width="58" height="68" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <ellipse cx="32" cy="70" rx="18" ry="4.5" fill="rgba(0,0,0,0.45)" />
+                      <ellipse cx="24" cy="67" rx="7" ry="3.6" fill="#f97316" />
+                      <ellipse cx="40" cy="67" rx="7" ry="3.6" fill="#f97316" />
+                      <ellipse cx="32" cy="49" rx="18" ry="18" fill="#1e293b" />
+                      <ellipse cx="32" cy="51" rx="12" ry="13" fill="#f8fafc" />
+                      <circle cx="32" cy="24" r="15" fill="#1e293b" />
+                      <path d="M39 11C34 6 31 11 38 13C33 15 35 19 40 14C44 19 48 16 42 12C48 9 44 5 39 11Z" fill="#15803d" />
+                      <circle cx="40" cy="12" r="2.2" fill="#4ade80" />
+                      <ellipse cx="27" cy="24" rx="6.2" ry="7.6" fill="#ffffff" />
+                      <ellipse cx="37" cy="24" rx="6.2" ry="7.6" fill="#ffffff" />
+                      <path d="M24 23.5C25.5 21 28.5 21 30 23.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                      <path d="M34 23.5C35.5 21 38.5 21 40 23.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                      <ellipse cx="23.5" cy="27.5" rx="3" ry="1.8" fill="rgba(251,113,133,0.75)" />
+                      <ellipse cx="40.5" cy="27.5" rx="3" ry="1.8" fill="rgba(251,113,133,0.75)" />
+                      <ellipse cx="32" cy="27.5" rx="4" ry="2.6" fill="#fb923c" />
+                      <rect x="17" y="34.5" width="30" height="7" rx="3.5" fill="#15803d" />
+                      <rect x="22" y="34.5" width="5" height="7" fill="#f8fafc" />
+                      <rect x="32" y="34.5" width="5" height="7" fill="#f8fafc" />
+                      <rect x="42" y="34.5" width="5" height="7" fill="#f8fafc" rx="2" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Visor / Pantalla de Revelado -->
+                <div id="day23-viewfinder-shell" class="viewfinder-shell">
+                  <canvas id="day23-photo-canvas"></canvas>
+                  <div id="day23-lens-flare" class="lens-flare"></div>
+                </div>
+
+                <!-- Controles -->
+                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+                  <button id="day23-btn-shutter" type="button" class="shutter-btn font-cinzel">
+                    📸 Disparar Foto 1 de 5
+                  </button>
+                  <button id="day23-btn-shake" type="button" class="hidden" style="width:100%;padding:12px 20px;border-radius:999px;background:rgba(4,120,87,0.88);border:1px solid rgba(110,231,183,0.7);color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
+                    🪄 Sacudir foto para revelar (0%)
+                  </button>
+                </div>
+
+                <!-- Parejita interactiva -->
+                <div id="day23-secret-couple-trigger" title="¡Tócanos!" style="display:flex;align-items:center;justify-content:center;gap:8px;padding-top:4px;cursor:pointer;">
+                  <span>💖</span>
+                  <span class="font-romantic" style="font-style:italic;font-size:13px;color:rgba(253,230,138,0.9);">P + S • Toca a los pingüinitos</span>
+                  <span>💖</span>
+                </div>
+                <p id="day23-secret-couple-msg" class="hidden font-romantic" style="font-style:italic;font-size:14px;color:#fef08a;text-align:center;margin:0;">
+                  “¡Te pinguiamo hoy, mañana y hasta el 2027! 🐧❤️”
+                </p>
+              </div>
+            </section>
+
+            <!-- Lista de Recuerdos Revelados -->
+            <section id="day23-memories-section" class="hidden" style="width:100%;max-width:440px;flex-direction:column;gap:10px;margin-top:4px;">
+              <h2 class="font-cinzel" style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#fef08a;text-align:center;margin:0;">
+                Recuerdos Revelados • P + S
+              </h2>
+              <div id="day23-memories-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </section>
+
+            <!-- TIRA FINAL ESTILO EL PROFETA -->
+            <section id="day23-strip-section" class="hidden" style="width:100%;max-width:440px;flex-direction:column;align-items:center;gap:12px;margin-top:8px;">
+              <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 16px;border-radius:999px;background:rgba(16,185,129,0.2);border:1px solid rgba(110,231,183,0.5);color:#a7f3d0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">
+                🎄 ¡Rollo completo! Edición Navideña P + S 🎄
+              </div>
+
+              <div style="width:100%;max-width:330px;border-radius:16px;overflow:hidden;border:2px solid #e6be5a;box-shadow:0 24px 60px rgba(0,0,0,0.8);background:#f4e4c1;">
+                <canvas id="day23-strip-canvas" style="width:100%;height:auto;display:block;"></canvas>
+              </div>
+
+              <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button id="day23-btn-download-strip" type="button" style="padding:12px 14px;border-radius:12px;background:linear-gradient(to right,#fef08a,#e6be5a,#b45309);color:#241206;font-weight:700;font-size:13px;border:none;cursor:pointer;">
+                  Descargar Tira en PNG 🖼️
+                </button>
+                <a id="day23-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="padding:12px 14px;border-radius:12px;background:#059669;color:#fff;font-weight:700;font-size:13px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">
+                  Mandar por WhatsApp 💬❤️
+                </a>
+              </div>
+
+              <p id="day23-status-msg" class="hidden" style="font-size:12px;color:#6ee7b7;text-align:center;font-weight:600;margin:0;"></p>
+            </section>
+          </main>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -5781,6 +6073,10 @@
   <script src="js/snow.js"></script>
   <script src="js/day8-assets.js?v=20261222g"></script>
   <script src="js/app.js?v=20261222h"></script>
+  <script src="js/day8-assets.js?v=20261223a"></script>
+  <script src="js/app.js?v=20261223a"></script>
+  <script src="js/day8-assets.js?v=20261223b"></script>
+  <script src="js/app.js?v=20261223d"></script>
 </body>
 
 </html>

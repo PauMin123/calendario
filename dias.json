@@ -391,11 +391,18 @@
   {
     "dia": 23,
     "titulo": "",
+    "tema": "time-turner-camera",
+    "titulo": "El Giratiempo Fotográfico",
+    "subtitulo": "Una cámara mágica de Hogwarts operada por nuestros pingüinitos 🐧",
+    "cancion": "Dandelions.mp3",
     "mensaje": "",
     "imagen": "",
+    "imagen": "img/puerta23-camara.jpg",
     "link": "",
     "especial": false,
     "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Cámara 📸"
   },
   {
     "dia": 24,

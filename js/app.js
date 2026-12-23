@@ -799,6 +799,12 @@
       src: 'musica/Cleveland.mp3',
       startAt: 0,
     },
+    door23: {
+      titulo: 'Dandelions',
+      title: 'Dandelions',
+      src: 'musica/Dandelions.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -825,6 +831,7 @@
     20: doorTracks.door20,
     21: doorTracks.door21,
     22: doorTracks.door22,
+    23: doorTracks.door23,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -17205,6 +17212,7 @@
     const hasDay20Dawn = item.tema === 'shared-scarf-dawn' || item.dia === 20;
     const hasDay21Kitchen = item.tema === 'kitchen-cookies' || item.dia === 21;
     const hasDay22Rx = item.tema === 'dr-pinguibaby' || item.dia === 22;
+    const hasDay23Camera = item.tema === 'time-turner-camera' || item.dia === 23;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17222,6 +17230,7 @@
     document.body.classList.toggle('modal-day20-open', hasDay20Dawn);
     document.body.classList.toggle('modal-day21-open', hasDay21Kitchen);
     document.body.classList.toggle('modal-day22-open', hasDay22Rx);
+    document.body.classList.toggle('modal-day23-open', hasDay23Camera);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -17248,6 +17257,7 @@
       modalCardEl.classList.toggle('theme-day20-dawn', hasDay20Dawn);
       modalCardEl.classList.toggle('theme-day21-kitchen', hasDay21Kitchen);
       modalCardEl.classList.toggle('theme-day22-rx', hasDay22Rx);
+      modalCardEl.classList.toggle('theme-day23-camera', hasDay23Camera);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17271,9 +17281,11 @@
     if (day19FelixView) day19FelixView.classList.add('hidden');
     const day21KitchenView = document.getElementById('day21-kitchen-view');
     const day22RxView = document.getElementById('day22-rx-view');
+    const day23CameraView = document.getElementById('day23-camera-view');
     if (day20DawnView) day20DawnView.classList.add('hidden');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
     if (day22RxView) day22RxView.classList.add('hidden');
+    if (day23CameraView) day23CameraView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
@@ -17283,8 +17295,28 @@
     if (!hasDay20Dawn) stopDay20Loops();
     if (!hasDay21Kitchen) stopDay21Loops();
     if (!hasDay22Rx) stopDay22Loops();
+    if (!hasDay23Camera) stopDay23Loops();
 
-    if (hasDay22Rx && day22RxView) {
+    if (hasDay23Camera && day23CameraView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day23CameraView.classList.remove('hidden');
+      openDay23CameraView();
+    } else if (hasDay22Rx && day22RxView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -17759,6 +17791,8 @@
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
     const day22RxView = document.getElementById('day22-rx-view');
     if (day22RxView) day22RxView.classList.add('hidden');
+    const day23CameraView = document.getElementById('day23-camera-view');
+    if (day23CameraView) day23CameraView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
@@ -17768,9 +17802,10 @@
     stopDay20Loops();
     stopDay21Loops();
     stopDay22Loops();
+    stopDay23Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -17818,6 +17853,7 @@
       'modal-day20-open',
       'modal-day21-open',
       'modal-day22-open',
+      'modal-day23-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -17843,6 +17879,7 @@
         'theme-day20-dawn',
         'theme-day21-kitchen',
         'theme-day22-rx',
+        'theme-day23-camera',
         'dawn-complete',
         'is-vinyl-open'
       );
@@ -21461,7 +21498,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261222g', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261223a', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -21877,6 +21914,18 @@
             link: '',
             especial: true,
             etiqueta: 'Dr. Pinguibaby 🍵',
+          };
+        }
+        if (dia === 23) {
+          return {
+            dia: 23,
+            tema: 'time-turner-camera',
+            titulo: 'El Giratiempo Fotográfico',
+            mensaje: '',
+            imagen: 'img/puerta23-camara.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Cámara 📸',
           };
         }
         return {
@@ -23379,6 +23428,952 @@
       day22SceneRaf = requestAnimationFrame(loop);
     }
     day22SceneRaf = requestAnimationFrame(loop);
+  }
+
+  let day23Initialized = false;
+  let day23DustRaf = null;
+
+  function stopDay23Loops() {
+    if (day23DustRaf) {
+      cancelAnimationFrame(day23DustRaf);
+      day23DustRaf = null;
+    }
+  }
+
+  function openDay23CameraView() {
+    const viewfinderShell = document.getElementById('day23-viewfinder-shell');
+    const canvas = document.getElementById('day23-photo-canvas');
+    if (!viewfinderShell || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    const ambientDust = document.getElementById('day23-ambient-dust');
+    const dCtx = ambientDust ? ambientDust.getContext('2d') : null;
+
+    if (!day23Initialized) {
+      day23Initialized = true;
+      const PHOTOS = [
+        {
+          id: 1,
+          era: 'FOTO 01 • EL INICIO',
+          title: 'Nuestro Primer Cine',
+          dateStamp: "'26 CINE",
+          caption: 'El día que todo empezó quien diría que nuestra historia de amor empezaría en un cine cuando nervioso tome tu mano y supe que nunca te quiero soltar mi amor.',
+          speech: '“¿Te acuerdas de lo nervioso que estaba en el cine?”',
+          badge: '🎬❤️',
+          bgTop: '#3b1720',
+          bgBot: '#12070a',
+          imgSrc: 'img/puerta23-foto1.jpg'
+        },
+        {
+          id: 2,
+          era: 'FOTO 02 • PROMESA',
+          title: 'Nuestro Candado Eterno',
+          dateStamp: "'26 P+S",
+          caption: 'El día que colgamos nuestro candado haciendo una promesa eterna',
+          speech: '“¡Ese candado guarda nuestro para siempre!”',
+          badge: '🔒💛',
+          bgTop: '#3e2712',
+          bgBot: '#150c05',
+          imgSrc: 'img/puerta23-foto2.jpg'
+        },
+        {
+          id: 3,
+          era: 'FOTO 03 • ANTIGUA',
+          title: 'Primer Viaje a Antigua',
+          dateStamp: "'26 ANTIGUA",
+          caption: 'Nuestro Primer Viaje a Antigua, contigo ese viaje fue el mejor que he hecho en toda mi vida',
+          speech: '“¡Caminar por Antigua contigo fue mágico!”',
+          badge: '🏛️✨',
+          bgTop: '#13352b',
+          bgBot: '#081712',
+          imgSrc: 'img/puerta23-foto3.jpg'
+        },
+        {
+          id: 4,
+          era: 'FOTO 04 • CARRETERA',
+          title: 'Viaje Solos por Carretera',
+          dateStamp: "'26 RUTA",
+          caption: 'Nuestro Primer Viaje solos por carretera fue muy lindo viajar juntos por carretera mi amor y quiero hacerlos toda la vida junto a ti',
+          speech: '“¡Quiero viajar toda la vida contigo!”',
+          badge: '🚗💕',
+          bgTop: '#182848',
+          bgBot: '#0a1020',
+          imgSrc: 'img/puerta23-foto4.jpg'
+        },
+        {
+          id: 5,
+          era: 'FOTO 05 • NEBAJ',
+          title: 'Primer Viaje a Nebaj',
+          dateStamp: "'26 12 19",
+          caption: 'Primer Viaje a Nebaj recuerdo haber estado nervioso al conocer a tu papá mi amor pero contigo a mi lado todo es posible y me encanto estar contigo todo el fin de semana te amo.',
+          speech: '“¡Contigo a mi lado todo es posible, te amo!”',
+          badge: '⛰️🎄',
+          bgTop: '#2c1d3d',
+          bgBot: '#12091c',
+          imgSrc: 'img/puerta23-foto5.jpg'
+        }
+      ];
+
+      const loadedPhotoImages = {};
+      PHOTOS.forEach((p) => {
+        loadSafeCanvasImage(p.imgSrc, p.imgSrc).then((img) => {
+          if (img && img.naturalWidth > 0) {
+            loadedPhotoImages[p.id] = img;
+            if (phase === 'shaking' && PHOTOS[currentPhotoIndex] && PHOTOS[currentPhotoIndex].id === p.id) {
+              drawPhotoFrame(ctx, canvas.width, canvas.height, PHOTOS[currentPhotoIndex], revealProgress);
+            }
+          }
+        }).catch(() => {});
+      });
+
+      const flashOverlay = document.getElementById('day23-flash-overlay');
+      const lensFlare = document.getElementById('day23-lens-flare');
+      const eraDial = document.getElementById('day23-era-dial');
+      const penguinSpeech = document.getElementById('day23-penguin-speech');
+      const penguinLeft = document.getElementById('day23-penguin-left');
+      const penguinRight = document.getElementById('day23-penguin-right');
+      const btnShutter = document.getElementById('day23-btn-shutter');
+      const btnShake = document.getElementById('day23-btn-shake');
+      const btnSound = document.getElementById('day23-btn-sound');
+      const rollCounter = document.getElementById('day23-roll-counter');
+      const rollDots = document.querySelectorAll('#day23-roll-dots .roll-dot');
+      const secretCoupleTrigger = document.getElementById('day23-secret-couple-trigger');
+      const secretCoupleMsg = document.getElementById('day23-secret-couple-msg');
+      const memoriesSection = document.getElementById('day23-memories-section');
+      const memoriesList = document.getElementById('day23-memories-list');
+      const stripSection = document.getElementById('day23-strip-section');
+      const stripCanvas = document.getElementById('day23-strip-canvas');
+      const btnDownloadStrip = document.getElementById('day23-btn-download-strip');
+      const btnWhatsapp = document.getElementById('day23-btn-whatsapp');
+      const statusMsg = document.getElementById('day23-status-msg');
+      const backBtn = document.getElementById('day23-fs-back-btn');
+      const resetBtn = document.getElementById('day23-fs-reset-btn');
+
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+
+      let currentPhotoIndex = 0;
+      let phase = 'ready';
+      let revealProgress = 0;
+      let soundEnabled = true;
+      let pointerDown = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      function playShutterSound() {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const aCtx = new AudioCtx();
+          const osc = aCtx.createOscillator();
+          const gain = aCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, aCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(42, aCtx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.28, aCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, aCtx.currentTime + 0.11);
+          osc.connect(gain);
+          gain.connect(aCtx.destination);
+          osc.start();
+          osc.stop(aCtx.currentTime + 0.12);
+        } catch {}
+      }
+
+      function playChime(isFinal = false) {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const aCtx = new AudioCtx();
+          const notes = isFinal ? [523.25, 659.25, 783.99, 1046.5, 1318.51] : [659.25, 880, 1174.66];
+          notes.forEach((f, idx) => {
+            const osc = aCtx.createOscillator();
+            const gain = aCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, aCtx.currentTime + idx * 0.09);
+            gain.gain.setValueAtTime(0.001, aCtx.currentTime + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.075, aCtx.currentTime + idx * 0.09 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, aCtx.currentTime + idx * 0.09 + 0.65);
+            osc.connect(gain);
+            gain.connect(aCtx.destination);
+            osc.start(aCtx.currentTime + idx * 0.09);
+            osc.stop(aCtx.currentTime + idx * 0.09 + 0.7);
+          });
+        } catch {}
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          btnSound.textContent = soundEnabled ? '🔔' : '🔕';
+        });
+      }
+
+      function drawMiniPenguin(c, x, y, scale, house) {
+        const isBarca = house === 'barca';
+        c.save();
+        c.translate(x, y);
+        c.scale(scale, scale);
+
+        c.fillStyle = 'rgba(0,0,0,0.28)';
+        c.beginPath();
+        c.ellipse(0, 26, 15, 4, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#f97316';
+        c.beginPath();
+        c.ellipse(-7, 24, 6, 3, 0, 0, Math.PI * 2);
+        c.ellipse(7, 24, 6, 3, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#1e293b';
+        c.beginPath();
+        c.ellipse(0, 8, 16, 16, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.ellipse(0, 10, 10.5, 11.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#1e293b';
+        c.beginPath();
+        c.arc(0, -14, 13.5, 0, Math.PI * 2);
+        c.fill();
+
+        if (!isBarca) {
+          c.save();
+          c.translate(7, -26);
+          c.rotate(0.25);
+          c.fillStyle = '#15803d';
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.quadraticCurveTo(-6, -5, -7, 0);
+          c.quadraticCurveTo(-6, 4, 0, 0);
+          c.moveTo(0, 0);
+          c.quadraticCurveTo(6, -5, 7, 0);
+          c.quadraticCurveTo(6, 4, 0, 0);
+          c.fill();
+          c.fillStyle = '#4ade80';
+          c.beginPath();
+          c.arc(0, 0, 1.8, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.ellipse(-4.5, -14, 5.5, 6.8, 0, 0, Math.PI * 2);
+        c.ellipse(4.5, -14, 5.5, 6.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#0f172a';
+        c.lineWidth = 1.8;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(-4.5, -14.5, 2.3, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+        c.beginPath();
+        c.arc(4.5, -14.5, 2.3, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+
+        c.fillStyle = 'rgba(251, 113, 133, 0.72)';
+        c.beginPath();
+        c.ellipse(-7.5, -11, 2.6, 1.6, 0, 0, Math.PI * 2);
+        c.ellipse(7.5, -11, 2.6, 1.6, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fb923c';
+        c.beginPath();
+        c.ellipse(0, -11, 3.6, 2.4, 0, 0, Math.PI * 2);
+        c.fill();
+
+        const c1 = isBarca ? '#1d4ed8' : '#15803d';
+        const c2 = isBarca ? '#dc2626' : '#f8fafc';
+        c.save();
+        c.beginPath();
+        c.roundRect(-14, -4, 28, 6.5, 3);
+        c.clip();
+        for (let bx = -15; bx < 16; bx += 5) {
+          c.fillStyle = Math.floor((bx + 15) / 5) % 2 === 0 ? c1 : c2;
+          c.fillRect(bx, -5, 5.2, 8);
+        }
+        c.restore();
+
+        c.restore();
+      }
+
+      function drawPhotoFrame(c, w, h, photo, revealAmt) {
+        c.clearRect(0, 0, w, h);
+
+        const pad = 13;
+        const captionH = Math.round(h * 0.21);
+        const photoBoxX = pad;
+        const photoBoxY = pad;
+        const photoBoxW = w - pad * 2;
+        const photoBoxH = h - pad - captionH;
+
+        const grad = c.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, photo.bgTop);
+        grad.addColorStop(1, photo.bgBot);
+        c.fillStyle = grad;
+        c.fillRect(0, 0, w, h);
+
+        const realImg = loadedPhotoImages[photo.id];
+        if (realImg && realImg.naturalWidth > 0) {
+          c.save();
+          c.beginPath();
+          c.rect(photoBoxX, photoBoxY, photoBoxW, photoBoxH);
+          c.clip();
+
+          // Soft darkened cover background so portrait photos have no harsh bars
+          const imgAspect = realImg.naturalWidth / Math.max(1, realImg.naturalHeight);
+          const boxAspect = photoBoxW / Math.max(1, photoBoxH);
+          let bgW = photoBoxW;
+          let bgH = photoBoxH;
+          if (imgAspect > boxAspect) {
+            bgW = photoBoxH * imgAspect;
+          } else {
+            bgH = photoBoxW / imgAspect;
+          }
+          c.globalAlpha = 0.28;
+          c.drawImage(realImg, photoBoxX + (photoBoxW - bgW) * 0.5, photoBoxY + (photoBoxH - bgH) * 0.5, bgW, bgH);
+          c.globalAlpha = 1;
+
+          // Full photo centered with contain (zero face/head cropping!)
+          let drawW = photoBoxW;
+          let drawH = photoBoxH;
+          if (imgAspect > boxAspect) {
+            drawH = photoBoxW / imgAspect;
+          } else {
+            drawW = photoBoxH * imgAspect;
+          }
+          const drawX = photoBoxX + (photoBoxW - drawW) * 0.5;
+          const drawY = photoBoxY + (photoBoxH - drawH) * 0.5;
+          c.drawImage(realImg, drawX, drawY, drawW, drawH);
+          c.restore();
+        } else {
+          c.fillStyle = 'rgba(254, 240, 138, 0.55)';
+          for (let i = 0; i < 16; i++) {
+            const sx = ((i * 59 + photo.id * 31) % 90) / 100 * w;
+            const sy = ((i * 43 + photo.id * 17) % 62) / 100 * photoBoxH;
+            c.beginPath();
+            c.arc(sx, sy, (i % 2 === 0 ? 1.6 : 1), 0, Math.PI * 2);
+            c.fill();
+          }
+
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.font = `${Math.round(h * 0.13)}px serif`;
+          c.fillText(photo.badge, w * 0.5, photoBoxY + photoBoxH * 0.22);
+
+          const penScale = Math.max(0.7, w / 310);
+          const midY = photoBoxY + photoBoxH * 0.62;
+          drawMiniPenguin(c, w * 0.37, midY, penScale, 'barca');
+          drawMiniPenguin(c, w * 0.63, midY, penScale, 'slytherin');
+
+          c.save();
+          c.strokeStyle = '#0f172a';
+          c.lineWidth = Math.max(4, 6 * penScale);
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(w * 0.42, midY + 4 * penScale);
+          c.quadraticCurveTo(w * 0.5, midY + 11 * penScale, w * 0.58, midY + 4 * penScale);
+          c.stroke();
+
+          c.font = `${Math.round(h * 0.09)}px serif`;
+          c.fillText('❤️', w * 0.5, midY - 12 * penScale);
+          c.restore();
+        }
+
+        // Clean bottom plaque for era + title (never covers faces)
+        const plaqueY = h - captionH;
+        const plaqueGrad = c.createLinearGradient(0, plaqueY, 0, h - pad);
+        plaqueGrad.addColorStop(0, 'rgba(26, 10, 14, 0.94)');
+        plaqueGrad.addColorStop(1, 'rgba(14, 5, 8, 0.98)');
+        c.fillStyle = plaqueGrad;
+        c.fillRect(pad, plaqueY, w - pad * 2, captionH - pad);
+
+        c.strokeStyle = 'rgba(230, 190, 90, 0.45)';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(pad + 8, plaqueY);
+        c.lineTo(w - pad - 8, plaqueY);
+        c.stroke();
+
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillStyle = '#fef08a';
+        c.font = `700 ${Math.round(w * 0.036)}px "Cinzel", Georgia, serif`;
+        c.fillText(photo.era, w * 0.5, plaqueY + (captionH - pad) * 0.34);
+
+        c.fillStyle = '#fff8ee';
+        c.font = `italic 700 ${Math.round(w * 0.062)}px "Cormorant Garamond", Georgia, serif`;
+        c.fillText(photo.title, w * 0.5, plaqueY + (captionH - pad) * 0.72);
+
+        // Date stamp positioned cleanly inside top-right of photo (never overlaps corner hearts)
+        c.save();
+        c.textAlign = 'right';
+        c.textBaseline = 'top';
+        c.font = `bold ${Math.round(w * 0.032)}px monospace`;
+        c.fillStyle = 'rgba(254, 240, 138, 0.92)';
+        c.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        c.shadowBlur = 4;
+        c.fillText(photo.dateStamp, w - 34, 19);
+        c.restore();
+
+        c.save();
+        c.strokeStyle = '#e6be5a';
+        c.lineWidth = 5;
+        c.strokeRect(7, 7, w - 14, h - 14);
+        c.strokeStyle = 'rgba(254, 240, 138, 0.55)';
+        c.lineWidth = 1.5;
+        c.strokeRect(13, 13, w - 26, h - 26);
+
+        c.font = `${Math.round(w * 0.052)}px serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('❤️', 17, 18);
+        c.fillText('❤️', w - 17, 18);
+        c.fillText('💛', 17, h - 18);
+        c.fillText('💛', w - 17, h - 18);
+
+        c.font = `${Math.round(w * 0.046)}px serif`;
+        c.fillText('🐧', 17, h * 0.5);
+        c.fillText('🐧', w - 17, h * 0.5);
+        c.fillText('🐧', w * 0.5, 16);
+        c.restore();
+
+        const darkness = Math.max(0, 1 - revealAmt);
+        if (darkness > 0.01) {
+          c.fillStyle = `rgba(12, 6, 8, ${darkness * 0.94})`;
+          c.fillRect(0, 0, w, h);
+
+          c.fillStyle = `rgba(254, 240, 138, ${Math.min(1, darkness * 1.4)})`;
+          c.font = `italic 700 ${Math.round(w * 0.056)}px "Cormorant Garamond", Georgia, serif`;
+          c.textAlign = 'center';
+          c.fillText('✨ Sacude o desliza para revelar ✨', w * 0.5, h * 0.48);
+          c.font = `700 ${Math.round(w * 0.036)}px "Plus Jakarta Sans", sans-serif`;
+          c.fillText(`${Math.round(revealAmt * 100)}% revelado`, w * 0.5, h * 0.58);
+        }
+      }
+
+      function drawStandbyScreen() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Fondo cálido borgoña y ámbar
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.44, 12, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+        grad.addColorStop(0, '#5a1e24');
+        grad.addColorStop(0.55, '#2b0d12');
+        grad.addColorStop(1, '#120507');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Estrellitas doradas
+        for (let i = 0; i < 24; i++) {
+          const sx = ((i * 67 + 19) % 94 + 3) / 100 * w;
+          const sy = ((i * 43 + 11) % 88 + 6) / 100 * h;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(254, 240, 138, 0.85)' : 'rgba(253, 186, 116, 0.45)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, i % 3 === 0 ? 1.8 : 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Guirnalda navideña superior con lucecitas
+        ctx.save();
+        ctx.strokeStyle = '#166534';
+        ctx.lineWidth = Math.max(3, w * 0.012);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.06, h * 0.06);
+        ctx.quadraticCurveTo(w * 0.5, h * 0.16, w * 0.94, h * 0.06);
+        ctx.stroke();
+
+        const bulbColors = ['#fef08a', '#fb7185', '#4ade80', '#f59e0b'];
+        for (let i = 1; i <= 9; i++) {
+          const t = i / 10;
+          const bx = w * (0.06 + 0.88 * t);
+          const by = (1 - t) * (1 - t) * (h * 0.06) + 2 * (1 - t) * t * (h * 0.16) + t * t * (h * 0.06);
+          ctx.fillStyle = bulbColors[i % bulbColors.length];
+          ctx.shadowColor = ctx.fillStyle;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(bx, by + 3, Math.max(2.8, w * 0.01), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 2. Lente / Giratiempo dorado en el centro con anillos ornamentados
+        const cx = w * 0.5;
+        const cy = h * 0.44;
+        const lensR = Math.min(w, h) * 0.30;
+
+        ctx.save();
+        const halo = ctx.createRadialGradient(cx, cy, lensR * 0.4, cx, cy, lensR * 1.45);
+        halo.addColorStop(0, 'rgba(254, 240, 138, 0.28)');
+        halo.addColorStop(1, 'rgba(230, 190, 90, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, lensR * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Anillo exterior del Giratiempo
+        ctx.strokeStyle = '#e6be5a';
+        ctx.lineWidth = Math.max(2.5, w * 0.009);
+        ctx.beginPath();
+        ctx.arc(cx, cy, lensR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Anillo punteado / graduado
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.72)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, lensR * 0.87, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Cristal interior del lente
+        const glass = ctx.createRadialGradient(cx - lensR * 0.2, cy - lensR * 0.2, 4, cx, cy, lensR * 0.78);
+        glass.addColorStop(0, '#451a1d');
+        glass.addColorStop(1, '#16070a');
+        ctx.fillStyle = glass;
+        ctx.beginPath();
+        ctx.arc(cx, cy, lensR * 0.78, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Pingüinitos (Barça + Slytherin) asomándose tomados de la mano dentro del lente
+        ctx.beginPath();
+        ctx.arc(cx, cy, lensR * 0.76, 0, Math.PI * 2);
+        ctx.clip();
+
+        const penScale = Math.max(0.55, lensR / 95);
+        const penY = cy + lensR * 0.08;
+        drawMiniPenguin(ctx, cx - lensR * 0.30, penY, penScale, 'barca');
+        drawMiniPenguin(ctx, cx + lensR * 0.30, penY, penScale, 'slytherin');
+
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = Math.max(3, 4.5 * penScale);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - lensR * 0.16, penY + 4 * penScale);
+        ctx.quadraticCurveTo(cx, penY + 11 * penScale, cx + lensR * 0.16, penY + 4 * penScale);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `${Math.round(lensR * 0.28)}px serif`;
+        ctx.fillText('❤️', cx, cy - lensR * 0.32);
+        ctx.restore();
+
+        // 3. Marcas de enfoque retro en las 4 esquinas
+        const m = 18;
+        const bLen = Math.min(w, h) * 0.085;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.82)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        // Top-left
+        ctx.moveTo(m, m + bLen); ctx.lineTo(m, m); ctx.lineTo(m + bLen, m);
+        // Top-right
+        ctx.moveTo(w - m - bLen, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + bLen);
+        // Bottom-left
+        ctx.moveTo(m, h - m - bLen); ctx.lineTo(m, h - m); ctx.lineTo(m + bLen, h - m);
+        // Bottom-right
+        ctx.moveTo(w - m - bLen, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - bLen);
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Llamado a la acción claro
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fef08a';
+        ctx.font = `italic 700 ${Math.round(w * 0.056)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText('Toca aquí para disparar ✨', w * 0.5, h * 0.84);
+        ctx.fillStyle = 'rgba(243, 227, 201, 0.88)';
+        ctx.font = `600 ${Math.round(w * 0.032)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('y viaja a nuestro primer recuerdo', w * 0.5, h * 0.92);
+      }
+
+      function syncCanvasSize() {
+        const rect = viewfinderShell.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(260, Math.round(rect.width * dpr));
+        canvas.height = Math.max(210, Math.round(rect.height * dpr));
+        if (phase === 'ready') drawStandbyScreen();
+        else if (phase === 'shaking') drawPhotoFrame(ctx, canvas.width, canvas.height, PHOTOS[currentPhotoIndex], revealProgress);
+        else if (phase === 'done') drawPhotoFrame(ctx, canvas.width, canvas.height, PHOTOS[PHOTOS.length - 1], 1);
+      }
+
+      function bouncePenguins() {
+        if (penguinLeft) {
+          penguinLeft.classList.remove('penguin-bounce');
+          void penguinLeft.offsetWidth;
+          penguinLeft.classList.add('penguin-bounce');
+        }
+        if (penguinRight) {
+          penguinRight.classList.remove('penguin-bounce');
+          void penguinRight.offsetWidth;
+          penguinRight.classList.add('penguin-bounce');
+        }
+      }
+
+      function updateWhatsappLink() {
+        const msg = [
+          '📸🎄 ¡Acabo de revelar las 5 fotos del Giratiempo Fotográfico (Puerta 23 • P + S)!',
+          '1. Nuestro Primer Cine 🎬❤️',
+          '2. Nuestro Candado Eterno 🔒💛',
+          '3. Primer Viaje a Antigua 🏛️✨',
+          '4. Viaje Solos por Carretera 🚗💕',
+          '5. Primer Viaje a Nebaj ⛰️🎄',
+          '¡Te pinguiamo muchísimo, amor mío! Ya casi es Nochebuena 🐧❤️'
+        ].join('\n');
+        if (btnWhatsapp) {
+          const encoded = encodeDay18WhatsappTextWithEmojis(msg);
+          const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+          const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+          btnWhatsapp.href = phoneClean
+            ? `${base}?phone=${phoneClean}&text=${encoded}`
+            : `${base}?text=${encoded}`;
+        }
+      }
+      updateWhatsappLink();
+
+      function buildElProfetaStrip() {
+        stripCanvas.width = 640;
+        stripCanvas.height = 2080;
+        const s = stripCanvas.getContext('2d');
+
+        const paper = s.createLinearGradient(0, 0, 0, 2080);
+        paper.addColorStop(0, '#f9edd2');
+        paper.addColorStop(0.5, '#f3e1b8');
+        paper.addColorStop(1, '#e8d09a');
+        s.fillStyle = paper;
+        s.fillRect(0, 0, 640, 2080);
+
+        s.fillStyle = '#2b160d';
+        for (let py = 36; py < 2060; py += 58) {
+          s.beginPath();
+          s.roundRect(14, py, 20, 30, 5);
+          s.roundRect(606, py, 20, 30, 5);
+          s.fill();
+        }
+
+        s.strokeStyle = '#b8860b';
+        s.lineWidth = 4;
+        s.strokeRect(46, 26, 548, 2028);
+        s.strokeStyle = 'rgba(184, 134, 11, 0.55)';
+        s.lineWidth = 1.5;
+        s.strokeRect(54, 34, 532, 2012);
+
+        s.font = '26px serif';
+        s.textAlign = 'center';
+        s.textBaseline = 'middle';
+        s.fillText('🎄', 72, 58);
+        s.fillText('🎄', 568, 58);
+        s.fillText('🎁', 72, 2022);
+        s.fillText('🎁', 568, 2022);
+
+        s.strokeStyle = '#166534';
+        s.lineWidth = 4.5;
+        s.beginPath();
+        s.moveTo(96, 48);
+        s.quadraticCurveTo(320, 72, 544, 48);
+        s.stroke();
+        const bulbColors = ['#ef4444', '#fef08a', '#22c55e', '#f59e0b'];
+        for (let b = 0; b < 11; b++) {
+          const t = b / 10;
+          const bx = 96 + (544 - 96) * t;
+          const by = (1 - t) * (1 - t) * 48 + 2 * (1 - t) * t * 72 + t * t * 48;
+          s.fillStyle = bulbColors[b % bulbColors.length];
+          s.beginPath();
+          s.arc(bx, by + 4, 5.5, 0, Math.PI * 2);
+          s.fill();
+        }
+
+        s.fillStyle = '#2b160d';
+        s.font = 'bold 30px "Cinzel", Georgia, serif';
+        s.fillText('EL PROFETA • EDICIÓN P + S', 320, 102);
+        s.fillStyle = '#7a1f1f';
+        s.font = 'italic bold 22px "Cormorant Garamond", Georgia, serif';
+        s.fillText('“Nuestra Historia en 5 Fotografías • Navidad 2026”', 320, 134);
+
+        const sepIcons = ['🎄 🐧 ❤️ 🐧 🎄', '🔔 ✨ 💛 ✨ 🔔', '❄️ 🐧 💖 🐧 ❄️', '🎅 🎄 ❤️ 🎄 🎅'];
+        PHOTOS.forEach((photo, i) => {
+          const y = 165 + i * 355;
+          const off = document.createElement('canvas');
+          off.width = 480;
+          off.height = 310;
+          drawPhotoFrame(off.getContext('2d'), 480, 310, photo, 1);
+
+          s.save();
+          s.shadowColor = 'rgba(0,0,0,0.3)';
+          s.shadowBlur = 12;
+          s.shadowOffsetY = 6;
+          s.drawImage(off, 80, y, 480, 310);
+          s.restore();
+
+          if (i < PHOTOS.length - 1) {
+            const sepY = y + 334;
+            s.strokeStyle = 'rgba(184, 134, 11, 0.55)';
+            s.lineWidth = 1.4;
+            s.setLineDash([6, 6]);
+            s.beginPath();
+            s.moveTo(100, sepY);
+            s.lineTo(245, sepY);
+            s.moveTo(395, sepY);
+            s.lineTo(540, sepY);
+            s.stroke();
+            s.setLineDash([]);
+            s.font = '20px serif';
+            s.fillText(sepIcons[i % sepIcons.length], 320, sepY);
+          }
+        });
+
+        s.strokeStyle = '#b8860b';
+        s.lineWidth = 2;
+        s.beginPath();
+        s.moveTo(95, 1942);
+        s.lineTo(545, 1942);
+        s.stroke();
+
+        s.fillStyle = '#2b160d';
+        s.font = 'italic bold 25px "Cormorant Garamond", Georgia, serif';
+        s.fillText('“Te pinguiamo hoy, en Navidad y todo el 2027”', 320, 1978);
+        s.font = 'bold 17px "Cinzel", Georgia, serif';
+        s.fillStyle = '#7a1f1f';
+        s.fillText('🎄 P + S • PUERTA 23 • FELIZ NAVIDAD 🎄', 320, 2012);
+
+        s.save();
+        s.translate(540, 1986);
+        s.fillStyle = '#991b1b';
+        s.strokeStyle = '#fef08a';
+        s.lineWidth = 3;
+        s.beginPath();
+        s.arc(0, 0, 28, 0, Math.PI * 2);
+        s.fill();
+        s.stroke();
+        s.fillStyle = '#fef9c3';
+        s.font = 'bold 16px "Cinzel", Georgia, serif';
+        s.fillText('P+S', 0, 1);
+        s.restore();
+
+        updateWhatsappLink();
+      }
+
+      function completeCurrentPhoto() {
+        const photo = PHOTOS[currentPhotoIndex];
+        const thumbUrl = canvas.toDataURL('image/png');
+
+        if (rollDots[currentPhotoIndex]) rollDots[currentPhotoIndex].classList.add('done');
+        if (rollCounter) rollCounter.textContent = `${currentPhotoIndex + 1}/5`;
+
+        if (memoriesSection) { memoriesSection.classList.remove('hidden'); memoriesSection.style.display = 'flex'; }
+        if (memoriesList) {
+          const card = document.createElement('div');
+          card.className = 'memory-card';
+          card.innerHTML = `
+            <div class="thumb-polaroid">
+              <img src="${thumbUrl}" alt="${photo.title}" style="width:100%;height:auto;display:block;border-radius:3px;" />
+            </div>
+            <div style="flex:1;min-width:0;text-align:left;">
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#fef08a;">${photo.era}</div>
+              <div class="font-cinzel" style="font-size:12px;font-weight:700;color:#fff;margin-top:2px;">${photo.title}</div>
+              <p class="font-romantic" style="font-style:italic;font-size:15px;line-height:1.3;color:rgba(255,248,238,0.95);margin:4px 0 0;">“${photo.caption}”</p>
+            </div>
+          `;
+          memoriesList.appendChild(card);
+        }
+
+        currentPhotoIndex++;
+        if (btnShake) btnShake.classList.add('hidden');
+
+        if (currentPhotoIndex < PHOTOS.length) {
+          phase = 'ready';
+          playChime(false);
+          if (btnShutter) {
+            btnShutter.classList.remove('hidden');
+            btnShutter.textContent = `📸 Disparar Foto ${currentPhotoIndex + 1} de 5`;
+          }
+        } else {
+          phase = 'done';
+          playChime(true);
+          bouncePenguins();
+          if (penguinSpeech) penguinSpeech.textContent = '“¡Imprimimos nuestra tira navideña de El Profeta!”';
+          buildElProfetaStrip();
+          if (stripSection) {
+            stripSection.classList.remove('hidden');
+            stripSection.style.display = 'flex';
+            setTimeout(() => stripSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
+          }
+        }
+      }
+
+      function addReveal(amount) {
+        if (phase !== 'shaking') return;
+        revealProgress = Math.min(1, revealProgress + amount);
+
+        viewfinderShell.classList.remove('shaking');
+        void viewfinderShell.offsetWidth;
+        viewfinderShell.classList.add('shaking');
+
+        const photo = PHOTOS[currentPhotoIndex];
+        drawPhotoFrame(ctx, canvas.width, canvas.height, photo, revealProgress);
+        if (btnShake) btnShake.textContent = `🪄 Sacudir foto para revelar (${Math.round(revealProgress * 100)}%)`;
+
+        if (revealProgress >= 1) completeCurrentPhoto();
+      }
+
+      if (btnShutter) {
+        btnShutter.addEventListener('click', () => {
+          if (phase !== 'ready' || currentPhotoIndex >= PHOTOS.length) return;
+          playShutterSound();
+          bouncePenguins();
+
+          if (flashOverlay) {
+            flashOverlay.classList.add('active');
+            setTimeout(() => flashOverlay.classList.remove('active'), 130);
+          }
+          if (lensFlare) {
+            lensFlare.classList.remove('active');
+            void lensFlare.offsetWidth;
+            lensFlare.classList.add('active');
+          }
+
+          const photo = PHOTOS[currentPhotoIndex];
+          if (eraDial) eraDial.textContent = photo.era;
+          if (penguinSpeech) penguinSpeech.textContent = photo.speech;
+          revealProgress = 0;
+          phase = 'shaking';
+
+          btnShutter.classList.add('hidden');
+          if (btnShake) {
+            btnShake.classList.remove('hidden');
+            btnShake.textContent = '🪄 Sacudir foto para revelar (0%)';
+          }
+          drawPhotoFrame(ctx, canvas.width, canvas.height, photo, 0);
+        });
+      }
+
+      if (btnShake) btnShake.addEventListener('click', () => addReveal(0.28));
+
+      function handleMove(clientX, clientY) {
+        if (!pointerDown || phase !== 'shaking') return;
+        const dist = Math.hypot(clientX - lastPointerX, clientY - lastPointerY);
+        if (dist > 14) {
+          addReveal(Math.min(0.14, dist / 240));
+          lastPointerX = clientX;
+          lastPointerY = clientY;
+        }
+      }
+      viewfinderShell.addEventListener('click', () => {
+        if (phase === 'ready' && btnShutter) btnShutter.click();
+      });
+      viewfinderShell.addEventListener('mousedown', (e) => { pointerDown = true; lastPointerX = e.clientX; lastPointerY = e.clientY; });
+      window.addEventListener('mouseup', () => { pointerDown = false; });
+      window.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+      viewfinderShell.addEventListener('touchstart', (e) => { pointerDown = true; lastPointerX = e.touches[0].clientX; lastPointerY = e.touches[0].clientY; }, { passive: true });
+      window.addEventListener('touchend', () => { pointerDown = false; });
+      window.addEventListener('touchmove', (e) => { if (e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+
+      if (secretCoupleTrigger) {
+        secretCoupleTrigger.addEventListener('click', () => {
+          playChime(false);
+          bouncePenguins();
+          if (secretCoupleMsg) secretCoupleMsg.classList.remove('hidden');
+          const rect = secretCoupleTrigger.getBoundingClientRect();
+          const glyphs = ['❤️', '💛', '🐧', '✨', '🎄'];
+          for (let i = 0; i < 10; i++) {
+            const el = document.createElement('span');
+            el.className = 'day23-secret-heart';
+            el.textContent = glyphs[i % glyphs.length];
+            el.style.left = `${rect.left + Math.random() * rect.width}px`;
+            el.style.top = `${rect.top}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+          }
+        });
+      }
+
+      if (btnDownloadStrip) {
+        btnDownloadStrip.addEventListener('click', async () => {
+          try {
+            const exported = await exportDay18PostalCanvasToPng(stripCanvas);
+            const link = document.createElement('a');
+            link.download = 'Tira_El_Profeta_Navidad_PS_Puerta23.png';
+            link.href = exported.url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (exported.isObjectUrl) setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+            if (statusMsg) {
+              statusMsg.textContent = '¡Tira navideña de El Profeta descargada en PNG! 🖼️🎄';
+              statusMsg.classList.remove('hidden');
+            }
+          } catch {
+            if (statusMsg) {
+              statusMsg.textContent = 'No se pudo descargar el PNG en este entorno.';
+              statusMsg.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      function resetCamera() {
+        currentPhotoIndex = 0;
+        phase = 'ready';
+        revealProgress = 0;
+        rollDots.forEach((d) => d.classList.remove('done'));
+        if (rollCounter) rollCounter.textContent = '0/5';
+        if (eraDial) eraDial.textContent = 'GIRATIEMPO • P + S';
+        if (penguinSpeech) penguinSpeech.textContent = '“¡Presiona el botón dorado para viajar en el tiempo!”';
+        if (btnShutter) {
+          btnShutter.classList.remove('hidden');
+          btnShutter.textContent = '📸 Disparar Foto 1 de 5';
+        }
+        if (btnShake) btnShake.classList.add('hidden');
+        if (memoriesList) memoriesList.innerHTML = '';
+        if (memoriesSection) { memoriesSection.classList.add('hidden'); memoriesSection.style.display = 'none'; }
+        if (stripSection) { stripSection.classList.add('hidden'); stripSection.style.display = 'none'; }
+        if (statusMsg) statusMsg.classList.add('hidden');
+        syncCanvasSize();
+      }
+      if (resetBtn) resetBtn.addEventListener('click', resetCamera);
+
+      viewfinderShell._day23Sync = syncCanvasSize;
+    }
+
+    stopDay23Loops();
+    if (ambientDust && dCtx) {
+      ambientDust.width = window.innerWidth;
+      ambientDust.height = window.innerHeight;
+      const dustParticles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * ambientDust.width,
+        y: Math.random() * ambientDust.height,
+        r: 0.8 + Math.random() * 1.8,
+        vy: -0.25 - Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2
+      }));
+      function animateDust() {
+        dCtx.clearRect(0, 0, ambientDust.width, ambientDust.height);
+        for (const p of dustParticles) {
+          p.y += p.vy;
+          p.phase += 0.02;
+          if (p.y < -6) { p.y = ambientDust.height + 6; p.x = Math.random() * ambientDust.width; }
+          const a = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(p.phase));
+          dCtx.fillStyle = `rgba(254, 240, 138, ${a})`;
+          dCtx.beginPath();
+          dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          dCtx.fill();
+        }
+        day23DustRaf = requestAnimationFrame(animateDust);
+      }
+      day23DustRaf = requestAnimationFrame(animateDust);
+    }
+    if (viewfinderShell._day23Sync) viewfinderShell._day23Sync();
   }
 
   init();
