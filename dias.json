@@ -400,18 +400,22 @@
     "imagen": "img/puerta23-camara.jpg",
     "link": "",
     "especial": false,
-    "etiqueta": ""
-    "especial": true,
+    "etiqueta": """especial": true,
     "etiqueta": "Cámara 📸"
   },
   {
     "dia": 24,
     "titulo": "",
+    "tema": "nochebuena-dinner",
+    "titulo": "Nuestra Primera Nochebuena • La Cena a la Luz de las Velas",
+    "subtitulo": "Una cena privada solo para nosotros dos, con velas, brindis y un secreto rumbo al 2027",
+    "cancion": "Taylor Swift - Lover.mp3",
     "mensaje": "",
     "imagen": "",
+    "imagen": "img/puerta24-nochebuena.jpg",
     "link": "",
     "especial": true,
-    "etiqueta": "Nochebuena"
+    "etiqueta": "Nochebuena""etiqueta": "Nochebuena 🕯️"
   },
   {
     "dia": 25,
