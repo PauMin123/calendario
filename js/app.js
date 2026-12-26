@@ -811,6 +811,12 @@
       src: 'musica/Taylor%20Swift%20-%20Lover.mp3',
       startAt: 0,
     },
+    door25: {
+      titulo: 'Ojitos Lindos',
+      title: 'Ojitos Lindos',
+      src: 'musica/Ojitos_Lindos.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -839,6 +845,7 @@
     22: doorTracks.door22,
     23: doorTracks.door23,
     24: doorTracks.door24,
+    25: doorTracks.door25,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -17221,6 +17228,7 @@
     const hasDay22Rx = item.tema === 'dr-pinguibaby' || item.dia === 22;
     const hasDay23Camera = item.tema === 'time-turner-camera' || item.dia === 23;
     const hasDay24Dinner = item.tema === 'nochebuena-dinner' || item.dia === 24;
+    const hasDay25Gifts = item.tema === 'christmas-gifts' || item.dia === 25;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17240,6 +17248,7 @@
     document.body.classList.toggle('modal-day22-open', hasDay22Rx);
     document.body.classList.toggle('modal-day23-open', hasDay23Camera);
     document.body.classList.toggle('modal-day24-open', hasDay24Dinner);
+    document.body.classList.toggle('modal-day25-open', hasDay25Gifts);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -17268,6 +17277,7 @@
       modalCardEl.classList.toggle('theme-day22-rx', hasDay22Rx);
       modalCardEl.classList.toggle('theme-day23-camera', hasDay23Camera);
       modalCardEl.classList.toggle('theme-day24-dinner', hasDay24Dinner);
+      modalCardEl.classList.toggle('theme-day25-gifts', hasDay25Gifts);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17293,11 +17303,13 @@
     const day22RxView = document.getElementById('day22-rx-view');
     const day23CameraView = document.getElementById('day23-camera-view');
     const day24DinnerView = document.getElementById('day24-dinner-view');
+    const day25GiftsView = document.getElementById('day25-gifts-view');
     if (day20DawnView) day20DawnView.classList.add('hidden');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
     if (day22RxView) day22RxView.classList.add('hidden');
     if (day23CameraView) day23CameraView.classList.add('hidden');
     if (day24DinnerView) day24DinnerView.classList.add('hidden');
+    if (day25GiftsView) day25GiftsView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
@@ -17309,8 +17321,28 @@
     if (!hasDay22Rx) stopDay22Loops();
     if (!hasDay23Camera) stopDay23Loops();
     if (!hasDay24Dinner) stopDay24Loops();
+    if (!hasDay25Gifts) stopDay25Loops();
 
-    if (hasDay24Dinner && day24DinnerView) {
+    if (hasDay25Gifts && day25GiftsView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day25GiftsView.classList.remove('hidden');
+      openDay25GiftsView();
+    } else if (hasDay24Dinner && day24DinnerView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -17827,6 +17859,8 @@
     if (day23CameraView) day23CameraView.classList.add('hidden');
     const day24DinnerView = document.getElementById('day24-dinner-view');
     if (day24DinnerView) day24DinnerView.classList.add('hidden');
+    const day25GiftsView = document.getElementById('day25-gifts-view');
+    if (day25GiftsView) day25GiftsView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
@@ -17838,9 +17872,10 @@
     stopDay22Loops();
     stopDay23Loops();
     stopDay24Loops();
+    stopDay25Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -17890,6 +17925,7 @@
       'modal-day22-open',
       'modal-day23-open',
       'modal-day24-open',
+      'modal-day25-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -17917,6 +17953,7 @@
         'theme-day22-rx',
         'theme-day23-camera',
         'theme-day24-dinner',
+        'theme-day25-gifts',
         'dawn-complete',
         'is-vinyl-open'
       );
@@ -21535,7 +21572,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261224b', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261225b', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -21975,6 +22012,18 @@
             link: '',
             especial: true,
             etiqueta: 'Nochebuena 🕯️',
+          };
+        }
+        if (dia === 25) {
+          return {
+            dia: 25,
+            tema: 'christmas-gifts',
+            titulo: 'Los 5 Regalos Bajo el Árbol',
+            mensaje: '',
+            imagen: 'img/puerta25-navidad.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Navidad 🎄',
           };
         }
         return {
@@ -25512,6 +25561,614 @@
       day24SceneRaf = requestAnimationFrame(loop);
     }
     day24SceneRaf = requestAnimationFrame(loop);
+  }
+
+  let day25Initialized = false;
+  let day25SceneRaf = null;
+  let day25BgRaf = null;
+
+  function stopDay25Loops() {
+    if (day25SceneRaf) {
+      cancelAnimationFrame(day25SceneRaf);
+      day25SceneRaf = null;
+    }
+    if (day25BgRaf) {
+      cancelAnimationFrame(day25BgRaf);
+      day25BgRaf = null;
+    }
+  }
+
+  function openDay25GiftsView() {
+    const stageCard = document.getElementById('day25-stage-card');
+    const canvas = document.getElementById('day25-tree-canvas');
+    if (!stageCard || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    const bgCanvas = document.getElementById('day25-bg-snow');
+    const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
+
+    if (!day25Initialized) {
+      day25Initialized = true;
+      const GIFTS = [
+        { icon: '🎬', title: 'Regalo 1 • Pijama y Pelis', desc: 'Un cupón de pijama y pelis (tú eliges la película y yo las palomitas).', boxColor: '#be123c', ribbon: '#fef08a', xNorm: 0.22, yNorm: 0.78 },
+        { icon: '🤗', title: 'Regalo 2 • Abrazo Eterno', desc: 'Un abrazo recargable de por vida (sin fecha de vencimiento).', boxColor: '#15803d', ribbon: '#fde68a', xNorm: 0.36, yNorm: 0.80 },
+        { icon: '☕', title: 'Regalo 3 • Tarde de Café', desc: 'Una tarde de chisme y café/chocolate caliente.', boxColor: '#1d4ed8', ribbon: '#fef08a', xNorm: 0.50, yNorm: 0.77 },
+        { icon: '✨', title: 'Regalo 4 • Un “Sí” para el 2027', desc: 'Un “sí” automático para cualquier plan bonito en el 2027.', boxColor: '#b45309', ribbon: '#fffbeb', xNorm: 0.64, yNorm: 0.80 },
+        { icon: '💌', title: 'Regalo 5 • Carta de Feliz Navidad', desc: '“Feliz Navidad, amorcito. Gracias por ser mi regalo más bonito de todo el año. Te pinguiamo muchísimo.” — Tu pinguibaby ❤️', boxColor: '#9f1239', ribbon: '#fde047', xNorm: 0.78, yNorm: 0.78 }
+      ];
+
+      const stageToast = document.getElementById('day25-stage-toast');
+      const toastTitle = document.getElementById('day25-toast-title');
+      const toastDesc = document.getElementById('day25-toast-desc');
+      const giftDots = document.querySelectorAll('#day25-gift-track .gift-dot');
+      const counterText = document.getElementById('day25-counter-text');
+      const btnOpenGift = document.getElementById('day25-btn-open-gift');
+      const btnSound = document.getElementById('day25-btn-sound');
+      const giftsSection = document.getElementById('day25-gifts-section');
+      const giftsList = document.getElementById('day25-gifts-list');
+      const receiptSection = document.getElementById('day25-receipt-section');
+      const btnDownloadReceipt = document.getElementById('day25-btn-download-receipt');
+      const btnWhatsapp = document.getElementById('day25-btn-whatsapp');
+      const btnReplay = document.getElementById('day25-btn-replay');
+      const statusFeedback = document.getElementById('day25-status-feedback');
+      const magicEnvelopeBox = document.getElementById('day25-magic-envelope-box');
+      const hpLetterCard = document.getElementById('day25-hp-letter-card');
+      const btnSealOpenHP = document.getElementById('day25-btn-seal-open-hp');
+      const btnOpenHP = document.getElementById('day25-btn-open-hp');
+      const btnCloseHP = document.getElementById('day25-btn-close-hp');
+      const backBtn = document.getElementById('day25-fs-back-btn');
+      const resetBtn = document.getElementById('day25-fs-reset-btn');
+
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+
+      let openedCount = 0;
+      let openedFlags = GIFTS.map(() => false);
+      let isCompleted = false;
+      let soundEnabled = true;
+      let toastTimer = null;
+      let sparkles = [];
+      let hearts = [];
+
+      function playChime(isFinal = false) {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const aCtx = new AudioCtx();
+          const now = aCtx.currentTime;
+          const freqs = isFinal ? [523.25, 659.25, 783.99, 1046.5, 1318.51] : [659.25, 880, 1174.66];
+          freqs.forEach((f, idx) => {
+            const osc = aCtx.createOscillator();
+            const gain = aCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.075, now + idx * 0.08 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.72);
+            osc.connect(gain);
+            gain.connect(aCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.78);
+          });
+        } catch {}
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener('click', (e) => {
+          e.stopPropagation();
+          soundEnabled = !soundEnabled;
+          btnSound.textContent = soundEnabled ? '🔔' : '🔕';
+        });
+      }
+
+      function openMagicHP() {
+        playChime(true);
+        if (magicEnvelopeBox) magicEnvelopeBox.classList.add('hidden');
+        if (hpLetterCard) {
+          hpLetterCard.classList.remove('hidden');
+          hpLetterCard.style.display = 'flex';
+        }
+      }
+
+      function closeMagicHP() {
+        if (hpLetterCard) {
+          hpLetterCard.classList.add('hidden');
+          hpLetterCard.style.display = 'none';
+        }
+        if (magicEnvelopeBox) magicEnvelopeBox.classList.remove('hidden');
+      }
+
+      if (btnOpenHP) btnOpenHP.addEventListener('click', openMagicHP);
+      if (btnSealOpenHP) btnSealOpenHP.addEventListener('click', openMagicHP);
+      if (btnCloseHP) btnCloseHP.addEventListener('click', closeMagicHP);
+
+      const waMsg = '🎄🎁 ¡Ya abrí los 5 regalos bajo el árbol de la Puerta 25! (P + S)\n1. Cupón de pijama y pelis\n2. Abrazo recargable de por vida\n3. Tarde de chisme y café/chocolate\n4. Un “sí” automático en el 2027\n5. Carta de Feliz Navidad\n¡Te pinguiamo, tu pinguibaby! 💛✨';
+      if (btnWhatsapp) {
+        const encoded = encodeDay18WhatsappTextWithEmojis(waMsg);
+        const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+        const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+        btnWhatsapp.href = phoneClean
+          ? `${base}?phone=${phoneClean}&text=${encoded}`
+          : `${base}?text=${encoded}`;
+      }
+
+      function safePos(v, fallback = 1, minVal = 0.4) {
+        if (typeof v !== 'number' || !Number.isFinite(v)) return Math.max(minVal, fallback);
+        return v < minVal ? Math.max(minVal, fallback) : v;
+      }
+
+      function spawnSparkles(x, y, count = 24) {
+        const colors = ['#fef08a', '#fde047', '#fb7185', '#4ade80', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count;
+          const spd = 1.2 + Math.random() * 2.6;
+          sparkles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8, r: 2 + Math.random() * 2.2, color: colors[i % colors.length], alpha: 1 });
+        }
+      }
+
+      function drawPenguin(c, x, y, scale, isBarca) {
+        const s = safePos(scale, 0.72, 0.4);
+        c.save();
+        c.translate(x, y);
+        c.scale(s, s);
+
+        c.fillStyle = 'rgba(0,0,0,0.35)';
+        c.beginPath();
+        c.ellipse(0, 27, 15, 4, 0, 0, Math.PI * 2);
+        c.fill();
+
+        const bGrad = c.createRadialGradient(-4, -14, 3, 0, 4, 28);
+        bGrad.addColorStop(0, '#334155');
+        bGrad.addColorStop(0.65, '#1e293b');
+        bGrad.addColorStop(1, '#0f172a');
+        c.fillStyle = bGrad;
+        c.beginPath();
+        c.ellipse(0, 9, 15.5, 17, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.ellipse(0, 11, 10.5, 12, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = bGrad;
+        c.beginPath();
+        c.arc(0, -16, 14, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.ellipse(-4.2, -16, 5.8, 7.2, -0.08, 0, Math.PI * 2);
+        c.ellipse(4.2, -16, 5.8, 7.2, 0.08, 0, Math.PI * 2);
+        c.fill();
+
+        if (!isBarca) {
+          c.save();
+          c.translate(6.5, -28.5);
+          c.rotate(0.24);
+          c.fillStyle = '#15803d';
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.quadraticCurveTo(-7, -5.5, -8.5, -1);
+          c.quadraticCurveTo(-7, 4, 0, 0);
+          c.moveTo(0, 0);
+          c.quadraticCurveTo(7, -5.5, 8.5, -1);
+          c.quadraticCurveTo(7, 4, 0, 0);
+          c.fill();
+          c.fillStyle = '#4ade80';
+          c.beginPath();
+          c.arc(0, 0, 2, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        c.strokeStyle = '#0f172a';
+        c.lineWidth = 1.9;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(-4.6, -17, 2.4, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+        c.beginPath();
+        c.arc(4.6, -17, 2.4, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+
+        c.fillStyle = 'rgba(251, 113, 133, 0.68)';
+        c.beginPath();
+        c.ellipse(-7.4, -13.5, 2.8, 1.8, 0, 0, Math.PI * 2);
+        c.ellipse(7.4, -13.5, 2.8, 1.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#fb923c';
+        c.beginPath();
+        c.ellipse(0, -13, 3.8, 2.4, 0, 0, Math.PI * 2);
+        c.fill();
+
+        const pColor = isBarca ? '#1d4ed8' : '#15803d';
+        const sColor = isBarca ? '#dc2626' : '#f8fafc';
+        c.save();
+        c.beginPath();
+        c.roundRect(-14, -5, 28, 7, 3.5);
+        c.clip();
+        for (let bx = -16; bx < 16; bx += 5.5) {
+          c.fillStyle = Math.floor((bx + 16) / 5.5) % 2 === 0 ? pColor : sColor;
+          c.fillRect(bx, -5.5, 5.8, 8);
+        }
+        c.restore();
+
+        c.restore();
+      }
+
+      function drawGiftBox(c, x, y, gift, isOpened, isNext, nowMs) {
+        c.save();
+        const pulse = isNext ? 1 + Math.sin(nowMs * 0.008) * 0.09 : 1;
+        c.translate(x, y);
+        c.scale(pulse, pulse);
+
+        c.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        c.beginPath();
+        c.ellipse(0, 18, 22, 6, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = gift.boxColor;
+        c.strokeStyle = '#fde68a';
+        c.lineWidth = isNext ? 2 : 1.2;
+        c.beginPath();
+        c.roundRect(-19, -8, 38, 26, 5);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = gift.ribbon;
+        c.fillRect(-4, -8, 8, 26);
+
+        if (!isOpened) {
+          c.fillStyle = gift.boxColor;
+          c.beginPath();
+          c.roundRect(-21, -16, 42, 10, 4);
+          c.fill();
+          c.stroke();
+          c.fillStyle = gift.ribbon;
+          c.fillRect(-4, -16, 8, 10);
+
+          c.fillStyle = gift.ribbon;
+          c.beginPath();
+          c.ellipse(-7, -20, 7, 4, -0.35, 0, Math.PI * 2);
+          c.ellipse(7, -20, 7, 4, 0.35, 0, Math.PI * 2);
+          c.fill();
+        } else {
+          c.save();
+          c.font = '20px serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(gift.icon, 0, -22 + Math.sin(nowMs * 0.006) * 3);
+          c.restore();
+        }
+
+        c.restore();
+      }
+
+      function showToast(title, desc) {
+        if (toastTitle) toastTitle.textContent = title;
+        if (toastDesc) toastDesc.textContent = desc;
+        if (stageToast) {
+          stageToast.classList.remove('visible');
+          void stageToast.offsetWidth;
+          stageToast.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => stageToast.classList.remove('visible'), 4400);
+        }
+      }
+
+      function openGiftByIndex(idx) {
+        if (idx < 0 || idx >= GIFTS.length || openedFlags[idx]) return;
+        const rect = stageCard.getBoundingClientRect();
+        const w = rect.width || 340;
+        const h = rect.height || 360;
+
+        const gift = GIFTS[idx];
+        openedFlags[idx] = true;
+        openedCount = openedFlags.filter(Boolean).length;
+        if (counterText) counterText.textContent = `${openedCount}/5`;
+        if (giftDots[openedCount - 1]) giftDots[openedCount - 1].classList.add('lit');
+
+        spawnSparkles(w * gift.xNorm, h * gift.yNorm - 10, 30);
+        for (let k = 0; k < 3; k++) {
+          hearts.push({ x: w * gift.xNorm + (k - 1) * 14, y: h * gift.yNorm - 20 - k * 6, vy: -(1 + k * 0.25), glyph: k === 1 ? '❤️' : '💛', alpha: 1 });
+        }
+        showToast(gift.title, gift.desc);
+
+        if (giftsSection) { giftsSection.classList.remove('hidden'); giftsSection.style.display = 'flex'; }
+        if (giftsList) {
+          const card = document.createElement('div');
+          card.style.cssText = 'border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(253,230,138,0.45);padding:12px 16px;text-align:left;';
+          card.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div class="font-cinzel" style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#fde047;">${gift.icon} ${gift.title}</div><span style="font-size:9px;padding:2px 8px;border-radius:999px;background:rgba(252,211,77,0.15);border:1px solid rgba(253,230,138,0.3);color:#fde68a;font-weight:600;">Abierto ✨</span></div><p class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fffaf0;margin:4px 0 0;">${gift.desc}</p><div style="font-size:9.5px;color:rgba(254,215,170,0.75);margin-top:6px;">De: Tu pinguibaby 🐧 • Para: Mi amorcito ❤️</div>`;
+          giftsList.appendChild(card);
+        }
+
+        const finished = openedCount === GIFTS.length;
+        playChime(finished);
+
+        if (!finished) {
+          if (btnOpenGift) btnOpenGift.textContent = `🎁 Abrir Regalo (${openedCount + 1}/5)`;
+        } else {
+          isCompleted = true;
+          stageCard.classList.add('completed');
+          if (btnOpenGift) btnOpenGift.textContent = '¡Todos los regalos abiertos! 🎄❤️';
+          setTimeout(() => {
+            if (receiptSection) {
+              receiptSection.classList.remove('hidden');
+              receiptSection.style.display = 'flex';
+              receiptSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 550);
+        }
+      }
+
+      function openNextGift() {
+        const nextIdx = openedFlags.indexOf(false);
+        if (nextIdx !== -1) openGiftByIndex(nextIdx);
+        else {
+          const rect = stageCard.getBoundingClientRect();
+          spawnSparkles((rect.width || 340) * 0.5, (rect.height || 360) * 0.5, 22);
+          playChime(true);
+        }
+      }
+
+      function handleStageTap(e) {
+        const rect = stageCard.getBoundingClientRect();
+        const tx = e.clientX - rect.left;
+        const ty = e.clientY - rect.top;
+        const w = rect.width || 340;
+        const h = rect.height || 360;
+
+        let hitIdx = -1;
+        GIFTS.forEach((gift, idx) => {
+          const gx = w * gift.xNorm;
+          const gy = h * gift.yNorm;
+          if (Math.abs(tx - gx) <= 28 && Math.abs(ty - gy) <= 32 && !openedFlags[idx]) hitIdx = idx;
+        });
+
+        if (hitIdx !== -1) openGiftByIndex(hitIdx);
+        else openNextGift();
+      }
+
+      function resetGifts() {
+        openedCount = 0;
+        openedFlags = GIFTS.map(() => false);
+        isCompleted = false;
+        stageCard.classList.remove('completed');
+        if (counterText) counterText.textContent = '0/5';
+        if (btnOpenGift) btnOpenGift.textContent = '🎁 Abrir Regalo (1/5)';
+        giftDots.forEach((d) => d.classList.remove('lit'));
+        if (giftsList) giftsList.innerHTML = '';
+        if (giftsSection) { giftsSection.classList.add('hidden'); giftsSection.style.display = 'none'; }
+        if (receiptSection) { receiptSection.classList.add('hidden'); receiptSection.style.display = 'none'; }
+        closeMagicHP();
+        if (stageToast) stageToast.classList.remove('visible');
+        if (statusFeedback) statusFeedback.classList.add('hidden');
+      }
+
+      // Descargar Carta y Vales de Navidad en PNG (usa la primera imagen subida: img/puerta25-carta.jpg)
+      if (btnDownloadReceipt) {
+        btnDownloadReceipt.addEventListener('click', async () => {
+          try {
+            playChime(false);
+            const cartaImg = await loadSafeCanvasImage('img/puerta25-carta.jpg', 'img/puerta25-carta.jpg');
+            const post = document.createElement('canvas');
+            if (cartaImg && cartaImg.naturalWidth > 0) {
+              post.width = cartaImg.naturalWidth;
+              post.height = cartaImg.naturalHeight;
+              const pCtx = post.getContext('2d');
+              if (pCtx) pCtx.drawImage(cartaImg, 0, 0);
+            } else {
+              post.width = 900;
+              post.height = 1160;
+              const pCtx = post.getContext('2d');
+              if (pCtx) pCtx.drawImage(canvas, 0, 0, 900, 1160);
+            }
+            const exported = await exportDay18PostalCanvasToPng(post);
+            const link = document.createElement('a');
+            link.download = 'Carta_Navidad_Puerta25_PS.png';
+            link.href = exported.url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (exported.isObjectUrl) setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+            if (statusFeedback) {
+              statusFeedback.textContent = '¡Carta y Vales de Navidad descargados en PNG! 🖼️✨';
+              statusFeedback.classList.remove('hidden');
+            }
+          } catch {
+            if (statusFeedback) {
+              statusFeedback.textContent = 'No se pudo descargar el PNG en este entorno.';
+              statusFeedback.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      if (btnOpenGift) btnOpenGift.addEventListener('click', openNextGift);
+      stageCard.addEventListener('click', handleStageTap);
+      if (btnReplay) btnReplay.addEventListener('click', resetGifts);
+      if (resetBtn) resetBtn.addEventListener('click', resetGifts);
+
+      stageCard._day25Render = function (nowMs) {
+        const rect = stageCard.getBoundingClientRect();
+        const w = safePos(rect.width, 340, 40);
+        const h = safePos(rect.height, 360, 40);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.5, h * 0.9);
+        bg.addColorStop(0, '#4a2216');
+        bg.addColorStop(0.6, '#24110c');
+        bg.addColorStop(1, '#120705');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#3b1c12';
+        ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+        ctx.fillStyle = '#7f1d1d';
+        ctx.strokeStyle = 'rgba(254, 215, 140, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.80, w * 0.43, h * 0.12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        const fpX = w * 0.63, fpY = h * 0.24, fpW = w * 0.30, fpH = h * 0.42;
+        ctx.fillStyle = '#5c2f1a';
+        ctx.beginPath();
+        ctx.roundRect(fpX, fpY, fpW, fpH, 8);
+        ctx.fill();
+        ctx.fillStyle = '#7c3f21';
+        ctx.beginPath();
+        ctx.roundRect(fpX - 8, fpY - 4, fpW + 16, 10, 4);
+        ctx.fill();
+
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(fpX + 10, fpY + 4, 9, 16);
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(fpX + 10, fpY + 14, 12, 6);
+        ctx.fillStyle = '#15803d';
+        ctx.fillRect(fpX + fpW - 22, fpY + 4, 9, 16);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(fpX + fpW - 22, fpY + 14, 12, 6);
+
+        ctx.fillStyle = '#1a0b07';
+        ctx.beginPath();
+        ctx.roundRect(fpX + fpW * 0.16, fpY + fpH * 0.46, fpW * 0.68, fpH * 0.54, [14, 14, 0, 0]);
+        ctx.fill();
+        const fGrad = ctx.createRadialGradient(fpX + fpW * 0.5, fpY + fpH * 0.85, 3, fpX + fpW * 0.5, fpY + fpH * 0.85, 24);
+        fGrad.addColorStop(0, '#fef08a');
+        fGrad.addColorStop(0.55, '#f97316');
+        fGrad.addColorStop(1, 'rgba(234,88,12,0)');
+        ctx.fillStyle = fGrad;
+        ctx.beginPath();
+        ctx.arc(fpX + fpW * 0.5, fpY + fpH * 0.85, 24 + Math.sin(nowMs * 0.01) * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        const tx = w * 0.30;
+        const baseY = h * 0.72;
+        ctx.fillStyle = '#5c341d';
+        ctx.fillRect(tx - 10, baseY - 20, 20, 24);
+
+        const layers = [
+          { y: baseY - 20, halfW: 66, h: 66 },
+          { y: baseY - 62, halfW: 52, h: 60 },
+          { y: baseY - 102, halfW: 36, h: 52 }
+        ];
+        layers.forEach((l) => {
+          ctx.fillStyle = '#14532d';
+          ctx.beginPath();
+          ctx.moveTo(tx, l.y - l.h);
+          ctx.lineTo(tx - l.halfW, l.y);
+          ctx.lineTo(tx + l.halfW, l.y);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '28px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('⭐', tx, baseY - 160);
+
+        const orbCols = ['#fef08a', '#fb7185', '#fde047', '#4ade80'];
+        [
+          { dx: -26, dy: -40 }, { dx: 24, dy: -48 }, { dx: 0, dy: -55 },
+          { dx: -18, dy: -84 }, { dx: 18, dy: -82 }, { dx: 0, dy: -116 }
+        ].forEach((o, i) => {
+          const pulse = 0.65 + 0.35 * Math.sin(nowMs * 0.006 + i);
+          ctx.save();
+          ctx.globalAlpha = pulse;
+          ctx.fillStyle = orbCols[i % orbCols.length];
+          ctx.beginPath();
+          ctx.arc(tx + o.dx, baseY + o.dy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        const pScale = safePos(w / 460, 0.72, 0.48);
+        drawPenguin(ctx, w * 0.56, h * 0.65, pScale, true);
+        drawPenguin(ctx, w * 0.68, h * 0.65, pScale, false);
+
+        GIFTS.forEach((gift, idx) => {
+          const isOpened = openedFlags[idx];
+          const isNext = !isCompleted && !isOpened && idx === openedFlags.indexOf(false);
+          drawGiftBox(ctx, w * gift.xNorm, h * gift.yNorm, gift, isOpened, isNext, nowMs);
+        });
+
+        sparkles = sparkles.filter((sp) => sp.alpha > 0.04);
+        sparkles.forEach((sp) => {
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha *= 0.93;
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        hearts = hearts.filter((fh) => fh.alpha > 0.03);
+        hearts.forEach((fh) => {
+          fh.y += fh.vy;
+          fh.alpha *= 0.98;
+          ctx.save();
+          ctx.globalAlpha = fh.alpha;
+          ctx.font = '16px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(fh.glyph, fh.x, fh.y);
+          ctx.restore();
+        });
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = `italic 700 ${Math.round(w * 0.044)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(isCompleted ? '¡Feliz Navidad, amorcito! 🎄❤️' : `Regalos abiertos: ${openedCount}/5`, w * 0.5, h * 0.94);
+      };
+    }
+
+    stopDay25Loops();
+    if (bgCanvas && bgCtx) {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      const bgSnow = Array.from({ length: 62 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: 0.9 + Math.random() * 1.8,
+        vy: 0.35 + Math.random() * 0.72,
+        drift: Math.random() * Math.PI * 2
+      }));
+      function animateBg() {
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        for (const f of bgSnow) {
+          f.y += f.vy;
+          f.drift += 0.015;
+          if (f.y > bgCanvas.height) { f.y = -4; f.x = Math.random() * bgCanvas.width; }
+          bgCtx.fillStyle = 'rgba(255, 250, 240, 0.7)';
+          bgCtx.beginPath();
+          bgCtx.arc(f.x + Math.sin(f.drift) * 8, f.y, f.r, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+        day25BgRaf = requestAnimationFrame(animateBg);
+      }
+      day25BgRaf = requestAnimationFrame(animateBg);
+    }
+    function loop(nowMs) {
+      if (stageCard._day25Render) stageCard._day25Render(nowMs);
+      day25SceneRaf = requestAnimationFrame(loop);
+    }
+    day25SceneRaf = requestAnimationFrame(loop);
   }
 
   init();

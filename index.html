@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/styles.css?v=20261222g" />
   <link rel="stylesheet" href="css/styles.css?v=20261223a" />
   <link rel="stylesheet" href="css/styles.css?v=20261224a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261225a" />
 </head>
 
 <body>
@@ -6817,6 +6818,219 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 25: Los 5 Regalos Bajo el Árbol (100dvh) -->
+      <div id="day25-gifts-view" class="day25-gifts-view day25-fullscreen hidden" aria-live="polite">
+        <style>
+          #day25-gifts-view .font-serif-romantic { font-family: 'Cormorant Garamond', Georgia, serif; }
+          #day25-gifts-view .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+          #day25-bg-snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+          #day25-gifts-view .stage-card {
+            position: relative; width: min(92vw, 415px); aspect-ratio: 4 / 4.25; border-radius: 30px; overflow: hidden; cursor: pointer;
+            border: 2px solid rgba(254, 215, 140, 0.78); background: #1a0b09; margin: 0 auto;
+            box-shadow: 0 26px 58px rgba(0,0,0,0.82), 0 0 42px rgba(245,158,11,0.24), inset 0 1px 0 rgba(255,250,240,0.22);
+            transition: box-shadow 0.8s ease, border-color 0.8s ease;
+          }
+          #day25-gifts-view .stage-card.completed {
+            border-color: rgba(254, 240, 138, 0.98);
+            box-shadow: 0 28px 64px rgba(0,0,0,0.85), 0 0 64px rgba(251,191,36,0.52), 0 0 36px rgba(21,128,61,0.3);
+          }
+          #day25-tree-canvas { width: 100%; height: 100%; display: block; }
+          #day25-gifts-view .gift-dot { font-size: 1rem; opacity: 0.26; transform: scale(0.86); transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+          #day25-gifts-view .gift-dot.lit { opacity: 1; transform: scale(1.26); filter: drop-shadow(0 0 8px rgba(254,240,138,0.95)); }
+          #day25-gifts-view .stage-toast {
+            position: absolute; left: 50%; top: 10px; transform: translate(-50%, 0); width: 92%; padding: 10px 14px; border-radius: 16px;
+            background: linear-gradient(155deg, rgba(36,16,12,0.96), rgba(58,22,16,0.97)); border: 1.5px solid rgba(254,215,140,0.9);
+            text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.65); opacity: 0; pointer-events: none; z-index: 20; transition: opacity 0.3s ease;
+          }
+          #day25-gifts-view .stage-toast.visible { opacity: 1; }
+          #day25-gifts-view .open-btn {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
+            border: 2px solid #fffbeb; color: #2a1205; font-weight: 800; cursor: pointer;
+            box-shadow: 0 6px 0 #78350f, 0 14px 28px rgba(245,158,11,0.4), inset 0 2px 5px rgba(255,255,255,0.4);
+          }
+          #day25-gifts-view .magic-envelope {
+            position: relative; width: 100%; border-radius: 24px; padding: 28px 20px; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 14px;
+            background: radial-gradient(circle at 50% 20%, rgba(254,240,138,0.28) 0%, transparent 55%), linear-gradient(160deg, #4a2c18 0%, #2a170c 55%, #160c07 100%);
+            border: 2px solid rgba(254,215,140,0.9); box-shadow: 0 28px 60px rgba(0,0,0,0.85), 0 0 46px rgba(245,158,11,0.32);
+          }
+          #day25-gifts-view .receipt-card {
+            position: relative; width: 100%; border-radius: 24px; padding: 22px 18px; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 14px; overflow: hidden;
+            background: radial-gradient(circle at 50% 0%, rgba(254,240,138,0.25) 0%, transparent 56%), linear-gradient(155deg, #2d1812 0%, #1b100e 52%, #0e0e0f 100%);
+            border: 2px solid rgba(254,215,140,0.94); box-shadow: 0 24px 52px rgba(0,0,0,0.78), 0 0 46px rgba(245,158,11,0.3);
+          }
+          #day25-gifts-view .wax-seal {
+            width: 64px; height: 64px; border-radius: 999px;
+            background: radial-gradient(circle at 35% 30%, #fb7185 0%, #9f1239 58%, #4c0519 100%);
+            border: 2px solid #fef08a; display: flex; align-items: center; justify-content: center;
+            font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.9rem; color: #fef9c3; cursor: pointer;
+          }
+          #day25-gifts-view .hp-btn {
+            background: linear-gradient(135deg, #fef08a 0%, #d97706 52%, #78350f 100%);
+            border: 2px solid #fffbeb; color: #241005; font-weight: 800; cursor: pointer;
+            box-shadow: 0 0 24px rgba(254,240,138,0.45), 0 8px 20px rgba(0,0,0,0.55);
+          }
+        </style>
+
+        <canvas id="day25-bg-snow"></canvas>
+
+        <header class="day20-fs-topbar">
+          <div class="day20-fs-brand">
+            <div class="day20-topbar-badge" aria-hidden="true">🎄</div>
+            <div class="day20-header-copy">
+              <span class="day20-kicker">✦ PUERTA 25 • DÍA 1 DE 7 • P + S ✦</span>
+              <h2 class="day20-topbar-title">Los 5 Regalos Bajo el Árbol</h2>
+            </div>
+          </div>
+
+          <div class="day20-fs-actions">
+            <button id="day25-fs-reset-btn" class="day20-mini-btn" type="button" title="Volver a desenvolver los regalos">
+              🔄 <span class="day20-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day25-fs-back-btn" class="day20-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day20-stage">
+          <main class="day20-main">
+            <header class="day20-hero-header">
+              <div class="day20-date-badge">
+                <span>🎄</span> Puerta 25 • Día 1 de 7 • P + S
+              </div>
+              <h1 class="day20-hero-title font-cinzel">
+                Los 5 Regalos Bajo el Árbol
+              </h1>
+              <p class="day20-hero-subtitle font-serif-romantic">
+                ¡Feliz Navidad, amor! Toca cada cajita para desatar su listón dorado
+              </p>
+            </header>
+
+            <!-- Progreso 0/5 -> 5/5 -->
+            <div id="day25-gift-track" style="display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;background:rgba(26,13,10,0.85);border:1px solid rgba(253,215,140,0.35);font-size:12px;font-weight:700;color:#fde68a;">
+              <div style="display:flex;gap:4px;">
+                <span class="gift-dot">🎁</span>
+                <span class="gift-dot">🎁</span>
+                <span class="gift-dot">🎁</span>
+                <span class="gift-dot">🎁</span>
+                <span class="gift-dot">🎁</span>
+              </div>
+              <span id="day25-counter-text" class="font-cinzel" style="font-size:11px;">0/5</span>
+            </div>
+
+            <!-- Salita Navideña en Canvas -->
+            <section style="width:100%;display:flex;justify-content:center;">
+              <div id="day25-stage-card" class="stage-card" title="Toca para abrir el siguiente regalo">
+                <canvas id="day25-tree-canvas"></canvas>
+                <div id="day25-stage-toast" class="stage-toast">
+                  <div id="day25-toast-title" class="font-cinzel" style="font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#fde047;"></div>
+                  <p id="day25-toast-desc" class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fffaf0;margin:2px 0 0;"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Botón principal -->
+            <div style="display:flex;gap:10px;width:100%;max-width:415px;justify-content:center;align-items:center;">
+              <button id="day25-btn-open-gift" type="button" class="open-btn" style="flex:1;padding:12px 20px;border-radius:999px;font-size:14px;text-transform:uppercase;">
+                🎁 Abrir Regalo (1/5)
+              </button>
+              <button id="day25-btn-sound" type="button" title="Activar o silenciar sonido" style="width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fde68a;font-size:18px;cursor:pointer;display:grid;place-items:center;">
+                🔔
+              </button>
+            </div>
+
+            <!-- Lista de regalos abiertos -->
+            <section id="day25-gifts-section" class="hidden" style="width:100%;max-width:415px;flex-direction:column;gap:8px;">
+              <div class="font-cinzel" style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(254,215,170,0.85);text-align:center;">
+                Tus 5 regalos de Navidad
+              </div>
+              <div id="day25-gifts-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </section>
+
+            <!-- Final: Sobre Mágico + Carta + Vales -->
+            <section id="day25-receipt-section" class="hidden" style="width:100%;max-width:415px;flex-direction:column;align-items:center;gap:14px;margin-top:8px;">
+              <div class="font-cinzel" style="padding:5px 16px;border-radius:999px;background:rgba(16,185,129,0.2);border:1px solid rgba(253,230,138,0.6);font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#fef08a;">
+                ✨ ¡5/5 Regalos Abiertos! • 25 de Diciembre
+              </div>
+
+              <!-- Sobre encantado -->
+              <section id="day25-magic-envelope-box" class="magic-envelope">
+                <div class="font-cinzel" style="font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:rgba(253,230,138,0.85);">
+                  Correo Mágico • Lechuza Especial
+                </div>
+                <button id="day25-btn-seal-open-hp" type="button" title="Toca el sello P+S para abrir tu carta" class="wax-seal">
+                  P+S
+                </button>
+                <div>
+                  <h3 class="font-cinzel" style="font-size:1rem;font-weight:700;color:#fef08a;margin:0;">
+                    Para mi Pinguicolochita
+                  </h3>
+                  <p class="font-serif-romantic" style="font-style:italic;font-size:16px;color:rgba(254,215,170,0.9);margin:4px 0 0;">
+                    “Solo quien tiene un corazón bonito puede romper este sello.”
+                  </p>
+                </div>
+                <button id="day25-btn-open-hp" type="button" class="hp-btn" style="width:100%;max-width:270px;padding:12px 20px;border-radius:999px;font-size:13px;text-transform:uppercase;">
+                  ✨ Ver Carta Mágica ✨
+                </button>
+                <div class="font-cinzel" style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(110,231,183,0.85);">
+                  Conjuro: Alohomora 🪄
+                </div>
+              </section>
+
+              <article id="day25-hp-letter-card" class="hidden receipt-card">
+                <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;background:rgba(244,63,94,0.2);border:1px solid rgba(253,230,138,0.45);font-size:9.5px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#fef08a;">
+                  <span>💌</span> Regalo Especial • Tu Carta de Navidad
+                </div>
+
+                <h3 class="font-cinzel" style="font-size:1.05rem;font-weight:700;color:#fef08a;margin:0;">
+                  ¡Feliz Navidad, Amor de mi Vida!
+                </h3>
+
+                <div style="width:100%;border-radius:16px;overflow:hidden;border:2px solid rgba(253,230,138,0.85);box-shadow:0 14px 32px rgba(0,0,0,0.58);background:#fffaf2;">
+                  <img id="day25-carta-img" src="img/puerta25-carta.jpg" alt="Carta Oficial de Navidad • P + S" style="width:100%;height:auto;display:block;object-fit:cover;" />
+                </div>
+
+                <div class="font-serif-romantic" style="font-style:italic;font-size:17px;line-height:1.5;color:#fffaf0;text-align:left;display:flex;flex-direction:column;gap:10px;">
+                  <p style="margin:0;">
+                    Para mi <strong style="color:#fef08a;">pinguicolochita</strong>, amor de mi vida: hoy es Navidad y la verdad que no pude haber deseado un mejor regalo que tenerte a ti en mi vida, mi amor. Estoy agradecido por todo lo que tengo, pero más por haberte conocido en el momento correcto, mi amor. Quién diría que esta es nuestra <strong style="color:#fde68a;">primera Navidad como novios</strong> y no hay mejor regalo que tener el privilegio de poder decir que eres mi novia, mi amor ❤️
+                  </p>
+                  <p style="margin:0;">
+                    Te amo con todo mi corazón, mi amor, y te compré algo pequeño pero con mucho amor. Espero que te guste, mi amor, y te amo demasiado mi princesita hermosa, mi niña y el amor de mi vida.
+                  </p>
+                  <p style="margin:0;text-align:center;font-size:19px;font-weight:700;color:#fef08a;">
+                    ¡Feliz Navidad, mi amor! Te amoooooooooooooooo ❤️
+                  </p>
+                </div>
+
+                <div style="width:100%;text-align:right;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;font-weight:700;color:#fda4af;">
+                  Con todo mi amor, tu pinguibaby 🐧❤️
+                </div>
+
+                <button id="day25-btn-close-hp" type="button" style="width:100%;padding:8px 16px;border-radius:999px;border:1px solid rgba(253,230,138,0.35);background:rgba(255,255,255,0.05);color:#fde68a;font-size:12px;font-weight:600;cursor:pointer;">
+                  Volver a sellar la carta 🪄
+                </button>
+              </article>
+
+              <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+                <button id="day25-btn-download-receipt" type="button" style="width:100%;padding:13px 16px;border-radius:12px;background:linear-gradient(to right,#fef08a,#f59e0b,#b45309);color:#2a1205;font-weight:700;font-size:14px;border:none;cursor:pointer;">
+                  Descargar Carta y Vales de Navidad en PNG 🖼️
+                </button>
+                <a id="day25-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;padding:12px 16px;border-radius:12px;background:#059669;color:#fff;font-weight:700;font-size:14px;text-align:center;text-decoration:none;display:block;">
+                  Canjear mis 5 regalos por WhatsApp 💬🎁
+                </a>
+                <button id="day25-btn-replay" type="button" style="width:100%;padding:10px 16px;border-radius:12px;border:1px solid rgba(253,230,138,0.35);background:rgba(255,255,255,0.05);color:#fde68a;font-size:12px;font-weight:600;cursor:pointer;">
+                  Volver a desenvolver los regalos 🎁
+                </button>
+              </div>
+
+              <p id="day25-status-feedback" class="hidden" style="font-size:12px;color:#6ee7b7;text-align:center;font-weight:500;margin:0;"></p>
+            </section>
+          </main>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -6902,6 +7116,9 @@
   <script src="js/app.js?v=20261224a"></script>
   <script src="js/day8-assets.js?v=20261224b"></script>
   <script src="js/app.js?v=20261224b"></script>
+  <script src="js/day8-assets.js?v=20261225a"></script>
+  <script src="js/app.js?v=20261225a"></script>
+  <script src="js/app.js?v=20261225b"></script>
 </body>
 
 </html>

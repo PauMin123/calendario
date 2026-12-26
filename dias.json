@@ -416,15 +416,22 @@
     "link": "",
     "especial": true,
     "etiqueta": "Nochebuena""etiqueta": "Nochebuena 🕯️"
+    "etiqueta": "Nochebuena 🕯️"
   },
   {
     "dia": 25,
     "titulo": "",
+    "tema": "christmas-gifts",
+    "titulo": "Los 5 Regalos Bajo el Árbol",
+    "subtitulo": "¡Feliz Navidad, amor! Toca cada cajita para desatar su listón dorado",
+    "cancion": "Ojitos_Lindos.mp3",
     "mensaje": "",
     "imagen": "",
+    "imagen": "img/puerta25-navidad.jpg",
     "link": "",
     "especial": true,
     "etiqueta": "Navidad"
+    "etiqueta": "Navidad 🎄"
   },
   {
     "dia": 26,
