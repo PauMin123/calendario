@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="css/styles.css?v=20261222g" />
   <link rel="stylesheet" href="css/styles.css?v=20261223a" />
   <link rel="stylesheet" href="css/styles.css?v=20261224a" />
-  <link rel="stylesheet" href="css/styles.css?v=20261225a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261226a" />
 </head>
 
 <body>
@@ -7031,6 +7031,213 @@
         </div>
       </div>
 
+      <!-- Vista especial Puerta 26: El Mapa del Merodeador: P + S (100dvh) -->
+      <div id="day26-map-view" class="day26-map-view day26-fullscreen hidden" aria-live="polite">
+        <style>
+          #day26-map-view .font-serif-romantic { font-family: 'Cormorant Garamond', Georgia, serif; }
+          #day26-map-view .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+          #day26-bg-embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+          #day26-map-view .parchment-frame {
+            position: relative; width: min(92vw, 420px); aspect-ratio: 4 / 4.45; border-radius: 28px; overflow: hidden; cursor: pointer;
+            border: 3px solid rgba(254, 215, 140, 0.85); background: #e6c996; margin: 0 auto;
+            box-shadow: 0 26px 60px rgba(0,0,0,0.85), 0 0 42px rgba(245,158,11,0.25), inset 0 0 40px rgba(92,46,16,0.5);
+            transition: box-shadow 0.7s ease, border-color 0.7s ease;
+          }
+          #day26-map-view .parchment-frame.completed {
+            border-color: #fef08a;
+            box-shadow: 0 28px 66px rgba(0,0,0,0.88), 0 0 64px rgba(251,191,36,0.55), inset 0 0 34px rgba(120,53,15,0.35);
+          }
+          #day26-map-canvas { width: 100%; height: 100%; display: block; }
+          #day26-map-view .step-dot { font-size: 0.95rem; opacity: 0.28; transform: scale(0.86); transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+          #day26-map-view .step-dot.lit { opacity: 1; transform: scale(1.25); filter: drop-shadow(0 0 8px rgba(254,240,138,0.95)); }
+          #day26-map-view .magic-btn {
+            background: linear-gradient(135deg, #fef08a 0%, #d97706 52%, #78350f 100%);
+            border: 2px solid #fffbeb; color: #261105; font-weight: 800; cursor: pointer;
+            box-shadow: 0 6px 0 #451a03, 0 14px 28px rgba(245,158,11,0.38), inset 0 2px 5px rgba(255,255,255,0.42);
+          }
+          #day26-map-view .wax-seal {
+            width: 54px; height: 54px; border-radius: 999px;
+            background: radial-gradient(circle at 35% 30%, #fb7185 0%, #9f1239 58%, #4c0519 100%);
+            border: 2px solid #fde68a; display: flex; align-items: center; justify-content: center;
+            font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.78rem; color: #fef9c3; flex-shrink: 0;
+          }
+          #day26-map-view .stage-toast {
+            position: absolute; left: 50%; top: 10px; transform: translate(-50%, 0); width: 92%; padding: 9px 13px; border-radius: 14px;
+            background: rgba(46,22,10,0.95); border: 1.5px solid #fde68a; text-align: center;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; z-index: 20; transition: opacity 0.3s ease;
+          }
+          #day26-map-view .stage-toast.visible { opacity: 1; }
+          #day26-map-view .secret-scroll {
+            width: 100%; border-radius: 24px; padding: 22px 18px; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            background: radial-gradient(circle at 50% 0%, rgba(254,240,138,0.25) 0%, transparent 56%), linear-gradient(155deg, #3a2011 0%, #21120a 52%, #130a06 100%);
+            border: 2px solid rgba(254,215,140,0.92); box-shadow: 0 24px 52px rgba(0,0,0,0.78), 0 0 42px rgba(245,158,11,0.28);
+          }
+          #day26-secret-modal {
+            position: fixed; inset: 0; z-index: 190; display: flex; align-items: center; justify-content: center;
+            padding: 1rem; background: rgba(10,5,2,0.82); backdrop-filter: blur(6px);
+          }
+          #day26-secret-modal.hidden { display: none; }
+        </style>
+
+        <canvas id="day26-bg-embers"></canvas>
+
+        <header class="day20-fs-topbar">
+          <div class="day20-fs-brand">
+            <div class="day20-topbar-badge" aria-hidden="true">📜</div>
+            <div class="day20-header-copy">
+              <span class="day20-kicker">✦ PUERTA 26 • SÁBADO 26 DE DICIEMBRE • 2/7 ✦</span>
+              <h2 class="day20-topbar-title">El Mapa del Merodeador: P + S</h2>
+            </div>
+          </div>
+
+          <div class="day20-fs-actions">
+            <button id="day26-fs-reset-btn" class="day20-mini-btn" type="button" title="Volver a recorrer el mapa">
+              🔄 <span class="day20-btn-ext">Reiniciar</span>
+            </button>
+            <button id="day26-fs-back-btn" class="day20-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </header>
+
+        <div class="day20-stage">
+          <main class="day20-main">
+            <header class="day20-hero-header">
+              <div class="day20-date-badge">
+                <span>📜</span> Puerta 26 • Sábado 26 de Diciembre • 2/7
+              </div>
+              <h1 class="day20-hero-title font-cinzel">
+                El Mapa del Merodeador: P + S
+              </h1>
+              <p id="day26-sub-headline" class="day20-hero-subtitle font-serif-romantic">
+                Toca el pergamino en blanco y la varita para pronunciar el juramento…
+              </p>
+            </header>
+
+            <div id="day26-creators-banner" class="hidden" style="width:100%;max-width:420px;border-radius:16px;background:rgba(69,26,3,0.6);border:1px solid rgba(253,230,138,0.45);padding:8px 16px;text-align:center;">
+              <p class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fef08a;margin:0;">
+                “Los Señores <strong>Pinguibaby</strong> y <strong>Pinguicolochita</strong> tienen el honor de presentar el Mapa del Merodeador de nuestra historia.”
+              </p>
+            </div>
+
+            <!-- Progreso de las 5 huellitas -->
+            <div id="day26-step-track" style="display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;background:rgba(26,13,7,0.85);border:1px solid rgba(253,215,140,0.35);font-size:12px;font-weight:700;color:#fde68a;">
+              <div style="display:flex;gap:4px;">
+                <span class="step-dot">👣</span>
+                <span class="step-dot">👣</span>
+                <span class="step-dot">👣</span>
+                <span class="step-dot">👣</span>
+                <span class="step-dot">👣</span>
+              </div>
+              <span id="day26-counter-text" class="font-cinzel" style="font-size:11px;">0/5</span>
+            </div>
+
+            <!-- Pergamino interactivo -->
+            <section style="width:100%;display:flex;justify-content:center;">
+              <div id="day26-parchment-frame" class="parchment-frame" title="Toca para activar el mapa o seguir las huellitas">
+                <canvas id="day26-map-canvas"></canvas>
+                <div id="day26-stage-toast" class="stage-toast">
+                  <div id="day26-toast-title" class="font-cinzel" style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#fde047;"></div>
+                  <p id="day26-toast-desc" class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fffaf0;margin:2px 0 0;"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Botón mágico principal -->
+            <div style="display:flex;gap:10px;width:100%;max-width:420px;justify-content:center;align-items:center;">
+              <button id="day26-btn-action" type="button" class="magic-btn" style="flex:1;padding:12px 18px;border-radius:999px;font-size:12px;text-transform:uppercase;">
+                🪄 “Juro solemnemente…”
+              </button>
+              <button id="day26-btn-sound" type="button" title="Activar o silenciar sonido" style="width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fde68a;font-size:18px;cursor:pointer;display:grid;place-items:center;">
+                🔔
+              </button>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button id="day26-btn-open-secret-modal" type="button" class="font-cinzel" style="font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(253,230,138,0.85);background:rgba(245,158,11,0.1);border:1px solid rgba(253,230,138,0.3);border-radius:999px;padding:5px 14px;cursor:pointer;">
+                ✨ Pasadizo secreto bloqueado
+              </button>
+              <button id="day26-btn-mischief-corner" type="button" class="font-cinzel" style="font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#fde68a;background:rgba(58,32,17,0.9);border:1px solid rgba(253,215,140,0.65);border-radius:999px;padding:5px 14px;cursor:pointer;">
+                Travesura realizada
+              </button>
+            </div>
+
+            <!-- Lugares descubiertos -->
+            <section id="day26-stops-section" class="hidden" style="width:100%;max-width:420px;flex-direction:column;gap:8px;">
+              <div class="font-cinzel" style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(254,215,170,0.85);text-align:center;">
+                El Mapa de Nuestra Historia • pinguibaby &amp; pinguicolochita
+              </div>
+              <div id="day26-stops-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </section>
+
+            <!-- Final secreto -->
+            <section id="day26-final-section" class="hidden" style="width:100%;max-width:420px;flex-direction:column;align-items:center;gap:14px;margin-top:8px;">
+              <div class="font-cinzel" style="padding:5px 16px;border-radius:999px;background:rgba(16,185,129,0.2);border:1px solid rgba(253,230,138,0.6);font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#fef08a;">
+                ✨ ¡Corazón Dorado P + S • Rumbo al 2027! • 26 Dic
+              </div>
+
+              <article class="secret-scroll">
+                <div style="font-size:24px;">📜✨💛</div>
+                <h2 class="font-cinzel" style="font-size:1.05rem;font-weight:700;color:#fef08a;margin:0;">
+                  Travesura realizada • Puerta 2/7 completada
+                </h2>
+                <p class="font-serif-romantic" style="font-style:italic;font-size:18px;line-height:1.5;color:#fffaf0;margin:0;">
+                  “<strong style="color:#fde047;">2027:</strong> juro que te amaré toda mi vida porque tú eres la mujer que tanto deseé tener en mi vida y <strong style="color:#fda4af;">juro solemnemente cuidar tu corazón todos los días de mi vida.</strong>”
+                </p>
+
+                <footer style="width:100%;display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px dashed rgba(253,230,138,0.35);">
+                  <div style="text-align:left;">
+                    <div class="font-serif-romantic" style="font-style:italic;font-size:18px;font-weight:700;color:#fde68a;">Con amor, tu pinguibaby 🐧❤️</div>
+                    <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(254,215,170,0.8);">LOS SEÑORES PINGÜINOS • P + S</div>
+                  </div>
+                  <div class="wax-seal">P+S</div>
+                </footer>
+              </article>
+
+              <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+                <button id="day26-btn-download-map" type="button" style="width:100%;padding:13px 16px;border-radius:12px;background:linear-gradient(to right,#fef08a,#f59e0b,#b45309);color:#261105;font-weight:700;font-size:14px;border:none;cursor:pointer;">
+                  Descargar Postal Oficial del Mapa (PNG) 🖼️
+                </button>
+                <a id="day26-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;padding:12px 16px;border-radius:12px;background:#059669;color:#fff;font-weight:700;font-size:14px;text-align:center;text-decoration:none;display:block;">
+                  Enviar “Travesura realizada” por WhatsApp 💬📜
+                </a>
+                <button id="day26-btn-replay" type="button" style="width:100%;padding:10px 16px;border-radius:12px;border:1px solid rgba(253,230,138,0.35);background:rgba(255,255,255,0.05);color:#fde68a;font-size:12px;font-weight:600;cursor:pointer;">
+                  Volver a recorrer el mapa 🪄
+                </button>
+              </div>
+
+              <p id="day26-status-feedback" class="hidden" style="font-size:12px;color:#6ee7b7;text-align:center;font-weight:500;margin:0;"></p>
+            </section>
+          </main>
+        </div>
+
+        <!-- Modal del Pasadizo Secreto con Contraseña -->
+        <div id="day26-secret-modal" class="hidden" role="dialog" aria-modal="true">
+          <div class="secret-scroll" style="max-width:340px;">
+            <div style="font-size:24px;">🗝️✨</div>
+            <h3 class="font-cinzel" style="font-size:1rem;font-weight:700;color:#fef08a;margin:0;">
+              Pasadizo Secreto Bloqueado
+            </h3>
+            <p class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fed7aa;margin:0;">
+              Pronuncia la palabra clave para abrir este pasadizo (pista: <strong>pinguiamo</strong>, <strong>slytherin</strong> o <strong>0409</strong>).
+            </p>
+            <input id="day26-secret-pass-input" type="text" placeholder="Escribe la palabra clave…" style="width:100%;border-radius:12px;background:rgba(0,0,0,0.5);border:1px solid rgba(253,230,138,0.5);padding:10px 14px;text-align:center;font-size:14px;color:#fef08a;" />
+            <p id="day26-secret-pass-error" class="hidden" style="font-size:12px;color:#fda4af;font-weight:600;margin:0;">
+              ¡Mmm! Esa no es la palabra clave, brujita bonita 🪄
+            </p>
+            <div style="display:flex;gap:8px;width:100%;">
+              <button id="day26-btn-secret-cancel" type="button" style="flex:1;padding:10px;border-radius:12px;border:1px solid rgba(253,230,138,0.35);background:rgba(255,255,255,0.05);color:#fde68a;font-size:12px;font-weight:600;cursor:pointer;">
+                Cerrar
+              </button>
+              <button id="day26-btn-secret-confirm" type="button" class="magic-btn" style="flex:1;padding:10px;border-radius:12px;font-size:12px;text-transform:uppercase;">
+                Abrir ✨
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -7106,19 +7313,9 @@
   </div>
 
   <script src="js/snow.js"></script>
-  <script src="js/day8-assets.js?v=20261222g"></script>
-  <script src="js/app.js?v=20261222h"></script>
-  <script src="js/day8-assets.js?v=20261223a"></script>
-  <script src="js/app.js?v=20261223a"></script>
-  <script src="js/day8-assets.js?v=20261223b"></script>
-  <script src="js/app.js?v=20261223d"></script>
-  <script src="js/day8-assets.js?v=20261224a"></script>
-  <script src="js/app.js?v=20261224a"></script>
-  <script src="js/day8-assets.js?v=20261224b"></script>
-  <script src="js/app.js?v=20261224b"></script>
-  <script src="js/day8-assets.js?v=20261225a"></script>
-  <script src="js/app.js?v=20261225a"></script>
-  <script src="js/app.js?v=20261225b"></script>
+  <script src="js/day8-assets.js?v=20261226a"></script>
+  <script src="js/app.js?v=20261226a"></script>
+  <script src="js/app.js?v=20261226b"></script>
 </body>
 
 </html>

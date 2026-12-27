@@ -817,6 +817,12 @@
       src: 'musica/Ojitos_Lindos.mp3',
       startAt: 0,
     },
+    door26: {
+      titulo: 'Endgame',
+      title: 'Endgame',
+      src: 'musica/Endgame.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -846,6 +852,7 @@
     23: doorTracks.door23,
     24: doorTracks.door24,
     25: doorTracks.door25,
+    26: doorTracks.door26,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -2407,6 +2414,13 @@
 
   function isDayUnlocked(dayNumber) {
     if (isTestMode) return true;
+    if (dayNumber === 26) {
+      const now = new Date();
+      const decDay = getCurrentDecemberDay();
+      if (decDay > 25) return true;
+      if (decDay === 25 && now.getHours() >= 22) return true;
+      return false;
+    }
     return dayNumber <= getCurrentDecemberDay();
   }
 
@@ -17229,6 +17243,7 @@
     const hasDay23Camera = item.tema === 'time-turner-camera' || item.dia === 23;
     const hasDay24Dinner = item.tema === 'nochebuena-dinner' || item.dia === 24;
     const hasDay25Gifts = item.tema === 'christmas-gifts' || item.dia === 25;
+    const hasDay26Map = item.tema === 'marauders-map-26' || item.dia === 26;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17249,6 +17264,7 @@
     document.body.classList.toggle('modal-day23-open', hasDay23Camera);
     document.body.classList.toggle('modal-day24-open', hasDay24Dinner);
     document.body.classList.toggle('modal-day25-open', hasDay25Gifts);
+    document.body.classList.toggle('modal-day26-open', hasDay26Map);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -17278,6 +17294,7 @@
       modalCardEl.classList.toggle('theme-day23-camera', hasDay23Camera);
       modalCardEl.classList.toggle('theme-day24-dinner', hasDay24Dinner);
       modalCardEl.classList.toggle('theme-day25-gifts', hasDay25Gifts);
+      modalCardEl.classList.toggle('theme-day26-map', hasDay26Map);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17304,12 +17321,14 @@
     const day23CameraView = document.getElementById('day23-camera-view');
     const day24DinnerView = document.getElementById('day24-dinner-view');
     const day25GiftsView = document.getElementById('day25-gifts-view');
+    const day26MapView = document.getElementById('day26-map-view');
     if (day20DawnView) day20DawnView.classList.add('hidden');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
     if (day22RxView) day22RxView.classList.add('hidden');
     if (day23CameraView) day23CameraView.classList.add('hidden');
     if (day24DinnerView) day24DinnerView.classList.add('hidden');
     if (day25GiftsView) day25GiftsView.classList.add('hidden');
+    if (day26MapView) day26MapView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
@@ -17322,8 +17341,28 @@
     if (!hasDay23Camera) stopDay23Loops();
     if (!hasDay24Dinner) stopDay24Loops();
     if (!hasDay25Gifts) stopDay25Loops();
+    if (!hasDay26Map) stopDay26Loops();
 
-    if (hasDay25Gifts && day25GiftsView) {
+    if (hasDay26Map && day26MapView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day26MapView.classList.remove('hidden');
+      openDay26MapView();
+    } else if (hasDay25Gifts && day25GiftsView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -17861,6 +17900,8 @@
     if (day24DinnerView) day24DinnerView.classList.add('hidden');
     const day25GiftsView = document.getElementById('day25-gifts-view');
     if (day25GiftsView) day25GiftsView.classList.add('hidden');
+    const day26MapView = document.getElementById('day26-map-view');
+    if (day26MapView) day26MapView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
@@ -17873,9 +17914,10 @@
     stopDay23Loops();
     stopDay24Loops();
     stopDay25Loops();
+    stopDay26Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -17926,6 +17968,7 @@
       'modal-day23-open',
       'modal-day24-open',
       'modal-day25-open',
+      'modal-day26-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -17954,6 +17997,7 @@
         'theme-day23-camera',
         'theme-day24-dinner',
         'theme-day25-gifts',
+        'theme-day26-map',
         'dawn-complete',
         'is-vinyl-open'
       );
@@ -21572,7 +21616,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261225b', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261226a', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -22024,6 +22068,18 @@
             link: '',
             especial: true,
             etiqueta: 'Navidad 🎄',
+          };
+        }
+        if (dia === 26) {
+          return {
+            dia: 26,
+            tema: 'marauders-map-26',
+            titulo: 'El Mapa del Merodeador: P + S',
+            mensaje: '',
+            imagen: 'img/puerta26-mapa.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Merodeador 📜',
           };
         }
         return {
@@ -26169,6 +26225,689 @@
       day25SceneRaf = requestAnimationFrame(loop);
     }
     day25SceneRaf = requestAnimationFrame(loop);
+  }
+
+  let day26Initialized = false;
+  let day26SceneRaf = null;
+  let day26BgRaf = null;
+
+  function stopDay26Loops() {
+    if (day26SceneRaf) {
+      cancelAnimationFrame(day26SceneRaf);
+      day26SceneRaf = null;
+    }
+    if (day26BgRaf) {
+      cancelAnimationFrame(day26BgRaf);
+      day26BgRaf = null;
+    }
+  }
+
+  function openDay26MapView() {
+    const parchmentFrame = document.getElementById('day26-parchment-frame');
+    const canvas = document.getElementById('day26-map-canvas');
+    if (!parchmentFrame || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    const bgCanvas = document.getElementById('day26-bg-embers');
+    const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
+
+    if (!day26Initialized) {
+      day26Initialized = true;
+      const STOPS = [
+        { icon: '🎳', label: '1. Agosto • Los Bolos', short: 'Agosto', nx: 0.50, ny: 0.78, photo: 'img/puerta26-agosto.jpg', desc: 'Entre risas, chuzas y miradas bonitas en los bolos, donde empezó a crecer esta historia tan linda.' },
+        { icon: '📿', label: '2. Septiembre • ¿Quieres ser mi novia?', short: 'Septiembre', nx: 0.21, ny: 0.52, photo: 'img/puerta26-septiembre.jpg', desc: 'El día en que te pedí que fueras mi novia con una cadena de corazón y mi mundo se llenó de luz.' },
+        { icon: '💛', label: '3. Octubre • Primer Mes de Novios', short: 'Octubre', nx: 0.34, ny: 0.32, photo: 'img/puerta26-octubre.jpg', desc: 'Nuestro primer mes oficial juntos, confirmando que contigo cada día es mi favorito.' },
+        { icon: '🚗', label: '4. Noviembre • Nuestro Primer Viaje', short: 'Noviembre', nx: 0.66, ny: 0.32, photo: 'img/puerta26-noviembre.jpg', desc: 'Nuestro primer viaje juntos: risas, música, paisajes y las ganas de recorrer toda la vida a tu lado.' },
+        { icon: '🎄', label: '5. Diciembre • Primera Pinguinavidad', short: 'Diciembre', nx: 0.79, ny: 0.52, photo: 'img/puerta26-diciembre.jpg', desc: 'Nuestra primera Pinguinavidad juntos… y el comienzo de un 2027 lleno de amor y promesas.' }
+      ];
+
+      const SECRET_PASSAGE = { nx: 0.80, ny: 0.79, found: false };
+
+      const stageToast = document.getElementById('day26-stage-toast');
+      const toastTitle = document.getElementById('day26-toast-title');
+      const toastDesc = document.getElementById('day26-toast-desc');
+      const subHeadline = document.getElementById('day26-sub-headline');
+      const creatorsBanner = document.getElementById('day26-creators-banner');
+      const stepDots = document.querySelectorAll('#day26-step-track .step-dot');
+      const counterText = document.getElementById('day26-counter-text');
+      const btnAction = document.getElementById('day26-btn-action');
+      const btnSound = document.getElementById('day26-btn-sound');
+      const btnOpenSecretModal = document.getElementById('day26-btn-open-secret-modal');
+      const stopsSection = document.getElementById('day26-stops-section');
+      const stopsList = document.getElementById('day26-stops-list');
+      const finalSection = document.getElementById('day26-final-section');
+      const btnWhatsapp = document.getElementById('day26-btn-whatsapp');
+      const btnDownloadMap = document.getElementById('day26-btn-download-map');
+      const btnReplay = document.getElementById('day26-btn-replay');
+      const btnMischiefCorner = document.getElementById('day26-btn-mischief-corner');
+      const statusFeedback = document.getElementById('day26-status-feedback');
+      const secretModal = document.getElementById('day26-secret-modal');
+      const secretPassInput = document.getElementById('day26-secret-pass-input');
+      const secretPassError = document.getElementById('day26-secret-pass-error');
+      const btnSecretCancel = document.getElementById('day26-btn-secret-cancel');
+      const btnSecretConfirm = document.getElementById('day26-btn-secret-confirm');
+      const backBtn = document.getElementById('day26-fs-back-btn');
+      const resetBtn = document.getElementById('day26-fs-reset-btn');
+
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+
+      let isRevealed = false;
+      let isErased = false;
+      let eraseAlpha = 1;
+      let revealAlpha = 0;
+      let step = 0;
+      let isCompleted = false;
+      let soundEnabled = true;
+      let toastTimer = null;
+      let sparkles = [];
+      let penX = STOPS[0].nx, penY = STOPS[0].ny;
+      let targetX = STOPS[0].nx, targetY = STOPS[0].ny;
+
+      const waMsg = '📜✨ ¡Acabo de recorrer el Mapa del Merodeador (Puerta 26 • 2/7)! Travesura realizada, te pinguiamo infinito 🐧❤️';
+      if (btnWhatsapp) {
+        const encoded = encodeDay18WhatsappTextWithEmojis(waMsg);
+        const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+        const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+        btnWhatsapp.href = phoneClean
+          ? `${base}?phone=${phoneClean}&text=${encoded}`
+          : `${base}?text=${encoded}`;
+      }
+
+      function playMagicSound(isFinal = false) {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const aCtx = new AudioCtx();
+          const now = aCtx.currentTime;
+          const notes = isFinal ? [523.25, 659.25, 783.99, 1046.5, 1318.51] : [587.33, 880];
+          notes.forEach((f, idx) => {
+            const osc = aCtx.createOscillator();
+            const gain = aCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.075, now + idx * 0.09 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.72);
+            osc.connect(gain);
+            gain.connect(aCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.76);
+          });
+        } catch {}
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener('click', (e) => {
+          e.stopPropagation();
+          soundEnabled = !soundEnabled;
+          btnSound.textContent = soundEnabled ? '🔔' : '🔕';
+        });
+      }
+
+      function safePos(v, fallback = 1, minVal = 0.4) {
+        if (typeof v !== 'number' || !Number.isFinite(v)) return Math.max(minVal, fallback);
+        return v < minVal ? Math.max(minVal, fallback) : v;
+      }
+
+      function spawnSparkles(x, y, count = 24) {
+        const cols = ['#fef08a', '#d97706', '#fb7185', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count;
+          const spd = 1 + Math.random() * 2.4;
+          sparkles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.5, r: 2 + Math.random() * 2, color: cols[i % cols.length], alpha: 1 });
+        }
+      }
+
+      function drawMiniPenguin(c, x, y, scale, isBarca) {
+        c.save();
+        c.translate(x, y);
+        c.scale(scale, scale);
+
+        c.fillStyle = 'rgba(59,32,14,0.32)';
+        c.beginPath();
+        c.ellipse(0, 14, 9, 2.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#1e293b';
+        c.beginPath();
+        c.ellipse(0, 4, 8.5, 9.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.ellipse(0, 5.2, 5.8, 6.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#1e293b';
+        c.beginPath();
+        c.arc(0, -8.5, 7.2, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.ellipse(-2.3, -8.5, 3, 3.8, 0, 0, Math.PI * 2);
+        c.ellipse(2.3, -8.5, 3, 3.8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#0f172a';
+        c.lineWidth = 1.4;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(-2.5, -9, 1.3, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+        c.beginPath();
+        c.arc(2.5, -9, 1.3, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+
+        c.fillStyle = 'rgba(251, 113, 133, 0.72)';
+        c.beginPath();
+        c.ellipse(-4.3, -7.2, 1.6, 1, 0, 0, Math.PI * 2);
+        c.ellipse(4.3, -7.2, 1.6, 1, 0, 0, Math.PI * 2);
+        c.fill();
+
+        if (!isBarca) {
+          c.fillStyle = '#15803d';
+          c.beginPath();
+          c.arc(4.5, -14, 2.8, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        c.fillStyle = isBarca ? '#1d4ed8' : '#15803d';
+        c.fillRect(-7, -3, 14, 3.4);
+        if (isBarca) {
+          c.fillStyle = '#dc2626';
+          c.fillRect(-2.2, -3, 4.4, 3.4);
+        }
+
+        c.fillStyle = '#fb923c';
+        c.beginPath();
+        c.ellipse(0, -7.2, 2.2, 1.3, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.restore();
+      }
+
+      function drawGoldenHeart(c, cx, cy, scale) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(scale, scale);
+        c.fillStyle = 'rgba(254, 240, 138, 0.38)';
+        c.strokeStyle = '#f59e0b';
+        c.lineWidth = 3;
+        c.shadowBlur = 24;
+        c.shadowColor = '#fef08a';
+        c.beginPath();
+        c.moveTo(0, 26);
+        c.bezierCurveTo(-40, 0, -52, -32, -22, -36);
+        c.bezierCurveTo(-8, -38, 0, -24, 0, -18);
+        c.bezierCurveTo(0, -24, 8, -38, 22, -36);
+        c.bezierCurveTo(52, -32, 40, 0, 0, 26);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        c.shadowBlur = 18;
+        c.shadowColor = '#fef08a';
+        c.fillStyle = '#451a03';
+        c.font = 'bold 21px "Cinzel", Georgia, serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('P + S', 0, -8);
+        c.restore();
+      }
+
+      function showToast(title, desc) {
+        if (toastTitle) toastTitle.textContent = title;
+        if (toastDesc) toastDesc.textContent = desc;
+        if (stageToast) {
+          stageToast.classList.remove('visible');
+          void stageToast.offsetWidth;
+          stageToast.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => stageToast.classList.remove('visible'), 4600);
+        }
+      }
+
+      function openSecretPassageModal() {
+        if (secretPassInput) secretPassInput.value = '';
+        if (secretPassError) secretPassError.classList.add('hidden');
+        if (secretModal) secretModal.classList.remove('hidden');
+        setTimeout(() => secretPassInput && secretPassInput.focus(), 100);
+      }
+
+      function closeSecretPassageModal() {
+        if (secretModal) secretModal.classList.add('hidden');
+      }
+
+      function checkSecretPassword() {
+        const val = secretPassInput ? secretPassInput.value.trim().toLowerCase() : '';
+        if (val === 'pinguiamo' || val === 'slytherin' || val === '0409') {
+          SECRET_PASSAGE.found = true;
+          closeSecretPassageModal();
+          playMagicSound(true);
+          if (btnOpenSecretModal) btnOpenSecretModal.textContent = '💛 Pasadizo secreto descubierto';
+          const rect = parchmentFrame.getBoundingClientRect();
+          spawnSparkles((rect.width || 340) * SECRET_PASSAGE.nx, (rect.height || 380) * SECRET_PASSAGE.ny, 32);
+          showToast('✨ ¡Pista encontrada!', 'Oficialmente eres la brujita más linda de todo el mundo mágico.');
+        } else if (secretPassError) {
+          secretPassError.classList.remove('hidden');
+        }
+      }
+
+      if (btnOpenSecretModal) btnOpenSecretModal.addEventListener('click', openSecretPassageModal);
+      if (btnSecretCancel) btnSecretCancel.addEventListener('click', closeSecretPassageModal);
+      if (btnSecretConfirm) btnSecretConfirm.addEventListener('click', checkSecretPassword);
+      if (secretPassInput) secretPassInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkSecretPassword(); });
+
+      function resetMap() {
+        isRevealed = false;
+        isErased = false;
+        eraseAlpha = 1;
+        revealAlpha = 0;
+        step = 0;
+        isCompleted = false;
+        SECRET_PASSAGE.found = false;
+        if (btnOpenSecretModal) btnOpenSecretModal.textContent = '✨ Pasadizo secreto bloqueado';
+        if (creatorsBanner) creatorsBanner.classList.add('hidden');
+        penX = STOPS[0].nx;
+        penY = STOPS[0].ny;
+        targetX = penX;
+        targetY = penY;
+        parchmentFrame.classList.remove('completed');
+        if (counterText) counterText.textContent = '0/5';
+        if (subHeadline) subHeadline.textContent = 'Toca el pergamino en blanco y la varita para pronunciar el juramento…';
+        if (btnAction) btnAction.textContent = '🪄 “Juro solemnemente…”';
+        stepDots.forEach((d) => d.classList.remove('lit'));
+        if (stopsList) stopsList.innerHTML = '';
+        if (stopsSection) { stopsSection.classList.add('hidden'); stopsSection.style.display = 'none'; }
+        if (finalSection) { finalSection.classList.add('hidden'); finalSection.style.display = 'none'; }
+        if (stageToast) stageToast.classList.remove('visible');
+        if (statusFeedback) statusFeedback.classList.add('hidden');
+      }
+
+      function handleAction() {
+        if (isErased) { resetMap(); return; }
+        const rect = parchmentFrame.getBoundingClientRect();
+        const w = rect.width || 340;
+        const h = rect.height || 380;
+
+        if (!isRevealed) {
+          isRevealed = true;
+          if (creatorsBanner) creatorsBanner.classList.remove('hidden');
+          playMagicSound(false);
+          spawnSparkles(w * 0.5, h * 0.5, 32);
+          if (subHeadline) subHeadline.textContent = 'Toca las 5 huellitas doradas (y busca el pasadizo secreto ✨)';
+          if (btnAction) btnAction.textContent = '👣 Parada 1/5 • Agosto';
+          return;
+        }
+
+        if (step < STOPS.length) {
+          const item = STOPS[step];
+          step++;
+          targetX = item.nx;
+          targetY = item.ny;
+          if (counterText) counterText.textContent = `${step}/5`;
+          if (stepDots[step - 1]) stepDots[step - 1].classList.add('lit');
+
+          spawnSparkles(item.nx * w, item.ny * h, 26);
+          showToast(`${item.icon} ${item.label}`, item.desc);
+
+          if (stopsSection) { stopsSection.classList.remove('hidden'); stopsSection.style.display = 'flex'; }
+          if (stopsList) {
+            const card = document.createElement('div');
+            card.style.cssText = 'border-radius:16px;background:rgba(69,26,3,0.55);border:1px solid rgba(253,230,138,0.4);padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px;';
+            card.innerHTML = `
+              <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(253,230,138,0.45);background:rgba(0,0,0,0.35);display:flex;justify-content:center;align-items:center;">
+                <img src="${item.photo}" alt="${item.label}" style="width:100%;max-height:360px;height:auto;object-fit:contain;display:block;" />
+              </div>
+              <div>
+                <div class="font-cinzel" style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#fde047;">${item.icon} ${item.label}</div>
+                <p class="font-serif-romantic" style="font-style:italic;font-size:16px;color:#fffaf0;margin:2px 0 0;">${item.desc}</p>
+              </div>
+            `;
+            stopsList.appendChild(card);
+          }
+
+          const finished = step === STOPS.length;
+          playMagicSound(finished);
+
+          if (!finished) {
+            if (btnAction) btnAction.textContent = `👣 Parada ${step + 1}/5 • ${STOPS[step].short}`;
+          } else {
+            isCompleted = true;
+            parchmentFrame.classList.add('completed');
+            if (btnAction) btnAction.textContent = '✨ Travesura realizada • Puerta 2/7 completada ✨';
+            setTimeout(() => {
+              if (finalSection) {
+                finalSection.classList.remove('hidden');
+                finalSection.style.display = 'flex';
+                finalSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }, 550);
+          }
+        } else {
+          spawnSparkles(w * 0.5, h * 0.5, 22);
+          playMagicSound(true);
+        }
+      }
+
+      function handleStageTap(e) {
+        if (isErased) { resetMap(); return; }
+        const rect = parchmentFrame.getBoundingClientRect();
+        const w = rect.width || 340;
+        const h = rect.height || 380;
+
+        if (isRevealed && e && typeof e.clientX === 'number') {
+          const tx = e.clientX - rect.left;
+          const ty = e.clientY - rect.top;
+          const sx = SECRET_PASSAGE.nx * w;
+          const sy = SECRET_PASSAGE.ny * h;
+          if (Math.hypot(tx - sx, ty - sy) <= 28) {
+            openSecretPassageModal();
+            return;
+          }
+        }
+        handleAction();
+      }
+
+      function triggerMischiefErase() {
+        isRevealed = true;
+        isErased = true;
+        playMagicSound(true);
+        if (subHeadline) subHeadline.textContent = 'La tinta se ha desvanecido… toca el pergamino para abrirlo de nuevo.';
+        if (btnAction) btnAction.textContent = '🪄 Volver a abrir el mapa';
+      }
+
+      // Descargar Postal Oficial del Mapa (usa foto 7: img/puerta26-postal.jpg)
+      if (btnDownloadMap) {
+        btnDownloadMap.addEventListener('click', async () => {
+          try {
+            playMagicSound(false);
+            const postalImg = await loadSafeCanvasImage('img/puerta26-postal.jpg', 'img/puerta26-postal.jpg');
+            const post = document.createElement('canvas');
+            if (postalImg && postalImg.naturalWidth > 0) {
+              post.width = postalImg.naturalWidth;
+              post.height = postalImg.naturalHeight;
+              const pCtx = post.getContext('2d');
+              if (pCtx) pCtx.drawImage(postalImg, 0, 0);
+            } else {
+              post.width = 900;
+              post.height = 1160;
+              const pCtx = post.getContext('2d');
+              pCtx.fillStyle = '#1a0f08';
+              pCtx.fillRect(0, 0, 900, 1160);
+              pCtx.drawImage(canvas, 190, 180, 520, 560);
+            }
+            const exported = await exportDay18PostalCanvasToPng(post);
+            const link = document.createElement('a');
+            link.download = 'Postal_Mapa_Merodeador_Puerta26_PS.png';
+            link.href = exported.url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (exported.isObjectUrl) setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+            if (statusFeedback) {
+              statusFeedback.textContent = '¡Postal Oficial del Mapa descargada en PNG! 🖼️✨';
+              statusFeedback.classList.remove('hidden');
+            }
+          } catch {
+            if (statusFeedback) {
+              statusFeedback.textContent = 'No se pudo descargar el PNG en este entorno.';
+              statusFeedback.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      if (btnAction) btnAction.addEventListener('click', handleAction);
+      parchmentFrame.addEventListener('click', handleStageTap);
+      if (btnReplay) btnReplay.addEventListener('click', resetMap);
+      if (resetBtn) resetBtn.addEventListener('click', resetMap);
+      if (btnMischiefCorner) btnMischiefCorner.addEventListener('click', triggerMischiefErase);
+
+      parchmentFrame._day26Render = function (nowMs) {
+        if (isRevealed && revealAlpha < 1) revealAlpha = Math.min(1, revealAlpha + 0.03);
+        if (isErased && eraseAlpha > 0) eraseAlpha = Math.max(0, eraseAlpha - 0.025);
+        penX += (targetX - penX) * 0.08;
+        penY += (targetY - penY) * 0.08;
+
+        const rect = parchmentFrame.getBoundingClientRect();
+        const w = safePos(rect.width, 340, 40);
+        const h = safePos(rect.height, 380, 40);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, h * 0.8);
+        bg.addColorStop(0, '#f5e3be');
+        bg.addColorStop(0.62, '#dfc08b');
+        bg.addColorStop(1, '#9a6f3a');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(92, 46, 16, 0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, 0);
+        ctx.lineTo(w * 0.5, h);
+        ctx.moveTo(0, h * 0.5);
+        ctx.lineTo(w, h * 0.5);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(59, 32, 14, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(12, 12, w - 24, h - 24);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(17, 17, w - 34, h - 34);
+
+        if (isErased && eraseAlpha <= 0.04) {
+          const glow = 0.65 + 0.35 * Math.sin(nowMs * 0.005);
+          ctx.save();
+          ctx.globalAlpha = glow;
+          ctx.fillStyle = '#78350f';
+          ctx.shadowBlur = 16;
+          ctx.shadowColor = '#fef08a';
+          ctx.font = `italic 700 ${Math.round(w * 0.056)}px "Cormorant Garamond", Georgia, serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Te pinguiamo ❤️', w * 0.5, h * 0.47);
+          ctx.font = `700 ${Math.round(w * 0.032)}px "Cinzel", Georgia, serif`;
+          ctx.fillText('— Puerta 2/7 completada —', w * 0.5, h * 0.54);
+          ctx.restore();
+          return;
+        }
+
+        if (!isRevealed) {
+          ctx.fillStyle = 'rgba(59, 32, 14, 0.72)';
+          ctx.font = `italic 700 ${Math.round(w * 0.052)}px "Cormorant Garamond", Georgia, serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText('“Juro solemnemente que mis intenciones', w * 0.5, h * 0.36);
+          ctx.fillText('son amarte bonita.”', w * 0.5, h * 0.43);
+
+          ctx.save();
+          ctx.font = `${Math.round(w * 0.12)}px serif`;
+          ctx.translate(w * 0.5, h * 0.54 + Math.sin(nowMs * 0.005) * 4);
+          ctx.fillText('🪄', 0, 0);
+          ctx.restore();
+
+          ctx.fillStyle = 'rgba(120, 53, 15, 0.88)';
+          ctx.font = `700 ${Math.round(w * 0.03)}px "Cinzel", Georgia, serif`;
+          ctx.fillText('TOCA EL PERGAMINO PARA ABRIR', w * 0.5, h * 0.65);
+          return;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, revealAlpha) * eraseAlpha;
+
+        ctx.fillStyle = '#451a03';
+        ctx.font = `700 ${Math.round(w * 0.036)}px "Cinzel", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('LOS SEÑORES PINGÜINOS (P + S)', w * 0.5, h * 0.105);
+
+        ctx.fillStyle = '#78350f';
+        ctx.font = `italic 600 ${Math.round(w * 0.034)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText('Presentan con orgullo:', w * 0.5, h * 0.145);
+
+        ctx.fillStyle = '#3b200e';
+        ctx.font = `700 ${Math.round(w * 0.044)}px "Cinzel", Georgia, serif`;
+        ctx.fillText('EL MAPA DE NUESTRA HISTORIA', w * 0.5, h * 0.205);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(92, 46, 16, 0.42)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.50, h * 0.78);
+        ctx.bezierCurveTo(w * 0.16, h * 0.62, w * 0.12, h * 0.30, w * 0.34, h * 0.32);
+        ctx.quadraticCurveTo(w * 0.45, h * 0.33, w * 0.50, h * 0.42);
+        ctx.quadraticCurveTo(w * 0.55, h * 0.33, w * 0.66, h * 0.32);
+        ctx.bezierCurveTo(w * 0.88, h * 0.30, w * 0.84, h * 0.62, w * 0.50, h * 0.78);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        if (step > 1) {
+          ctx.save();
+          ctx.strokeStyle = isCompleted ? '#f59e0b' : '#d97706';
+          ctx.lineWidth = isCompleted ? 4.4 : 3.6;
+          ctx.shadowBlur = isCompleted ? 18 : 10;
+          ctx.shadowColor = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.50, h * 0.78);
+          if (step >= 2) ctx.quadraticCurveTo(w * 0.24, h * 0.68, w * 0.21, h * 0.52);
+          if (step >= 3) ctx.quadraticCurveTo(w * 0.18, h * 0.32, w * 0.34, h * 0.32);
+          if (step >= 4) {
+            ctx.quadraticCurveTo(w * 0.45, h * 0.33, w * 0.50, h * 0.42);
+            ctx.quadraticCurveTo(w * 0.55, h * 0.33, w * 0.66, h * 0.32);
+          }
+          if (step >= 5) {
+            ctx.quadraticCurveTo(w * 0.82, h * 0.32, w * 0.79, h * 0.52);
+            ctx.quadraticCurveTo(w * 0.76, h * 0.68, w * 0.50, h * 0.78);
+            ctx.closePath();
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const sx = SECRET_PASSAGE.nx * w;
+        const sy = SECRET_PASSAGE.ny * h;
+        const sPulse = 0.45 + 0.55 * Math.sin(nowMs * 0.005);
+        ctx.save();
+        ctx.globalAlpha = (SECRET_PASSAGE.found ? 1 : 0.72 * sPulse) * eraseAlpha;
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(sx, sy, SECRET_PASSAGE.found ? 11 : 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '12px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(SECRET_PASSAGE.found ? '💛' : '✨', sx, sy + 0.5);
+        ctx.restore();
+
+        STOPS.forEach((st, idx) => {
+          const x = st.nx * w;
+          const y = st.ny * h;
+          const visited = idx < step;
+          const isNext = !isCompleted && idx === step;
+          const pulse = isNext ? 1 + Math.sin(nowMs * 0.008) * 0.12 : 1;
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(pulse, pulse);
+
+          ctx.fillStyle = visited ? '#fef08a' : isNext ? 'rgba(254, 240, 138, 0.78)' : 'rgba(59, 32, 14, 0.18)';
+          ctx.strokeStyle = visited ? '#b45309' : isNext ? '#92400e' : 'rgba(59, 32, 14, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, visited ? 17 : 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.font = '16px serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(visited ? st.icon : '👣', 0, 1);
+
+          ctx.fillStyle = visited ? '#451a03' : 'rgba(59, 32, 14, 0.68)';
+          ctx.font = `700 ${Math.round(w * 0.029)}px "Cinzel", Georgia, serif`;
+          ctx.fillText(st.short, 0, 26);
+          ctx.restore();
+        });
+
+        if (isCompleted) drawGoldenHeart(ctx, w * 0.5, h * 0.53, 1.35 + Math.sin(nowMs * 0.006) * 0.08);
+
+        const px = isCompleted ? w * 0.5 : penX * w;
+        const py = isCompleted ? h * 0.86 : penY * h - 18;
+        drawMiniPenguin(ctx, px - 10, py, 0.92, true);
+        drawMiniPenguin(ctx, px + 10, py, 0.92, false);
+
+        ctx.fillStyle = '#3b200e';
+        ctx.font = `italic 700 ${Math.round(w * 0.028)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('pinguibaby & pinguicolochita', px, py + 22);
+
+        sparkles = sparkles.filter((sp) => sp.alpha > 0.04);
+        sparkles.forEach((sp) => {
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha *= 0.93;
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.fillStyle = 'rgba(59, 32, 14, 0.85)';
+        ctx.font = `700 ${Math.round(w * 0.029)}px "Cinzel", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(isCompleted ? 'TRAVESURA REALIZADA • PUERTA 2/7' : `P + S • Huellitas: ${step}/5`, w * 0.5, h * 0.92);
+
+        ctx.restore();
+      };
+    }
+
+    stopDay26Loops();
+    if (bgCanvas && bgCtx) {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      const bgEmbers = Array.from({ length: 50 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: 0.8 + Math.random() * 1.6,
+        vy: 0.28 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2
+      }));
+      function animateBg() {
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        for (const e of bgEmbers) {
+          e.y -= e.vy;
+          e.phase += 0.02;
+          if (e.y < -6) { e.y = bgCanvas.height + 6; e.x = Math.random() * bgCanvas.width; }
+          const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(e.phase));
+          bgCtx.fillStyle = `rgba(253, 224, 71, ${a})`;
+          bgCtx.beginPath();
+          bgCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+        day26BgRaf = requestAnimationFrame(animateBg);
+      }
+      day26BgRaf = requestAnimationFrame(animateBg);
+    }
+    function loop(nowMs) {
+      if (parchmentFrame._day26Render) parchmentFrame._day26Render(nowMs);
+      day26SceneRaf = requestAnimationFrame(loop);
+    }
+    day26SceneRaf = requestAnimationFrame(loop);
   }
 
   init();

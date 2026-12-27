@@ -415,8 +415,7 @@
     "imagen": "img/puerta24-nochebuena.jpg",
     "link": "",
     "especial": true,
-    "etiqueta": "Nochebuena""etiqueta": "Nochebuena 🕯️"
-    "etiqueta": "Nochebuena 🕯️"
+    "etiqueta": "Nochebuena""etiqueta": "Nochebuena 🕯️""etiqueta": "Nochebuena 🕯️"
   },
   {
     "dia": 25,
@@ -430,17 +429,19 @@
     "imagen": "img/puerta25-navidad.jpg",
     "link": "",
     "especial": true,
-    "etiqueta": "Navidad"
-    "etiqueta": "Navidad 🎄"
+    "etiqueta": "Navidad""etiqueta": "Navidad 🎄"
   },
   {
     "dia": 26,
-    "titulo": "",
+    "tema": "marauders-map-26",
+    "titulo": "El Mapa del Merodeador: P + S",
+    "subtitulo": "Toca el pergamino en blanco y la varita para pronunciar el juramento…",
+    "cancion": "Endgame.mp3",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta26-mapa.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Merodeador 📜"
   },
   {
     "dia": 27,
