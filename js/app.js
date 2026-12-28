@@ -221,6 +221,17 @@
   const day7AnswerInput = document.getElementById('day7-answer-input');
   const day7AnswerSavedMsg = document.getElementById('day7-answer-saved-msg');
   const day7WaBtn = document.getElementById('day7-wa-btn');
+  const day27ButterbeerView = document.getElementById('day27-butterbeer-view');
+  const day27Canvas = document.getElementById('day27-scene-canvas');
+  const day27ProgressLabel = document.getElementById('day27-progress-label');
+  const day27ProgressFill = document.getElementById('day27-progress-fill');
+  const day27StatusNote = document.getElementById('day27-status-note');
+  const day27NapkinBox = document.getElementById('day27-napkin-box');
+  const day27VoucherCard = document.getElementById('day27-voucher-card');
+  const day27DownloadBtn = document.getElementById('day27-download-btn');
+  const day27WaBtn = document.getElementById('day27-wa-btn');
+  const day27ResetBtn = document.getElementById('day27-reset-btn');
+  const day27Feedback = document.getElementById('day27-feedback');
   const day8CapsuleView = document.getElementById('day8-capsule-view');
   const day8CapsulePenguin = document.getElementById('day8-capsule-penguin');
   const day8GoldSeal = document.getElementById('day8-gold-seal');
@@ -853,6 +864,7 @@
     24: doorTracks.door24,
     25: doorTracks.door25,
     26: doorTracks.door26,
+    27: { titulo: 'Mona Lisa', src: 'musica/Mona%20Lisa.mp3', startAt: 0 },
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -2710,11 +2722,13 @@
 
       const doorImg = item.dia === 5
         ? 'image_9d2be4.jpg'
-        : item.imagen && item.imagen.trim() !== ''
-          ? item.imagen
-          : item.dia === 4
-            ? 'img/foto10.jpeg'
-            : '';
+        : item.dia === 27
+          ? 'img/puerta27-abierta.jpg'
+          : item.imagen && item.imagen.trim() !== ''
+            ? item.imagen
+            : item.dia === 4
+              ? 'img/foto10.jpeg'
+              : '';
       const day4Sparkles = item.dia === 4
         ? `<span class="day4-interior-sparkle is-tl" aria-hidden="true">✦</span>
            <span class="day4-interior-sparkle is-tr" aria-hidden="true">✦</span>
@@ -17212,6 +17226,614 @@
     });
   }
 
+  /* =========================================================
+     PUERTA 27 · CERVEZA DE MANTEQUILLA EN LAS TRES ESCOBAS
+     ========================================================= */
+  let day27RafId = null;
+  let day27Initialized = false;
+  const day27State = {
+    step: 0,
+    toastBounce: 0,
+    gBounce: 0,
+    sBounce: 0,
+    spellBeam: 0,
+    spellColor: '#fef08a',
+    spellText: '',
+    spellTextAlpha: 0,
+    sparkles: [],
+    hearts: [],
+    bubbles: [],
+    windowSnow: Array.from({ length: 26 }, () => ({
+      x: Math.random() * 200,
+      y: Math.random() * 165,
+      r: 1.5 + Math.random() * 2.5,
+      v: 0.5 + Math.random() * 1.1,
+    })),
+  };
+
+  function updateDay27UI() {
+    if (day27ProgressLabel) day27ProgressLabel.textContent = `${day27State.step} / 5 hechizos`;
+    if (day27ProgressFill) day27ProgressFill.style.width = `${(day27State.step / 5) * 100}%`;
+
+    const msgs = {
+      1: '🪄 ¡Aguamenti Butterbeer! Los pingüinitos llenaron los tarros con bebida dorada. Tócalos otra vez para lanzar ¡Spuma Dulcis!',
+      2: '☁️ ¡Spuma Dulcis! Espuma dulce mágica lista. Tócalos de nuevo para brindar con ¡Salutis Amoris!',
+      3: '🥂 ¡Salutis Amoris! Los tarros chocaron con magia dorada y esmeralda. Toca la escena para lanzar ¡Incendio! en la vela.',
+      4: '🕯️ ¡Incendio! La vela ilumina la mesa con un resplandor cálido. Toca una última vez para lanzar ¡Revelio! en la servilleta.',
+      5: '✨ ¡Revelio! Notita secreta y Vale Oficial por una Cita en Hogsmeade desbloqueados.',
+    };
+
+    if (day27StatusNote) {
+      if (day27State.step === 0) {
+        day27StatusNote.innerHTML = '🪄 Toca a <strong>pinguibaby</strong>, a <strong>pinguicolochita</strong> o a los <strong>tarros</strong> para que lancen el primer encantamiento: <em>¡Aguamenti Butterbeer!</em>';
+      } else {
+        day27StatusNote.textContent = msgs[day27State.step];
+      }
+    }
+
+    const doneAll = day27State.step >= 5;
+    if (day27NapkinBox) day27NapkinBox.classList.toggle('hidden', !doneAll);
+    if (day27VoucherCard) day27VoucherCard.classList.toggle('hidden', !doneAll);
+  }
+
+  function initDay27ButterbeerOnce() {
+    if (day27Initialized || !day27Canvas) return;
+    day27Initialized = true;
+
+    const BASE_W = 740;
+    const BASE_H = 410;
+    const ctx = day27Canvas.getContext('2d');
+
+    if (day27WaBtn) {
+      const waText = encodeURIComponent(
+        '🍺✨ ¡Acabo de completar la Puerta 27 (3/7) en Las Tres Escobas! Ya desbloqueé mi Vale Oficial por una Cita en Hogsmeade (o café calentito juntos). Te pinguiamo 🐧❤️'
+      );
+      day27WaBtn.href = `https://wa.me/?text=${waText}`;
+    }
+
+    const spellNames = {
+      1: '✨ ¡Aguamenti Butterbeer! ✨',
+      2: '☁️ ¡Spuma Dulcis! ☁️',
+      3: '🥂 ¡Salutis Amoris! 🥂',
+      4: '🕯️ ¡Incendio! 🕯️',
+      5: '📜 ¡Revelio! 📜',
+    };
+
+    function spawnBurst(x, y, colors, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count;
+        const spd = 1.2 + Math.random() * 2.6;
+        day27State.sparkles.push({
+          x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.6,
+          r: 2 + Math.random() * 2.5, color: colors[i % colors.length], alpha: 1,
+        });
+      }
+    }
+
+    function spawnHearts(x, y, count = 5) {
+      for (let i = 0; i < count; i++) {
+        day27State.hearts.push({
+          x: x + (Math.random() - 0.5) * 44, y: y - Math.random() * 14,
+          vy: -(0.8 + Math.random() * 0.9), glyph: i % 2 === 0 ? '💗' : '💛', alpha: 1,
+        });
+      }
+    }
+
+    function spawnBubbles(x, y, count = 10) {
+      for (let i = 0; i < count; i++) {
+        day27State.bubbles.push({
+          x: x + (Math.random() - 0.5) * 28, y: y - 10,
+          r: 2.5 + Math.random() * 4, vy: -(0.6 + Math.random() * 1.1), alpha: 0.9,
+        });
+      }
+    }
+
+    day27Canvas.addEventListener('click', (e) => {
+      const rect = day27Canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * BASE_W;
+      const y = ((e.clientY - rect.top) / rect.height) * BASE_H;
+
+      if (day27State.step < 5) {
+        const n = day27State.step + 1;
+        day27State.step = n;
+        day27State.spellText = spellNames[n];
+        day27State.spellTextAlpha = 1;
+        day27State.spellBeam = 1;
+        day27State.gBounce = 1;
+        day27State.sBounce = 1;
+        playSparkleTap();
+
+        if (n === 1) {
+          day27State.spellColor = '#fef08a';
+          spawnBubbles(310, 270, 12);
+          spawnBubbles(430, 270, 12);
+          spawnBurst(370, 260, ['#fef08a', '#f59e0b', '#ffffff'], 18);
+        } else if (n === 2) {
+          day27State.spellColor = '#4ade80';
+          spawnBurst(370, 250, ['#fff9ed', '#fef08a', '#4ade80'], 22);
+          spawnBubbles(310, 258, 8);
+          spawnBubbles(430, 258, 8);
+        } else if (n === 3) {
+          day27State.toastBounce = 1;
+          day27State.spellColor = '#fde047';
+          spawnBurst(370, 240, ['#fef08a', '#fb7185', '#4ade80', '#f59e0b'], 30);
+          spawnHearts(370, 230, 8);
+        } else if (n === 4) {
+          day27State.spellColor = '#fb923c';
+          spawnBurst(370, 268, ['#fef08a', '#fb923c', '#fde047'], 22);
+        } else if (n === 5) {
+          day27State.spellColor = '#f472b6';
+          playMagicBell();
+          spawnHearts(370, 210, 12);
+          spawnBurst(370, 210, ['#fef08a', '#4ade80', '#fb7185', '#ffffff'], 26);
+        }
+        updateDay27UI();
+        return;
+      }
+
+      if (x >= 190 && x <= 310 && y >= 150 && y <= 290) {
+        day27State.gBounce = 1;
+        day27State.sBounce = 1;
+        day27State.spellBeam = 1;
+        day27State.spellColor = '#fef08a';
+        day27State.spellText = '⚡ ¡Lumos Maxima! ⚡';
+        day27State.spellTextAlpha = 1;
+        spawnBurst(250, 200, ['#fef08a', '#dc2626', '#f59e0b'], 18);
+        spawnHearts(370, 215, 4);
+      } else if (x >= 430 && x <= 550 && y >= 150 && y <= 290) {
+        day27State.sBounce = 1;
+        day27State.gBounce = 1;
+        day27State.spellBeam = 1;
+        day27State.spellColor = '#4ade80';
+        day27State.spellText = '✨ ¡Expecto Patronum! ✨';
+        day27State.spellTextAlpha = 1;
+        spawnBurst(490, 200, ['#4ade80', '#f8fafc', '#15803d'], 18);
+        spawnHearts(370, 215, 4);
+      } else if (x >= 280 && x <= 460 && y >= 235 && y <= 330) {
+        spawnBubbles(x, 268, 12);
+        spawnBurst(x, 262, ['#fef08a', '#fff9ed'], 10);
+      }
+    });
+
+    if (day27ResetBtn) {
+      day27ResetBtn.addEventListener('click', () => {
+        day27State.step = 0;
+        day27State.toastBounce = 0;
+        day27State.gBounce = 0;
+        day27State.sBounce = 0;
+        day27State.spellText = '';
+        day27State.spellTextAlpha = 0;
+        if (day27Feedback) day27Feedback.classList.add('hidden');
+        updateDay27UI();
+      });
+    }
+
+    if (day27DownloadBtn) {
+      day27DownloadBtn.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'puerta27-las-tres-escobas.jpg';
+        link.href = 'img/puerta27-postal.jpg';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        if (day27Feedback) {
+          day27Feedback.textContent = '¡Postal descargada! 🖼️✨';
+          day27Feedback.classList.remove('hidden');
+        }
+      });
+    }
+
+    function drawPenguin(x, y, scarfA, scarfB, hasBow, flip, isGryffindor) {
+      ctx.save();
+      const bounce = isGryffindor ? day27State.gBounce * 14 : day27State.sBounce * 14;
+      ctx.translate(x, y - bounce);
+      if (flip) ctx.scale(-1, 1);
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(0, 48 + bounce * 0.6, 30, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bodyGrad = ctx.createRadialGradient(-8, -10, 6, 0, 10, 48);
+      bodyGrad.addColorStop(0, '#334155');
+      bodyGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 34, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fff8eb';
+      ctx.beginPath();
+      ctx.ellipse(2, 12, 22, 28, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.arc(0, -24, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(-8, -23, 12, 14, -0.08, 0, Math.PI * 2);
+      ctx.ellipse(8, -23, 12, 14, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (day27State.step >= 3) {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-9, -24, 5, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(9, -24, 5, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(-9, -25, 4.4, 0, Math.PI * 2);
+        ctx.arc(9, -25, 4.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-10.5, -26.5, 1.6, 0, Math.PI * 2);
+        ctx.arc(7.5, -26.5, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.65)';
+      ctx.beginPath();
+      ctx.ellipse(-15, -18, 6, 3.6, 0, 0, Math.PI * 2);
+      ctx.ellipse(15, -18, 6, 3.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath();
+      ctx.ellipse(0, -17, 7, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(-30, -3, 60, 14, 7);
+      ctx.clip();
+      for (let bx = -32; bx < 34; bx += 10) {
+        ctx.fillStyle = Math.floor((bx + 32) / 10) % 2 === 0 ? scarfA : scarfB;
+        ctx.fillRect(bx, -4, 10.5, 16);
+      }
+      ctx.restore();
+
+      if (hasBow) {
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.ellipse(-6, -50, 9, 5, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(6, -50, 9, 5, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(0, -50, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (isGryffindor) {
+        ctx.save();
+        ctx.translate(0, -48);
+        ctx.fillStyle = '#1e1b2e';
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 26, 6.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-16, 1);
+        ctx.quadraticCurveTo(-8, -22, 6, -34);
+        ctx.quadraticCurveTo(10, -18, 16, 1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-14, -4);
+        ctx.quadraticCurveTo(0, -1, 14, -4);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(30, 8);
+      ctx.rotate(-0.45);
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(22, 0);
+      ctx.stroke();
+      ctx.fillStyle = isGryffindor ? '#fef08a' : '#4ade80';
+      ctx.beginPath();
+      ctx.arc(24, 0, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawMug(x, y, tilt, fillLevel, hasFoam, glowToast) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      if (glowToast) {
+        ctx.shadowColor = 'rgba(243, 198, 95, 0.85)';
+        ctx.shadowBlur = 22;
+      }
+      ctx.strokeStyle = '#d9b47c';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(28, 0, 14, -Math.PI * 0.45, Math.PI * 0.45);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255, 248, 232, 0.25)';
+      ctx.strokeStyle = '#f6e7cb';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(-24, -34, 48, 68, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      if (fillLevel > 0) {
+        const h = 54 * fillLevel;
+        ctx.fillStyle = '#e8a525';
+        ctx.beginPath();
+        ctx.roundRect(-21, 31 - h, 42, h, [0, 0, 6, 6]);
+        ctx.fill();
+      }
+      if (hasFoam) {
+        ctx.fillStyle = '#fff9ed';
+        ctx.beginPath();
+        ctx.arc(-13, -32, 11, 0, Math.PI * 2);
+        ctx.arc(0, -37, 13, 0, Math.PI * 2);
+        ctx.arc(14, -32, 11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    day27Canvas._renderFrame = function render(t) {
+      if (activeModalDay !== 27) {
+        day27RafId = null;
+        return;
+      }
+
+      const wall = ctx.createLinearGradient(0, 0, 0, BASE_H);
+      wall.addColorStop(0, '#381f14');
+      wall.addColorStop(1, '#1c0e09');
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, BASE_W, BASE_H);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(42, 34, 200, 165, [95, 95, 10, 10]);
+      ctx.clip();
+
+      const skyGrad = ctx.createLinearGradient(0, 34, 0, 199);
+      skyGrad.addColorStop(0, '#0b132b');
+      skyGrad.addColorStop(0.55, '#1c2541');
+      skyGrad.addColorStop(1, '#2a3f66');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(42, 34, 200, 165);
+
+      for (let i = 0; i < 16; i++) {
+        const sx = 58 + ((i * 47) % 168);
+        const sy = 50 + ((i * 31) % 88);
+        const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.004 + i));
+        ctx.fillStyle = `rgba(254, 249, 195, ${tw})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, i % 3 === 0 ? 1.8 : 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath();
+      ctx.arc(182, 78, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#16203a';
+      ctx.beginPath();
+      ctx.arc(175, 74, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      day27State.windowSnow.forEach((sf) => {
+        sf.y += sf.v;
+        if (sf.y > 165) {
+          sf.y = -4;
+          sf.x = Math.random() * 200;
+        }
+        ctx.fillStyle = 'rgba(255, 250, 240, 0.88)';
+        ctx.beginPath();
+        ctx.arc(42 + sf.x, 34 + sf.y, sf.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.strokeStyle = 'rgba(120, 74, 42, 0.8)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(142, 34);
+      ctx.lineTo(142, 199);
+      ctx.moveTo(42, 126);
+      ctx.lineTo(242, 126);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = '#d9a959';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(42, 34, 200, 165, [95, 95, 10, 10]);
+      ctx.stroke();
+
+      ctx.fillStyle = '#5c2f22';
+      ctx.beginPath();
+      ctx.roundRect(520, 96, 175, 134, 8);
+      ctx.fill();
+      ctx.fillStyle = '#1b0d09';
+      ctx.beginPath();
+      ctx.roundRect(552, 136, 112, 94, [56, 56, 0, 0]);
+      ctx.fill();
+      const flicker = Math.sin(t * 0.012) * 6;
+      const fire = ctx.createRadialGradient(608, 205, 6, 608, 195, 58 + flicker);
+      fire.addColorStop(0, '#fff4b8');
+      fire.addColorStop(0.45, '#ff9924');
+      fire.addColorStop(1, 'rgba(210, 50, 15, 0)');
+      ctx.fillStyle = fire;
+      ctx.beginPath();
+      ctx.arc(608, 195, 64 + flicker, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (day27State.gBounce > 0.01) day27State.gBounce *= 0.9;
+      else day27State.gBounce = 0;
+      if (day27State.sBounce > 0.01) day27State.sBounce *= 0.9;
+      else day27State.sBounce = 0;
+
+      drawPenguin(250, 224, '#991b1b', '#f59e0b', false, false, true);
+      drawPenguin(490, 224, '#15803d', '#e2e8f0', true, true, false);
+
+      ctx.fillStyle = '#6b3b22';
+      ctx.beginPath();
+      ctx.ellipse(370, 315, 225, 48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#4d2816';
+      ctx.fillRect(344, 345, 52, 65);
+
+      if (day27State.spellBeam > 0.03) {
+        day27State.spellBeam *= 0.94;
+        ctx.save();
+        ctx.globalAlpha = day27State.spellBeam;
+        ctx.strokeStyle = day27State.spellColor;
+        ctx.lineWidth = 5 * day27State.spellBeam + 1.5;
+        ctx.shadowColor = day27State.spellColor;
+        ctx.shadowBlur = 18;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(298, 224);
+        ctx.quadraticCurveTo(304, 242, 310, 262);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(442, 224);
+        ctx.quadraticCurveTo(436, 242, 430, 262);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (day27State.toastBounce > 0) day27State.toastBounce = Math.max(0, day27State.toastBounce - 0.025);
+      const toastShift = day27State.step >= 3 ? Math.sin(t * 0.008) * 10 * (day27State.toastBounce || 0.35) : 0;
+
+      drawMug(310 + toastShift, 282, day27State.step >= 3 ? 0.14 : 0, day27State.step >= 1 ? 1 : 0, day27State.step >= 2, day27State.step >= 3);
+      drawMug(430 - toastShift, 282, day27State.step >= 3 ? -0.14 : 0, day27State.step >= 1 ? 1 : 0, day27State.step >= 2, day27State.step >= 3);
+
+      ctx.fillStyle = '#fff5df';
+      ctx.fillRect(361, 282, 18, 30);
+      if (day27State.step >= 4) {
+        const glow = ctx.createRadialGradient(370, 270, 2, 370, 270, 52);
+        glow.addColorStop(0, 'rgba(255, 240, 175, 0.95)');
+        glow.addColorStop(1, 'rgba(255, 190, 60, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(370, 270, 52, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffd15c';
+        ctx.beginPath();
+        ctx.ellipse(370, 270, 5, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (day27State.step >= 3) {
+        ctx.save();
+        const pulse = 1 + Math.sin(t * 0.006) * 0.06;
+        ctx.translate(370, 128);
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = 'rgba(42, 20, 12, 0.88)';
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-118, -22, 236, 44, 22);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.font = 'bold 21px "Cinzel", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('“¡Por nosotros!” 🥂✨', 0, 1);
+        ctx.restore();
+      }
+
+      if (day27State.spellTextAlpha > 0.03 && day27State.spellText) {
+        day27State.spellTextAlpha *= 0.985;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, day27State.spellTextAlpha);
+        ctx.fillStyle = 'rgba(28, 13, 8, 0.85)';
+        ctx.strokeStyle = day27State.spellColor || '#fef08a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(210, 56, 320, 36, 18);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fff9ed';
+        ctx.font = 'bold 17px "Cinzel", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(day27State.spellText, 370, 75);
+        ctx.restore();
+      }
+
+      day27State.bubbles = day27State.bubbles.filter((b) => b.alpha > 0.04);
+      day27State.bubbles.forEach((b) => {
+        b.y += b.vy;
+        b.alpha *= 0.975;
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        ctx.strokeStyle = '#fff9ed';
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      day27State.sparkles = day27State.sparkles.filter((sp) => sp.alpha > 0.04);
+      day27State.sparkles.forEach((sp) => {
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.alpha *= 0.93;
+        ctx.save();
+        ctx.globalAlpha = sp.alpha;
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      day27State.hearts = day27State.hearts.filter((fh) => fh.alpha > 0.03);
+      day27State.hearts.forEach((fh) => {
+        fh.y += fh.vy;
+        fh.alpha *= 0.975;
+        ctx.save();
+        ctx.globalAlpha = fh.alpha;
+        ctx.font = '18px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(fh.glyph, fh.x, fh.y);
+        ctx.restore();
+      });
+
+      day27RafId = requestAnimationFrame(render);
+    };
+  }
+
+  function openDay27ButterbeerView() {
+    initDay27ButterbeerOnce();
+    updateDay27UI();
+    if (day27Canvas && day27Canvas._renderFrame && !day27RafId) {
+      day27RafId = requestAnimationFrame(day27Canvas._renderFrame);
+    }
+    updateMusicUI(Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted));
+  }
+
   function openDayModal(item) {
     activeModalDay = item.dia;
     const hasTitle = item.titulo && item.titulo.trim() !== '';
@@ -17244,6 +17866,7 @@
     const hasDay24Dinner = item.tema === 'nochebuena-dinner' || item.dia === 24;
     const hasDay25Gifts = item.tema === 'christmas-gifts' || item.dia === 25;
     const hasDay26Map = item.tema === 'marauders-map-26' || item.dia === 26;
+    const hasDay27Butterbeer = item.tema === 'butterbeer' || item.dia === 27;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17295,6 +17918,7 @@
       modalCardEl.classList.toggle('theme-day24-dinner', hasDay24Dinner);
       modalCardEl.classList.toggle('theme-day25-gifts', hasDay25Gifts);
       modalCardEl.classList.toggle('theme-day26-map', hasDay26Map);
+      modalCardEl.classList.toggle('theme-day27-butterbeer', hasDay27Butterbeer);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17695,6 +18319,23 @@
       modalMessage.classList.add('hidden');
       day8CapsuleView.classList.remove('hidden');
       openDay8CapsuleView();
+    } else if (hasDay27Butterbeer && day27ButterbeerView) {
+      stopGoldenEmblemTimer();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day27ButterbeerView.classList.remove('hidden');
+      openDay27ButterbeerView();
     } else if (hasDay7Senses && day7SensesView) {
       stopGoldenEmblemTimer();
       activeScrapItems = null;
@@ -17877,6 +18518,11 @@
     if (day5WrappedView) day5WrappedView.classList.add('hidden');
     if (day6WishlistView) day6WishlistView.classList.add('hidden');
     if (day7SensesView) day7SensesView.classList.add('hidden');
+    if (day27ButterbeerView) day27ButterbeerView.classList.add('hidden');
+    if (day27RafId) {
+      cancelAnimationFrame(day27RafId);
+      day27RafId = null;
+    }
     if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
     if (day9TreeView) day9TreeView.classList.add('hidden');
     if (day10ChestView) day10ChestView.classList.add('hidden');
