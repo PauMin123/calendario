@@ -834,6 +834,12 @@
       src: 'musica/Endgame.mp3',
       startAt: 0,
     },
+    door28: {
+      titulo: 'My One and Only Love',
+      title: 'My One and Only Love',
+      src: 'musica/My%20one%20and%20only%20love.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -865,6 +871,7 @@
     25: doorTracks.door25,
     26: doorTracks.door26,
     27: { titulo: 'Mona Lisa', src: 'musica/Mona%20Lisa.mp3', startAt: 0 },
+    28: doorTracks.door28,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -17867,6 +17874,7 @@
     const hasDay25Gifts = item.tema === 'christmas-gifts' || item.dia === 25;
     const hasDay26Map = item.tema === 'marauders-map-26' || item.dia === 26;
     const hasDay27Butterbeer = item.tema === 'butterbeer' || item.dia === 27;
+    const hasDay28Owl = item.tema === 'owl-post' || item.tema === 'owl-post-28' || item.dia === 28;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17888,6 +17896,7 @@
     document.body.classList.toggle('modal-day24-open', hasDay24Dinner);
     document.body.classList.toggle('modal-day25-open', hasDay25Gifts);
     document.body.classList.toggle('modal-day26-open', hasDay26Map);
+    document.body.classList.toggle('modal-day28-open', hasDay28Owl);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -17919,6 +17928,7 @@
       modalCardEl.classList.toggle('theme-day25-gifts', hasDay25Gifts);
       modalCardEl.classList.toggle('theme-day26-map', hasDay26Map);
       modalCardEl.classList.toggle('theme-day27-butterbeer', hasDay27Butterbeer);
+      modalCardEl.classList.toggle('theme-day28-owl', hasDay28Owl);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17946,6 +17956,7 @@
     const day24DinnerView = document.getElementById('day24-dinner-view');
     const day25GiftsView = document.getElementById('day25-gifts-view');
     const day26MapView = document.getElementById('day26-map-view');
+    const day28OwlView = document.getElementById('day28-owl-view');
     if (day20DawnView) day20DawnView.classList.add('hidden');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
     if (day22RxView) day22RxView.classList.add('hidden');
@@ -17953,6 +17964,7 @@
     if (day24DinnerView) day24DinnerView.classList.add('hidden');
     if (day25GiftsView) day25GiftsView.classList.add('hidden');
     if (day26MapView) day26MapView.classList.add('hidden');
+    if (day28OwlView) day28OwlView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
@@ -17966,8 +17978,28 @@
     if (!hasDay24Dinner) stopDay24Loops();
     if (!hasDay25Gifts) stopDay25Loops();
     if (!hasDay26Map) stopDay26Loops();
+    if (!hasDay28Owl) stopDay28Loops();
 
-    if (hasDay26Map && day26MapView) {
+    if (hasDay28Owl && day28OwlView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day28OwlView.classList.remove('hidden');
+      openDay28OwlView();
+    } else if (hasDay26Map && day26MapView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -18548,6 +18580,8 @@
     if (day25GiftsView) day25GiftsView.classList.add('hidden');
     const day26MapView = document.getElementById('day26-map-view');
     if (day26MapView) day26MapView.classList.add('hidden');
+    const day28OwlView = document.getElementById('day28-owl-view');
+    if (day28OwlView) day28OwlView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
@@ -18561,9 +18595,10 @@
     stopDay24Loops();
     stopDay25Loops();
     stopDay26Loops();
+    stopDay28Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -18615,6 +18650,7 @@
       'modal-day24-open',
       'modal-day25-open',
       'modal-day26-open',
+      'modal-day28-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -18644,6 +18680,7 @@
         'theme-day24-dinner',
         'theme-day25-gifts',
         'theme-day26-map',
+        'theme-day28-owl',
         'dawn-complete',
         'is-vinyl-open'
       );
@@ -22262,7 +22299,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261226a', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261228a', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -22726,6 +22763,18 @@
             link: '',
             especial: true,
             etiqueta: 'Merodeador 📜',
+          };
+        }
+        if (dia === 28) {
+          return {
+            dia: 28,
+            tema: 'owl-post-28',
+            titulo: 'El Correo de las Lechuzas',
+            mensaje: '',
+            imagen: 'img/puerta28-lechuzas.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Lechuzas 🦉',
           };
         }
         return {
@@ -27554,6 +27603,594 @@
       day26SceneRaf = requestAnimationFrame(loop);
     }
     day26SceneRaf = requestAnimationFrame(loop);
+  }
+
+  let day28Initialized = false;
+  let day28SceneRaf = null;
+  let day28TypingTimer = null;
+
+  function stopDay28Loops() {
+    if (day28SceneRaf) {
+      cancelAnimationFrame(day28SceneRaf);
+      day28SceneRaf = null;
+    }
+    if (day28TypingTimer) {
+      clearInterval(day28TypingTimer);
+      day28TypingTimer = null;
+    }
+  }
+
+  function openDay28OwlView() {
+    const canvas = document.getElementById('day28-scene-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    if (!day28Initialized) {
+      day28Initialized = true;
+      const LETTERS = [
+        { header: 'Para mi pinguicolochita • Carta 1', spell: '🪄 Alohomora', text: 'Me encanta despertar solo para levantarte mi amor y que sepas que fuiste mi ultimo pensamiento del dia y el primero al despertar' },
+        { header: 'Para mi pinguicolochita • Carta 2', spell: '✨ Lumos Maxima', text: 'Me importa todo lo que sientes amorcito, cuando estas triste porque extrañas a tu mami o tuviste un mal día yo estoy aqui' },
+        { header: 'Para mi pinguicolochita • Carta 3', spell: '🦌 Expecto Patronum', text: 'Conmigo mi amor no tienes que fingir estar bien todo el tiempo, se que te cansas, te agobias y te estresas y en esos dias es cuando mas quiero que sepas que puedes confiar en mi y contarme todo amor' },
+        { header: 'Para mi pinguicolochita • Carta 4', spell: '🪶 Wingardium Leviosa', text: 'Cuando solo necesites que te escuche mi amor solo dimelo y yo lo haré quiero estar presente siempre para ti y mas en los dias dificiles amor porque te amo y me importas demasiado' },
+        { header: 'Para mi pinguicolochita • Carta 5', spell: '💌 Fidelius', text: 'Jamas te guardes nada por miedo a que me moleste amor, nuestra relacion no solo debe tratarse de nosotros sino que debe de ser una apoyo amorcito cuando ya no podamos con los problemas o cosas que nos afligen, tus sentimientos mi amor y todo lo relacionado siempre será mi corre prioritario' }
+      ];
+
+      const BASE_W = 720;
+      const BASE_H = 390;
+
+      const progressLabel = document.getElementById('day28-progress-label');
+      const progressFill = document.getElementById('day28-progress-fill');
+      const letterBtns = document.querySelectorAll('#day28-envelopes-grid .env-btn');
+      const miniSealDots = document.querySelectorAll('#day28-seal-dots .seal-dot');
+      const letterHeader = document.getElementById('day28-letter-header');
+      const letterSpell = document.getElementById('day28-letter-spell');
+      const letterBody = document.getElementById('day28-letter-body');
+      const owlSendBox = document.getElementById('day28-owl-send-box');
+      const btnRevelio = document.getElementById('day28-btn-revelio');
+      const carta6Box = document.getElementById('day28-carta6-box');
+      const hedwigMessage = document.getElementById('day28-hedwig-message');
+      const btnSendHedwig = document.getElementById('day28-btn-send-hedwig');
+      const btnReset = document.getElementById('day28-btn-reset');
+      const backBtn = document.getElementById('day28-fs-back-btn');
+      const resetTopBtn = document.getElementById('day28-fs-reset-btn');
+      const snowLayer = document.getElementById('day28-snow-layer');
+      const flightStatus = document.getElementById('day28-hedwig-flight-status');
+      const carta6Img = document.getElementById('day28-carta6-img');
+      const quickChips = document.querySelectorAll('#day28-owl-view .day28-quick-chip');
+
+      if (carta6Img && window.DAY8_ASSETS && window.DAY8_ASSETS['img/puerta28-carta6.jpg']) {
+        carta6Img.src = window.DAY8_ASSETS['img/puerta28-carta6.jpg'];
+      }
+
+      if (snowLayer && snowLayer.childElementCount === 0) {
+        for (let i = 0; i < 40; i++) {
+          const f = document.createElement('span');
+          f.className = 'day28-flake';
+          const size = 2 + Math.random() * 4;
+          f.style.width = `${size}px`;
+          f.style.height = `${size}px`;
+          f.style.left = `${Math.random() * 100}%`;
+          f.style.opacity = `${0.25 + Math.random() * 0.6}`;
+          f.style.animationDuration = `${7 + Math.random() * 9}s`;
+          f.style.animationDelay = `${-Math.random() * 12}s`;
+          snowLayer.appendChild(f);
+        }
+      }
+
+      quickChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (!hedwigMessage) return;
+          hedwigMessage.value = chip.dataset.quick || '';
+          hedwigMessage.focus();
+        });
+      });
+
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+
+      const opened = new Set();
+      let owlHop = 0;
+      let owlBubbleAlpha = 0;
+      let spellBannerText = '';
+      let spellBannerAlpha = 0;
+
+      const innerSnow = Array.from({ length: 34 }, () => ({
+        x: Math.random() * BASE_W, y: Math.random() * BASE_H,
+        r: 1.2 + Math.random() * 2.2, vy: 0.4 + Math.random() * 0.8, drift: Math.random() * Math.PI * 2
+      }));
+
+      const magicSparks = [];
+      function spawnMagic(x, y, colors = ['#fef08a', '#4ade80', '#fb7185', '#ffffff'], count = 22) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const spd = 1.2 + Math.random() * 2.8;
+          magicSparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.7, r: 1.8 + Math.random() * 2.6, color: colors[i % colors.length], alpha: 1, heart: i % 5 === 0 });
+        }
+      }
+
+      function updateUI() {
+        const count = opened.size;
+        if (progressLabel) progressLabel.textContent = `${count} / 5 cartas`;
+        if (progressFill) progressFill.style.width = `${(count / 5) * 100}%`;
+
+        letterBtns.forEach((btn) => {
+          const idx = Number(btn.dataset.idx);
+          btn.classList.toggle('opened', opened.has(idx));
+        });
+
+        miniSealDots.forEach((dot, idx) => {
+          dot.classList.remove('lit-emerald', 'lit-crimson');
+          if (opened.has(idx)) dot.classList.add(idx === 0 || idx === 2 ? 'lit-emerald' : 'lit-crimson');
+        });
+
+        const doneAll = count >= 5;
+        if (owlSendBox) {
+          owlSendBox.classList.toggle('hidden', !doneAll);
+          owlSendBox.style.display = doneAll ? 'flex' : 'none';
+        }
+      }
+
+      function typeLetterText(text) {
+        clearInterval(day28TypingTimer);
+        if (!letterBody) return;
+        letterBody.textContent = '';
+        let i = 0;
+        day28TypingTimer = setInterval(() => {
+          letterBody.textContent += text.charAt(i);
+          i++;
+          if (i >= text.length) {
+            clearInterval(day28TypingTimer);
+            day28TypingTimer = null;
+            spawnMagic(331, 190, ['#fef08a', '#fde047', '#ffffff'], 12);
+          }
+        }, 16);
+      }
+
+      function openLetter(idx) {
+        if (!Number.isInteger(idx) || idx < 0 || idx >= LETTERS.length) return;
+        const item = LETTERS[idx];
+        opened.add(idx);
+        if (letterHeader) letterHeader.textContent = `💌 ${item.header}`;
+        if (letterSpell) letterSpell.textContent = item.spell;
+        typeLetterText(item.text);
+
+        owlHop = 1;
+        owlBubbleAlpha = 1.6;
+        spellBannerText = `${item.spell} • Carta ${idx + 1}`;
+        spellBannerAlpha = 1.5;
+        spawnMagic(331, 200, ['#fef08a', '#4ade80', '#fb7185', '#ffffff'], 22);
+        spawnMagic(535, 225, ['#4ade80', '#fef08a', '#ffffff'], 16);
+        updateUI();
+      }
+
+      letterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => openLetter(Number(btn.dataset.idx)));
+      });
+
+      canvas.addEventListener('click', () => {
+        const nextIdx = [0, 1, 2, 3, 4].find((i) => !opened.has(i));
+        if (nextIdx !== undefined) openLetter(nextIdx);
+        else {
+          owlHop = 1;
+          owlBubbleAlpha = 1.5;
+          spellBannerText = '✨ ¡Te pinguiamo infinito! ✨';
+          spellBannerAlpha = 1.4;
+          spawnMagic(331, 205, ['#fef08a', '#4ade80', '#fb7185', '#ffffff'], 26);
+        }
+      });
+
+      if (btnRevelio) {
+        btnRevelio.addEventListener('click', () => {
+          if (carta6Box) { carta6Box.classList.remove('hidden'); carta6Box.style.display = 'flex'; }
+          btnRevelio.textContent = '✨ ¡Revelio! Carta 6 revelada';
+          owlHop = 1;
+          spellBannerText = '🪄 ¡Revelio! Carta 6 desbloqueada';
+          spellBannerAlpha = 1.7;
+          spawnMagic(331, 185, ['#fef08a', '#f59e0b', '#fb7185', '#ffffff'], 32);
+          spawnMagic(535, 230, ['#4ade80', '#fef08a', '#ffffff'], 22);
+        });
+      }
+
+      if (btnSendHedwig) {
+        btnSendHedwig.addEventListener('click', () => {
+          const text = (hedwigMessage ? hedwigMessage.value : '').trim();
+          const finalMsg = text
+            ? `🦉💌 *Correo prioritario de Hedwig • Puerta 28 (P + S)*\n\nMi amor, ya abrí todas tus cartas y la Carta 6 secreta. Solo quería recordarte que te amo muchísimo y hoy quería contarte esto:\n\n“${text}”\n\nGracias por estar siempre para mí y por no soltarme. Te pinguiamo infinito 🐧❤️✨`
+            : '🦉💌 *Correo prioritario de Hedwig • Puerta 28 (P + S)*\n\nAmor de mi vida, ya abrí todas tus cartas y la Carta 6 secreta. Gracias por recordarme con hechos que sí te importo y que siempre estás para mí. Todo está bien a tu lado. Te pinguiamo con todo mi corazón 🐧❤️✨';
+
+          owlHop = 1;
+          owlBubbleAlpha = 1.6;
+          spellBannerText = '🦉 ¡Hedwig lleva tu carta por WhatsApp! ✨';
+          spellBannerAlpha = 1.6;
+          spawnMagic(535, 230, ['#fef08a', '#4ade80', '#ffffff'], 24);
+          if (flightStatus) {
+            flightStatus.classList.remove('hidden');
+            flightStatus.style.display = 'block';
+          }
+
+          const encoded = encodeDay18WhatsappTextWithEmojis(finalMsg);
+          const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+          const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+          const url = phoneClean ? `${base}?phone=${phoneClean}&text=${encoded}` : `${base}?text=${encoded}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      function resetOwlPost() {
+        clearInterval(day28TypingTimer);
+        day28TypingTimer = null;
+        opened.clear();
+        if (carta6Box) { carta6Box.classList.add('hidden'); carta6Box.style.display = 'none'; }
+        if (btnRevelio) btnRevelio.textContent = '🪄 ¡Revelio! Abrir Carta 6';
+        if (letterHeader) letterHeader.textContent = '💌 Para mi pinguicolochita • Correo Prioritario';
+        if (letterSpell) letterSpell.textContent = '🪄 Alohomora';
+        if (letterBody) letterBody.textContent = 'Toca a pinguibaby (Gryffindor), a pinguicolochita (Slytherin), a Hedwig o cualquiera de los 5 sobres para que el encantamiento revele tu carta…';
+        updateUI();
+      }
+
+      if (btnReset) btnReset.addEventListener('click', resetOwlPost);
+      if (resetTopBtn) resetTopBtn.addEventListener('click', resetOwlPost);
+
+      function drawPenguin(x, y, scarfA, scarfB, hasBow, flip, isGryffindor) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (flip) ctx.scale(-1, 1);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.30)';
+        ctx.beginPath();
+        ctx.ellipse(0, 32, 26, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.ellipse(-10, 28, 8, 4.2, -0.15, 0, Math.PI * 2);
+        ctx.ellipse(10, 28, 8, 4.2, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        const bodyGrad = ctx.createRadialGradient(-7, -12, 5, 0, 6, 40);
+        bodyGrad.addColorStop(0, '#3b4c63');
+        bodyGrad.addColorStop(0.6, '#1e293b');
+        bodyGrad.addColorStop(1, '#0f172a');
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 4, 27, 31, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(-24, 4, 8, 16, 0.28, 0, Math.PI * 2);
+        ctx.ellipse(24, 4, 8, 16, -0.28, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fff8eb';
+        ctx.beginPath();
+        ctx.ellipse(0, 9, 17, 21, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.arc(0, -22, 23, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(-7, -21, 10.5, 12, -0.08, 0, Math.PI * 2);
+        ctx.ellipse(7, -21, 10.5, 12, 0.08, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(-7.5, -22.5, 3.9, 0, Math.PI * 2);
+        ctx.arc(7.5, -22.5, 3.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-8.8, -24, 1.5, 0, Math.PI * 2);
+        ctx.arc(6.2, -24, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(-13, -16, 5, 3, 0, 0, Math.PI * 2);
+        ctx.ellipse(13, -16, 5, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.ellipse(0, -15.5, 5.5, 3.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(-24, -4, 48, 11, 5.5);
+        ctx.clip();
+        for (let bx = -26; bx < 28; bx += 8) {
+          ctx.fillStyle = Math.floor((bx + 26) / 8) % 2 === 0 ? scarfA : scarfB;
+          ctx.fillRect(bx, -5, 8.5, 13);
+        }
+        ctx.restore();
+
+        if (hasBow) {
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          ctx.ellipse(-5, -43, 8, 4.5, -0.32, 0, Math.PI * 2);
+          ctx.ellipse(5, -43, 8, 4.5, 0.32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#4ade80';
+          ctx.beginPath();
+          ctx.arc(0, -43, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (isGryffindor) {
+          ctx.save();
+          ctx.translate(0, -42);
+          ctx.fillStyle = '#1e1b2e';
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 23, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-14, 1);
+          ctx.quadraticCurveTo(-7, -20, 5, -30);
+          ctx.quadraticCurveTo(9, -16, 14, 1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(-12, -3);
+          ctx.quadraticCurveTo(0, 0, 12, -3);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function drawCuteOwl(x, y, t) {
+        const hopOffset = owlHop * 16;
+        owlHop *= 0.88;
+        if (owlHop < 0.01) owlHop = 0;
+
+        ctx.save();
+        ctx.translate(x, y - hopOffset);
+
+        const glow = ctx.createRadialGradient(0, 0, 8, 0, 0, 48);
+        glow.addColorStop(0, 'rgba(254, 240, 138, 0.25)');
+        glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, 48, 0, Math.PI * 2);
+        ctx.fill();
+
+        const wingFlap = Math.sin(t * 0.008) * 0.08 + owlHop * 0.35;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.save();
+        ctx.rotate(-wingFlap);
+        ctx.beginPath();
+        ctx.ellipse(-22, 4, 11, 18, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.rotate(wingFlap);
+        ctx.beginPath();
+        ctx.ellipse(22, 4, 11, 18, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.ellipse(0, 6, 22, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, -16, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(-18, -3, 36, 9, 4.5);
+        ctx.clip();
+        for (let bx = -20; bx < 22; bx += 7) {
+          ctx.fillStyle = Math.floor((bx + 20) / 7) % 2 === 0 ? '#15803d' : '#e2e8f0';
+          ctx.fillRect(bx, -4, 7.5, 11);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(-6.5, -17, 5, 0, Math.PI * 2);
+        ctx.arc(6.5, -17, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(-6.5, -17, 3, 0, Math.PI * 2);
+        ctx.arc(6.5, -17, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-7.6, -18.2, 1.3, 0, Math.PI * 2);
+        ctx.arc(5.4, -18.2, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+        ctx.beginPath();
+        ctx.ellipse(-11.5, -12, 3.8, 2.2, 0, 0, Math.PI * 2);
+        ctx.ellipse(11.5, -12, 3.8, 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(-3.5, -13);
+        ctx.lineTo(3.5, -13);
+        ctx.lineTo(0, -8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(0, -6);
+        ctx.fillStyle = '#fef3c7';
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-10, -2, 20, 12, 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath();
+        ctx.arc(0, 4, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (owlBubbleAlpha > 0.04) {
+          owlBubbleAlpha *= 0.985;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, owlBubbleAlpha);
+          ctx.fillStyle = 'rgba(255, 250, 240, 0.96)';
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(-105, -72, 210, 30, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#065f46';
+          ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('¡Correo prioritario entregado! 💌', 0, -56);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      canvas._day28Render = function (t) {
+        const sky = ctx.createLinearGradient(0, 0, 0, BASE_H);
+        sky.addColorStop(0, '#0b132b');
+        sky.addColorStop(0.6, '#1c2541');
+        sky.addColorStop(1, '#2a3556');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, BASE_W, BASE_H);
+
+        for (let i = 0; i < 28; i++) {
+          const sx = (i * 89) % BASE_W;
+          const sy = (i * 47) % 210;
+          const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.004 + i));
+          ctx.fillStyle = `rgba(254, 249, 195, ${tw})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3 === 0 ? 1.8 : 1.1), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(118, 95, 8, 225);
+        const lampGlow = ctx.createRadialGradient(122, 92, 6, 122, 92, 130);
+        lampGlow.addColorStop(0, 'rgba(254, 240, 138, 0.72)');
+        lampGlow.addColorStop(0.5, 'rgba(245, 158, 11, 0.22)');
+        lampGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = lampGlow;
+        ctx.beginPath();
+        ctx.arc(122, 92, 130, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.roundRect(108, 76, 28, 30, 6);
+        ctx.fill();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.ellipse(BASE_W / 2, 370, 440, 92, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#5c341d';
+        ctx.beginPath();
+        ctx.roundRect(215, 228, 232, 16, 5);
+        ctx.roundRect(215, 250, 232, 16, 5);
+        ctx.roundRect(205, 272, 252, 14, 5);
+        ctx.fill();
+        ctx.fillStyle = '#3b2011';
+        ctx.fillRect(228, 286, 12, 38);
+        ctx.fillRect(422, 286, 12, 38);
+
+        ctx.save();
+        ctx.globalAlpha = 0.88 + 0.12 * Math.sin(t * 0.005);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(220, 124, 222, 32, 16);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.font = 'italic 700 16px "Cormorant Garamond", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('“Aquí estoy, no te suelto”', 331, 141);
+        ctx.restore();
+
+        drawPenguin(295, 240, '#991b1b', '#f59e0b', false, false, true);
+        drawPenguin(367, 240, '#15803d', '#e2e8f0', true, true, false);
+        drawCuteOwl(535, 256, t);
+
+        if (spellBannerAlpha > 0.04 && spellBannerText) {
+          spellBannerAlpha *= 0.985;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, spellBannerAlpha);
+          ctx.fillStyle = 'rgba(24, 16, 12, 0.88)';
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(190, 32, 340, 34, 17);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.font = 'bold 14px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(spellBannerText, 360, 50);
+          ctx.restore();
+        }
+
+        for (let i = magicSparks.length - 1; i >= 0; i--) {
+          const sp = magicSparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha *= 0.94;
+          if (sp.alpha <= 0.04) { magicSparks.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          if (sp.heart) {
+            ctx.font = '14px serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('💛', sp.x, sp.y);
+          } else {
+            ctx.fillStyle = sp.color;
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        innerSnow.forEach((sf) => {
+          sf.y += sf.vy;
+          sf.drift += 0.015;
+          if (sf.y > BASE_H + 6) { sf.y = -6; sf.x = Math.random() * BASE_W; }
+          ctx.fillStyle = 'rgba(255, 250, 240, 0.72)';
+          ctx.beginPath();
+          ctx.arc(sf.x + Math.sin(sf.drift) * 6, sf.y, sf.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      };
+    }
+
+    stopDay28Loops();
+    function loop(t) {
+      if (canvas._day28Render) canvas._day28Render(t);
+      day28SceneRaf = requestAnimationFrame(loop);
+    }
+    day28SceneRaf = requestAnimationFrame(loop);
   }
 
   init();

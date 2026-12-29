@@ -22610,7 +22610,7 @@ body.modal-day17-open .music-toggle-btn {
   display: block;
   text-align: center;
   font-family: 'Cinzel', Georgia, serif;
-  font-size: 10.5px;
+  ... [truncated for diff preview] font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(167, 243, 208, 0.95);
@@ -26329,6 +26329,108 @@ body.modal-day26-open .music-toggle-btn {
   }
 
   body.modal-day26-open .music-label {
+    font-size: 0.7rem;
+    max-width: 136px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* =========================================================
+   Puerta 28: El Correo de las Lechuzas | P + S (Fullscreen)
+   ========================================================= */
+.modal-card.theme-day28-owl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  z-index: 150;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(251, 191, 36, 0.16), transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.14), transparent 46%),
+    radial-gradient(circle at 82% 76%, rgba(159, 18, 57, 0.14), transparent 46%),
+    linear-gradient(170deg, #0b1224 0%, #161826 55%, #1a1210 100%);
+  color: #fffaf0;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-x: hidden;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card.theme-day28-owl .modal-day-badge,
+.modal-card.theme-day28-owl .modal-title,
+.modal-card.theme-day28-owl .modal-close,
+.modal-card.theme-day28-owl .modal-kiss-btn,
+.modal-card.theme-day28-owl .modal-back-btn {
+  display: none !important;
+}
+
+body.modal-day28-open .music-widget {
+  z-index: 162;
+  background: rgba(18, 22, 38, 0.92);
+  border-color: rgba(246, 207, 110, 0.58);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+}
+
+body.modal-day28-open .music-label {
+  color: #fffaf0;
+  text-shadow: none;
+}
+
+body.modal-day28-open .music-toggle-btn {
+  border-color: rgba(246, 207, 110, 0.62);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+}
+
+.day28-owl-view.day28-fullscreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #fffaf0;
+  user-select: none;
+}
+
+.day28-owl-view.day28-fullscreen *,
+.day28-owl-view.day28-fullscreen *::before,
+.day28-owl-view.day28-fullscreen *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day28-owl-view.day28-fullscreen textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (max-width: 640px) {
+  body.modal-day28-open .music-widget {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 5px 7px 5px 11px;
+  }
+
+  body.modal-day28-open .music-toggle-btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  body.modal-day28-open .music-label {
     font-size: 0.7rem;
     max-width: 136px;
     overflow: hidden;

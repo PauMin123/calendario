@@ -454,12 +454,14 @@
   },
   {
     "dia": 28,
-    "titulo": "",
+    "tema": "owl-post-28",
+    "titulo": "El Correo de las Lechuzas",
+    "subtitulo": "Así como en Hogwarts las cartas no dejaban de llegar… yo tampoco voy a dejar de recordarte que me importas.",
+    "cancion": "My one and only love.mp3",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta28-lechuzas.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "etiqueta": "Lechuzas 🦉"
   },
   {
     "dia": 29,
