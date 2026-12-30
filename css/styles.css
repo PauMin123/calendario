@@ -26534,3 +26534,8 @@ body.modal-day29-open .music-toggle-btn {
     text-overflow: ellipsis;
   }
 }
+
+#day29-ella-img {
+  object-fit: cover !important;
+  object-position: center top !important;
+}
