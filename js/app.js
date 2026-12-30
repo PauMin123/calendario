@@ -840,6 +840,12 @@
       src: 'musica/My%20one%20and%20only%20love.mp3',
       startAt: 0,
     },
+    door29: {
+      titulo: 'Me Mata',
+      title: 'Me Mata',
+      src: 'musica/Me%20Mata.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -872,6 +878,7 @@
     26: doorTracks.door26,
     27: { titulo: 'Mona Lisa', src: 'musica/Mona%20Lisa.mp3', startAt: 0 },
     28: doorTracks.door28,
+    29: doorTracks.door29,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -17875,6 +17882,7 @@
     const hasDay26Map = item.tema === 'marauders-map-26' || item.dia === 26;
     const hasDay27Butterbeer = item.tema === 'butterbeer' || item.dia === 27;
     const hasDay28Owl = item.tema === 'owl-post' || item.tema === 'owl-post-28' || item.dia === 28;
+    const hasDay29Flower = item.tema === 'eternal-flower-29' || item.dia === 29;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17897,6 +17905,7 @@
     document.body.classList.toggle('modal-day25-open', hasDay25Gifts);
     document.body.classList.toggle('modal-day26-open', hasDay26Map);
     document.body.classList.toggle('modal-day28-open', hasDay28Owl);
+    document.body.classList.toggle('modal-day29-open', hasDay29Flower);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -17929,6 +17938,7 @@
       modalCardEl.classList.toggle('theme-day26-map', hasDay26Map);
       modalCardEl.classList.toggle('theme-day27-butterbeer', hasDay27Butterbeer);
       modalCardEl.classList.toggle('theme-day28-owl', hasDay28Owl);
+      modalCardEl.classList.toggle('theme-day29-flower', hasDay29Flower);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17957,6 +17967,7 @@
     const day25GiftsView = document.getElementById('day25-gifts-view');
     const day26MapView = document.getElementById('day26-map-view');
     const day28OwlView = document.getElementById('day28-owl-view');
+    const day29FlowerView = document.getElementById('day29-flower-view');
     if (day20DawnView) day20DawnView.classList.add('hidden');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
     if (day22RxView) day22RxView.classList.add('hidden');
@@ -17965,6 +17976,7 @@
     if (day25GiftsView) day25GiftsView.classList.add('hidden');
     if (day26MapView) day26MapView.classList.add('hidden');
     if (day28OwlView) day28OwlView.classList.add('hidden');
+    if (day29FlowerView) day29FlowerView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
@@ -17979,8 +17991,28 @@
     if (!hasDay25Gifts) stopDay25Loops();
     if (!hasDay26Map) stopDay26Loops();
     if (!hasDay28Owl) stopDay28Loops();
+    if (!hasDay29Flower) stopDay29Loops();
 
-    if (hasDay28Owl && day28OwlView) {
+    if (hasDay29Flower && day29FlowerView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day29FlowerView.classList.remove('hidden');
+      openDay29FlowerView();
+    } else if (hasDay28Owl && day28OwlView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -18582,6 +18614,8 @@
     if (day26MapView) day26MapView.classList.add('hidden');
     const day28OwlView = document.getElementById('day28-owl-view');
     if (day28OwlView) day28OwlView.classList.add('hidden');
+    const day29FlowerView = document.getElementById('day29-flower-view');
+    if (day29FlowerView) day29FlowerView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
@@ -18596,9 +18630,10 @@
     stopDay25Loops();
     stopDay26Loops();
     stopDay28Loops();
+    stopDay29Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -18651,6 +18686,7 @@
       'modal-day25-open',
       'modal-day26-open',
       'modal-day28-open',
+      'modal-day29-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -18681,6 +18717,7 @@
         'theme-day25-gifts',
         'theme-day26-map',
         'theme-day28-owl',
+        'theme-day29-flower',
         'dawn-complete',
         'is-vinyl-open'
       );
@@ -22299,7 +22336,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261228a', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261229a', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -22775,6 +22812,18 @@
             link: '',
             especial: true,
             etiqueta: 'Lechuzas 🦉',
+          };
+        }
+        if (dia === 29) {
+          return {
+            dia: 29,
+            tema: 'eternal-flower-29',
+            titulo: 'Nuestra Flor Eterna',
+            mensaje: '',
+            imagen: 'img/puerta29-flor.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Flor Eterna 🌹',
           };
         }
         return {
@@ -28191,6 +28240,920 @@
       day28SceneRaf = requestAnimationFrame(loop);
     }
     day28SceneRaf = requestAnimationFrame(loop);
+  }
+
+  /* =========================================================
+     PUERTA 29: NUESTRA FLOR ETERNA (CITA DE LEGOS EN XELA)
+     ========================================================= */
+  let day29Initialized = false;
+  let day29BgRaf = null;
+  let day29SceneRaf = null;
+
+  function stopDay29Loops() {
+    if (day29BgRaf) {
+      cancelAnimationFrame(day29BgRaf);
+      day29BgRaf = null;
+    }
+    if (day29SceneRaf) {
+      cancelAnimationFrame(day29SceneRaf);
+      day29SceneRaf = null;
+    }
+  }
+
+  function openDay29FlowerView() {
+    const canvas = document.getElementById('day29-flower-canvas');
+    const bgCanvas = document.getElementById('day29-bg-particles');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
+
+    if (!day29Initialized) {
+      day29Initialized = true;
+
+      const PIECES = [
+        {
+          title: 'Bloque 1 • La Base de Madera',
+          badge: 'Nuestros cimientos',
+          color: '#78350f',
+          text: 'Amo la paz tan bonita que siento contigo. Desde que llegaste a mi vida, todo tiene un cimiento firme, cálido y seguro. Contigo no tengo prisa… solo ganas de construir una vida entera juntos.'
+        },
+        {
+          title: 'Bloque 2 • El Tallo y las Hojas',
+          badge: 'Crecimiento',
+          color: '#15803d',
+          text: 'Amo cómo florecemos incluso en los días grises. Gracias por sostenerme cuando lo necesito, por cuidarme con tanta ternura y por hacerme querer ser mejor hombre para ti cada día.'
+        },
+        {
+          title: 'Bloque 3 • La Rosa Roja Eterna',
+          badge: 'Nuestro amor',
+          color: '#e11d48',
+          text: 'Amo la forma en que iluminas todo con tu sonrisa. Si esta rosa nunca se marchita, es porque me recuerda que lo que siento por ti no depende del tiempo ni de la suerte… es elección de cada día.'
+        },
+        {
+          title: 'Bloque 4 • La Lavanda Morada',
+          badge: 'Tu calma',
+          color: '#a855f7',
+          text: 'Amo tu esencia, tu voz y la calma que me da abrazarte fuerte. En un mundo que a veces corre demasiado rápido, tú siempre vas a ser mi rincón favorito para descansar el corazón.'
+        },
+        {
+          title: 'Bloque 5 • La Cúpula de Cristal',
+          badge: 'Cuidado eterno',
+          color: '#f59e0b',
+          text: 'Amo la promesa silenciosa de cuidar tu corazón como si fuera el tesoro más valioso. Gracias por ser mi novia, mi equipo y la historia más linda que me regaló el 2026 en Xela.'
+        }
+      ];
+
+      const SWEET_MESSAGES = [
+        { side: 'left', text: '“Eres lo más hermoso que me regaló el 2026” 💛' },
+        { side: 'right', text: '“Qué suerte la mía de poder llamarte mi novia” 💜' },
+        { side: 'left', text: '“Contigo hasta el día más simple se vuelve magia” 🌹' },
+        { side: 'right', text: '“Mi hogar siempre va a estar en tu abrazo” 🐧' },
+        { side: 'left', text: '“Te pinguiamo con todo mi corazón, mi vida” ❤️♾️' }
+      ];
+
+      const BASE_W = 720;
+      const BASE_H = 390;
+
+      const mainCard = document.getElementById('day29-main-card');
+      const progressLabel = document.getElementById('day29-progress-label');
+      const progressFill = document.getElementById('day29-progress-fill');
+      const btnSound = document.getElementById('day29-btn-sound');
+      const blockBtns = document.querySelectorAll('#day29-blocks-grid .lego-btn');
+      const reasonViewer = document.getElementById('day29-reason-viewer');
+      const reasonTitle = document.getElementById('day29-reason-title');
+      const reasonBadge = document.getElementById('day29-reason-badge');
+      const reasonBody = document.getElementById('day29-reason-body');
+      const finaleBox = document.getElementById('day29-finale-box');
+      const btnDownloadCard = document.getElementById('day29-btn-download-card');
+      const downloadFeedback = document.getElementById('day29-download-feedback');
+      const btnReset = document.getElementById('day29-btn-reset');
+      const backBtn = document.getElementById('day29-fs-back-btn');
+      const resetTopBtn = document.getElementById('day29-fs-reset-btn');
+
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+
+      let bgDots = [];
+      function initBg() {
+        if (!bgCanvas) return;
+        bgCanvas.width = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+        bgDots = Array.from({ length: 48 }, () => ({
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          r: 0.9 + Math.random() * 1.8,
+          vy: 0.25 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.5 ? '254, 240, 138' : '216, 180, 254'
+        }));
+      }
+      initBg();
+      window.addEventListener('resize', initBg);
+
+      canvas._day29BgRender = function () {
+        if (!bgCtx || !bgCanvas) return;
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        for (const d of bgDots) {
+          d.y -= d.vy;
+          d.phase += 0.02;
+          if (d.y < -6) {
+            d.y = bgCanvas.height + 6;
+            d.x = Math.random() * bgCanvas.width;
+          }
+          const a = 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(d.phase));
+          bgCtx.fillStyle = `rgba(${d.color}, ${a})`;
+          bgCtx.beginPath();
+          bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+      };
+
+      const placed = new Set();
+      let soundEnabled = true;
+      let gBounce = 0;
+      let sBounce = 0;
+      let penguinClose = 0;
+      let speechText = '';
+      let speechSide = 'left';
+      let speechAlpha = 0;
+      let flyingBlocks = [];
+      let sparks = [];
+      let hearts = [];
+
+      const fireflies = Array.from({ length: 14 }, () => ({
+        x: 315 + Math.random() * 90,
+        y: 120 + Math.random() * 145,
+        vy: 0.25 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        r: 1.4 + Math.random() * 1.6
+      }));
+
+      function playChime(isFinal = false) {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const aCtx = new AudioCtx();
+          const now = aCtx.currentTime;
+          const clickOsc = aCtx.createOscillator();
+          const clickGain = aCtx.createGain();
+          clickOsc.type = 'triangle';
+          clickOsc.frequency.setValueAtTime(1150, now);
+          clickOsc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
+          clickGain.gain.setValueAtTime(0.08, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          clickOsc.connect(clickGain);
+          clickGain.connect(aCtx.destination);
+          clickOsc.start(now);
+          clickOsc.stop(now + 0.06);
+
+          const notes = isFinal ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 987.77];
+          notes.forEach((f, idx) => {
+            const osc = aCtx.createOscillator();
+            const gain = aCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + 0.04 + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + 0.04 + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + 0.06 + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72 + idx * 0.08);
+            osc.connect(gain);
+            gain.connect(aCtx.destination);
+            osc.start(now + 0.04 + idx * 0.08);
+            osc.stop(now + 0.78 + idx * 0.08);
+          });
+        } catch { }
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          btnSound.textContent = soundEnabled ? '🔔' : '🔕';
+        });
+      }
+
+      function spawnSparks(x, y, colors, count = 20) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const spd = 1 + Math.random() * 2.5;
+          sparks.push({
+            x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.7,
+            r: 1.8 + Math.random() * 2.4, color: colors[i % colors.length], alpha: 1
+          });
+        }
+      }
+
+      function spawnHearts(x, y, count = 5) {
+        for (let i = 0; i < count; i++) {
+          hearts.push({
+            x: x + (Math.random() - 0.5) * 60,
+            y: y + (Math.random() - 0.5) * 16,
+            vy: -(0.7 + Math.random() * 0.8),
+            glyph: i % 2 === 0 ? '❤️' : '💜',
+            alpha: 1
+          });
+        }
+      }
+
+      function updateUI() {
+        const count = placed.size;
+        if (progressLabel) progressLabel.textContent = `${count} / 5 bloques`;
+        if (progressFill) progressFill.style.width = `${(count / 5) * 100}%`;
+
+        blockBtns.forEach((btn) => {
+          const idx = Number(btn.dataset.idx);
+          btn.classList.toggle('placed', placed.has(idx));
+        });
+
+        const doneAll = count >= 5;
+        if (mainCard) mainCard.classList.toggle('completed', doneAll);
+        if (finaleBox) {
+          finaleBox.classList.toggle('hidden', !doneAll);
+          finaleBox.style.display = doneAll ? 'flex' : 'none';
+          if (doneAll) finaleBox.classList.add('pop-in');
+          else finaleBox.classList.remove('pop-in');
+        }
+      }
+
+      function placePiece(idx) {
+        if (!Number.isInteger(idx) || idx < 0 || idx >= PIECES.length) return;
+        const item = PIECES[idx];
+        placed.add(idx);
+
+        const sx = idx % 2 === 0 ? 150 : 570;
+        flyingBlocks.push({
+          sx, sy: 300, cx: (sx + 360) / 2, cy: 90, tx: 360, ty: 205, p: 0, color: item.color
+        });
+
+        if (reasonTitle) reasonTitle.textContent = item.title;
+        if (reasonBadge) reasonBadge.textContent = item.badge;
+        if (reasonBody) reasonBody.textContent = `“${item.text}”`;
+        if (reasonViewer) {
+          reasonViewer.classList.remove('pop-in');
+          void reasonViewer.offsetWidth;
+          reasonViewer.classList.add('pop-in');
+        }
+
+        gBounce = 1;
+        sBounce = 1;
+        const msg = SWEET_MESSAGES[idx % SWEET_MESSAGES.length];
+        speechSide = msg.side;
+        speechText = msg.text;
+        speechAlpha = 2.0;
+
+        const doneAll = placed.size >= 5;
+        spawnSparks(360, 200, ['#fef08a', '#fb7185', '#c084fc', '#ffffff'], doneAll ? 34 : 20);
+        if (doneAll) spawnHearts(360, 175, 8);
+        playChime(doneAll);
+        updateUI();
+      }
+
+      blockBtns.forEach((btn) => {
+        btn.addEventListener('click', () => placePiece(Number(btn.dataset.idx)));
+      });
+
+      canvas.addEventListener('click', () => {
+        const nextIdx = [0, 1, 2, 3, 4].find((i) => !placed.has(i));
+        if (nextIdx !== undefined) {
+          placePiece(nextIdx);
+        } else {
+          gBounce = 1;
+          sBounce = 1;
+          const randomMsg = SWEET_MESSAGES[Math.floor(Math.random() * SWEET_MESSAGES.length)];
+          speechSide = randomMsg.side;
+          speechText = randomMsg.text;
+          speechAlpha = 2.0;
+          spawnSparks(360, 185, ['#fef08a', '#fb7185', '#c084fc', '#ffffff'], 26);
+          spawnHearts(360, 170, 6);
+          playChime(true);
+        }
+      });
+
+      function drawPenguin(x, y, isGryffindor, flip) {
+        ctx.save();
+        const b = isGryffindor ? gBounce * 12 : sBounce * 12;
+        ctx.translate(x, y - b);
+        if (flip) ctx.scale(-1, 1);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(0, 44 + b * 0.6, 33, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#2b303a';
+        ctx.strokeStyle = '#17191e';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(-28, 12, 10, 19, 0.38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(27, 10, 10.5, 19, -0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        const bodyGrad = ctx.createRadialGradient(-10, -8, 6, 0, 10, 46);
+        bodyGrad.addColorStop(0, '#4b5563');
+        bodyGrad.addColorStop(0.55, '#333945');
+        bodyGrad.addColorStop(1, '#1e222a');
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = '#17191e';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 10, 32, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fff8ee';
+        ctx.beginPath();
+        ctx.ellipse(3, 15, 22, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        function drawFoot(fx, fy, rot) {
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.rotate(rot);
+          ctx.fillStyle = '#fb923c';
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-8, 6);
+          ctx.quadraticCurveTo(-11, -3, -5, -7);
+          ctx.quadraticCurveTo(-2, -10, 1, -5);
+          ctx.quadraticCurveTo(5, -9, 7, -3);
+          ctx.quadraticCurveTo(10, 2, 5, 8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        drawFoot(-18, 39, -0.35);
+        drawFoot(20, 39, 0.35);
+
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = '#17191e';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, -21, 26.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fffaf2';
+        ctx.beginPath();
+        ctx.ellipse(-7.5, -20, 12.2, 14, -0.06, 0, Math.PI * 2);
+        ctx.ellipse(8.5, -20, 12.2, 14, 0.06, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath();
+        ctx.arc(-6, -21.5, 4.3, 0, Math.PI * 2);
+        ctx.arc(10, -21.5, 4.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-7.3, -23.1, 1.7, 0, Math.PI * 2);
+        ctx.arc(8.7, -23.1, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.58)';
+        ctx.beginPath();
+        ctx.ellipse(-12.5, -14.5, 5.5, 3.2, 0, 0, Math.PI * 2);
+        ctx.ellipse(15, -14.5, 5.5, 3.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fb923c';
+        ctx.strokeStyle = '#9a3412';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-4, -15);
+        ctx.quadraticCurveTo(2, -20, 8, -15);
+        ctx.quadraticCurveTo(2, -8, -4, -15);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        const scarfA = isGryffindor ? '#b91c1c' : '#15803d';
+        const scarfB = isGryffindor ? '#eab308' : '#f1f5f9';
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(-28, -4, 56, 12.5, 6);
+        ctx.clip();
+        for (let bx = -30; bx < 32; bx += 9) {
+          ctx.fillStyle = Math.floor((bx + 30) / 9) % 2 === 0 ? scarfA : scarfB;
+          ctx.fillRect(bx, -5, 9.5, 15);
+        }
+        ctx.restore();
+        ctx.strokeStyle = '#1c1917';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-28, -4, 56, 12.5, 6);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(-15, 6);
+        ctx.rotate(0.28);
+        ctx.beginPath();
+        ctx.roundRect(-5, 0, 11, 20, 3);
+        ctx.clip();
+        for (let by = 0; by < 22; by += 6.5) {
+          ctx.fillStyle = Math.floor(by / 6.5) % 2 === 0 ? scarfA : scarfB;
+          ctx.fillRect(-5, by, 12, 6.8);
+        }
+        ctx.restore();
+
+        if (isGryffindor) {
+          ctx.save();
+          ctx.translate(-2, -42);
+          ctx.rotate(-0.12);
+          ctx.fillStyle = '#5c3a21';
+          ctx.strokeStyle = '#29180d';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 26, 6.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-16, -1);
+          ctx.quadraticCurveTo(-8, -22, 6, -32);
+          ctx.quadraticCurveTo(10, -16, 16, -1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#29180d';
+          ctx.fillRect(-13, -7, 26, 5);
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(-4, -8, 8, 7);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.translate(-12, -44);
+          ctx.rotate(-0.38);
+          ctx.fillStyle = '#16a34a';
+          ctx.strokeStyle = '#064e3b';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(-7, 0, 8, 5, -0.25, 0, Math.PI * 2);
+          ctx.ellipse(7, 0, 8, 5, 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawMiniLego(lx, ly, col) {
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.fillStyle = col;
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(-7, -5, 14, 10, 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillRect(-5, -8, 4, 3);
+          ctx.fillRect(1, -8, 4, 3);
+          ctx.restore();
+        }
+        if (isGryffindor) {
+          drawMiniLego(25, 12, '#e11d48');
+          drawMiniLego(36, 4, '#facc15');
+        } else {
+          drawMiniLego(25, 12, '#22c55e');
+          drawMiniLego(36, 4, '#a855f7');
+        }
+
+        ctx.restore();
+      }
+
+      function drawEternalFlower(t) {
+        const cx = 360;
+        const baseY = 278;
+
+        if (placed.has(0)) {
+          ctx.fillStyle = '#451a03';
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(cx, baseY + 18, 86, 20, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#78350f';
+          ctx.beginPath();
+          ctx.ellipse(cx, baseY + 8, 82, 17, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          const plaqueGrad = ctx.createLinearGradient(cx - 48, baseY + 11, cx + 48, baseY + 27);
+          plaqueGrad.addColorStop(0, '#fde68a');
+          plaqueGrad.addColorStop(0.5, '#f59e0b');
+          plaqueGrad.addColorStop(1, '#fef08a');
+          ctx.fillStyle = plaqueGrad;
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(cx - 48, baseY + 11, 96, 17, 5);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#3b1706';
+          ctx.font = 'bold 9.5px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('P + S = ❤️♾️', cx, baseY + 20);
+          ctx.restore();
+        }
+
+        if (placed.has(1)) {
+          ctx.strokeStyle = '#15803d';
+          ctx.lineWidth = 8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, baseY + 4);
+          ctx.quadraticCurveTo(cx - 6, baseY - 56, cx, baseY - 102);
+          ctx.stroke();
+
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath();
+          ctx.ellipse(cx - 22, baseY - 46, 18, 8, -0.45, 0, Math.PI * 2);
+          ctx.ellipse(cx + 22, baseY - 58, 18, 8, 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (placed.has(2)) {
+          const ry = baseY - 112;
+          ctx.save();
+          ctx.translate(cx, ry);
+          ctx.fillStyle = '#9f1239';
+          for (let i = 0; i < 6; i++) {
+            const ang = (i * Math.PI) / 3;
+            ctx.beginPath();
+            ctx.ellipse(Math.cos(ang) * 14, Math.sin(ang) * 10, 14, 10, ang, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#e11d48';
+          for (let i = 0; i < 5; i++) {
+            const ang = (i * Math.PI * 2) / 5 + 0.3;
+            ctx.beginPath();
+            ctx.ellipse(Math.cos(ang) * 9, Math.sin(ang) * 7, 11, 8, ang, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath();
+          ctx.arc(0, 0, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (placed.has(3)) {
+          [-38, 38].forEach((offset, idx) => {
+            ctx.strokeStyle = '#16a34a';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + (idx === 0 ? -10 : 10), baseY + 4);
+            ctx.quadraticCurveTo(cx + offset * 0.7, baseY - 40, cx + offset, baseY - 94);
+            ctx.stroke();
+
+            for (let b = 0; b < 6; b++) {
+              ctx.fillStyle = b % 2 === 0 ? '#a855f7' : '#d8b4fe';
+              ctx.beginPath();
+              ctx.ellipse(
+                cx + offset + (b % 2 === 0 ? -4 : 4),
+                baseY - 62 - b * 9,
+                6.5,
+                4,
+                b % 2 === 0 ? -0.35 : 0.35,
+                0,
+                Math.PI * 2
+              );
+              ctx.fill();
+            }
+          });
+        }
+
+        if (placed.has(4)) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(cx - 76, baseY + 6);
+          ctx.lineTo(cx - 76, baseY - 98);
+          ctx.arc(cx, baseY - 98, 76, Math.PI, 0, false);
+          ctx.lineTo(cx + 76, baseY + 6);
+          ctx.closePath();
+
+          const glassGrad = ctx.createLinearGradient(cx - 76, 0, cx + 76, 0);
+          glassGrad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+          glassGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.04)');
+          glassGrad.addColorStop(1, 'rgba(254, 240, 138, 0.18)');
+          ctx.fillStyle = glassGrad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(254, 240, 138, 0.68)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.clip();
+          const sweepX = cx - 140 + ((t * 0.055) % 280);
+          const sweepGrad = ctx.createLinearGradient(sweepX - 24, 0, sweepX + 24, 0);
+          sweepGrad.addColorStop(0, 'rgba(255,255,255,0)');
+          sweepGrad.addColorStop(0.5, 'rgba(255,255,255,0.28)');
+          sweepGrad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sweepGrad;
+          ctx.save();
+          ctx.transform(1, 0, -0.35, 1, 0, 0);
+          ctx.fillRect(sweepX - 24, baseY - 210, 48, 240);
+          ctx.restore();
+
+          fireflies.forEach((ff) => {
+            ff.y -= ff.vy;
+            ff.phase += 0.03;
+            if (ff.y < baseY - 165) {
+              ff.y = baseY;
+              ff.x = cx - 55 + Math.random() * 110;
+            }
+            const a = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(ff.phase));
+            ctx.fillStyle = `rgba(254, 240, 138, ${a})`;
+            ctx.beginPath();
+            ctx.arc(ff.x + Math.sin(ff.phase) * 4, ff.y, ff.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+      }
+
+      canvas._day29Render = function (t) {
+        gBounce *= 0.88;
+        sBounce *= 0.88;
+        if (gBounce < 0.01) gBounce = 0;
+        if (sBounce < 0.01) sBounce = 0;
+        const targetClose = placed.size >= 5 ? 1 : 0;
+        penguinClose += (targetClose - penguinClose) * 0.05;
+
+        const bg = ctx.createRadialGradient(360, 175, 24, 360, 195, 420);
+        bg.addColorStop(0, '#3b1730');
+        bg.addColorStop(0.55, '#1d0d1a');
+        bg.addColorStop(1, '#0d0710');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, BASE_W, BASE_H);
+
+        ctx.fillStyle = '#3f1f14';
+        ctx.fillRect(0, 290, BASE_W, 100);
+        ctx.fillStyle = '#5c2f1d';
+        ctx.fillRect(0, 286, BASE_W, 10);
+
+        const looseBlocks = [
+          { x: 108, y: 326, c: '#e11d48' },
+          { x: 146, y: 334, c: '#f59e0b' },
+          { x: 568, y: 326, c: '#a855f7' },
+          { x: 604, y: 334, c: '#f59e0b' }
+        ];
+        looseBlocks.forEach((b) => {
+          ctx.fillStyle = b.c;
+          ctx.beginPath();
+          ctx.roundRect(b.x, b.y, 26, 16, 3);
+          ctx.fill();
+          ctx.fillRect(b.x + 4, b.y - 4, 6, 4);
+          ctx.fillRect(b.x + 16, b.y - 4, 6, 4);
+        });
+
+        const closeShift = penguinClose * 42;
+        drawPenguin(192 + closeShift, 250, true, false);
+        drawPenguin(528 - closeShift, 250, false, true);
+
+        if (speechAlpha > 0.04 && speechText) {
+          speechAlpha *= 0.99;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, speechAlpha);
+          const isLeft = speechSide === 'left';
+          const floatY = Math.sin(t * 0.0045) * 4.5;
+          const by = 148 + floatY;
+
+          ctx.font = 'bold 11.5px "Plus Jakarta Sans", sans-serif';
+          const textW = ctx.measureText(speechText).width;
+          const halfW = Math.max(115, textW / 2 + 28);
+          const rawBx = isLeft ? 196 + closeShift : 524 - closeShift;
+          const bx = Math.max(halfW + 14, Math.min(BASE_W - halfW - 14, rawBx));
+
+          ctx.shadowColor = isLeft ? 'rgba(251, 191, 36, 0.55)' : 'rgba(216, 180, 254, 0.55)';
+          ctx.shadowBlur = 16;
+
+          const cloudGrad = ctx.createLinearGradient(bx, by - 30, bx, by + 24);
+          cloudGrad.addColorStop(0, '#fffdf5');
+          cloudGrad.addColorStop(1, '#fef3c7');
+          ctx.fillStyle = cloudGrad;
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+
+          ctx.beginPath();
+          ctx.roundRect(bx - halfW, by - 20, halfW * 2, 40, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#fffdf5';
+          const puffs = [
+            { dx: -halfW * 0.65, dy: -11, r: 15 },
+            { dx: -halfW * 0.34, dy: -16, r: 18 },
+            { dx: 0, dy: -19, r: 21 },
+            { dx: halfW * 0.34, dy: -16, r: 18 },
+            { dx: halfW * 0.65, dy: -11, r: 15 }
+          ];
+          puffs.forEach((p) => {
+            ctx.beginPath();
+            ctx.arc(bx + p.dx, by + p.dy, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+          ctx.lineWidth = 1.6;
+          puffs.forEach((p) => {
+            ctx.beginPath();
+            ctx.arc(bx + p.dx, by + p.dy, p.r, Math.PI * 1.08, Math.PI * 1.92);
+            ctx.stroke();
+          });
+
+          const tailDir = isLeft ? -8 : 8;
+          ctx.fillStyle = '#fef3c7';
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(bx + tailDir, by + 27, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(bx + tailDir * 1.8, by + 38, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = '11px serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✦', bx - halfW + 13, by);
+          ctx.fillText('✦', bx + halfW - 13, by);
+
+          ctx.fillStyle = '#3b1706';
+          ctx.font = 'bold 11.5px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(speechText, bx, by);
+          ctx.restore();
+        }
+
+        drawEternalFlower(t);
+
+        for (let i = flyingBlocks.length - 1; i >= 0; i--) {
+          const fb = flyingBlocks[i];
+          fb.p += 0.065;
+          if (fb.p >= 1) {
+            flyingBlocks.splice(i, 1);
+            continue;
+          }
+          const u = fb.p;
+          const x = (1 - u) * (1 - u) * fb.sx + 2 * (1 - u) * u * fb.cx + u * u * fb.tx;
+          const y = (1 - u) * (1 - u) * fb.sy + 2 * (1 - u) * u * fb.cy + u * u * fb.ty;
+          ctx.save();
+          ctx.fillStyle = fb.color;
+          ctx.shadowColor = '#fef08a';
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.roundRect(x - 14, y - 9, 28, 18, 4);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha *= 0.94;
+          if (sp.alpha <= 0.04) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i];
+          h.y += h.vy;
+          h.alpha *= 0.975;
+          if (h.alpha <= 0.04) {
+            hearts.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = h.alpha;
+          ctx.font = '16px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(h.glyph, h.x, h.y);
+          ctx.restore();
+        }
+      };
+
+      if (btnDownloadCard) {
+        btnDownloadCard.addEventListener('click', async () => {
+          try {
+            playChime(true);
+            const postalImg = await loadSafeCanvasImage('img/puerta29-postal.jpg', 'img/puerta29-postal.jpg');
+            const post = document.createElement('canvas');
+            if (postalImg && postalImg.naturalWidth > 0) {
+              post.width = postalImg.naturalWidth;
+              post.height = postalImg.naturalHeight;
+              const pCtx = post.getContext('2d');
+              if (pCtx) pCtx.drawImage(postalImg, 0, 0);
+            } else {
+              post.width = 900;
+              post.height = 1140;
+              const pCtx = post.getContext('2d');
+              const bgGrad = pCtx.createLinearGradient(0, 0, 0, 1140);
+              bgGrad.addColorStop(0, '#24101d');
+              bgGrad.addColorStop(1, '#0e0810');
+              pCtx.fillStyle = bgGrad;
+              pCtx.fillRect(0, 0, 900, 1140);
+              pCtx.drawImage(canvas, 70, 195, 760, 412);
+            }
+
+            const exported = await exportDay18PostalCanvasToPng(post);
+            const link = document.createElement('a');
+            link.download = 'Postal_Nuestra_Flor_Eterna_PS.png';
+            link.href = exported.url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (exported.isObjectUrl) setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+            if (downloadFeedback) {
+              downloadFeedback.textContent = '¡Postal descargada en PNG! 🖼️✨';
+              downloadFeedback.classList.remove('hidden');
+              downloadFeedback.style.display = 'block';
+            }
+          } catch {
+            try {
+              const fallbackHref =
+                (window.DAY8_INLINE_ASSETS && window.DAY8_INLINE_ASSETS['img/puerta29-postal.jpg']) ||
+                'img/puerta29-postal.jpg';
+              const link = document.createElement('a');
+              link.download = 'Postal_Nuestra_Flor_Eterna_PS.jpg';
+              link.href = fallbackHref;
+              link.style.display = 'none';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              if (downloadFeedback) {
+                downloadFeedback.textContent = '¡Postal descargada! 🖼️✨';
+                downloadFeedback.classList.remove('hidden');
+                downloadFeedback.style.display = 'block';
+              }
+            } catch {
+              if (downloadFeedback) {
+                downloadFeedback.textContent = 'No se pudo descargar la postal en este entorno.';
+                downloadFeedback.classList.remove('hidden');
+                downloadFeedback.style.display = 'block';
+              }
+            }
+          }
+        });
+      }
+
+      function resetFlower() {
+        placed.clear();
+        penguinClose = 0;
+        speechAlpha = 0;
+        speechText = '';
+        if (reasonTitle) reasonTitle.textContent = '🧩 Listos para armar nuestra flor eterna';
+        if (reasonBadge) reasonBadge.textContent = 'P + S • Xela';
+        if (reasonBody) reasonBody.textContent = 'Toca cualquiera de los 5 bloques de Lego (o a los pingüinitos en la escena) para ir descubriendo lo que más amo de armar una vida contigo…';
+        if (downloadFeedback) {
+          downloadFeedback.classList.add('hidden');
+          downloadFeedback.style.display = 'none';
+        }
+        updateUI();
+      }
+
+      if (btnReset) btnReset.addEventListener('click', resetFlower);
+      if (resetTopBtn) resetTopBtn.addEventListener('click', resetFlower);
+
+      updateUI();
+    }
+
+    stopDay29Loops();
+    function bgLoop() {
+      if (canvas._day29BgRender) canvas._day29BgRender();
+      day29BgRaf = requestAnimationFrame(bgLoop);
+    }
+    function sceneLoop(t) {
+      if (canvas._day29Render) canvas._day29Render(t);
+      day29SceneRaf = requestAnimationFrame(sceneLoop);
+    }
+    day29BgRaf = requestAnimationFrame(bgLoop);
+    day29SceneRaf = requestAnimationFrame(sceneLoop);
   }
 
   init();

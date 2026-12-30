@@ -465,12 +465,15 @@
   },
   {
     "dia": 29,
-    "titulo": "",
+    "tema": "eternal-flower-29",
+    "titulo": "Nuestra Flor Eterna",
+    "subtitulo": "Toca cada bloque de Lego (o a los pingüinitos) para armar juntos nuestra rosa roja eterna con lavanda morada.",
+    "cancion": "Me Mata.mp3",
     "mensaje": "",
-    "imagen": "",
+    "imagen": "img/puerta29-flor.jpg",
     "link": "",
-    "especial": false,
-    "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Flor Eterna 🌹"
   },
   {
     "dia": 30,
