@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/styles.css?v=20261226a" />
   <link rel="stylesheet" href="css/styles.css?v=20261228a" />
   <link rel="stylesheet" href="css/styles.css?v=20261229a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261230a" />
 </head>
 
 <body>
@@ -8430,6 +8431,286 @@
         </div>
       </div>
 
+      <div id="day30-wishes-view" class="day30-wishes-view day30-fullscreen hidden" aria-live="polite">
+        <style>
+          #day30-wishes-view .font-cinzel {
+            font-family: 'Cinzel', Georgia, serif;
+          }
+          #day30-wishes-view .font-serif-romantic {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+          }
+          #day30-bg-stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+          }
+          #day30-wishes-view .main-card {
+            width: 100%;
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: linear-gradient(180deg, rgba(16, 24, 54, 0.92), rgba(9, 14, 34, 0.96));
+            border: 2px solid rgba(254, 240, 138, 0.45);
+            box-shadow: 0 24px 58px rgba(0, 0, 0, 0.78), 0 0 42px rgba(129, 140, 248, 0.18);
+            transition: border-color 0.7s ease, box-shadow 0.7s ease;
+          }
+          #day30-wishes-view .main-card.completed {
+            border-color: rgba(254, 240, 138, 0.92);
+            box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 58px rgba(254, 240, 138, 0.28);
+          }
+          #day30-wishes-view .scene-wrap {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1.5px solid rgba(254, 240, 138, 0.42);
+            background: #0b132b;
+            cursor: pointer;
+          }
+          #day30-sky-canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+          }
+          #day30-wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+          }
+          #day30-wishes-view .wish-btn {
+            padding: 10px 4px;
+            border-radius: 14px;
+            background: linear-gradient(175deg, rgba(255, 255, 255, 0.1), rgba(15, 23, 42, 0.7));
+            border: 1.5px solid rgba(199, 210, 254, 0.35);
+            color: #e0e7ff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            transition: transform 0.16s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+          }
+          #day30-wishes-view .wish-btn:hover {
+            transform: translateY(-3px);
+            border-color: #fef08a;
+          }
+          #day30-wishes-view .wish-btn.lit {
+            background: linear-gradient(175deg, rgba(254, 240, 138, 0.22), rgba(129, 140, 248, 0.28));
+            border-color: #fef08a;
+            box-shadow: 0 0 18px rgba(254, 240, 138, 0.35);
+            color: #fef9c3;
+          }
+          #day30-wishes-view .wish-card {
+            border-radius: 16px;
+            padding: 20px;
+            background:
+              radial-gradient(circle at 12% 14%, rgba(254, 240, 138, 0.12), transparent 45%),
+              radial-gradient(circle at 88% 86%, rgba(167, 139, 250, 0.16), transparent 45%),
+              linear-gradient(155deg, rgba(23, 33, 72, 0.94), rgba(11, 16, 38, 0.98));
+            border: 1.5px solid rgba(254, 240, 138, 0.58);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+          }
+          #day30-wishes-view .gold-list-text {
+            background: linear-gradient(90deg, #fef9c3 0%, #fde047 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.25));
+          }
+          @keyframes day30PopIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+          }
+          #day30-wishes-view .pop-in {
+            animation: day30PopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          }
+        </style>
+
+        <canvas id="day30-bg-stars" aria-hidden="true"></canvas>
+
+        <div class="day20-fs-topbar">
+          <span class="day20-fs-pill">
+            <span>⭐</span>
+            <span>Puerta 30 • Mis deseos para ti mi amor</span>
+          </span>
+          <div class="day20-fs-actions">
+            <button id="day30-fs-reset-btn" class="day20-mini-btn" type="button" title="Volver a encender las estrellas">
+              <span>🔄</span>
+              <span>Reiniciar</span>
+            </button>
+            <button id="day30-fs-back-btn" class="day20-fs-back-btn" type="button">
+              ← Volver al calendario
+            </button>
+          </div>
+        </div>
+
+        <div id="day30-stage" class="day20-stage">
+          <div class="day20-main" style="max-width:740px;padding-bottom:92px;">
+            <!-- Encabezado -->
+            <header class="day20-hero" style="text-align:center;">
+              <span class="day20-hero-badge" style="background:rgba(99,102,241,0.2);border-color:rgba(253,230,138,0.5);color:#fde68a;">
+                Puerta 30 • 6/7 • P + S • Rumbo al 2027
+              </span>
+              <h2 class="day20-hero-title font-cinzel" style="color:#fef08a;">
+                ☁️⭐ Mis deseos para ti mi amor
+              </h2>
+              <p class="day20-hero-subtitle font-serif-romantic" style="color:#c7d2fe;font-size:1.12rem;">
+                Toca cada corazoncito dorado o lanza <strong>¡Expecto Patronum!</strong> para que los pingüinitos enciendan tus 5 deseos del 2027.
+              </p>
+
+              <!-- Cuenta regresiva en vivo para el Año Nuevo 2027 -->
+              <div style="padding-top:6px;">
+                <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(2,6,23,0.65);border:1px solid rgba(253,230,138,0.45);box-shadow:0 0 18px rgba(254,240,138,0.16);flex-wrap:wrap;justify-content:center;">
+                  <span style="font-size:14px;">⏳</span>
+                  <span style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.14em;color:#c7d2fe;font-weight:600;">Faltan para el 2027:</span>
+                  <span id="day30-countdown-2027" class="font-cinzel" style="font-size:13px;font-weight:700;color:#fef08a;font-variant-numeric:tabular-nums;">--d --h --m --s</span>
+                </div>
+              </div>
+            </header>
+
+            <section id="day30-main-card" class="main-card">
+              <!-- Escenario Interactivo Canvas -->
+              <div class="scene-wrap">
+                <canvas id="day30-sky-canvas" width="720" height="390"></canvas>
+              </div>
+
+              <!-- Barra de progreso -->
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#e0e7ff;gap:8px;flex-wrap:wrap;">
+                  <span>Estrellas encendidas para tu <strong>2027</strong></span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <button id="day30-btn-sound" type="button" title="Activar/silenciar sonido"
+                      style="padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fef08a;font-size:12px;cursor:pointer;">
+                      🔔
+                    </button>
+                    <strong id="day30-progress-label" class="font-cinzel" style="color:#fef08a;">0 / 5 estrellas</strong>
+                  </div>
+                </div>
+                <div style="height:10px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
+                  <div id="day30-progress-fill" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#818cf8,#c084fc,#fef08a);transition:width 0.5s ease;"></div>
+                </div>
+              </div>
+
+              <!-- Botón mágico principal: Expecto Patronum -->
+              <button
+                id="day30-btn-patronum"
+                type="button"
+                class="font-cinzel"
+                style="width:100%;padding:13px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(56,189,248,0.3),rgba(129,140,248,0.35),rgba(253,224,71,0.3));border:1px solid rgba(186,230,253,0.7);color:#fef9c3;font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 22px rgba(125,211,252,0.3);"
+              >
+                🪄 ¡Expecto Patronum! Encender estrella (1/5)
+              </button>
+
+              <!-- 5 Botones de los deseos -->
+              <div id="day30-wishes-grid">
+                <button type="button" class="wish-btn" data-idx="0">
+                  <span style="font-size:16px;">💛</span>
+                  <span class="font-cinzel" style="font-size:9px;font-weight:700;">1. Orgullo</span>
+                </button>
+                <button type="button" class="wish-btn" data-idx="1">
+                  <span style="font-size:16px;">✨</span>
+                  <span class="font-cinzel" style="font-size:9px;font-weight:700;">2. Éxito</span>
+                </button>
+                <button type="button" class="wish-btn" data-idx="2">
+                  <span style="font-size:16px;">🙏</span>
+                  <span class="font-cinzel" style="font-size:9px;font-weight:700;">3. Salud</span>
+                </button>
+                <button type="button" class="wish-btn" data-idx="3">
+                  <span style="font-size:16px;">🫂</span>
+                  <span class="font-cinzel" style="font-size:9px;font-weight:700;">4. Paz</span>
+                </button>
+                <button type="button" class="wish-btn" data-idx="4">
+                  <span style="font-size:16px;">❤️</span>
+                  <span class="font-cinzel" style="font-size:9px;font-weight:700;">5. Amor</span>
+                </button>
+              </div>
+
+              <!-- Tarjeta del deseo seleccionado -->
+              <article id="day30-wish-viewer" class="wish-card" style="min-height:126px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span id="day30-wish-title" class="font-cinzel" style="font-size:12.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fef08a;">
+                    ☁️ Listos para encender tu cielo 2027
+                  </span>
+                  <span id="day30-wish-badge" style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.1);color:#c7d2fe;">
+                    P + S • 6/7
+                  </span>
+                </div>
+                <p id="day30-wish-body" class="font-serif-romantic" style="font-style:italic;font-size:1.26rem;line-height:1.55;margin:0;color:#fffaf0;">
+                  Toca cualquiera de las 5 estrellitas en forma de corazón en el cielo (o en los botones) para leer tus deseos…
+                </p>
+              </article>
+
+              <!-- Lista acumulada de deseos escritos en letra dorada -->
+              <section id="day30-gold-wish-list-section" class="hidden wish-card" style="display:none;flex-direction:column;gap:12px;">
+                <div style="text-align:center;border-bottom:1px dashed rgba(253,230,138,0.35);padding-bottom:8px;">
+                  <span class="font-cinzel" style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#fef08a;">
+                    ✨ Tus deseos guardados en letras doradas ✨
+                  </span>
+                </div>
+                <ol id="day30-gold-wish-list" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;text-align:left;"></ol>
+              </section>
+
+              <!-- Sección Final 5/5 + 6.º deseo que sube al cielo -->
+              <section id="day30-finale-box" class="hidden" style="display:none;flex-direction:column;gap:14px;padding-top:4px;">
+                <article class="wish-card" style="text-align:center;display:flex;flex-direction:column;gap:8px;border:2px solid rgba(254,240,138,0.75);">
+                  <span class="font-cinzel" style="font-size:10.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#fde047;">
+                    ✨ Sello Dorado • Constelación P + S • 2027
+                  </span>
+                  <p class="font-serif-romantic" style="font-style:italic;font-size:1.38rem;line-height:1.4;margin:0;color:#fef9c3;">
+                    “6/7 • Deseos guardados en el cielo para nuestro 2027. Mañana abrimos la última puerta del año.”
+                  </p>
+                  <div class="font-cinzel" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#c7d2fe;padding-top:6px;border-top:1px dashed rgba(253,230,138,0.35);">
+                    P + S • 2027 • Te pinguiamo infinito 🐧❤️
+                  </div>
+                </article>
+
+                <!-- Cuadrito para el 6.º deseo que sube al cielo -->
+                <div style="border-radius:16px;background:rgba(30,27,75,0.65);border:1px solid rgba(253,230,138,0.5);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 28px rgba(0,0,0,0.4);">
+                  <label for="day30-her-wish-input" class="font-serif-romantic" style="font-style:italic;font-size:1.12rem;color:#fef08a;text-align:center;">
+                    “Ahora tú, mi amor: ¿qué deseo te gustaría guardar también en este cielo para tu 2027?”
+                  </label>
+                  <textarea
+                    id="day30-her-wish-input"
+                    rows="2"
+                    placeholder="Escribe aquí tu 6.º deseo para el 2027…"
+                    style="width:100%;border-radius:12px;background:rgba(2,6,23,0.75);border:1px solid rgba(253,230,138,0.4);padding:10px 14px;font-size:14px;color:#fffaf0;outline:none;resize:none;"
+                  ></textarea>
+                  <p id="day30-wish-sent-feedback" class="hidden" style="display:none;font-size:12px;font-weight:700;color:#fef08a;text-align:center;margin:0;">
+                    ✨ ¡Tu deseo subió al cielo y ahora brilla junto a nuestras estrellas! Abriendo WhatsApp… 💌
+                  </p>
+                </div>
+
+                <button
+                  id="day30-btn-send-wish-sky"
+                  type="button"
+                  style="width:100%;padding:14px 20px;border-radius:16px;background:linear-gradient(90deg,#fef08a,#f59e0b,#b45309);color:#1e1b4b;font-weight:800;font-size:14px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;border:none;box-shadow:0 8px 24px rgba(245,158,11,0.38);"
+                >
+                  ✨ Enviar mi deseo al cielo y a Paulo
+                </button>
+
+                <button
+                  id="day30-btn-download-sky"
+                  type="button"
+                  style="width:100%;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,0.1);border:1px solid rgba(253,230,138,0.45);color:#fef08a;font-weight:700;font-size:14px;cursor:pointer;"
+                >
+                  🖼️ Guardar mi cielo 2027 (PNG)
+                </button>
+                <p id="day30-download-feedback" class="hidden" style="display:none;font-size:12px;font-weight:600;color:#6ee7b7;text-align:center;margin:0;"></p>
+
+                <button
+                  id="day30-btn-reset"
+                  type="button"
+                  style="width:100%;padding:10px 16px;border-radius:12px;border:1px solid rgba(253,230,138,0.3);background:rgba(255,255,255,0.05);color:#e0e7ff;font-size:12px;font-weight:600;cursor:pointer;"
+                >
+                  🔄 Volver a encender las estrellas
+                </button>
+              </section>
+            </section>
+          </div>
+        </div>
+      </div>
+
       <div id="modal-link-wrap" class="modal-link-wrap hidden">
         <a id="modal-link" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">
           Abrir sorpresa ✨
@@ -8507,6 +8788,8 @@
   <script src="js/snow.js"></script>
   <script src="js/day8-assets.js?v=20261229c"></script>
   <script src="js/app.js?v=20261229c"></script>
+  <script src="js/day8-assets.js?v=20261230a"></script>
+  <script src="js/app.js?v=20261230a"></script>
 </body>
 
 </html>

@@ -478,11 +478,18 @@
   {
     "dia": 30,
     "titulo": "",
+    "tema": "wishes-2027-30",
+    "titulo": "Mis deseos para ti mi amor",
+    "subtitulo": "Toca cada corazoncito dorado o lanza ¡Expecto Patronum! para que los pingüinitos enciendan tus 5 deseos del 2027.",
+    "cancion": "Si supieras.mp3",
     "mensaje": "",
     "imagen": "",
+    "imagen": "img/puerta30-deseos.jpg",
     "link": "",
     "especial": false,
     "etiqueta": ""
+    "especial": true,
+    "etiqueta": "Deseos 2027 ⭐"
   },
   {
     "dia": 31,

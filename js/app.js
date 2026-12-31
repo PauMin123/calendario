@@ -846,6 +846,12 @@
       src: 'musica/Me%20Mata.mp3',
       startAt: 0,
     },
+    door30: {
+      titulo: 'Si supieras',
+      title: 'Si supieras',
+      src: 'musica/Si%20supieras.mp3',
+      startAt: 0,
+    },
   };
 
   // Estructura lista para agregar una canción distinta a cada puerta
@@ -879,6 +885,7 @@
     27: { titulo: 'Mona Lisa', src: 'musica/Mona%20Lisa.mp3', startAt: 0 },
     28: doorTracks.door28,
     29: doorTracks.door29,
+    30: doorTracks.door30,
   };
 
   // Canción secreta al abrir el 12.º Regalo Dorado del Día 3
@@ -17883,6 +17890,7 @@
     const hasDay27Butterbeer = item.tema === 'butterbeer' || item.dia === 27;
     const hasDay28Owl = item.tema === 'owl-post' || item.tema === 'owl-post-28' || item.dia === 28;
     const hasDay29Flower = item.tema === 'eternal-flower-29' || item.dia === 29;
+    const hasDay30Wishes = item.tema === 'wishes-2027-30' || item.dia === 30;
     const hasPages = Array.isArray(item.paginas) && item.paginas.length > 0;
 
     document.body.classList.toggle('modal-scrapbook-open', hasScrapbook);
@@ -17906,6 +17914,7 @@
     document.body.classList.toggle('modal-day26-open', hasDay26Map);
     document.body.classList.toggle('modal-day28-open', hasDay28Owl);
     document.body.classList.toggle('modal-day29-open', hasDay29Flower);
+    document.body.classList.toggle('modal-day30-open', hasDay30Wishes);
     if (!hasDay9Tree) {
       document.body.classList.remove('day9-sheet-open');
     }
@@ -17939,6 +17948,7 @@
       modalCardEl.classList.toggle('theme-day27-butterbeer', hasDay27Butterbeer);
       modalCardEl.classList.toggle('theme-day28-owl', hasDay28Owl);
       modalCardEl.classList.toggle('theme-day29-flower', hasDay29Flower);
+      modalCardEl.classList.toggle('theme-day30-wishes', hasDay30Wishes);
       if (!hasDay20Dawn) modalCardEl.classList.remove('dawn-complete');
     }
 
@@ -17968,6 +17978,7 @@
     const day26MapView = document.getElementById('day26-map-view');
     const day28OwlView = document.getElementById('day28-owl-view');
     const day29FlowerView = document.getElementById('day29-flower-view');
+    const day30WishesView = document.getElementById('day30-wishes-view');
     if (day20DawnView) day20DawnView.classList.add('hidden');
     if (day21KitchenView) day21KitchenView.classList.add('hidden');
     if (day22RxView) day22RxView.classList.add('hidden');
@@ -17977,6 +17988,7 @@
     if (day26MapView) day26MapView.classList.add('hidden');
     if (day28OwlView) day28OwlView.classList.add('hidden');
     if (day29FlowerView) day29FlowerView.classList.add('hidden');
+    if (day30WishesView) day30WishesView.classList.add('hidden');
     if (!hasDay14SnowGlobe) stopDay14Loops();
     if (!hasDay15AuroraSkate) stopDay15Loops();
     if (!hasDay16LanternWishes) stopDay16Loops();
@@ -17992,8 +18004,28 @@
     if (!hasDay26Map) stopDay26Loops();
     if (!hasDay28Owl) stopDay28Loops();
     if (!hasDay29Flower) stopDay29Loops();
+    if (!hasDay30Wishes) stopDay30Loops();
 
-    if (hasDay29Flower && day29FlowerView) {
+    if (hasDay30Wishes && day30WishesView) {
+      stopGoldenEmblemTimer();
+      stopDay10LoveTimer();
+      cleanupDay11Drag();
+      activeScrapItems = null;
+      activeGoldenGift = null;
+      activePages = null;
+      if (day9TreeView) day9TreeView.classList.add('hidden');
+      if (day8CapsuleView) day8CapsuleView.classList.add('hidden');
+      if (day7SensesView) day7SensesView.classList.add('hidden');
+      if (day6WishlistView) day6WishlistView.classList.add('hidden');
+      if (day5WrappedView) day5WrappedView.classList.add('hidden');
+      if (day4GoldenView) day4GoldenView.classList.add('hidden');
+      if (scrapbookGallery) scrapbookGallery.classList.add('hidden');
+      if (letterCarousel) letterCarousel.classList.add('hidden');
+      modalImageWrap.classList.add('hidden');
+      modalMessage.classList.add('hidden');
+      day30WishesView.classList.remove('hidden');
+      openDay30WishesView();
+    } else if (hasDay29Flower && day29FlowerView) {
       stopGoldenEmblemTimer();
       stopDay10LoveTimer();
       cleanupDay11Drag();
@@ -18616,6 +18648,8 @@
     if (day28OwlView) day28OwlView.classList.add('hidden');
     const day29FlowerView = document.getElementById('day29-flower-view');
     if (day29FlowerView) day29FlowerView.classList.add('hidden');
+    const day30WishesView = document.getElementById('day30-wishes-view');
+    if (day30WishesView) day30WishesView.classList.add('hidden');
     stopDay14Loops();
     stopDay15Loops();
     stopDay16Loops();
@@ -18631,9 +18665,10 @@
     stopDay26Loops();
     stopDay28Loops();
     stopDay29Loops();
+    stopDay30Loops();
     cleanupDay11Drag();
     stopDay10LoveTimer();
-    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29].includes(prevModalDay) && bgMusic) {
+    if ([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30].includes(prevModalDay) && bgMusic) {
       cancelFade();
       try {
         if (!bgMusic.paused) bgMusic.pause();
@@ -18687,6 +18722,7 @@
       'modal-day26-open',
       'modal-day28-open',
       'modal-day29-open',
+      'modal-day30-open',
       'day9-sheet-open'
     );
     const modalCardEl = dayModal.querySelector('.modal-card');
@@ -18718,6 +18754,7 @@
         'theme-day26-map',
         'theme-day28-owl',
         'theme-day29-flower',
+        'theme-day30-wishes',
         'dawn-complete',
         'is-vinyl-open'
       );
@@ -22336,7 +22373,7 @@
     }
 
     try {
-      const response = await fetch('dias.json?v=20261229a', { cache: 'no-store' });
+      const response = await fetch('dias.json?v=20261230a', { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudo cargar dias.json');
       daysData = await response.json();
     } catch {
@@ -22824,6 +22861,18 @@
             link: '',
             especial: true,
             etiqueta: 'Flor Eterna 🌹',
+          };
+        }
+        if (dia === 30) {
+          return {
+            dia: 30,
+            tema: 'wishes-2027-30',
+            titulo: 'Mis deseos para ti mi amor',
+            mensaje: '',
+            imagen: 'img/puerta30-deseos.jpg',
+            link: '',
+            especial: true,
+            etiqueta: 'Deseos 2027 ⭐',
           };
         }
         return {
@@ -29154,6 +29203,1125 @@
     }
     day29BgRaf = requestAnimationFrame(bgLoop);
     day29SceneRaf = requestAnimationFrame(sceneLoop);
+  }
+
+  /* =========================================================
+     PUERTA 30: MIS DESEOS PARA TI MI AMOR (RUMBO AL 2027)
+     ========================================================= */
+  let day30Initialized = false;
+  let day30BgRaf = null;
+  let day30SceneRaf = null;
+  let day30CountdownTimer = null;
+  let day30TypingTimer = null;
+
+  function stopDay30Loops() {
+    if (day30BgRaf) {
+      cancelAnimationFrame(day30BgRaf);
+      day30BgRaf = null;
+    }
+    if (day30SceneRaf) {
+      cancelAnimationFrame(day30SceneRaf);
+      day30SceneRaf = null;
+    }
+    if (day30CountdownTimer) {
+      clearInterval(day30CountdownTimer);
+      day30CountdownTimer = null;
+    }
+    if (day30TypingTimer) {
+      clearInterval(day30TypingTimer);
+      day30TypingTimer = null;
+    }
+  }
+
+  function openDay30WishesView() {
+    const canvas = document.getElementById('day30-sky-canvas');
+    const bgCanvas = document.getElementById('day30-bg-stars');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
+
+    if (!day30Initialized) {
+      day30Initialized = true;
+
+      const BASE_W = 720;
+      const BASE_H = 390;
+
+      const WISHES = [
+        {
+          title: 'Estrella 1 • Orgullo',
+          short: '1. Orgullo',
+          badge: 'Mujer valiente',
+          bubble: '¡Mi valiente! 💛',
+          side: 'left',
+          x: 244,
+          y: 100,
+          text: 'Que te sientas orgullosa por la mujer tan valiente y valiosa que eres amor, que cuando te propones algo mi amor siempre lo consigues'
+        },
+        {
+          title: 'Estrella 2 • Éxito',
+          short: '2. Éxito',
+          badge: 'Tus metas',
+          bubble: '¡Vas a brillar! ✨',
+          side: 'right',
+          x: 300,
+          y: 48,
+          text: 'Que todas tus metas de este nuevo año se cumplan mi amor, yo voy a estar ahi para apoyarte y celebrarlas contigo cuando se cumplan mi amor'
+        },
+        {
+          title: 'Estrella 3 • Salud',
+          short: '3. Salud',
+          badge: 'Bendiciones',
+          bubble: 'Siempre cuidándote 🙏',
+          side: 'left',
+          x: 420,
+          y: 48,
+          text: 'Deseo que Diosito te de mucha salud a ti y a tu familia mi amor'
+        },
+        {
+          title: 'Estrella 4 • Paz',
+          short: '4. Paz',
+          badge: 'Siempre contigo',
+          bubble: 'Nunca estás sola 🫂',
+          side: 'right',
+          x: 476,
+          y: 100,
+          text: 'Deseo que nunca te sientas sola amorcito cuando no puedas con algun problema porque aqui voy a estar yo para apoyarte siempre mi amor'
+        },
+        {
+          title: 'Estrella 5 • Amor',
+          short: '5. Amor',
+          badge: 'P + S • 2027',
+          bubble: '¡Te pinguiamo! 🐧❤️',
+          side: 'left',
+          x: 360,
+          y: 174,
+          text: 'Deseo que este año lo nuestro siga creciendo para bien y que esta relacion nos traiga paz y que te sientas amada, protegida y valorada en todo momento, te amo ❤️'
+        }
+      ];
+
+      const mainCard = document.getElementById('day30-main-card');
+      const countdownEl = document.getElementById('day30-countdown-2027');
+      const progressLabel = document.getElementById('day30-progress-label');
+      const progressFill = document.getElementById('day30-progress-fill');
+      const btnSound = document.getElementById('day30-btn-sound');
+      const btnPatronum = document.getElementById('day30-btn-patronum');
+      const wishBtns = document.querySelectorAll('#day30-wishes-grid .wish-btn');
+      const wishViewer = document.getElementById('day30-wish-viewer');
+      const wishTitle = document.getElementById('day30-wish-title');
+      const wishBadge = document.getElementById('day30-wish-badge');
+      const wishBody = document.getElementById('day30-wish-body');
+      const goldWishListSection = document.getElementById('day30-gold-wish-list-section');
+      const goldWishList = document.getElementById('day30-gold-wish-list');
+      const finaleBox = document.getElementById('day30-finale-box');
+      const herWishInput = document.getElementById('day30-her-wish-input');
+      const wishSentFeedback = document.getElementById('day30-wish-sent-feedback');
+      const btnSendWishSky = document.getElementById('day30-btn-send-wish-sky');
+      const btnDownloadSky = document.getElementById('day30-btn-download-sky');
+      const downloadFeedback = document.getElementById('day30-download-feedback');
+      const btnReset = document.getElementById('day30-btn-reset');
+      const backBtn = document.getElementById('day30-fs-back-btn');
+      const resetTopBtn = document.getElementById('day30-fs-reset-btn');
+      const stageEl = document.getElementById('day30-stage');
+
+      if (backBtn) backBtn.addEventListener('click', closeModal);
+
+      let bgStars = [];
+      function initBgStars() {
+        if (!bgCanvas) return;
+        bgCanvas.width = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+        bgStars = Array.from({ length: 65 }, () => ({
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          r: 0.7 + Math.random() * 1.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.01 + Math.random() * 0.02
+        }));
+      }
+      initBgStars();
+      window.addEventListener('resize', initBgStars);
+
+      canvas._day30BgRender = function () {
+        if (!bgCtx || !bgCanvas) return;
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        for (const s of bgStars) {
+          s.phase += s.speed;
+          const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+          bgCtx.fillStyle = `rgba(254, 249, 195, ${a})`;
+          bgCtx.beginPath();
+          bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+      };
+
+      const litSet = new Set();
+      let soundEnabled = true;
+      let eclipseProgress = 0;
+      let penguinHop = 0;
+      let penguinCloser = 0;
+      let speechText = '';
+      let speechSide = 'left';
+      let speechAlpha = 0;
+      let wandGlow = 0;
+      let spellBannerAlpha = 0;
+      let patronusBeams = [];
+      let sparks = [];
+      let hearts = [];
+      let shootingStars = [];
+      let risingWish = null;
+      let sixthStar = null;
+      let nextShootAt = 2400;
+
+      const goldRain = Array.from({ length: 28 }, () => ({
+        x: Math.random() * BASE_W,
+        y: Math.random() * BASE_H,
+        r: 1.2 + Math.random() * 1.8,
+        vy: 0.45 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      canvas._day30UpdateCountdown = function () {
+        if (!countdownEl) return;
+        const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          countdownEl.textContent = '¡Feliz 2027, mi amor! 🎆❤️';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        const pad = (n) => String(n).padStart(2, '0');
+        countdownEl.textContent = days > 0
+          ? `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`
+          : `${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+      };
+
+      function playCelesta(isFinal = false) {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const aCtx = new AudioCtx();
+          const now = aCtx.currentTime;
+          const notes = isFinal
+            ? [523.25, 659.25, 783.99, 1046.5, 1318.51]
+            : [659.25, 880, 1174.66];
+          notes.forEach((f, idx) => {
+            const osc = aCtx.createOscillator();
+            const gain = aCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.085);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+            gain.gain.exponentialRampToValueAtTime(0.065, now + idx * 0.085 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.085 + 0.85);
+            osc.connect(gain);
+            gain.connect(aCtx.destination);
+            osc.start(now + idx * 0.085);
+            osc.stop(now + idx * 0.085 + 0.9);
+          });
+        } catch { }
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          btnSound.textContent = soundEnabled ? '🔔' : '🔕';
+        });
+      }
+
+      function spawnSparks(x, y, colors, count = 22) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const spd = 1 + Math.random() * 2.4;
+          sparks.push({
+            x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.5,
+            r: 1.6 + Math.random() * 2.4, color: colors[i % colors.length], alpha: 1
+          });
+        }
+      }
+
+      function spawnHearts(x, y, count = 6) {
+        for (let i = 0; i < count; i++) {
+          hearts.push({
+            x: x + (Math.random() - 0.5) * 90,
+            y: y + (Math.random() - 0.5) * 20,
+            vy: -(0.7 + Math.random() * 0.8),
+            glyph: i % 2 === 0 ? '💛' : '❤️',
+            alpha: 1
+          });
+        }
+      }
+
+      function spawnShootingStar(x = Math.random() * 360 + 40, y = Math.random() * 90 + 18) {
+        shootingStars.push({
+          x, y, vx: 4.5 + Math.random() * 2.5, vy: 1.4 + Math.random() * 1.1,
+          len: 52 + Math.random() * 28, alpha: 1
+        });
+      }
+
+      function typeWishText(fullText) {
+        clearInterval(day30TypingTimer);
+        if (!wishBody) return;
+        wishBody.textContent = '';
+        const words = fullText.split(' ');
+        let idx = 0;
+        day30TypingTimer = setInterval(() => {
+          if (idx >= words.length) {
+            clearInterval(day30TypingTimer);
+            day30TypingTimer = null;
+            return;
+          }
+          wishBody.textContent += (idx === 0 ? '“' : ' ') + words[idx] + (idx === words.length - 1 ? '”' : '');
+          idx++;
+        }, 55);
+      }
+
+      function renderGoldWishList() {
+        if (!goldWishListSection || !goldWishList) return;
+        const sorted = Array.from(litSet).sort((a, b) => a - b);
+        if (sorted.length === 0 && !sixthStar) {
+          goldWishListSection.classList.add('hidden');
+          goldWishListSection.style.display = 'none';
+          goldWishList.innerHTML = '';
+          return;
+        }
+        goldWishListSection.classList.remove('hidden');
+        goldWishListSection.style.display = 'flex';
+        goldWishList.innerHTML = '';
+        sorted.forEach((idx) => {
+          const item = WISHES[idx];
+          const li = document.createElement('li');
+          li.className = 'pop-in';
+          li.style.cssText = 'border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(253,230,138,0.25);padding:10px 14px;';
+          li.innerHTML = `
+            <div class="font-cinzel" style="font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fef08a;">⭐ ${item.short}</div>
+            <p class="font-serif-romantic gold-list-text" style="font-style:italic;font-size:1.12rem;line-height:1.4;margin:4px 0 0;">“${item.text}”</p>
+          `;
+          goldWishList.appendChild(li);
+        });
+        if (sixthStar && sixthStar.text) {
+          const li = document.createElement('li');
+          li.className = 'pop-in';
+          li.style.cssText = 'border-radius:12px;background:rgba(252,211,77,0.1);border:1px solid rgba(253,230,138,0.5);padding:10px 14px;';
+          li.innerHTML = `
+            <div class="font-cinzel" style="font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fef08a;">✨ 6. Tu Deseo para el 2027</div>
+            <p class="font-serif-romantic gold-list-text" style="font-style:italic;font-size:1.12rem;line-height:1.4;margin:4px 0 0;"></p>
+          `;
+          const p = li.querySelector('p');
+          if (p) p.textContent = `“${sixthStar.text}”`;
+          goldWishList.appendChild(li);
+        }
+      }
+
+      function updateUI() {
+        const count = litSet.size;
+        if (progressLabel) progressLabel.textContent = `${count} / 5 estrellas`;
+        if (progressFill) progressFill.style.width = `${(count / 5) * 100}%`;
+
+        wishBtns.forEach((btn) => {
+          const idx = Number(btn.dataset.idx);
+          btn.classList.toggle('lit', litSet.has(idx));
+        });
+
+        const doneAll = count >= 5;
+        if (mainCard) mainCard.classList.toggle('completed', doneAll);
+        if (finaleBox) {
+          finaleBox.classList.toggle('hidden', !doneAll);
+          finaleBox.style.display = doneAll ? 'flex' : 'none';
+          if (doneAll) finaleBox.classList.add('pop-in');
+          else finaleBox.classList.remove('pop-in');
+        }
+
+        if (btnPatronum) {
+          btnPatronum.textContent = doneAll
+            ? '✨ ¡Expecto Patronum! Cielo 2027 encendido ✨'
+            : `🪄 ¡Expecto Patronum! Encender estrella (${count + 1}/5)`;
+        }
+        renderGoldWishList();
+      }
+
+      function spawnPatronusBeam(fromLeft, tx, ty) {
+        const closeShift = penguinCloser * 16;
+        const sx = fromLeft ? 320 + closeShift + 28 : 400 - closeShift - 28;
+        const sy = 258;
+        patronusBeams.push({
+          sx, sy,
+          cx: (sx + tx) / 2 + (fromLeft ? -26 : 26),
+          cy: Math.min(sy, ty) - 24,
+          tx, ty, p: 0, alpha: 1
+        });
+      }
+
+      function lightStar(idx) {
+        if (!Number.isInteger(idx) || idx < 0 || idx >= WISHES.length) return;
+        const item = WISHES[idx];
+        litSet.add(idx);
+
+        if (wishTitle) wishTitle.textContent = item.title;
+        if (wishBadge) wishBadge.textContent = item.badge;
+        typeWishText(item.text);
+        if (wishViewer) {
+          wishViewer.classList.remove('pop-in');
+          void wishViewer.offsetWidth;
+          wishViewer.classList.add('pop-in');
+        }
+
+        speechText = item.bubble;
+        speechSide = item.side;
+        speechAlpha = 2.0;
+
+        wandGlow = 1;
+        spellBannerAlpha = 2.0;
+        penguinHop = Math.max(penguinHop, 0.72);
+        const doneAll = litSet.size >= 5;
+        if (doneAll) {
+          spawnPatronusBeam(true, item.x, item.y);
+          spawnPatronusBeam(false, item.x, item.y);
+        } else {
+          spawnPatronusBeam(item.side === 'left', item.x, item.y);
+        }
+
+        spawnSparks(item.x, item.y, ['#bae6fd', '#fef08a', '#c084fc', '#ffffff'], doneAll ? 34 : 22);
+        if (doneAll) {
+          penguinHop = 1;
+          spawnHearts(360, 120, 8);
+          spawnShootingStar(90, 28);
+          spawnShootingStar(260, 18);
+        }
+        playCelesta(doneAll);
+        updateUI();
+      }
+
+      if (btnPatronum) {
+        btnPatronum.addEventListener('click', () => {
+          const next = [0, 1, 2, 3, 4].find((i) => !litSet.has(i));
+          if (next !== undefined) {
+            lightStar(next);
+          } else {
+            wandGlow = 1;
+            spellBannerAlpha = 2.0;
+            penguinHop = 1;
+            spawnPatronusBeam(true, 360, 118);
+            spawnPatronusBeam(false, 360, 118);
+            spawnSparks(360, 118, ['#bae6fd', '#fef08a', '#ffffff'], 28);
+            spawnHearts(360, 140, 6);
+            playCelesta(true);
+          }
+        });
+      }
+
+      wishBtns.forEach((btn) => {
+        btn.addEventListener('click', () => lightStar(Number(btn.dataset.idx)));
+      });
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * BASE_W;
+        const cy = ((e.clientY - rect.top) / rect.height) * BASE_H;
+
+        let hitIdx = -1;
+        WISHES.forEach((w, idx) => {
+          if (Math.hypot(cx - w.x, cy - w.y) <= 30) hitIdx = idx;
+        });
+
+        if (hitIdx !== -1) {
+          lightStar(hitIdx);
+        } else {
+          const next = [0, 1, 2, 3, 4].find((i) => !litSet.has(i));
+          if (next !== undefined) {
+            lightStar(next);
+          } else {
+            wandGlow = 1;
+            spellBannerAlpha = 1.8;
+            penguinHop = 1;
+            spawnPatronusBeam(true, 360, 112);
+            spawnPatronusBeam(false, 360, 112);
+            spawnSparks(360, 112, ['#bae6fd', '#fef08a', '#ffffff'], 26);
+            spawnHearts(360, 130, 6);
+            playCelesta(true);
+          }
+        }
+      });
+
+      if (btnSendWishSky) {
+        btnSendWishSky.addEventListener('click', () => {
+          const customWish = (herWishInput ? herWishInput.value : '').trim();
+          const displayWish = customWish || 'Seguir caminando juntos y felices todo el 2027 ✨';
+
+          risingWish = {
+            sx: 360, sy: 256, tx: 360, ty: 112, p: 0, text: displayWish
+          };
+          wandGlow = 1;
+          penguinHop = 1;
+          playCelesta(true);
+          spawnSparks(360, 250, ['#fef08a', '#bae6fd', '#ffffff'], 24);
+          if (wishSentFeedback) {
+            wishSentFeedback.classList.remove('hidden');
+            wishSentFeedback.style.display = 'block';
+          }
+          if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+
+          const waMessage = customWish
+            ? `☁️⭐ *Puerta 30 (6/7) • Mis deseos para ti mi amor*\n\n¡Ya encendí mis 5 estrellas para el 2027 con ¡Expecto Patronum! 🪄✨\n\nMi 6.º deseo guardado en nuestro cielo:\n“${customWish}”\n\nTe pinguiamo infinito 🐧❤️`
+            : '☁️⭐ *Puerta 30 (6/7) • Mis deseos para ti mi amor*\n\n¡Ya encendí mis 5 estrellas para el 2027 con ¡Expecto Patronum! 🪄✨\nTe pinguiamo infinito 🐧❤️';
+
+          setTimeout(() => {
+            const encoded = encodeDay18WhatsappTextWithEmojis(waMessage);
+            const phoneClean = String(WHATSAPP_PHONE || '').replace(/\D/g, '');
+            const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const base = isMobile ? 'https://api.whatsapp.com/send/' : 'https://web.whatsapp.com/send';
+            const url = phoneClean ? `${base}?phone=${phoneClean}&text=${encoded}` : `${base}?text=${encoded}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+          }, 950);
+        });
+      }
+
+      if (btnDownloadSky) {
+        btnDownloadSky.addEventListener('click', async () => {
+          try {
+            playCelesta(true);
+            const postalImg = await loadSafeCanvasImage('img/puerta30-postal.jpg', 'img/puerta30-postal.jpg');
+            const post = document.createElement('canvas');
+            if (postalImg && postalImg.naturalWidth > 0) {
+              post.width = postalImg.naturalWidth;
+              post.height = postalImg.naturalHeight;
+              const pCtx = post.getContext('2d');
+              if (pCtx) pCtx.drawImage(postalImg, 0, 0);
+            } else {
+              post.width = 900;
+              post.height = 1120;
+              const pCtx = post.getContext('2d');
+              const bg = pCtx.createLinearGradient(0, 0, 0, 1120);
+              bg.addColorStop(0, '#0b132b');
+              bg.addColorStop(1, '#070b1a');
+              pCtx.fillStyle = bg;
+              pCtx.fillRect(0, 0, 900, 1120);
+              pCtx.drawImage(canvas, 70, 195, 760, 412);
+            }
+
+            const exported = await exportDay18PostalCanvasToPng(post);
+            const link = document.createElement('a');
+            link.download = 'Mi_Cielo_2027_Puerta30_PS.png';
+            link.href = exported.url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (exported.isObjectUrl) setTimeout(() => URL.revokeObjectURL(exported.url), 12000);
+            if (downloadFeedback) {
+              downloadFeedback.textContent = '¡Tu cielo 2027 se descargó en PNG! 🖼️✨';
+              downloadFeedback.classList.remove('hidden');
+              downloadFeedback.style.display = 'block';
+            }
+          } catch {
+            try {
+              const fallbackHref =
+                (window.DAY8_INLINE_ASSETS && window.DAY8_INLINE_ASSETS['img/puerta30-postal.jpg']) ||
+                'img/puerta30-postal.jpg';
+              const link = document.createElement('a');
+              link.download = 'Mi_Cielo_2027_Puerta30_PS.jpg';
+              link.href = fallbackHref;
+              link.style.display = 'none';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              if (downloadFeedback) {
+                downloadFeedback.textContent = '¡Tu cielo 2027 se descargó! 🖼️✨';
+                downloadFeedback.classList.remove('hidden');
+                downloadFeedback.style.display = 'block';
+              }
+            } catch {
+              if (downloadFeedback) {
+                downloadFeedback.textContent = 'No se pudo descargar el PNG en este entorno.';
+                downloadFeedback.classList.remove('hidden');
+                downloadFeedback.style.display = 'block';
+              }
+            }
+          }
+        });
+      }
+
+      function resetWishes() {
+        clearInterval(day30TypingTimer);
+        day30TypingTimer = null;
+        litSet.clear();
+        penguinHop = 0;
+        penguinCloser = 0;
+        speechAlpha = 0;
+        speechText = '';
+        wandGlow = 0;
+        spellBannerAlpha = 0;
+        patronusBeams = [];
+        risingWish = null;
+        sixthStar = null;
+        if (herWishInput) herWishInput.value = '';
+        if (wishSentFeedback) {
+          wishSentFeedback.classList.add('hidden');
+          wishSentFeedback.style.display = 'none';
+        }
+        if (downloadFeedback) {
+          downloadFeedback.classList.add('hidden');
+          downloadFeedback.style.display = 'none';
+        }
+        if (wishTitle) wishTitle.textContent = '☁️ Listos para encender tu cielo 2027';
+        if (wishBadge) wishBadge.textContent = 'P + S • 6/7';
+        if (wishBody) wishBody.textContent = 'Toca cualquiera de las 5 estrellitas en forma de corazón en el cielo (o en los botones) para leer tus deseos…';
+        updateUI();
+      }
+
+      if (btnReset) btnReset.addEventListener('click', resetWishes);
+      if (resetTopBtn) resetTopBtn.addEventListener('click', resetWishes);
+
+      function drawPenguin(x, y, isGryffindor, flip) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (flip) ctx.scale(-1, 1);
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(0, 34, 24, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#2b303a';
+        ctx.beginPath();
+        ctx.ellipse(-22, 8, 8, 15, 0.35, 0, Math.PI * 2);
+        ctx.ellipse(22, 8, 8, 15, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        const bodyGrad = ctx.createRadialGradient(-7, -6, 4, 0, 8, 34);
+        bodyGrad.addColorStop(0, '#4b5563');
+        bodyGrad.addColorStop(0.6, '#333945');
+        bodyGrad.addColorStop(1, '#1e222a');
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 25, 27, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fff8ee';
+        ctx.beginPath();
+        ctx.ellipse(2, 12, 17, 19, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.ellipse(-11, 31, 7, 4, -0.25, 0, Math.PI * 2);
+        ctx.ellipse(11, 31, 7, 4, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.arc(0, -17, 21, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fffaf2';
+        ctx.beginPath();
+        ctx.ellipse(-6, -16, 9.5, 11, -0.06, 0, Math.PI * 2);
+        ctx.ellipse(6.5, -16, 9.5, 11, 0.06, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath();
+        ctx.arc(-5.5, -17.5, 3.4, 0, Math.PI * 2);
+        ctx.arc(7, -17.5, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-6.6, -18.7, 1.3, 0, Math.PI * 2);
+        ctx.arc(5.9, -18.7, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.62)';
+        ctx.beginPath();
+        ctx.ellipse(-10.5, -12, 4.4, 2.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(11.5, -12, 4.4, 2.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.ellipse(0.8, -11.5, 4.6, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const scarfA = isGryffindor ? '#b91c1c' : '#15803d';
+        const scarfB = isGryffindor ? '#eab308' : '#f1f5f9';
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(-22, -3, 44, 10, 5);
+        ctx.clip();
+        for (let bx = -24; bx < 26; bx += 7.5) {
+          ctx.fillStyle = Math.floor((bx + 24) / 7.5) % 2 === 0 ? scarfA : scarfB;
+          ctx.fillRect(bx, -4, 8, 12);
+        }
+        ctx.restore();
+
+        if (isGryffindor) {
+          ctx.save();
+          ctx.translate(-1, -34);
+          ctx.rotate(-0.12);
+          ctx.fillStyle = '#5c3a21';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 21, 5.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-13, -1);
+          ctx.quadraticCurveTo(-6, -18, 5, -26);
+          ctx.quadraticCurveTo(8, -13, 13, -1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#29180d';
+          ctx.fillRect(-10, -6, 20, 4);
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(-3.5, -6.5, 7, 5.5);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.translate(-10, -35);
+          ctx.rotate(-0.35);
+          ctx.fillStyle = '#16a34a';
+          ctx.beginPath();
+          ctx.ellipse(-6, 0, 6.5, 4, -0.25, 0, Math.PI * 2);
+          ctx.ellipse(6, 0, 6.5, 4, 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#4ade80';
+          ctx.beginPath();
+          ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.translate(21, 6);
+        ctx.rotate(-0.78 - wandGlow * 0.18);
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(22, 0);
+        ctx.stroke();
+
+        const tipR = 3.2 + wandGlow * 3.5;
+        ctx.fillStyle = wandGlow > 0.1 ? '#e0f2fe' : '#fef08a';
+        ctx.shadowColor = wandGlow > 0.1 ? '#7dd3fc' : '#fef08a';
+        ctx.shadowBlur = 8 + wandGlow * 18;
+        ctx.beginPath();
+        ctx.arc(23, 0, tipR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawHeartStar(x, y, size, isLit, label, t, idx) {
+        const pulse = isLit
+          ? 1 + Math.sin(t * 0.005 + idx) * 0.08
+          : 0.94 + Math.sin(t * 0.003 + idx) * 0.06;
+
+        ctx.save();
+        ctx.translate(x, y);
+
+        if (isLit) {
+          const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, size * 2.5);
+          halo.addColorStop(0, 'rgba(254, 249, 195, 0.72)');
+          halo.addColorStop(0.45, 'rgba(253, 224, 71, 0.28)');
+          halo.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, size * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.rotate(t * 0.0008 + idx);
+          ctx.strokeStyle = 'rgba(254, 249, 195, 0.45)';
+          ctx.lineWidth = 1.4;
+          for (let r = 0; r < 4; r++) {
+            ctx.rotate(Math.PI / 4);
+            ctx.beginPath();
+            ctx.moveTo(0, -size * 1.65);
+            ctx.lineTo(0, size * 1.65);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.scale(pulse, pulse);
+        const s = size;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.85);
+        ctx.bezierCurveTo(-s * 1.25, s * 0.05, -s * 1.3, -s * 0.95, -s * 0.55, -s * 0.95);
+        ctx.bezierCurveTo(-s * 0.15, -s * 0.95, 0, -s * 0.55, 0, -s * 0.42);
+        ctx.bezierCurveTo(0, -s * 0.55, s * 0.15, -s * 0.95, s * 0.55, -s * 0.95);
+        ctx.bezierCurveTo(s * 1.3, -s * 0.95, s * 1.25, s * 0.05, 0, s * 0.85);
+        ctx.closePath();
+
+        if (isLit) {
+          const grad = ctx.createRadialGradient(0, -s * 0.2, 2, 0, 0, s * 1.2);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.45, '#fef08a');
+          grad.addColorStop(1, '#f59e0b');
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = '#fffbeb';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.24)';
+          ctx.fill();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = 'rgba(254, 240, 138, 0.58)';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+
+        if (label) {
+          ctx.fillStyle = isLit ? '#fef08a' : 'rgba(199, 210, 254, 0.72)';
+          ctx.font = 'bold 10px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(label.toUpperCase(), 0, size + 8);
+        }
+
+        ctx.restore();
+      }
+
+      canvas._day30Render = function (t) {
+        const targetEclipse = litSet.size / 5;
+        eclipseProgress += (targetEclipse - eclipseProgress) * 0.04;
+        penguinHop *= 0.88;
+        if (penguinHop < 0.01) penguinHop = 0;
+        wandGlow *= 0.92;
+        if (wandGlow < 0.01) wandGlow = 0;
+        const targetClose = litSet.size >= 5 ? 1 : 0;
+        penguinCloser += (targetClose - penguinCloser) * 0.04;
+
+        const sky = ctx.createLinearGradient(0, 0, 0, BASE_H);
+        sky.addColorStop(0, '#070c1f');
+        sky.addColorStop(0.6, '#141d42');
+        sky.addColorStop(1, '#1f2752');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, BASE_W, BASE_H);
+
+        for (let i = 0; i < 42; i++) {
+          const sx = (i * 89) % BASE_W;
+          const sy = (i * 53) % 250;
+          const tw = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.003 + i));
+          ctx.fillStyle = `rgba(254, 249, 195, ${tw})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 4 === 0 ? 1.6 : 1), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (t > nextShootAt) {
+          spawnShootingStar();
+          nextShootAt = t + 3800 + Math.random() * 4200;
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.alpha -= 0.018;
+          if (st.alpha <= 0.02) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = st.alpha;
+          const sg = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.35);
+          sg.addColorStop(0, '#fef9c3');
+          sg.addColorStop(1, 'rgba(254, 249, 195, 0)');
+          ctx.strokeStyle = sg;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.len, st.y - st.len * 0.35);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const moonX = 615;
+        const moonY = 82;
+        const moonR = 30;
+        const moonGlowR = 68 + eclipseProgress * 46;
+        const mGlow = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, moonGlowR);
+        mGlow.addColorStop(0, `rgba(254, 249, 195, ${0.32 + eclipseProgress * 0.4})`);
+        mGlow.addColorStop(1, 'rgba(254, 249, 195, 0)');
+        ctx.fillStyle = mGlow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonGlowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (eclipseProgress < 0.98) {
+          const shadowOffset = -12 - eclipseProgress * 54;
+          ctx.fillStyle = '#0e1634';
+          ctx.beginPath();
+          ctx.arc(moonX + shadowOffset, moonY - 5, moonR * 0.94, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = 'rgba(254, 240, 138, 0.65)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR + 8 + Math.sin(t * 0.004) * 3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.strokeStyle = litSet.size >= 5 ? 'rgba(254, 240, 138, 0.85)' : 'rgba(199, 210, 254, 0.22)';
+        ctx.lineWidth = litSet.size >= 5 ? 2.4 : 1.5;
+        if (litSet.size < 5) ctx.setLineDash([5, 5]);
+        else {
+          ctx.shadowColor = '#fef08a';
+          ctx.shadowBlur = 14;
+        }
+        ctx.beginPath();
+        ctx.moveTo(360, 174);
+        ctx.bezierCurveTo(290, 152, 232, 132, 244, 100);
+        ctx.bezierCurveTo(250, 62, 274, 46, 300, 48);
+        ctx.quadraticCurveTo(336, 48, 360, 76);
+        ctx.quadraticCurveTo(384, 48, 420, 48);
+        ctx.bezierCurveTo(446, 46, 470, 62, 476, 100);
+        ctx.bezierCurveTo(488, 132, 430, 152, 360, 174);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        if (litSet.size >= 5 && !sixthStar) {
+          ctx.save();
+          ctx.fillStyle = '#fef08a';
+          ctx.shadowColor = '#f59e0b';
+          ctx.shadowBlur = 14;
+          ctx.font = 'bold 16px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('P + S • 2027', 360, 114);
+          ctx.restore();
+        }
+
+        WISHES.forEach((w, idx) => {
+          drawHeartStar(w.x, w.y, 13, litSet.has(idx), w.short, t, idx);
+        });
+
+        if (risingWish) {
+          risingWish.p += 0.024;
+          const u = Math.min(1, risingWish.p);
+          const ease = 1 - Math.pow(1 - u, 3);
+          const rx = risingWish.sx + (risingWish.tx - risingWish.sx) * ease;
+          const ry = risingWish.sy + (risingWish.ty - risingWish.sy) * ease;
+
+          drawHeartStar(rx, ry, 14, true, '', t, 6);
+          if (Math.random() > 0.4) {
+            sparks.push({
+              x: rx + (Math.random() - 0.5) * 8,
+              y: ry + 8,
+              vx: (Math.random() - 0.5) * 0.8,
+              vy: 0.8 + Math.random() * 0.8,
+              r: 1.8,
+              color: '#fef08a',
+              alpha: 0.9
+            });
+          }
+          if (risingWish.p >= 1) {
+            sixthStar = { x: risingWish.tx, y: risingWish.ty, text: risingWish.text };
+            risingWish = null;
+            spawnSparks(360, 112, ['#fef08a', '#bae6fd', '#ffffff'], 32);
+            spawnHearts(360, 112, 8);
+            renderGoldWishList();
+          }
+        }
+
+        if (sixthStar) {
+          drawHeartStar(sixthStar.x, sixthStar.y, 14, true, 'TU DESEO ✨', t, 6);
+        }
+
+        for (let i = patronusBeams.length - 1; i >= 0; i--) {
+          const bm = patronusBeams[i];
+          bm.p = Math.min(1, bm.p + 0.075);
+          if (bm.p >= 1) bm.alpha *= 0.9;
+          if (bm.alpha <= 0.04) {
+            patronusBeams.splice(i, 1);
+            continue;
+          }
+          const u = bm.p;
+          const bx = (1 - u) * (1 - u) * bm.sx + 2 * (1 - u) * u * bm.cx + u * u * bm.tx;
+          const by = (1 - u) * (1 - u) * bm.sy + 2 * (1 - u) * u * bm.cy + u * u * bm.ty;
+
+          ctx.save();
+          ctx.globalAlpha = bm.alpha;
+          ctx.strokeStyle = '#bae6fd';
+          ctx.lineWidth = 4.5;
+          ctx.shadowColor = '#7dd3fc';
+          ctx.shadowBlur = 18;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(bm.sx, bm.sy);
+          ctx.quadraticCurveTo(bm.cx, bm.cy, bx, by);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(bm.sx, bm.sy);
+          ctx.quadraticCurveTo(bm.cx, bm.cy, bx, by);
+          ctx.stroke();
+
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath();
+          ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (spellBannerAlpha > 0.04) {
+          spellBannerAlpha *= 0.985;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, spellBannerAlpha);
+          ctx.fillStyle = 'rgba(11, 19, 43, 0.85)';
+          ctx.strokeStyle = '#bae6fd';
+          ctx.lineWidth = 1.6;
+          ctx.shadowColor = '#7dd3fc';
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.roundRect(235, 198, 250, 28, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#e0f2fe';
+          ctx.font = 'bold 12px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🪄 ¡Expecto Patronum! ✨', 360, 212);
+          ctx.restore();
+        }
+
+        const cloudY = 294 + Math.sin(t * 0.0025) * 5;
+        ctx.save();
+        ctx.translate(0, cloudY - 278);
+
+        const puffs = [
+          { x: 230, y: 292, r: 44 },
+          { x: 290, y: 274, r: 52 },
+          { x: 360, y: 266, r: 58 },
+          { x: 430, y: 274, r: 52 },
+          { x: 490, y: 292, r: 44 },
+          { x: 360, y: 306, r: 62 }
+        ];
+        ctx.fillStyle = '#fff5f7';
+        ctx.shadowColor = 'rgba(254, 240, 138, 0.28)';
+        ctx.shadowBlur = 18;
+        puffs.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(260, 304, 16, 7, 0, 0, Math.PI * 2);
+        ctx.ellipse(460, 304, 16, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const hopY = penguinHop * 14;
+        const closeShift = penguinCloser * 16;
+        drawPenguin(320 + closeShift, 246 - hopY, true, false);
+        drawPenguin(400 - closeShift, 246 - hopY, false, true);
+
+        if (speechAlpha > 0.04 && speechText) {
+          speechAlpha *= 0.99;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, speechAlpha);
+          const isLeft = speechSide === 'left';
+          const by = 228 + Math.sin(t * 0.005) * 3;
+          ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+          const textW = ctx.measureText(speechText).width;
+          const halfW = Math.max(72, textW / 2 + 18);
+          const bx = isLeft ? 198 + closeShift : 522 - closeShift;
+
+          ctx.fillStyle = '#fffdf5';
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(bx - halfW, by - 14, halfW * 2, 28, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#3b1706';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(speechText, bx, by);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        if (litSet.size >= 5) {
+          goldRain.forEach((g) => {
+            g.y += g.vy;
+            g.phase += 0.03;
+            if (g.y > BASE_H + 8) { g.y = -8; g.x = Math.random() * BASE_W; }
+            const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(g.phase));
+            ctx.fillStyle = `rgba(254, 240, 138, ${a})`;
+            ctx.beginPath();
+            ctx.arc(g.x + Math.sin(g.phase) * 4, g.y, g.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha *= 0.94;
+          if (sp.alpha <= 0.04) { sparks.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i];
+          h.y += h.vy;
+          h.alpha *= 0.975;
+          if (h.alpha <= 0.04) { hearts.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = h.alpha;
+          ctx.font = '16px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(h.glyph, h.x, h.y);
+          ctx.restore();
+        }
+      };
+
+      updateUI();
+    }
+
+    stopDay30Loops();
+    if (canvas._day30UpdateCountdown) {
+      canvas._day30UpdateCountdown();
+      day30CountdownTimer = setInterval(canvas._day30UpdateCountdown, 1000);
+    }
+    function bgLoop() {
+      if (canvas._day30BgRender) canvas._day30BgRender();
+      day30BgRaf = requestAnimationFrame(bgLoop);
+    }
+    function sceneLoop(t) {
+      if (canvas._day30Render) canvas._day30Render(t);
+      day30SceneRaf = requestAnimationFrame(sceneLoop);
+    }
+    day30BgRaf = requestAnimationFrame(bgLoop);
+    day30SceneRaf = requestAnimationFrame(sceneLoop);
   }
 
   init();

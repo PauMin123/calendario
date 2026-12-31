@@ -22610,6 +22610,7 @@ body.modal-day17-open .music-toggle-btn {
   display: block;
   text-align: center;
   font-family: 'Cinzel', Georgia, serif;
+... [truncated for diff preview]
   ... [truncated for diff preview] ... [truncated for diff preview] font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -26538,4 +26539,106 @@ body.modal-day29-open .music-toggle-btn {
 #day29-ella-img {
   object-fit: cover !important;
   object-position: center top !important;
+}
+
+/* =========================================================
+   Puerta 30: Mis deseos para ti mi amor | P + S (Fullscreen)
+   ========================================================= */
+.modal-card.theme-day30-wishes {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  z-index: 150;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(254, 240, 138, 0.14), transparent 46%),
+    radial-gradient(circle at 20% 80%, rgba(129, 140, 248, 0.18), transparent 48%),
+    radial-gradient(circle at 82% 76%, rgba(192, 132, 252, 0.16), transparent 48%),
+    linear-gradient(175deg, #070b1a 0%, #141c3d 55%, #0a0f24 100%);
+  color: #fffaf0;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-x: hidden;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card.theme-day30-wishes .modal-day-badge,
+.modal-card.theme-day30-wishes .modal-title,
+.modal-card.theme-day30-wishes .modal-close,
+.modal-card.theme-day30-wishes .modal-kiss-btn,
+.modal-card.theme-day30-wishes .modal-back-btn {
+  display: none !important;
+}
+
+body.modal-day30-open .music-widget {
+  z-index: 162;
+  background: rgba(16, 24, 54, 0.92);
+  border-color: rgba(254, 240, 138, 0.56);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+}
+
+body.modal-day30-open .music-label {
+  color: #fffaf0;
+  text-shadow: none;
+}
+
+body.modal-day30-open .music-toggle-btn {
+  border-color: rgba(254, 240, 138, 0.62);
+  background: rgba(129, 140, 248, 0.2);
+  color: #fef08a;
+}
+
+.day30-wishes-view.day30-fullscreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #fffaf0;
+  user-select: none;
+}
+
+.day30-wishes-view.day30-fullscreen *,
+.day30-wishes-view.day30-fullscreen *::before,
+.day30-wishes-view.day30-fullscreen *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day30-wishes-view.day30-fullscreen textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (max-width: 640px) {
+  body.modal-day30-open .music-widget {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 5px 7px 5px 11px;
+  }
+
+  body.modal-day30-open .music-toggle-btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  body.modal-day30-open .music-label {
+    font-size: 0.7rem;
+    max-width: 136px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
